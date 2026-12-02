@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Скоропись и сокращения: три эксперимента, на которых держится один тезис.
 
 1. Дипломатическая запись против раскрытой (cremma-medieval-lat).
@@ -97,7 +98,7 @@ def main():
         out.append(row("раскрытая запись", exp))
         base = exp
     else:
-        base = [w.lower() for w in re.findall(r"[a-z]+", open("data/pliny.txt",encoding="utf-8").read().lower())][:20000]
+        base = [w.lower() for w in re.findall(r"[a-z]+", open(corpus.path("pliny.txt"),encoding="utf-8").read().lower())][:20000]
         out.append(row("латынь как есть", base))
     # уровни порчи
     for lvl in range(1, 5):

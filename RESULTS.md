@@ -500,7 +500,7 @@ Voarchadumia 1530 и др., 159 574 слова), синтетический су
 ## 8. Воспроизведение
 
 ```bash
-python3 corpus_check.py data/medit.txt          # фон
+python3 corpus_check.py data/third_party/medit.txt          # фон
 python3 metrics.py                       # шифры
 python3 cipher_v2.py                            # омофоны равной длины
 python3 boundary_codes.py                       # таблица на кодах, λ-свип
@@ -511,9 +511,9 @@ python3 syllables.py                            # слоги
 python3 lexicon.py                              # словарь
 ```
 
-Данные: `data/eva_lines.jsonl` (рукопись), `data/medit.txt`, `data/medlat.txt`
-(HTRomance HTR), `data/martino_clean.txt`, `data/frati.txt`, `data/pliny.txt`,
-`data/cato.txt`, `data/latin.txt`, `data/cucina.txt`, `data/lorem.txt`.
+Данные: `data/third_party/eva_lines.jsonl` (рукопись), `data/third_party/medit.txt`, `data/third_party/medlat.txt`
+(HTRomance HTR), `data/third_party/martino_clean.txt`, `data/third_party/frati.txt`, `data/third_party/pliny.txt`,
+`data/third_party/cato.txt`, `data/third_party/latin.txt`, `data/third_party/cucina.txt`, `data/third_party/lorem.txt`.
 
 ### 3.7 Решающий тест: несёт ли порядок слов информацию (отрицательный результат)
 

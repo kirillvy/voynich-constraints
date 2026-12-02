@@ -96,7 +96,9 @@ if __name__ == "__main__":
 
     res = []
     grid = list(itertools.product((60, 100, 200), (0.15, 0.30, 0.45), (0.0, 0.10), (0.35, 0.55), (False, True)))
-    for c, r, e, sh, rs in grid:
+    for i, (c, r, e, sh, rs) in enumerate(grid, 1):
+        print("  [%d/%d] C=%d r=%.2f eps=%.2f share=%.2f reset=%s" % (
+            i, len(grid), c, r, e, sh, rs), flush=True)
         D.C_CLOSED, D.RETURN = c, r
         out = D.gen(seed=3, nlines=4100, eps=e, mix=0.0, share=sh, reset=rs)
         toks = [w for ln in out for w in ln]

@@ -1,0 +1,47 @@
+# Источники данных
+
+Все тексты в `third_party/` — чужие. Мы их не публикуем: файлы лежат только локально,
+в git их нет. Здесь — откуда взято, на каких условиях и как получить заново.
+Колонка «лицензия» заполнена там, где условие известно; «уточнить» значит, что мы
+не нашли явной лицензии и файл нельзя перепубликовать.
+
+## Рукопись
+
+| файл | источник | лицензия | как получить |
+|---|---|---|---|
+| `eva_lines.jsonl` | ZL-транслитерация (R. Zandbergen, voynich.nu), разбор на строки | уточнить (для исследований) | скачать ZL3b-n.txt с voynich.nu, разобрать в jsonl (`scripts/corpora/build_zl.py`) |
+
+## Корпуса
+
+| файл | источник | лицензия | как получить |
+|---|---|---|---|
+| `dante.txt` | Divina Commedia, Project Gutenberg #1000 | public domain (текст) | `fetch_all.py` |
+| `cucina.txt` | Libro della cucina del sec. XIV, Gutenberg #33954 | public domain | `fetch_all.py` |
+| `martino_clean.txt` | Maestro Martino, Libro de arte coquinaria (транскрипция ConstiDami на GitHub) | уточнить (репозиторий) | `fetch_all.py` |
+| `martino.txt`, `martino_epub.txt` | то же в издании Faccioli 1966 (EPUB) | **не свободно** (издание XX в.) | вручную; в git не кладём |
+| `frati.txt` | Libro di cucina (ed. Frati 1899), страница uni-giessen.de | public domain (издание) | `fetch_all.py` |
+| `occit.txt` | HTRomance-Project/medieval-occitan (ALTO) | уточнить (репозиторий) | `fetch_all.py` |
+| `medit.txt`, `medlat.txt` | HTRomance-Project/medieval-italian, medieval-latin (ALTO) | уточнить (репозиторий) | `fetch_all.py` |
+| `tractatus.txt` | Tractatus de herbis, текст с ancientlibrary.net | уточнить (издание) | `fetch_all.py` |
+| `summa_perfectionis.txt` | Summa perfectionis (изд. W. Newman) | **не свободно** (издание) | вручную из PDF владельца; в git не кладём |
+| `pliny.txt` | Plinius, Naturalis historia | public domain (текст) | уточнить источник загрузки |
+| `cato.txt` | Cato, De agri cultura | public domain (текст) | уточнить источник загрузки |
+| `latin.txt` | Caesar, Bellum Gallicum | public domain (текст) | уточнить источник загрузки |
+| `antidot.txt` | латинский антидотарий (поток букв без пробелов) | уточнить | вручную |
+| `emlap.txt`, `emlap_early.txt` | EMLAP (Leipzig), латинская алхимия 1515–1648 | уточнить (корпус) | вручную: parquet + сборка `build_emlap.py` |
+| `lorem.txt` | lipsum.com (60 абзацев) | свободно | `fetch_all.py` |
+
+## Наше (в git)
+
+| файл | что |
+|---|---|
+| `corpora/surzhyk.txt` | синтетический суржик латыни и венето, собран нами |
+| `annotations/labels.tsv` | 234 подписи фармацевтического раздела, класс объекта |
+| `annotations/botanical_list.json` | список отождествлений растений (Sherwood/Scott/D.) |
+| `annotations/simon_names.tsv`, `simon_plants.txt` | имена из Simon of Genoa и исходный список |
+| `notes/summa_perfectionis.md` | заметка о сборке текста Суммы |
+
+## Если данных нет
+
+`lib/corpus.py` скажет, какого файла не хватает и откуда его взять. Скрипты без
+данных не запускаются — это ожидаемо и не считается поломкой.

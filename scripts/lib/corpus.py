@@ -29,16 +29,36 @@ def _root():
 ROOT = _root()
 
 
+_DIRS = ("third_party", "corpora", "annotations", "notes")
+
+
 def path(name):
-    """Путь к data/<name> (или к существующему пути как есть)."""
-    if os.path.isabs(name) or os.path.exists(name):
+    """Путь к файлу данных.
+
+    Понимает и старые имена ("data/pliny.txt"), и короткие ("pliny"): файл ищется
+    в data/<каталог>/ по базовому имени. Это позволяет раскладывать data/ по папкам,
+    не переписывая скрипты.
+    """
+    if os.path.isabs(name) and os.path.exists(name):
         return name
+    if os.path.exists(name):
+        return name
+    base = os.path.basename(name)
+    for d in _DIRS:
+        cand = os.path.join(ROOT, "data", d, base)
+        if os.path.exists(cand):
+            return cand
     return os.path.join(ROOT, name)
 
 
 def file(name, cut=True):
     """Токены файла: нижний регистр, u/v и i/j сведены, только буквы EVA-алфавита."""
-    t = open(path(name), encoding="utf-8", errors="ignore").read()
+    _p = path(name)
+    if not os.path.exists(_p):
+        raise FileNotFoundError(
+            "%s нет на диске. Тексты корпусов не лежат в репозитории (см. data/SOURCES.md); "
+            "соберите их: python3 scripts/corpora/fetch_all.py" % name)
+    t = open(_p, encoding="utf-8", errors="ignore").read()
     if cut:
         for m in START:
             i = t.find(m)

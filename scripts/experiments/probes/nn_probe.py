@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Нейрo-зонд на MLX: есть ли структура дальше n-грамм?
 
 Сравниваем три корпуса одинакового объёма при одинаковой ёмкости модели
@@ -57,7 +58,7 @@ def clean(t):
 
 
 pages = collections.defaultdict(list)
-for ln in open("data/eva_lines.jsonl"):
+for ln in open(corpus.path("eva_lines.jsonl")):
     d = json.loads(ln)
     ws = clean(d.get("text_clean") or d.get("text_raw") or "")
     if len(ws) >= 2:
@@ -70,7 +71,7 @@ lens = [len(ws) for ws in voy_lines]
 ONSETS = ["ch", "sh", "qo", "ok", "ot", "d", "s", "y", "p", "t"]
 NUCLEI = ["o", "e", "a", "i"]
 CODAS = ["l", "r", "n", "dy", "ol", "ar", "al", "ey"]
-lat_txt = open("data/antidot.txt", encoding="utf-8", errors="ignore").read().lower()
+lat_txt = open(corpus.path("antidot.txt"), encoding="utf-8", errors="ignore").read().lower()
 lat_txt = re.sub(r"[^a-z ]", " ", lat_txt)
 lat_words = lat_txt.split()
 LETTERS = sorted(set("".join(lat_words)))
@@ -108,7 +109,7 @@ while i < len(imi_toks):
         imi_lines.append(ch)
     i += n
 
-caesar = re.findall(r"[a-z]+", re.sub(r"[^a-z ]", " ", open("data/latin.txt", encoding="utf-8", errors="ignore").read().lower()))
+caesar = re.findall(r"[a-z]+", re.sub(r"[^a-z ]", " ", open(corpus.path("latin.txt"), encoding="utf-8", errors="ignore").read().lower()))
 all_lat = lat_words + caesar
 lat_lines, i = [], 0
 while i < len(all_lat) and sum(len(x) for x in lat_lines) < N_TOK:

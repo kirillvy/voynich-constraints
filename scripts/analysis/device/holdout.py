@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Проверка устройства на отложенных страницах: 80% страниц — обучение, 20% — проверка.
 Вопрос: предсказывает ли машина то, чего в ней нет, или только пересчитывает виденное.
 """
@@ -38,7 +39,7 @@ def clean_v(t):
 
 
 def manuscript_lines():
-    recs = [json.loads(l) for l in open("data/eva_lines.jsonl")]
+    recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
     out = []
     for r in recs:
         if r.get("line_type") != "paragraph":
@@ -127,7 +128,7 @@ def main():
     print("страниц всего %d, тест %d" % (len(pages), len(test_pages)))
     a = report("рукопись (80/20)", train, test)
     # контроль: устройство из Cucina против тех же тестовых страниц
-    raw = open("data/cucina.txt", encoding="utf-8").read()
+    raw = open(corpus.path("cucina.txt"), encoding="utf-8").read()
     w = [x.lower() for x in re.findall(r"[A-Za-z]+", raw)]
     lines2, i = [], 0
     while i < len(w):

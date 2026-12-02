@@ -21,6 +21,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Шифр «диск с омофонами»: латинский текст -> текст в духе Войнича.
 
 Устройство XV века:
@@ -96,7 +97,7 @@ def clean(tok):
     return [w.lower() for w in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if w]
 
 def load_voynich():
-    recs = [json.loads(l) for l in open("data/eva_lines.jsonl")]
+    recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
     recs = [r for r in recs if r.get("line_type") == "paragraph"]
     lines = [[w for w in clean(r.get("text_clean") or "") if w] for r in recs]
     return [l for l in lines if len(l) >= 2]
@@ -169,7 +170,7 @@ if __name__ == "__main__":
 
     print("Сравнение статистики (латынь Плиния, ~6000 букв):\n")
     report("РУКОПИСЬ", load_voynich())
-    lp = [l.strip() for l in open("data/pliny.txt", errors="ignore")
+    lp = [l.strip() for l in open(corpus.path("pliny.txt"), errors="ignore")
           if l.strip()]
     src = " ".join(lp[:400])
     for mode in ("plus1", "letter", "random"):

@@ -21,6 +21,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Взлом СВОЕГО шифра без ключа: инвентарь кодов известен, буквы — нет.
 Проверяем, восстанавливается ли привязка «код → буква» отжигом по итальянской модели."""
 import random, math, re, collections, importlib.util, sys
@@ -81,9 +82,9 @@ def attack(cipher, codes_list, lm, seed, iters=20000):
     return best, bs, m
 
 if __name__ == "__main__":
-    plain = " ".join(norm(open("data/martino_epub.txt", encoding="utf-8").read()))[:3000]
+    plain = " ".join(norm(open(corpus.path("martino_epub.txt"), encoding="utf-8").read()))[:3000]
     words = plain.split()
-    lm = trigram_lm(norm(open("data/martino_epub.txt", encoding="utf-8").read())[:20000])
+    lm = trigram_lm(norm(open(corpus.path("martino_epub.txt"), encoding="utf-8").read())[:20000])
     H = d.build_table(2); inv = d.inverse(H)
     codes_list = [c for hs in H.values() for c in hs]
     cipher = d.encode(plain, H=H, mode="letter", seed=1)

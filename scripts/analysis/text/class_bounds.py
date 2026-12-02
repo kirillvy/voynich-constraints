@@ -20,13 +20,14 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Верхние границы для трёх классов шифра: слово, буква, слог (+ слова в начале строк)."""
 import json, collections
 V="aeiouy"
 def syl(w): return max(1,sum(1 for ch in w if ch in V))
 def load_ms():
     toks=[]; lines=[]
-    for line in open("data/eva_lines.jsonl",encoding="utf-8"):
+    for line in open(corpus.path("eva_lines.jsonl"),encoding="utf-8"):
         d=json.loads(line)
         if d.get("line_type")!="paragraph": continue
         ws=[w for w in d["text_clean"].replace("."," ").split() if w]

@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Статистика внутри отдельного рецепта (абзаца) против всего корпуса.
 Абзацы размечены маркерами <%> ... <$> в поле text."""
 import json, re, math, collections, statistics as st
@@ -29,7 +30,7 @@ def clean(t):
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
     return [x.lower() for x in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if x]
 
-recs = [json.loads(l) for l in open("data/eva_lines.jsonl")]
+recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
 recs = [r for r in recs if r.get("line_type") == "paragraph"]
 
 # сборка абзацев по маркерам

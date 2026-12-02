@@ -21,6 +21,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Обратный ход: текст в духе Войнича -> латинские буквы.
 
 Зачем это здесь. У шифра из encode_old.py есть необратимая беда:
@@ -119,7 +120,7 @@ def decode(encoded, inv, max_codes=2):
 
 
 def report():
-    plain = norm(open("data/pliny.txt", encoding="utf-8").read())[:2000]
+    plain = norm(open(corpus.path("pliny.txt"), encoding="utf-8").read())[:2000]
     H = build_table(2)
     inv = inverse(H)
     enc = encode(plain, H, mode="letter")

@@ -4,7 +4,7 @@
 naturae (1518), Ars Transmutationis Metallicae (1518), Inter inferiora corpora
 (1518), Coelum philosophorum (1525), De epidemia (1526), Voarchadumia (1530),
 De arte conficiendi Aquam vitae (1532). 159 574 слова, 30 818 типов
-(`data/emlap_early.txt`).
+(`data/third_party/emlap_early.txt`).
 
 Перебор 36 точек (C, r, eps, share). Лучшая: C=200, r=0,60, eps=0, share=0,55.
 

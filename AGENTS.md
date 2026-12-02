@@ -78,7 +78,8 @@ TODO.md              открытые задачи: гипотеза, предс
 docs/PROTOCOL.md     как проверять (обязательный порядок)
 docs/INDEX.md        навигатор и канонические числа
 scripts/             код, по папкам (lib, analysis, mechanisms, experiments, corpora), в каждой свой README
-data/                корпуса
+data/                данные: third_party/ (чужие тексты, не в git), corpora/ (наши),
+                     annotations/ (разметка), notes/; правила — data/README.md
 device/              само устройство: список, таблица переходов, колесо, ширины строк
 results/             архив опытов, по разделам; INDEX.md — что где
 .dsh/skills/         переиспользуемые процедуры (см. ниже)

@@ -21,6 +21,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Сброс таблицы переходов на начале строки: что меняется.
 
 Сравниваются три генерации (без сброса, со сбросом, сброс + свободное первое
@@ -55,7 +56,7 @@ def split(L):
     return corr(sub), corr(across)
 
 MS=[ [w for w in json.loads(x)["text_clean"].split(".") if w]
-     for x in open("data/eva_lines.jsonl",encoding="utf-8")
+     for x in open(corpus.path("eva_lines.jsonl"),encoding="utf-8")
      if json.loads(x).get("line_type")=="paragraph"]
 MS=[l for l in MS if len(l)>=3]
 print("рукопись: внутри %.3f | через строку %.3f" % split(MS))

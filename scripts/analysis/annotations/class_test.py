@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# --- path bootstrap ---
+import os as _os, sys as _sys
+_SCRIPTS = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+_sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Банки против объектов: отличаются ли подписи статистически.
 
 Если текст — каталог названий, классы «сосуд» и «растение» должны вести себя
@@ -8,7 +13,7 @@
 import random, statistics, collections
 
 def load():
-    rows = [l.rstrip("\n").split("\t") for l in open("annotate/labels.tsv", encoding="utf-8")][1:]
+    rows = [l.rstrip("\n").split("\t") for l in open(corpus.path("labels.tsv"), encoding="utf-8")][1:]
     jar = [r[4] for r in rows if r[5] == "jar"]
     obj = [r[4] for r in rows if r[5] == "object"]
     return jar, obj

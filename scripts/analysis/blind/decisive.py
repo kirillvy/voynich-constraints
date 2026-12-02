@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Решающий тест: несёт ли порядок слов информацию о следующем слове.
 
 Два объяснения дают разные предсказания:
@@ -35,7 +36,7 @@ import json, re, math, random, collections, importlib.util, sys
 
 def voy_lines():
     out=[]
-    for line in open("data/eva_lines.jsonl",encoding="utf-8"):
+    for line in open(corpus.path("eva_lines.jsonl"),encoding="utf-8"):
         d=json.loads(line)
         if d.get("line_type")!="paragraph": continue
         ws=[w.strip(";:!?()[]") for w in re.split(r"[.\s]+", d["text_clean"])]
@@ -85,11 +86,11 @@ def main():
     H=D.build_table(2)
     rows=[]
     for name,lines in [("Войнич",voy_lines()),
-                       ("Латынь (Катон)",txt_units("data/latin.txt")),
-                       ("Плиний",txt_units("data/pliny.txt")),
-                       ("Рецептарий (ит.)",txt_units("data/cucina.txt"))]:
+                       ("Латынь (Катон)",txt_units(corpus.path("latin.txt"))),
+                       ("Плиний",txt_units(corpus.path("pliny.txt"))),
+                       ("Рецептарий (ит.)",txt_units(corpus.path("cucina.txt")))]:
         g,n=gain(lines); rows.append((name,g,n))
-    plain=txt_units("data/cucina.txt")
+    plain=txt_units(corpus.path("cucina.txt"))
     enc=[D.encode(" ".join(L),H=H,seed=7).split() for L in plain]
     g,n=gain(enc); rows.append(("рецептарий нашим шифром",g,n))
     print("%-26s %10s %8s"%("корпус","выигрыш","слов"))

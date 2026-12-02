@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Зонд сложности: сколько бит на символ остаётся после модели заданной ёмкости.
 
 Аналог «модель запомнила дорожные работы»: большая модель запоминает строки, и её
@@ -49,7 +50,7 @@ def clean(t):
 
 
 pages = collections.defaultdict(list)
-for ln in open("data/eva_lines.jsonl"):
+for ln in open(corpus.path("eva_lines.jsonl")):
     d = json.loads(ln)
     ws = clean(d.get("text_clean") or d.get("text_raw") or "")
     if len(ws) >= 2:
@@ -63,7 +64,7 @@ ONSETS = ["ch", "sh", "qo", "ok", "ot", "d", "s", "y", "p", "t"]
 NUCLEI = ["o", "e", "a", "i"]
 CODAS = ["l", "r", "n", "dy", "ol", "ar", "al", "ey"]
 
-lat_txt = open("data/antidot.txt", encoding="utf-8", errors="ignore").read().lower()
+lat_txt = open(corpus.path("antidot.txt"), encoding="utf-8", errors="ignore").read().lower()
 lat_txt = re.sub(r"[^a-z ]", " ", lat_txt)
 lat_words = lat_txt.split()
 LETTERS = sorted(set("".join(lat_words)))
@@ -113,7 +114,7 @@ def gen_lines(n_tokens):
 
 imi = gen_lines(N_TOK)
 
-caesar = re.findall(r"[a-z]+", re.sub(r"[^a-z ]", " ", open("data/latin.txt", encoding="utf-8", errors="ignore").read().lower()))
+caesar = re.findall(r"[a-z]+", re.sub(r"[^a-z ]", " ", open(corpus.path("latin.txt"), encoding="utf-8", errors="ignore").read().lower()))
 lat_words = lat_words + caesar
 lat, i = [], 0
 while i < len(lat_words) and sum(len(x) for x in lat) < N_TOK:

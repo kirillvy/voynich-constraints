@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Собирает data/emlap.txt из корпуса EMLAP (Early Modern Latin Alchemical Prints).
 
 Сам корпус в репозиторий не кладётся (37 МБ текста). Клонировать:
@@ -33,5 +34,5 @@ src = sys.argv[1] if len(sys.argv) > 1 else "../corpora/EMLAP_ETL"
 files = sorted(glob.glob(os.path.join(src, "data/emlap_corpus_public/emlap_txts/*.txt")))
 parts = [open(f, encoding="utf-8", errors="ignore").read() for f in files]
 text = "\n".join(parts)
-open("data/emlap.txt", "w", encoding="utf-8").write(text)
+open(corpus.path("emlap.txt"), "w", encoding="utf-8").write(text)
 print("файлов", len(files), "слов", len(text.split()), "символов", len(text))

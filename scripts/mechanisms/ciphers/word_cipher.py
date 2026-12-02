@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Шифр на уровне слова: слово = 1–2 кода из таблицы 84 двухзнаковых кодов.
 
 Идея: алфавит 31 знак не даёт 84 однознаковых кода, но 84 ДВУХзнаковых кода —
@@ -36,7 +37,7 @@ VOW = set("aeiou")
 
 def codes_from_manuscript():
     words = []
-    for ln in open("data/eva_lines.jsonl", encoding="utf-8"):
+    for ln in open(corpus.path("eva_lines.jsonl"), encoding="utf-8"):
         import json
         o = json.loads(ln)
         if o.get("line_type") != "paragraph": continue
@@ -56,7 +57,7 @@ def syllabify(w):
 
 def make_map(codes):
     """слог по рангу частоты -> код"""
-    words = [w.lower() for w in re.findall(r"[A-Za-z]+", open("data/cucina.txt", encoding="utf-8").read())]
+    words = [w.lower() for w in re.findall(r"[A-Za-z]+", open(corpus.path("cucina.txt"), encoding="utf-8").read())]
     cnt = collections.Counter(s for w in words for s in syllabify(w))
     table = {}
     for i, (s, _) in enumerate(cnt.most_common(400)):

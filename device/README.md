@@ -11,7 +11,7 @@
 | `paragraph_lines.tsv` | сколько строк в абзаце (29 значений) |
 | `wheel.tsv` | инвентарь колеса: 13 префиксов, 13 корней, 4 гласные, 15 хвостов — 45 узлов |
 
-Собрано из `data/eva_lines.jsonl` скриптом `build_device.py`.
+Собрано из `data/third_party/eva_lines.jsonl` скриптом `build_device.py`.
 Проверка: `python3 device.py 1` — генерирует текст **только из этих файлов**,
 к корпусу не обращается.
 

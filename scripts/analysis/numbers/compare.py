@@ -11,6 +11,7 @@ import os, sys
 _SCRIPTS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(_SCRIPTS, "lib"))
 import metrics as C, corpus
+import corpus
 
 FILES = [("Martino (изд.)", "data/martino_clean.txt"), ("Frati (венец.)", "data/frati.txt"),
          ("Данте", "data/dante.txt"), ("Окситан", "data/occit.txt"),

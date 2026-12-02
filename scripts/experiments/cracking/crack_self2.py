@@ -21,6 +21,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Взлом своего шифра v2: частотная инициализация + отжиг + словарный бонус."""
 import random, math, re, collections, importlib.util
 spec = importlib.util.spec_from_file_location("d", _repo("decode.py"))
@@ -82,7 +83,7 @@ def run(cipher, codes, lm, DICT, seed, iters=8000):
     return best, bs
 
 if __name__ == "__main__":
-    words = norm(open("data/martino_epub.txt", encoding="utf-8").read())
+    words = norm(open(corpus.path("martino_epub.txt"), encoding="utf-8").read())
     plain = " ".join(words[:700])
     lm = build_lm(words[:15000]); DICT = set(words)
     H = d.build_table(2)

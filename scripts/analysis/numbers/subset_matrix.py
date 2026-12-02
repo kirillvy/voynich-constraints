@@ -30,6 +30,7 @@ import json, os, re
 import sys
 import statistics as st
 import metrics as C
+import corpus
 import syllables as S
 
 MAP = [("cth", "C"), ("ckh", "K"), ("cfh", "F"), ("cph", "P"), ("ch", "H"), ("sh", "S")]
@@ -49,7 +50,7 @@ def to_glyphs(w):
 
 def load_lines():
     out = []
-    with open("data/eva_lines.jsonl", encoding="utf-8") as fh:
+    with open(corpus.path("eva_lines.jsonl"), encoding="utf-8") as fh:
         for line in fh:
             d = json.loads(line)
             if d.get("line_type") != "paragraph":

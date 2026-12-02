@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+# --- path bootstrap ---
+import os as _os, sys as _sys
+_SCRIPTS = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+_sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Разметка «подпись → объект» для страниц с банками (фармацевтический раздел).
 
 Правило: подписи идут блоками; первый блок страницы — верхний ряд, каждый
@@ -8,7 +13,7 @@
 Проверено глазами на f99r (4 ряда: 14/9/9/2 подписи) и f100r (2 ряда: 11/6).
 Остальные страницы размечены по тому же правилу и помечены confidence=rule.
 
-Выход: annotate/labels.tsv
+Выход: data/annotations/labels.tsv
 """
 import json, re, collections
 
@@ -19,7 +24,7 @@ VISUAL = {"f99r": [14, 9, 9, 2], "f100r": [11, 6]}
 
 def main():
     recs = collections.defaultdict(list)
-    for line in open("data/eva_lines.jsonl", encoding="utf-8"):
+    for line in open(corpus.path("eva_lines.jsonl"), encoding="utf-8"):
         r = json.loads(line)
         if r["page_id"] in PHARMA:
             t = re.sub(r"<[^>]*>", " ", r.get("text_clean") or "").strip()
@@ -48,7 +53,7 @@ def main():
                 kind = "jar" if oi == 0 else "object"
                 clean = re.sub(r"\s+", "", txt).replace(".", "/").replace(",", "/")
                 out.append(f"{page}\t{gi}\t{oi+1}\t{page}:{idx}\t{clean}\t{kind}\t{conf}")
-    open("annotate/labels.tsv", "w", encoding="utf-8").write("\n".join(out) + "\n")
+    open(corpus.path("labels.tsv"), "w", encoding="utf-8").write("\n".join(out) + "\n")
 
     # сводка
     jar = [l.split("\t")[4] for l in out[1:] if l.split("\t")[5] == "jar"]

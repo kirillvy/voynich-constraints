@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Попытка расшифровки краёв: первый/последний знак = позиции колёс (23/24)."""
 import json, collections
 def it_words(p):
@@ -30,7 +31,7 @@ def it_words(p):
     return out
 def ms_words():
     t=[]
-    for line in open("data/eva_lines.jsonl",encoding="utf-8"):
+    for line in open(corpus.path("eva_lines.jsonl"),encoding="utf-8"):
         d=json.loads(line)
         if d.get("line_type")!="paragraph": continue
         t += [w for w in d["text_clean"].replace("."," ").split() if w]

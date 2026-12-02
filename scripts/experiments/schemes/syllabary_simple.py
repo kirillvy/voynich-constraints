@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Простейший шифр: один знак на слог (силлабарий, без омофонов, без позиционных правил).
 Код = слог рукописи; соответствие — по рангу частоты: i-й итальянский слог -> i-й код.
 """
@@ -39,7 +40,7 @@ for w in ms:
 codes = [s for s, _ in inv.most_common()]
 
 import re
-raw = open("data/cucina.txt", encoding="utf-8").read()
+raw = open(corpus.path("cucina.txt"), encoding="utf-8").read()
 words = [w.lower() for w in re.findall(r"[A-Za-z]+", raw)]
 
 it_inv = collections.Counter()

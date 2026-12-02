@@ -70,7 +70,10 @@ def syllabify(w):
 
 
 def load_manuscript():
-    _p = _os.path.join(_os.path.dirname(_SCRIPTS), "data", "eva_lines.jsonl")
+    _root = _os.path.dirname(_SCRIPTS)
+    _p = _os.path.join(_root, "data", "third_party", "eva_lines.jsonl")
+    if not _os.path.exists(_p):
+        _p = _os.path.join(_root, "data", "eva_lines.jsonl")
     recs = [json.loads(l) for l in open(_p, encoding="utf-8")]
     pages = collections.defaultdict(list)
     for r in recs:

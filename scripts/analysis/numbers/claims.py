@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Одна выгрузка: четыре уцелевших утверждения о рукописи против контролей.
 A adjMI  B внутрисловная/стыковая MI  C новизна словаря  D числовой слой
 Запуск из корня репозитория: python3 claims.py
@@ -35,7 +36,7 @@ def clean_v(t):
 
 
 def load_ms():
-    recs = [json.loads(l) for l in open("data/eva_lines.jsonl")]
+    recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
     L = [[w for w in clean_v(r.get("text_clean") or "") if w]
          for r in recs if r.get("line_type") == "paragraph"]
     return [l for l in L if l]

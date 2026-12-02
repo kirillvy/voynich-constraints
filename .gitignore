@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .pylibs/
 data/emlap.txt
+
+# чужие тексты не публикуем
+data/third_party/

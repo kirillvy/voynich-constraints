@@ -234,24 +234,24 @@ python3 scripts/analysis/numbers/subset_matrix.py score X  # проверить 
 
 ## Данные
 
-- `data/eva_lines.jsonl` — транслитерация Zandbergen–Landini (EVA), 5385 строк,
+- `data/third_party/eva_lines.jsonl` — транслитерация Zandbergen–Landini (EVA), 5385 строк,
   с разметкой абзацев, разделов, рук и разрывов строк рисунком.
-- `data/medit.txt` — HTRomance medieval-italian (HTR, ALTO), 34 653 слова, XIV–XV вв.
-- `data/medlat.txt` — HTRomance medieval-latin (HTR, ALTO), 109 794 слова.
-- `data/martino_clean.txt` — Martino da Como, «Libro de arte coquinaria» (тоскан., XV в.),
+- `data/third_party/medit.txt` — HTRomance medieval-italian (HTR, ALTO), 34 653 слова, XIV–XV вв.
+- `data/third_party/medlat.txt` — HTRomance medieval-latin (HTR, ALTO), 109 794 слова.
+- `data/third_party/martino_clean.txt` — Martino da Como, «Libro de arte coquinaria» (тоскан., XV в.),
   5 241 слово, транскрипция GitHub-корпуса с дегифенированием.
-- `data/occit.txt` — HTRomance medieval-occitan (HTR, ALTO), 12 008 слов, «livre des sorts».
-- `data/emlap.txt` — EMLAP, 100 латинских алхимических трудов, 5,0 млн слов (в репозиторий
+- `data/third_party/occit.txt` — HTRomance medieval-occitan (HTR, ALTO), 12 008 слов, «livre des sorts».
+- `data/third_party/emlap.txt` — EMLAP, 100 латинских алхимических трудов, 5,0 млн слов (в репозиторий
   не кладётся, 37 МБ; собрать: `python3 build_emlap.py ../corpora/EMLAP_ETL`).
-- `data/frati.txt` — «Libro di cucina» (венец., XIV–XV вв.), изд. Фрати 1899,
+- `data/third_party/frati.txt` — «Libro di cucina» (венец., XIV–XV вв.), изд. Фрати 1899,
   14 290 слов, с римскими цифрами и дробями.
-- `data/pliny.txt` — Плиний, естественная история (латинский контроль).
-- `data/cato.txt` — Катон, «О земледелии» (латинский контроль).
-- `data/latin.txt` — сплошной латинский поток (для шифровальных тестов).
-- `data/antidot.txt` — Antidotarium Nicolai (латинский рецептарий).
-- `data/cucina.txt` — «Libro della cucina» (изд. 1863, итальянский контроль).
-- `data/dante.txt` — «Divina Commedia» (итальянский контроль).
-- `data/lorem.txt` — lorem ipsum (контроль «наполнителя»).
+- `data/third_party/pliny.txt` — Плиний, естественная история (латинский контроль).
+- `data/third_party/cato.txt` — Катон, «О земледелии» (латинский контроль).
+- `data/third_party/latin.txt` — сплошной латинский поток (для шифровальных тестов).
+- `data/third_party/antidot.txt` — Antidotarium Nicolai (латинский рецептарий).
+- `data/third_party/cucina.txt` — «Libro della cucina» (изд. 1863, итальянский контроль).
+- `data/third_party/dante.txt` — «Divina Commedia» (итальянский контроль).
+- `data/third_party/lorem.txt` — lorem ipsum (контроль «наполнителя»).
 
 ---
 
@@ -266,7 +266,7 @@ python3 section_gen.py   # генератор по разделам
 python3 paragraphs.py          # статистика внутри рецепта
 python3 list_gen.py      # двухуровневое устройство
 python3 wheel_final.py         # колесо
-python3 cipher_schemes.py data/pliny.txt   # шифровальная батарея
+python3 cipher_schemes.py data/third_party/pliny.txt   # шифровальная батарея
 ```
 
 Каждый скрипт печатает таблицу метрик; часть пишет результат в `results/`.
@@ -336,7 +336,7 @@ python3 scripts/lib/device.py        # прогнать устройство
 
 ## Источники и литература
 
-- Транслитерация: Zandbergen & Landini, EVA (`data/eva_lines.jsonl`, 5385 строк).
+- Транслитерация: Zandbergen & Landini, EVA (`data/third_party/eva_lines.jsonl`, 5385 строк).
 - Bowern C., Lindemann L. *The Linguistics of the Voynich Manuscript* // Annual
   Review of Linguistics 7:285–308 (2021). doi:10.1146/annurev-linguistics-011619-030613
 - Rozanova L., Temerev A. *A Glyph Is Not a Letter, a Token Is Not a Word, a Space

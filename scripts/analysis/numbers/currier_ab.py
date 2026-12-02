@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Currier A vs B: язык или жанр?
 
 В рукописи A почти целиком ботаника, B — звёзды и «биологический» раздел.
@@ -45,7 +46,7 @@ def clean(t):
 
 
 rows = []
-for ln in open("data/eva_lines.jsonl"):
+for ln in open(corpus.path("eva_lines.jsonl")):
     d = json.loads(ln)
     ws = clean(d.get("text_clean") or d.get("text_raw") or "")
     if len(ws) >= 2:
