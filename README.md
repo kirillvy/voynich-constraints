@@ -265,19 +265,37 @@ PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 emlap_lemmas.py ../corpora/EM
 ## Структура
 
 ```
-RESULTS.md             полный отчёт: фон, шифры, устройство, ограничения
-data/                  корпуса
-device/                само устройство: список, таблица переходов, колесо, длины строк
-results/               сводные числа и таблицы
-voynich_*.py           анализ и генераторы
-build_device.py        сборка device/ из корпуса
-voynich_device_run.py  генерация только из device/, без корпуса
-voynich_layout.py      раскладка строк по ширине абзаца
-build_voynich_table.py сборка Excel-таблицы слов
-voynich_words.xlsx     таблица слов и аффиксов
-pater_encoded.txt      «Отче наш», закодированный через диск омофонов
+RESULTS.md              полный отчёт: фон, шифры, устройство, ограничения
+SUMMARY.md              резюме на одну страницу (RU/EN)
+AUDIT.md                что воспроизводится скриптами, а что нет
+MECHANISM.md            описание механизмов и их история
+docs/PROTOCOL.md        как проверять новую гипотезу (обязательный порядок шагов)
+scripts/README.md       карта скриптов по папкам
+scripts/lib/            общие модули: метрики, корпус, шифр, декодер, устройство
+scripts/analysis/       измерения и проверки
+scripts/mechanisms/     генераторы и шифры
+scripts/corpora/        сборка корпусов
+scripts/experiments/    разовые прогоны
+data/                   корпуса
+device/                 само устройство: список, таблица переходов, колесо, длины строк
+results/                сводные числа и таблицы
+voynich_words.xlsx      таблица слов и аффиксов
+pater_encoded.txt       «Отче наш», закодированный через диск омофонов
 voynich_generated_sample.txt  образец сгенерированного текста
 ```
+
+Все скрипты запускаются из корня репозитория, например:
+
+```
+python3 scripts/analysis/voynich_baseline.py     # восемь чисел по всем корпусам
+python3 scripts/analysis/glyph_rebase.py         # то же на глифах
+python3 scripts/corpora/build_device.py          # собрать device/
+python3 scripts/lib/voynich_device_run.py        # прогнать устройство
+```
+
+Новые проверки добавляются по протоколу `docs/PROTOCOL.md`: предсказание,
+слепое деление чисел на обучающие и тестовые, перенос на чужие корпуса, пересчёт
+на глифах, запись в `results/`.
 
 ---
 
