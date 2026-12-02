@@ -27,8 +27,8 @@ import collections, sys
 import metrics as C
 import syllables as S
 
-REF = dict(types=7109, hapax=68, length=4.97, h2=1.878, succ=5.45,
-           top10=36.0, within=1.667, boundary=0.206)
+REF = dict(types=7121, hapax=68, length=4.97, h2=2.32, succ=12.78,
+           top10=35.6, within=1.667, boundary=0.171)  # канон: docs/INDEX.md
 
 def text_of(path):
     t = open(path, encoding="utf-8", errors="ignore").read()
