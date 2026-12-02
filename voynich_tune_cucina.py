@@ -43,10 +43,10 @@ def main():
     src = sys.argv[1] if len(sys.argv) > 1 else "data/cucina.txt"
     lex, tr, lens = build(corpus(src))
     best = []
-    for Cc in (60, 100, 200):
-        for r in (0.15, 0.30, 0.45, 0.60):
-            for eps in (0.0, 0.10, 0.20, 0.35):
-                for share in (0.35, 0.55, 0.75):
+    for Cc in (100, 200):
+        for r in (0.30, 0.60):
+            for eps in (0.0, 0.10, 0.25):
+                for share in (0.35, 0.55):
                     L = T.gen(lex, tr, lens, Cc, r, eps, share)
                     m = C.metrics([w for l in L for w in l])
                     s, mx = score(m)
