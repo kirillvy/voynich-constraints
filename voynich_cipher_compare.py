@@ -13,8 +13,9 @@
 import math, random, collections
 import voynich_syllables as S
 
-REF = dict(types=7109, hapax=68.0, length=4.97, h2=1.878, succ=5.45,
-           top10=36.0, within=1.667, boundary=0.206)
+# Пересчитано voynich_baseline.py (одна выгрузка, одна функция метрик).
+REF = dict(types=7045, hapax=68.0, length=4.98, h2=2.32, succ=12.78,
+           top10=35.6, within=1.67, boundary=0.171)
 
 POOL = ["chet", "chedy", "chol", "chor", "daiin", "dar", "dal", "dan",
         "okaiin", "okal", "okeol", "okar", "qokaiin", "qokeol", "qokar",
