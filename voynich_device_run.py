@@ -6,6 +6,9 @@
 возвращается в очередь. Первая буква берётся из таблицы переходов по последней
 букве предыдущего слова. C=100, r=0.30.
 
+reset=True — на первом слове строки таблица не применяется (слово берётся
+свободно): так рукопись ведёт себя на границе строк (см. results/reset.md).
+
 Запуск: python3 voynich_device_run.py [seed]
 """
 import sys, random, collections, importlib.util
@@ -28,7 +31,7 @@ LEN = [int(r["words_per_line"]) for r in load("device/lengths.tsv")
 C_CLOSED = 100
 RETURN = 0.30
 
-def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55):
+def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False):
     R = random.Random(seed)
     byfirst = collections.defaultdict(list)
     for wd, q in LEX: byfirst[wd[0]].append(wd)
@@ -42,8 +45,9 @@ def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55):
     out, prev, used = [], "a", 0
     while len(out) < nlines:
         n = R.choice(LEN); ws = []
+        if reset: prev = None
         for _ in range(n):
-            d = TR.get(prev); ch = None
+            d = TR.get(prev) if prev is not None else None; ch = None
             if d and R.random() >= eps:
                 r = R.random(); acc = 0.0
                 for y, p in d.items():
