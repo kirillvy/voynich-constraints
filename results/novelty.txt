@@ -1,0 +1,11 @@
+per-chunk vocabulary novelty (share of tokens whose type is seen here for the first time),
+equal chunks of 170 words, book order (voynich): 207 chunks; Pliny: 59 chunks
+
+рукопись: первая 100%, средняя 20.7%, последние 10 отрезков 15.1%
+Плиний:   первая 100%, средняя 44.3%, последние 10 отрезков 37.0%
+
+first 30 manuscript chunks: 100 71 56 56 44 39 45 40 39 35 28 27 35 28 29 34 28 22 27 24 23 23 25 32 42 36 24 15 32 36
+
+reading: the manuscript exhausts its inventory about twice as fast as Latin prose.
+Not a small list (novelty never reaches 0, it plateaus at ~15%), but heavy reuse:
+a compendium with a finite inventory of thousands of entries.
