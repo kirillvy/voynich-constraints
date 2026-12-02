@@ -1,0 +1,93 @@
+# Рукопись Войнича: что показала проверка
+
+Одностраничное резюме. Полные данные и ограничения — в [RESULTS.md](RESULTS.md),
+обзор — в [README.md](README.md).
+
+---
+
+## Русский
+
+**Вопрос.** Рукопись Войнича (Библиотека Бейнеке, MS 408; 227 страниц, XV век) — это
+настоящий текст на неизвестном языке, шифр, или имитация? В работе проверялись все
+три версии на статистике самой рукописи и на семи реальных корпусах сравнения
+(венецианские рецептарии и травники, латынь Плиния и Цезаря, средневековая латынь
+рукописей, латинская алхимия 1515–1648, окситанский сборник).
+
+**Метод.** Восемь чисел, которые считаются одинаково для любого текста: размер
+словаря, доля слов, встречающихся один раз, длина слова, энтропия второго порядка,
+число возможных продолжений, доля десяти самых частых пар букв, связь букв внутри
+слова и связь на границе слов.
+
+**Что осталось после проверки.** Пять фактов, которые не объясняются ни одним из
+обычных механизмов:
+
+1. **Словарь вдвое плотнее любого языка.** 7 109 разных слов на 35 201 словоупотребление
+   при средней длине 4,98 — у латыни при том же объёме 4 222 слова и длина 5,79.
+2. **Связь букв внутри слова в 2–3 раза выше.** 1,67 против 0,52–0,91 у всех
+   проверенных корпусов. Слово предсказуемо изнутри, но не предсказывает соседнее.
+3. **Связь на стыке слов есть, но слабая и плоская.** 0,171 против 0,026–0,162;
+   затухает медленно, не как у языка и не как у случайного текста.
+4. **Числового слоя нет вообще.** Ни римских, ни арабских цифр, ни мер: 0,9 промилле
+   против 4,8–52,4 у настоящих рецептариев и алхимии.
+5. **Подписи не упоминаются в тексте.** Слово подписи встречается в соседнем абзаце
+   в 1,8% случаев; в латинском травнике Tractus de herbis имя растения повторяется
+   в своём описании в 85%.
+
+**Что проверено и отвергнуто.** Простая замена (шифр Цезаря и омофоническая):
+выход не воспроизводит связь внутри слова. Сокращённое письмо и лигатуры: чтобы
+поднять плотность, нужно ~100 лигатур — алфавит вчетверо больше рукописного.
+Комбинаторная нотация и «кодовая книга»: различающих статистических признаков нет,
+а внешнего ключа тоже нет. Мистификация: статистически неотличима от шифра.
+Список названий (каталог): чистый поток существительных из латинской алхимии даёт
+те же прозаические числа, что и обычный текст.
+
+**Почему это не объяснение.** Восемь чисел можно воспроизвести машиной «список слов
++ таблица переходов», но только если её детали взяты из самой рукописи: из любого
+чужого текста та же машина выдаёт обычную прозу (ошибка 57–94%). То есть у нас
+есть точное **описание**, но не **объяснение**.
+
+**Что это значит.** Рукопись ведёт себя как компактная знаковая система с урезанным
+инвентарём — список из нескольких тысяч единиц, расходуемых по простому правилу.
+Это одинаково совместимо с алхимическим каталогом, с шифром и с имитацией; чтобы
+различить их, нужен внешний ключ — привязка подписи к изображению или к известному
+названию, — а его пока нет.
+
+---
+
+## English
+
+**Question.** The Voynich Manuscript (Beinecke MS 408, 227 pages, 15th c.) — a real
+text in an unknown language, a cipher, or an imitation? All three readings were tested
+against the manuscript's own statistics and against seven real comparison corpora
+(Venetian recipe books and herbals, Pliny and Caesar, medieval Latin charters, Latin
+alchemy 1515–1648, an Occitan divination book).
+
+**Method.** Eight numbers computed identically for any text: vocabulary size, share of
+hapax legomena, word length, second-order entropy, number of possible continuations,
+share of the ten commonest letter pairs, letter coupling inside words, and coupling
+across word boundaries.
+
+**Five facts that survive.** (1) The vocabulary is twice as dense as any natural
+language: 7,109 types over 35,201 tokens at mean length 4.98, against 4,222 types and
+length 5.79 for Latin of comparable size. (2) Coupling inside words is 2–3× higher
+(1.67 vs 0.52–0.91), while words do not predict their neighbours. (3) Boundary coupling
+exists but is weak and flat (0.171 vs 0.026–0.162). (4) There is no numeral layer at
+all — 0.9 per mille against 4.8–52.4 in real recipe books and alchemy. (5) Labels are
+never echoed in the running text (1.8%), whereas a Latin herbal repeats a plant's name
+in its own entry 85% of the time.
+
+**Rejected.** Simple substitution and homophonic ciphers do not reproduce the
+intra-word coupling; abbreviation and ligatures need ~100 signs, four times the
+manuscript's alphabet; combinatorial notation and codebook cannot be separated
+statistically, and no external key exists; a hoax is statistically indistinguishable
+from a cipher; a pure noun catalogue behaves like ordinary prose.
+
+**Why this is not an explanation.** The eight numbers can be reproduced by a "word list
++ transition table" device, but only when its parts are taken from the manuscript
+itself; fed any real text, the same device produces ordinary prose (error 57–94%).
+We have a precise description, not an explanation.
+
+**What it means.** The manuscript behaves like a compact sign system with a reduced
+inventory — a list of a few thousand units consumed by a simple rule. That is equally
+compatible with an alchemical catalogue, a cipher, and an imitation; telling them apart
+requires an external key (label-to-image or label-to-name), which does not yet exist.
