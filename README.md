@@ -305,4 +305,16 @@ voynich_generated_sample.txt  образец сгенерированного т
 - Латинские контроли: Плиний, Катон, Antidotarium Nicolai, Liber Hermetis (OCR-корпуса,
   данные в `data/`).
 
+- Рагг Г. *An Elegant Hoax? A Possible Solution to the Voynich Manuscript* //
+  Cryptologia 28(1):31–46 (2004) — таблица слогов (префикс/корень/суффикс, 40×12)
+  и модифицированная решётка Кардано как генератор текста.
+- Aylward L., Rugg G. *Emergent properties in text generation using tables and
+  grilles* — продолжение той же линии, статистика выхода таблицы с решёткой.
+- Фанти М. *The Voynich Manuscript: Identification of the Author* (2018) — чтение
+  двух круглых диаграмм рукописи как волвелл: счётной и подстановочной.
+- Есенов А. *Mechanical-combinatorial reconstruction of the Voynich Manuscript*
+  (Zenodo, 2026) — четырёхдисковая комбинаторная волвелла.
+- Кеведо Винуэса С. *The Industrial Codex* (viXra, 2026) — «слова» как координаты
+  механической волвеллы.
+
 **Механизм и чем он отличается от прежних подходов:** MECHANISM.md.
