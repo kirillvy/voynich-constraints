@@ -19,7 +19,7 @@
 | плотность словаря **не** аномальна | 0,210 типов на токен у рукописи, 0,214 у Данте | `compare.py` |
 | пересчёт на глифах | топ-10 34,2%, концентрация 32,9× | `python3 scripts/analysis/numbers/glyph_rebase.py` |
 | коридор внутри рукописи (приёмка механизмов) | внутри 1,39–1,81; длина 4,11–4,75; h2 2,07–2,65 | `python3 scripts/analysis/numbers/subset_matrix.py` |
-| устройство не переносится на чужой текст | ошибка 57–94% | `python3 scripts/analysis/device/tune_foreign.py` |
+| устройство не переносится на чужой текст | средняя ошибка 58–79%, до 370% по отдельным меркам | `python3 scripts/analysis/device/tune_foreign.py` |
 | ноль предсказанных невиданных слов | 837 типов не предсказано | `python3 scripts/analysis/device/holdout.py` |
 | подписи не отражаются в тексте | 1,8% против 85% у латинского травника | `python3 scripts/analysis/text/paragraphs.py` |
 | дублированных страниц нет | Jaccard ≤ 0,034 | `python3 scripts/analysis/numbers/corpus_check.py` |

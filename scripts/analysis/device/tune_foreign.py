@@ -25,6 +25,7 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 из текста-источника, затем те же параметры перебора, что и в tune_grid.py.
 """
 import collections, importlib.util, json, random, re, sys
+import corpus
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, _repo(path))
@@ -32,12 +33,12 @@ def load(name, path):
 
 C = load("C", _repo("metrics.py"))
 
-MS = dict(types=7121, hapax=68.0, length=4.98, h2=2.32,
-          succ=12.78, top10=35.6, within=1.667, boundary=0.171)
+MS = dict(types=7045, hapax=68.0, length=4.98, h2=2.32,
+          succ=12.78, top10=35.6, within=1.667, boundary=0.164)
 
 
 def corpus_words(path):
-    raw = open(path, encoding="utf-8").read()
+    raw = open(corpus.path(path), encoding="utf-8").read()
     return [w.lower() for w in re.findall(r"[A-Za-z]+", raw)]
 
 
@@ -104,8 +105,8 @@ def score(m):
 
 
 def main():
-    sources = [("рукопись (device/*.tsv)", None), ("Cucina", "data/cucina.txt"),
-               ("Martino (EPUB)", "data/martino_epub.txt"), ("Плиний", "data/pliny.txt")]
+    sources = [("рукопись (device/*.tsv)", None), ("Cucina", "cucina.txt"),
+               ("Martino", "martino_clean.txt"), ("Плиний", "pliny.txt")]
     rows = []
     for name, path in sources:
         if path is None:
@@ -140,7 +141,7 @@ def main():
         print("%-22s типов в источнике %5d | мср %.3f макс %.3f | %d %.0f%% %.2f %.2f %.1f %.1f %.2f %.3f" % (
             name, len(lex), s, mx, m["types"], m["hapax"], m["length"], m["h2"],
             m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
-    print("рукопись:                       7121 |           |     | 7121 68% 4.98 2.32 12.8 35.6 1.67 0.171")
+    print("рукопись:                       7045 |           |     | 7045 68% 4.98 2.32 12.78 35.6 1.67 0.164")
     json.dump([dict(source=n, types=l, score=s, max=mx, m=m) for n, l, s, mx, m in rows],
               open("results/raw/tune_sources.json", "w"), ensure_ascii=False, indent=1)
 
