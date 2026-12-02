@@ -38,14 +38,14 @@
 | внутри | MI знаков внутри слова | 1,67 | 1,50 |
 | стык | MI на границе слов (с поправкой на смещение) | 0,164 | 0,174 |
 
-Эталонные значения корпусов — `results/numbers/glyph_rebase.md` и `scripts/analysis/baseline.py`.
+Эталонные значения корпусов — `results/numbers/glyph_rebase.md` и `scripts/analysis/numbers/baseline.py`.
 
 ## 2. Порядок проверки
 
 ### Шаг 1. Батарея на рукописи
 
 ```
-python3 scripts/analysis/baseline.py
+python3 scripts/analysis/numbers/baseline.py
 ```
 
 Записать восемь чисел механизма рядом с рукописью и тремя корпусами.
@@ -99,9 +99,9 @@ python3 scripts/analysis/baseline.py
 он **описывает нашу настройку**, а не рукопись, и кандидатом не считается.
 
 ```
-python3 scripts/analysis/subset_matrix.py          # матрица по группам
-python3 scripts/analysis/subset_matrix.py core     # коридор ядра
-python3 scripts/analysis/subset_matrix.py score X  # z-оценки для файла X
+python3 scripts/analysis/numbers/subset_matrix.py          # матрица по группам
+python3 scripts/analysis/numbers/subset_matrix.py core     # коридор ядра
+python3 scripts/analysis/numbers/subset_matrix.py score X  # z-оценки для файла X
 ```
 
 Проверка критерия на практике: подогнанное устройство даёт 0 из 7 вне ядра,
@@ -118,8 +118,8 @@ python3 scripts/analysis/subset_matrix.py score X  # z-оценки для фа�
 а нашу настройку.** Это проверка на подгонку, и она важнее всех остальных.
 
 ```
-python3 scripts/analysis/source_fit.py
-python3 scripts/analysis/tune_foreign.py
+python3 scripts/analysis/device/source_fit.py
+python3 scripts/analysis/device/tune_foreign.py
 ```
 
 ### Шаг 4. Пересчёт на глифах
@@ -127,7 +127,7 @@ python3 scripts/analysis/tune_foreign.py
 `ch/sh/cth/ckh/cfh/cph` — один знак. Все числа повторить на 31-знаковом алфавите.
 
 ```
-python3 scripts/analysis/glyph_rebase.py
+python3 scripts/analysis/numbers/glyph_rebase.py
 ```
 
 Причина: транслитерация EVA раздувает частоты пар и меняет длину слова на 10%.

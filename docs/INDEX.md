@@ -48,7 +48,7 @@
 | стык | 0,164 | 0,174 |
 
 Корпуса и механизмы — [`../results/numbers/glyph_rebase.md`](../results/numbers/glyph_rebase.md),
-эталонная батарея — `scripts/analysis/baseline.py`.
+эталонная батарея — `scripts/analysis/numbers/baseline.py`.
 
 ---
 

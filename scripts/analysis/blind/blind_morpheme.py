@@ -13,8 +13,15 @@
 """
 # --- path bootstrap: скрипты переехали в scripts/, общие модули в scripts/lib ---
 import os as _os, sys as _sys
-_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
-_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "mechanisms"))
+
+def _scripts_root():
+    _d = _os.path.dirname(_os.path.abspath(__file__))
+    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "lib")):
+        _d = _os.path.dirname(_d)
+    return _d
+_SCRIPTS = _scripts_root()
+_sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+_sys.path.insert(0, _os.path.join(_SCRIPTS, "mechanisms"))
 
 import itertools
 import metrics as C

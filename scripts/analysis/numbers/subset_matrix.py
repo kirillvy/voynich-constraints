@@ -11,7 +11,14 @@
     python3 scripts/analysis/subset_matrix.py score <файл> # сравнить текст с матрицей
 """
 import os as _os, sys as _sys
-_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+
+def _scripts_root():
+    _d = _os.path.dirname(_os.path.abspath(__file__))
+    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "lib")):
+        _d = _os.path.dirname(_d)
+    return _d
+_SCRIPTS = _scripts_root()
+_sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 
 import json, os, re
 import sys

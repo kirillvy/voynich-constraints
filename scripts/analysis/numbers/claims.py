@@ -1,13 +1,20 @@
 # --- path bootstrap: скрипты переехали в scripts/, общие модули в scripts/lib ---
 import os as _os, sys as _sys
+
+def _scripts_root():
+    _d = _os.path.dirname(_os.path.abspath(__file__))
+    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "lib")):
+        _d = _os.path.dirname(_d)
+    return _d
+_SCRIPTS = _scripts_root()
 def _repo(name):
     import os as _o
     here = _o.path.dirname(_o.path.abspath(__file__))
     for d in ("lib", "mechanisms", "analysis", "experiments", "corpora"):
-        q = _o.path.join(here, "..", d, name)
+        q = _o.path.join(_SCRIPTS, d, name)
         if _o.path.exists(q): return q
     return name
-_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+_sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 """Одна выгрузка: четыре уцелевших утверждения о рукописи против контролей.
 A adjMI  B внутрисловная/стыковая MI  C новизна словаря  D числовой слой
 Запуск из корня репозитория: python3 claims.py

@@ -164,8 +164,8 @@ Cucina, Martino, Плиния — она выдаёт обычную прозу:
 шаг 2а; коридор — [results/numbers/subsets.md](results/numbers/subsets.md).
 
 ```
-python3 scripts/analysis/subset_matrix.py core     # коридор
-python3 scripts/analysis/subset_matrix.py score X  # проверить текст X
+python3 scripts/analysis/numbers/subset_matrix.py core     # коридор
+python3 scripts/analysis/numbers/subset_matrix.py score X  # проверить текст X
 ```
 
 **Вывод.** Восемь совпавших чисел — переописание, а не порождение. Они говорят:
@@ -305,8 +305,8 @@ voynich_generated_sample.txt  образец сгенерированного т
 Все скрипты запускаются из корня репозитория, например:
 
 ```
-python3 scripts/analysis/baseline.py     # восемь чисел по всем корпусам
-python3 scripts/analysis/glyph_rebase.py         # то же на глифах
+python3 scripts/analysis/numbers/baseline.py     # восемь чисел по всем корпусам
+python3 scripts/analysis/numbers/glyph_rebase.py         # то же на глифах
 python3 scripts/corpora/build_device.py          # собрать device/
 python3 scripts/lib/device.py        # прогнать устройство
 ```
