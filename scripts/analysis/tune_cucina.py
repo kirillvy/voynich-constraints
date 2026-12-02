@@ -69,7 +69,7 @@ def main():
             Cc, r, eps, sh, s, mx, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]))
     print("рукопись:                        | 7121 68.0 4.98 2.32 12.8 35.6 1.67 0.171")
     json.dump([dict(Cc=Cc, r=r, eps=e, share=sh, score=s, max=mx, m=m) for s, mx, Cc, r, e, sh, m in best[:10]],
-              open("results/tune_cucina.json", "w"), ensure_ascii=False, indent=1)
+              open("results/raw/tune_cucina.json", "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

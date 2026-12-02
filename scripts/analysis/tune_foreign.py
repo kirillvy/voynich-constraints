@@ -130,7 +130,7 @@ def main():
             m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
     print("рукопись:                       7121 |           |     | 7121 68% 4.98 2.32 12.8 35.6 1.67 0.171")
     json.dump([dict(source=n, types=l, score=s, max=mx, m=m) for n, l, s, mx, m in rows],
-              open("results/tune_sources.json", "w"), ensure_ascii=False, indent=1)
+              open("results/raw/tune_sources.json", "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

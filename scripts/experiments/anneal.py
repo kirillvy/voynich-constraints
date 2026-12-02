@@ -131,7 +131,7 @@ def main():
     print(f"контроль (случайное отображение): {100*rh/len(rdec):.1f}%")
     print("\nчто получилось (первые 300 знаков):")
     print(" ".join(dec)[:300])
-    with open("results/anneal.txt", "w", encoding="utf-8") as f:
+    with open("results/raw/anneal.txt", "w", encoding="utf-8") as f:
         f.write(f"слогов {len(cnt)}, топ-300 покрывают {cover:.1%}\n")
         f.write(f"словарь после отжига: {100*hits/len(dec):.1f}%\n")
         f.write(f"итальянский оригинал: {100*ph/len(plain):.1f}%\n")

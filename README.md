@@ -261,7 +261,7 @@ python3 cipher_schemes.py data/pliny.txt   # шифровальная батар
 PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 emlap_lemmas.py ../corpora/EMLAP_ETL
 ```
 
-Скрипт пишет `results/emlap_lemmas.tsv` (лемма, POS, частота; 131 тыс. лемм).
+Скрипт пишет `results/raw/emlap_lemmas.tsv` (лемма, POS, частота; 131 тыс. лемм).
 
 ---
 

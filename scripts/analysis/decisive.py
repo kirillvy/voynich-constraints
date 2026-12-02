@@ -83,7 +83,7 @@ def main():
     print("%-26s %10s %8s"%("корпус","выигрыш","слов"))
     for name,g,n in rows:
         print("%-26s %8.2f бит %8d"%(name,g,n))
-    with open("results/decisive_test.txt","w") as fh:
+    with open("results/raw/decisive_test.txt","w") as fh:
         fh.write("# выигрыш порядка слов (бит/слово): реальный порядок против перемешанного\n")
         for name,g,n in rows:
             fh.write("%s\t%.3f\t%d\n"%(name,g,n))

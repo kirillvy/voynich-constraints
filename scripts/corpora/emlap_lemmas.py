@@ -11,7 +11,7 @@ _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 
 """Лемматизация EMLAP: частоты лемм по POS и словарь содержательных слов.
 
     PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 emlap_lemmas.py ../corpora/EMLAP_ETL
-Пишет results/emlap_lemmas.tsv (лемма, POS, частота) и печатает сводку.
+Пишет results/raw/emlap_lemmas.tsv (лемма, POS, частота) и печатает сводку.
 """
 import sys, os
 import pandas as pd
@@ -23,7 +23,7 @@ df = df[df["lemma"].notna() & (df["lemma"].str.strip() != "")]
 
 cnt = df.groupby(["lemma", "pos"]).size().reset_index(name="n").sort_values("n", ascending=False)
 os.makedirs("results", exist_ok=True)
-cnt.to_csv("results/emlap_lemmas.tsv", sep="\t", index=False)
+cnt.to_csv("results/raw/emlap_lemmas.tsv", sep="\t", index=False)
 
 tot = len(df)
 print("токенов", tot, "лемм", cnt["lemma"].nunique())

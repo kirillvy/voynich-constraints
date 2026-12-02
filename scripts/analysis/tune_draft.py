@@ -145,7 +145,7 @@ def main():
         print("   ", {k: round(v, 3) for k, v in b[5].items()})
     print(" рукопись:", MS)
     json.dump([{k: (v if not isinstance(v, dict) else v) for k, v in zip(("score", "max", "C", "r", "eps", "m"), b)} for b in best[:5]],
-              open("results/tune.json", "w"), ensure_ascii=False, indent=1)
+              open("results/raw/tune.json", "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
