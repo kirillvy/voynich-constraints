@@ -1,0 +1,20 @@
+trade-off curve (coupling vs start predictability), 2026-12-02
+manuscript (same estimator): succ 12.78, boundary 0.171
+
+A. noise on the table (voynich_device_run.py, eps): share of draws that ignore the table
+   eps 0.00 -> succ 10.93, boundary 0.201
+   eps 0.10 -> succ 11.73, boundary 0.157
+   eps 0.20 -> succ 12.39, boundary 0.120
+   eps 0.30 -> succ 12.71, boundary 0.091
+   eps 0.45 -> succ 13.41, boundary 0.061
+
+B. tempered table with corpus marginal (voynich_temper.py, beta)
+   beta 1.00 -> succ 10.93, boundary 0.189
+   beta 0.85 -> succ 11.40, boundary 0.136
+   beta 0.70 -> succ 11.86, boundary 0.088
+   beta 0.50 -> succ 11.71, boundary 0.048
+
+closest point: eps=0.10 (11.73, 0.157) — both metrics 8% low.
+manuscript needs +9% succ at the same boundary: the point lies off the curve.
+reading: one parameter ties coupling to predictability; the manuscript's
+boundary structure (39 pairs = 90%) is spread more loosely than a single table allows.

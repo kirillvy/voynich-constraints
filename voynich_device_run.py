@@ -28,7 +28,7 @@ LEN = [int(r["words_per_line"]) for r in load("device/lengths.tsv")
 C_CLOSED = 100
 RETURN = 0.30
 
-def gen(seed=1, nlines=4100):
+def gen(seed=1, nlines=4100, eps=0.0, mix=0.0):
     R = random.Random(seed)
     byfirst = collections.defaultdict(list)
     for wd, q in LEX: byfirst[wd[0]].append(wd)
@@ -44,12 +44,13 @@ def gen(seed=1, nlines=4100):
         n = R.choice(LEN); ws = []
         for _ in range(n):
             d = TR.get(prev); ch = None
-            if d:
+            if d and R.random() >= eps:
                 r = R.random(); acc = 0.0
                 for y, p in d.items():
                     acc += p
                     if r <= acc: ch = y; break
-            if ch is None: ch = R.choice(list(byfirst))
+            if ch is None or R.random() < mix:
+                ch = R.choices(list(byfirst), weights=[sum(1 for _ in byfirst[k]) or 1 for k in byfirst])[0]
             pool = [x for x in closed if x[0] == ch]
             if pool and R.random() < 0.55:
                 wd = R.choices(pool, weights=[closed_w[x] for x in pool])[0]
