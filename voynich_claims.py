@@ -100,7 +100,7 @@ def predictive(lines, lam=0.6, K=1.0):
     bn = sum(len(l) - 1 for l in te)
     u = sum(-math.log2(pu(w)) for l in te for w in l)
     un = sum(len(l) for l in te)
-    return b / bn, u / un, (u - b) / u
+    return b / bn, u / un, ((u / un) - (b / bn)) / (u / un)
 
 
 def main():
