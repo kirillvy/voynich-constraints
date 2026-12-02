@@ -31,7 +31,7 @@ import re, sys, collections, importlib.util, glob
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, _repo(path))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-C = load("C", "metrics.py")
+C = load("C", _repo("metrics.py"))
 VOW = set("aeiou")
 
 def codes_from_manuscript():

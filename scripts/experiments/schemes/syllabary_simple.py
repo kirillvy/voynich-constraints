@@ -29,8 +29,8 @@ def load(mod, path):
     spec = importlib.util.spec_from_file_location(mod, path)
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
-S = load("S", "syllables.py")
-C = load("C", "metrics.py")
+S = load("S", _repo("syllables.py"))
+C = load("C", _repo("metrics.py"))
 
 ms = [w for w in S.load_manuscript() if w]
 inv = collections.Counter()

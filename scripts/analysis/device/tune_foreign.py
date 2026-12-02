@@ -30,7 +30,7 @@ def load(name, path):
     spec = importlib.util.spec_from_file_location(name, _repo(path))
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
-C = load("C", "metrics.py")
+C = load("C", _repo("metrics.py"))
 
 MS = dict(types=7121, hapax=68.0, length=4.98, h2=2.32,
           succ=12.78, top10=35.6, within=1.667, boundary=0.171)

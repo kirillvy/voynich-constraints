@@ -131,22 +131,44 @@ PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12 scripts/<папка>/<скрип
 
 ## `experiments/` — атаки и разовые опыты
 
+### `experiments/attacks/` — атаки без ключа
+
+| файл | что делает |
+|---|---|
+| `attack.py` | атака без ключа (кластеры контекстов) |
+| `attack_real.py` | атака на настоящую рукопись |
+
+### `experiments/cracking/` — взлом собственного шифра
+
+| файл | что делает |
+|---|---|
+| `crack_crib.py` | взлом известным текстом (крибом) |
+| `crack_self.py` | взлом нашего шифра статистикой |
+| `crack_self2.py` | то же, другой инициализацией |
+
+### `experiments/cribs/` — крибы по внешним источникам
+
+| файл | что делает |
+|---|---|
+| `crib_simon_letters.py` | криб по именам Simon of Genoa, буквенный отжиг |
+| `crib_simon_syllables.py` | то же, слоговой отжиг |
+
+### `experiments/schemes/` — схемы кодирования
+
 | файл | что делает |
 |---|---|
 | `anneal.py` | отжиг отображения «слог → слог» на итальянский |
-| `attack.py` | атака без ключа (кластеры контекстов) |
-| `attack_real.py` | атака на настоящую рукопись |
-| `crack_self.py`, `crack_self2.py` | взлом нашего шифра статистикой |
-| `crack_crib.py` | взлом известным текстом (крибом) |
-| `crib_simon_letters.py`, `crib_simon_syllables.py` | криб по именам Simon of Genoa |
-| `decode_edges.py` | расшифровка по краям слов |
-| `syllabary_simple.py` | простейший силлабарий |
 | `boundary_codes.py` | таблица стыка на кодах |
-| `lm_probe.py` | n-граммные модели, невиденные n-граммы |
-| `nn_probe.py` | нейросетевой зонд на MLX |
 | `cipher_schemes.py` | ранний тест схем шифра |
+| `decode_edges.py` | расшифровка по краям слов |
+| `syllabary_simple.py` | простейший силлабарий (N частых слогов) |
 
----
+### `experiments/probes/` — зонды и модели
+
+| файл | что делает |
+|---|---|
+| `lm_probe.py` | n-граммные модели, невиденные n-граммы |
+| `nn_probe.py` | нейросетевой зонд на MLX (char-трансформер) |
 
 ## Правило
 

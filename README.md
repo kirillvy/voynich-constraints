@@ -296,6 +296,7 @@ scripts/mechanisms/     генераторы и шифры
   wheels/ paths/ disks/ ciphers/ generators/
 scripts/corpora/        сборка корпусов
 scripts/experiments/    разовые прогоны
+  attacks/ cracking/ cribs/ schemes/ probes/
 data/                   корпуса
 device/                 само устройство: список, таблица переходов, колесо, длины строк
 results/                сводные числа и таблицы
