@@ -273,7 +273,7 @@ python3 cipher_schemes.py data/pliny.txt   # шифровальная батар
 (системный Python 3.12 + `../.pylibs`), это ~1 секунда на 6,5 млн токенов:
 
 ```bash
-PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 emlap_lemmas.py ../corpora/EMLAP_ETL
+PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 scripts/corpora/emlap_lemmas.py ../corpora/EMLAP_ETL
 ```
 
 Скрипт пишет `results/raw/emlap_lemmas.tsv` (лемма, POS, частота; 131 тыс. лемм).
@@ -291,7 +291,9 @@ docs/PROTOCOL.md        как проверять новую гипотезу (�
 scripts/README.md       карта скриптов по папкам
 scripts/lib/            общие модули: метрики, корпус, шифр, декодер, устройство
 scripts/analysis/       измерения и проверки
+  numbers/ device/ blind/ text/
 scripts/mechanisms/     генераторы и шифры
+  wheels/ paths/ disks/ ciphers/ generators/
 scripts/corpora/        сборка корпусов
 scripts/experiments/    разовые прогоны
 data/                   корпуса

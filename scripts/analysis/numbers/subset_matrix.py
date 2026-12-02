@@ -18,6 +18,12 @@ def _scripts_root():
         _d = _os.path.dirname(_d)
     return _d
 _SCRIPTS = _scripts_root()
+for _sub in ("lib", "mechanisms", "experiments", "corpora"):
+    _sys.path.insert(0, _os.path.join(_SCRIPTS, _sub))
+    for _d in ("wheels", "paths", "disks", "ciphers", "generators"):
+        _p = _os.path.join(_SCRIPTS, _sub, _d)
+        if _os.path.isdir(_p):
+            _sys.path.insert(0, _p)
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 
 import json, os, re
