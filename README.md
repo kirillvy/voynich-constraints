@@ -287,7 +287,7 @@ PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 scripts/corpora/emlap_lemmas.
 ```
 RESULTS.md              полный отчёт: фон, шифры, устройство, ограничения
 SUMMARY.md              резюме на одну страницу (RU/EN)
-AUDIT.md                что воспроизводится скриптами, а что нет
+AUDIT.md                правила приёмки и реестр отозванного
 MECHANISM.md            описание механизмов и их история
 docs/PROTOCOL.md        как проверять новую гипотезу (обязательный порядок шагов)
 scripts/README.md       карта скриптов по папкам
