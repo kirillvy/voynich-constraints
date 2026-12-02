@@ -1,0 +1,9 @@
+P.1    okal daiin qokeedy
+P.2    qoiin alar chear shody oleesey
+P.3    otar otais ar sheor rchos
+P.4    aiicthy daiin oeecthy shody cphody tair daiin
+P.5    sheor cholfchy shedy qoty qokar chockhy qokeedy sar chol cheey
+P.6    qotchor okal shekeey l shody olkeechy otar ar ar chety chcthykedy kechdy chy
+
+из файлов 1      типов  6705  гапакс  57%  длина 5.01  продолж 5.50  топ10  36%  |  стык +0.211  внутри 1.65
+из файлов 2      типов  6668  гапакс  55%  длина 5.02  продолж 5.50  топ10  36%  |  стык +0.215  внутри 1.64
