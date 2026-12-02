@@ -277,6 +277,7 @@ build_voynich_table.py сборка Excel-таблицы слов
 voynich_words.xlsx     таблица слов и аффиксов
 pater_encoded.txt      «Отче наш», закодированный через диск омофонов
 voynich_generated_sample.txt  образец сгенерированного текста
+```
 
 ---
 
