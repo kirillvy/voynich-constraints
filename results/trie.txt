@@ -17,3 +17,15 @@ trie structure of the word list, 2026-12-02 (glyph level, 7121 types, 35201 toke
 разложение слово = корень + середина + хвост:
   корней 29, середин 3546, хвостов 5 -> ёмкость 514 170, использовано 7121 (1.4%)
   самая частая середина o сочетается с 23 корнями, aii с 18, ed с 11
+
+generator built on the trie (voynich_trie_gen.py), root chosen by the boundary table
+with noise eps, length drawn from the corpus, branch weights raised to alpha:
+
+alpha  eps  types  hapax  len   h2    succ   top10  within  boundary
+0.3    0.1  7323   36.0%  4.21  3.38  38.43  19.9%  0.989   0.466
+1.0    0.1  5850   43.5%  4.29  2.89  39.51  27.4%  1.459   0.478
+manuscript  7045   68.0%  4.98  2.32  12.78  35.6%  1.667   0.171
+
+reading: the trie reproduces word form but the walk concentrates on frequent branches:
+hapax 36-43% (needs 68), within 0.99-1.46 (needs 1.667), boundary 0.47 (needs 0.171).
+The trie explains compaction of the lexicon, not the frequency profile or the coupling.
