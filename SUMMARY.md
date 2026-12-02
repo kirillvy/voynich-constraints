@@ -25,7 +25,7 @@
    при средней длине 4,98 — у латыни при том же объёме 4 222 слова и длина 5,79.
 2. **Связь букв внутри слова в 2–3 раза выше.** 1,67 против 0,52–0,91 у всех
    проверенных корпусов. Слово предсказуемо изнутри, но не предсказывает соседнее.
-3. **Связь на стыке слов есть, но слабая и плоская.** 0,171 против 0,026–0,162;
+3. **Связь на стыке слов есть, но слабая и плоская.** 0,164 против 0,024–0,106;
    затухает медленно, не как у языка и не как у случайного текста.
 4. **Числового слоя нет вообще.** Ни римских, ни арабских цифр, ни мер: 0,9 промилле
    против 4,8–52,4 у настоящих рецептариев и алхимии.
@@ -73,7 +73,7 @@ across word boundaries.
 language: 7,109 types over 35,201 tokens at mean length 4.98, against 4,222 types and
 length 5.79 for Latin of comparable size. (2) Coupling inside words is 2–3× higher
 (1.67 vs 0.52–0.91), while words do not predict their neighbours. (3) Boundary coupling
-exists but is weak and flat (0.171 vs 0.026–0.162). (4) There is no numeral layer at
+exists but is weak and flat (0.164 vs 0.024–0.106). (4) There is no numeral layer at
 all — 0.9 per mille against 4.8–52.4 in real recipe books and alchemy. (5) Labels are
 never echoed in the running text (1.8%), whereas a Latin herbal repeats a plant's name
 in its own entry 85% of the time.

@@ -88,14 +88,24 @@ def metrics(toks):
     for (a, b), c in pairs.items():
         p = c / tot
         h2 -= p * math.log2(c / single[a])
-    # стык
+    # условная энтропия H(первый глиф | последний глиф) — для 2^H («продолжений»)
+    # и собственная MI на стыке (с поправкой на смещение малой выборки)
     b = collections.Counter()
     for w1, w2 in zip(toks, toks[1:]):
         b[(w1[-1], w2[0])] += 1
     tb = sum(b.values())
-    hb = 0.0
+    cond = 0.0
     for (x, y), c in b.items():
-        hb -= (c / tb) * math.log2(c / single[x])
+        cond -= (c / tb) * math.log2(c / single[x])
+    def _mi(counter, n):
+        L = collections.Counter(); Rh = collections.Counter()
+        for (x, y), c in counter.items():
+            L[x] += c; Rh[y] += c
+        v = 0.0
+        for (x, y), c in counter.items():
+            q = c / n
+            v += q * math.log2(q / ((L[x] / n) * (Rh[y] / n)))
+        return v
     # MI внутри слова и на стыке
     def mi(counter, left, right, N):
         s = 0.0
@@ -111,15 +121,19 @@ def metrics(toks):
             wl[a] += 1
             wr[b2] += 1
     within = mi(wi, wl, wr, max(1, sum(wi.values())))
-    bi, bl, br = collections.Counter(), collections.Counter(), collections.Counter()
-    for w1, w2 in zip(toks, toks[1:]):
-        bi[(w1[-1], w2[0])] += 1
-        bl[w1[-1]] += 1
-        br[w2[0]] += 1
-    bound = mi(bi, bl, br, max(1, sum(bi.values())))
+    bound = _mi(b, tb)
+    if tb > 200:
+        Rg = random.Random(17)
+        a = [w1[-1] for w1, w2 in zip(toks, toks[1:])]
+        c2 = [w2[0] for w1, w2 in zip(toks, toks[1:])]
+        nulls = []
+        for _ in range(6):
+            Rg.shuffle(c2)
+            nulls.append(_mi(collections.Counter(zip(a, c2)), tb))
+        bound -= sum(nulls) / len(nulls)
     top = sum(c for _, c in pairs.most_common(10)) / tot * 100
     return dict(types=len(cnt), hapax=100 * hap / len(cnt), length=len(flat) / n,
-                h2=h2, succ=2 ** hb, top10=top, within=within, boundary=bound)
+                h2=h2, succ=2 ** cond, top10=top, within=within, boundary=bound)
 
 
 def show(name, m):
