@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Генерация только из файлов устройства (device/), без обращения к корпусу.
 
-Правило: список проходится очередью — каждое слово забирается один раз,
-частые попадают в очередь много раз. Первая буква слова берётся из таблицы
-переходов по последней букве предыдущего слова.
+Правило: закрытый класс (C самых частых слов) берётся свободно; остальной
+список проходится очередью — слово забирается один раз и с вероятностью r
+возвращается в очередь. Первая буква берётся из таблицы переходов по последней
+букве предыдущего слова. C=100, r=0.30.
 
 Запуск: python3 voynich_device_run.py [seed]
 """
@@ -24,12 +25,20 @@ for r in load("device/transitions.tsv"):
 LEN = [int(r["words_per_line"]) for r in load("device/lengths.tsv")
        for _ in range(int(r["lines"]))]
 
+C_CLOSED = 100
+RETURN = 0.30
+
 def gen(seed=1, nlines=4100):
     R = random.Random(seed)
     byfirst = collections.defaultdict(list)
     for wd, q in LEX: byfirst[wd[0]].append(wd)
-    queue = [wd for wd, q in LEX for _ in range(q)]
-    R.shuffle(queue)
+    lex_sorted = sorted(LEX, key=lambda x: -x[1])
+    closed = [wd for wd, q in lex_sorted[:C_CLOSED]]
+    openq = [wd for wd, q in lex_sorted[C_CLOSED:]]
+    R.shuffle(openq)
+    byf_open = collections.defaultdict(list)
+    for wd in openq: byf_open[wd[0]].append(wd)
+    closed_w = {wd: q for wd, q in LEX}
     out, prev, used = [], "a", 0
     while len(out) < nlines:
         n = R.choice(LEN); ws = []
@@ -41,11 +50,17 @@ def gen(seed=1, nlines=4100):
                     acc += p
                     if r <= acc: ch = y; break
             if ch is None: ch = R.choice(list(byfirst))
-            for i, wd in enumerate(queue):
-                if wd[0] == ch:
-                    ws.append(wd); queue.pop(i); prev = wd[-1]; break
+            pool = [x for x in closed if x[0] == ch]
+            if pool and R.random() < 0.55:
+                wd = R.choices(pool, weights=[closed_w[x] for x in pool])[0]
+                ws.append(wd); prev = wd[-1]
             else:
-                wd = R.choice(byfirst[ch]); ws.append(wd); prev = wd[-1]
+                avail = byf_open.get(ch, [])
+                if avail:
+                    wd = avail.pop(); ws.append(wd); prev = wd[-1]
+                    if R.random() < RETURN: byf_open[ch].append(wd)
+                else:
+                    wd = R.choice(pool or closed); ws.append(wd); prev = wd[-1]
         out.append(ws)
     return out
 
