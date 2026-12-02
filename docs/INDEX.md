@@ -42,7 +42,7 @@
 | внутри | 1,67 | 1,50 |
 | стык | 0,164 | 0,174 |
 
-Корпуса и механизмы — [`../results/glyph_rebase.md`](../results/glyph_rebase.md),
+Корпуса и механизмы — [`../results/1-numbers/glyph_rebase.md`](../results/1-numbers/glyph_rebase.md),
 эталонная батарея — `scripts/analysis/voynich_baseline.py`.
 
 ---
@@ -66,7 +66,7 @@
 
 | вопрос | где состояние |
 |---|---|
-| воспроизводится ли механизм из чужого текста (слепой тест) | [`../results/blind_morpheme.md`](../results/blind_morpheme.md) — морфемный код отвергнут |
-| держится ли фронт после пересчёта на глифах | [`../results/glyph_rebase.md`](../results/glyph_rebase.md) — держится |
+| воспроизводится ли механизм из чужого текста (слепой тест) | [`../results/2-device/blind_morpheme.md`](../results/2-device/blind_morpheme.md) — морфемный код отвергнут |
+| держится ли фронт после пересчёта на глифах | [`../results/1-numbers/glyph_rebase.md`](../results/1-numbers/glyph_rebase.md) — держится |
 | внешний якорь: подпись ↔ рисунок | нет координатных данных, нужна разметка |
 | содержание (что названо) | не прочитано |

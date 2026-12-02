@@ -14,7 +14,7 @@ _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 
 2. Порча обычными сокращениями по уровням L0..L4.
 3. Лигатуры: частая триграмма заменяется одним знаком (20/50/100 знаков).
 
-Печатает таблицу и сохраняет results/shorthand.md.
+Печатает таблицу и сохраняет results/4-mechanisms/shorthand.md.
 """
 import re, glob, collections, math, random, sys
 import xml.etree.ElementTree as ET
@@ -106,7 +106,7 @@ def main():
         out.append(row("лигатуры, %d знаков" % k, conv))
     out += ["", "Рукопись: 35 201 токен / 7 109 типов / h2 2,32 / внутри 1,67 / стык 0,171."]
     txt = "\n".join(out)
-    open("results/shorthand.md", "w", encoding="utf-8").write(txt + "\n")
+    open("results/4-mechanisms/shorthand.md", "w", encoding="utf-8").write(txt + "\n")
     print(txt)
 
 if __name__ == "__main__":
