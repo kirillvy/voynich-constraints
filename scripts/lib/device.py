@@ -17,7 +17,7 @@ _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 
 букве предыдущего слова. C=100, r=0.30.
 
 reset=True — на первом слове строки таблица не применяется (слово берётся
-свободно): так рукопись ведёт себя на границе строк (см. results/2-device/reset.md).
+свободно): так рукопись ведёт себя на границе строк (см. results/device/reset.md).
 
 Запуск: python3 device.py [seed]
 """

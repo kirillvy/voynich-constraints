@@ -38,7 +38,7 @@
 | внутри | MI знаков внутри слова | 1,67 | 1,50 |
 | стык | MI на границе слов (с поправкой на смещение) | 0,164 | 0,174 |
 
-Эталонные значения корпусов — `results/1-numbers/glyph_rebase.md` и `scripts/analysis/baseline.py`.
+Эталонные значения корпусов — `results/numbers/glyph_rebase.md` и `scripts/analysis/baseline.py`.
 
 ## 2. Порядок проверки
 

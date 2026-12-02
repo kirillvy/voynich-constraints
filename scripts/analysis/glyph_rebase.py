@@ -2,7 +2,7 @@
 """Пересчёт восьми чисел на глифах: ch/sh/cth/ckh/cfh/cph = один знак.
 
 Печатает таблицу «рукопись (EVA) / рукопись (глифы) / устройство / корпуса»
-и пишет results/1-numbers/glyph_rebase.md.
+и пишет results/numbers/glyph_rebase.md.
 Запуск из корня репозитория: python3 scripts/analysis/glyph_rebase.py
 """
 # --- path bootstrap: скрипты переехали в scripts/, общие модули в scripts/lib ---
@@ -61,5 +61,5 @@ if __name__ == "__main__":
            "«Концентрация» — доля топ-10 пар, делённая на равномерное ожидание 10/|A|².\n\n"
            + head + "\n" + table + "\n")
     _os.makedirs("results", exist_ok=True)
-    open("results/1-numbers/glyph_rebase.md", "w", encoding="utf-8").write(out)
-    print("\nзаписано results/1-numbers/glyph_rebase.md")
+    open("results/numbers/glyph_rebase.md", "w", encoding="utf-8").write(out)
+    print("\nзаписано results/numbers/glyph_rebase.md")
