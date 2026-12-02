@@ -1,0 +1,10 @@
+РУКОПИСЬ         типов  7109  гапакс  68%  длина 4.97  продолж 5.45  топ10  36%  |  стык +0.206  внутри 1.67
+список+табл 1    типов  5208  гапакс  39%  длина 4.99  продолж 5.46  топ10  36%  |  стык +0.214  внутри 1.66
+список+табл 2    типов  5130  гапакс  39%  длина 4.99  продолж 5.46  топ10  37%  |  стык +0.213  внутри 1.66
+список+табл 3    типов  5177  гапакс  38%  длина 5.01  продолж 5.43  топ10  37%  |  стык +0.215  внутри 1.66
+P.1    dal darin aiin d lkar al okar qoky qotaiin qokchal sheckhy
+P.2    otal chocthy cheeb chol d
+P.3    tydlo qoteedy qockhol shedy qokchol shey talchor al ain qoeechdy olkeear
+P.4    solol sheey kchy okchdy otchol qokar y kshy aiin olcheor qokeedy
+P.5    odaiin opchdy keol sal shol cheor
+P.6    dchedy qocheo keam chol chekal dchey kchor olar
