@@ -1,0 +1,13 @@
+segmentation of the unspaced glyph stream by the trie dictionary (voynich_segment.py)
+80/20 split by page; dictionary = word frequencies from the training pages;
+DP maximising sum log P(word); OOV single glyph penalty 1e-8.
+
+                        tokens  segments  words ok  boundaries P/R/F1
+рукопись (glyph stream)   7006      7691     69.7%      82.1 / 90.2 / 86.0
+in-vocabulary words only (85.4% of tokens): 81.6% recovered
+Плиний (control)          1992      4683     64.9%      40.8 / 95.9 / 57.3
+
+errors: OOV words get split (faHys -> f + aHys); short function words get merged
+into a following known word (y + kor -> ykor).
+reading: the tree works as an index. The written spaces add only ~14% of boundary
+information over what the tree alone recovers.
