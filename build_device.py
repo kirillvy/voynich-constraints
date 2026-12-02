@@ -53,6 +53,24 @@ CORE = ["k", "t", "p", "l", "r", "m", "d", "s", "ch", "sh", "n", "q", "c"]
 VOW  = ["e", "o", "a", "i"]
 SUF  = ["", "dy", "edy", "aiin", "iin", "ol", "or", "ar", "al", "y", "am",
         "ey", "l", "n", "s"]
+# ширина абзаца и число строк в абзаце (нужно для раскладки по рисунку)
+paras = []; cur = []
+for r in recs:
+    if "<%>" in (r.get("markers") or []) and cur:
+        paras.append(cur); cur = []
+    if len(clean(r.get("text_clean") or "")) >= 2:
+        cur.append(" ".join(w for w in clean(r.get("text_clean") or "") if w))
+if cur: paras.append(cur)
+paras = [p for p in paras if len(p) >= 2]
+wc = collections.Counter(max(len(l) for l in p) for p in paras)
+with open("device/widths.tsv", "w", encoding="utf-8") as f:
+    f.write("paragraph_width_chars\tparagraphs\n")
+    for w, q in sorted(wc.items()): f.write("%d\t%d\n" % (w, q))
+lc = collections.Counter(len(p) for p in paras)
+with open("device/paragraph_lines.tsv", "w", encoding="utf-8") as f:
+    f.write("lines_in_paragraph\tparagraphs\n")
+    for n, q in sorted(lc.items()): f.write("%d\t%d\n" % (n, q))
+
 with open("device/wheel.tsv", "w", encoding="utf-8") as f:
     f.write("slot\tsymbol\tweight\n")
     for slot, inv in (("prefix", PRE), ("core", CORE), ("vowel", VOW), ("suffix", SUF)):
