@@ -3,5 +3,6 @@ __pycache__/
 .pylibs/
 data/emlap.txt
 
-# чужие тексты не публикуем
-data/third_party/
+# чужие тексты не публикуем, но папка должна существовать
+data/third_party/*
+!data/third_party/.gitkeep
