@@ -45,7 +45,7 @@ python3 scripts/analysis/numbers/subset_matrix.py             # матрица �
 python3 scripts/analysis/numbers/subset_matrix.py core        # коридор ядра
 python3 scripts/analysis/numbers/subset_matrix.py score data/medit.txt
 python3 scripts/analysis/numbers/claims.py                    # проверка заявленных чисел
-python3 scripts/analysis/blind/blind_device.py self           # слепой тест устройства
+python3 scripts/analysis/blind/blind_device.py self           # подогнанный тест устройства
 python3 scripts/analysis/blind/blind_morpheme.py              # слепой тест морфем
 python3 scripts/analysis/device/source_fit.py                 # устройство из чужого текста
 python3 scripts/analysis/device/tune_foreign.py               # перенос на чужие корпуса
@@ -65,9 +65,9 @@ echo "exit=${PIPESTATUS[0]}"
 - `results/raw/*.txt|json|tsv` пишут скрипты `decisive.py`, `holdout.py`, `tune_*.py`,
   `anneal.py`, `subset_matrix.py`, `emlap_lemmas.py`.
 - Три скрипта **перезаписывают** markdown: `glyph_rebase.py` →
-  `results/numbers/glyph_rebase.md`, `subset_matrix.py` → `results/numbers/subsets.md`,
-  `shorthand.py` → `results/mechanisms/shorthand.md`. Перед запуском проверь
-  `git status --short`, чтобы не потерять ручную правку.
+  `results/numbers/glyph_rebase.md`, `subset_matrix.py` без аргументов →
+  `results/numbers/subsets.md`, `shorthand.py` → `results/mechanisms/shorthand.md`.
+  Перед запуском проверь `git status --short`, чтобы не потерять ручную правку.
 - Остальные ничего не записывают: результат оформляй по `voynich-result`.
 
 ## 5. Признак успеха
@@ -80,11 +80,11 @@ python3 scripts/analysis/numbers/baseline.py; echo "exit=$?"
 1. код возврата `0`, без traceback;
 2. осмысленная таблица: для батареи — шапка `| корпус | токенов | типов | ... |`
    и строка рукописи `34960 / 7045 / 68.0%`;
-3. для пишущих скриптов — строка `записано results/...` и непустой файл;
+3. для пишущих скриптов — непустой файл и путь к нему в выводе
+   (`glyph_rebase.py` печатает `записано results/...`);
 4. `git status --short` показывает только ожидаемые файлы.
 
 ## Проверка
-
 ```bash
 test -f scripts/analysis/numbers/baseline.py && echo ok
 python3 scripts/analysis/numbers/baseline.py | head -3

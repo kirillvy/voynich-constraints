@@ -31,6 +31,7 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "mechanisms"))
 
 import itertools
 import metrics as C
+import corpus
 import syllables as S
 import morpheme as M
 
@@ -48,8 +49,7 @@ def to_glyphs(w):
 
 
 def load(path, limit=None):
-    t = open(path, encoding="utf-8", errors="ignore").read()
-    toks = [C.norm(w) for w in t.split() if C.norm(w)]
+    toks = corpus.file(path)
     return toks[:limit] if limit else toks
 
 

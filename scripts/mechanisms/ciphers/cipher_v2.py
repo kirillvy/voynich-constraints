@@ -23,6 +23,7 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 """Омофоны той же длины + настоящая таблица стыка; латынь и рецептарий."""
 import collections, random
 import metrics as C
+import corpus
 import syllables as S
 
 ms = [t for p in S.load_manuscript().values() for t in p]
@@ -63,9 +64,8 @@ def encode(words, codes, homs=1, table=None, seed=11):
     return out
 
 if __name__ == "__main__":
-    lat = [C.norm(w) for w in (open("data/cato.txt", encoding="utf-8").read() + " " +
-           open("data/latin.txt", encoding="utf-8").read()).split() if C.norm(w)][:34960]
-    it = [C.norm(w) for w in open("data/cucina.txt", encoding="utf-8").read().split() if C.norm(w)]
+    lat = (corpus.file("data/cato.txt") + corpus.file("data/latin.txt"))[:34960]
+    it = corpus.file("data/cucina.txt")
     C.show("РУКОПИСЬ", dict(types=7109, hapax=68, length=4.97, h2=1.878, succ=5.45,
                             top10=36.0, within=1.667, boundary=0.206))
     for name, ws in [("латынь", lat), ("рецептарий", it)]:

@@ -37,7 +37,7 @@ import syllables as S
 
 # Пересчитано baseline.py (одна выгрузка, одна функция метрик).
 REF = dict(types=7045, hapax=68.0, length=4.98, h2=2.32, succ=12.78,
-           top10=35.6, within=1.67, boundary=0.171)
+           top10=35.6, within=1.67, boundary=0.164)
 
 POOL = ["chet", "chedy", "chol", "chor", "daiin", "dar", "dal", "dan",
         "okaiin", "okal", "okeol", "okar", "qokaiin", "qokeol", "qokar",

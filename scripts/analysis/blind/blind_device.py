@@ -34,6 +34,7 @@ import sys
 import collections
 import itertools
 import metrics as C
+import corpus
 import syllables as S
 import device as D
 
@@ -51,8 +52,7 @@ def to_glyphs(w):
 
 
 def load(path):
-    t = open(path, encoding="utf-8", errors="ignore").read()
-    return [C.norm(w) for w in t.split() if C.norm(w)]
+    return corpus.file(path)
 
 
 def set_source(lines):

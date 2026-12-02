@@ -25,6 +25,7 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 Итог: стык вытягивается максимум до 0.070 при 0.206, а омофоны рушат внутри 1.66→1.09."""
 import collections, random
 import metrics as C
+import corpus
 import syllables as S
 
 ms = [t for p in S.load_manuscript().values() for t in p]
@@ -54,9 +55,8 @@ def pick(rnd, prev):
     return None
 
 if __name__ == "__main__":
-    raw = (open("data/cato.txt", encoding="utf-8").read() + " " +
-           open("data/latin.txt", encoding="utf-8").read())
-    words = [C.norm(w) for w in raw.split() if C.norm(w)][:34960]
+    raw = corpus.file("data/cato.txt") + corpus.file("data/latin.txt")
+    words = raw[:34960]
 
     def encode(lam, seed=5):
         rnd = random.Random(seed); out = []; prev = None

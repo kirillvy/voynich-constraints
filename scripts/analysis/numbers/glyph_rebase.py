@@ -24,6 +24,7 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 
 import collections
 import metrics as C
+import corpus
 import syllables as S
 import device as D
 
@@ -40,8 +41,7 @@ def to_glyphs(w):
 
 
 def file_tokens(path):
-    t = open(path, encoding="utf-8", errors="ignore").read()
-    return [C.norm(w) for w in t.split() if C.norm(w)]
+    return corpus.file(path)
 
 
 def row(name, toks):

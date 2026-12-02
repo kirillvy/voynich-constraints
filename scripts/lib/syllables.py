@@ -70,7 +70,8 @@ def syllabify(w):
 
 
 def load_manuscript():
-    recs = [json.loads(l) for l in open("data/eva_lines.jsonl")]
+    _p = _os.path.join(_os.path.dirname(_SCRIPTS), "data", "eva_lines.jsonl")
+    recs = [json.loads(l) for l in open(_p, encoding="utf-8")]
     pages = collections.defaultdict(list)
     for r in recs:
         if r.get("line_type") != "paragraph": continue

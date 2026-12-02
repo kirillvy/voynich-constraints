@@ -24,19 +24,13 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 """Строит устройство (список+таблица) из ЧУЖОГО текста и сравнивает выход с рукописью."""
 import sys, os, random, collections, re
 import metrics as C
+import corpus
 
 REF = C.REF
 TARGET_TOKENS = 35000
 
 def tokens_of(path):
-    t = open(path, encoding="utf-8", errors="ignore").read()
-    for m in ("*** START OF", "INCOMINCIASI IL LIBRO DE LA COCINA"):
-        i = t.find(m)
-        if i >= 0: t = t[t.find("\n", i) + 1:]
-    for m in ("*** END OF", "End of Project Gutenberg"):
-        i = t.find(m)
-        if i >= 0: t = t[:i]; break
-    return [C.norm(w) for w in t.split() if C.norm(w)]
+    return corpus.file(path)
 
 def build(toks):
     freq = collections.Counter(toks)

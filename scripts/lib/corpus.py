@@ -1,0 +1,78 @@
+"""Единственный загрузчик текстов для всех скриптов проекта.
+
+Правило проекта (AGENTS.md, правило 1-2): рукопись и корпуса читаются только отсюда,
+одной нормализацией и с одинаковой отсечкой издательской обвязки. Раньше два скрипта
+резали маркеры по-разному, и таблицы сравнения расходились на 29% по типам.
+
+    import corpus
+    man  = corpus.manuscript()          # рукопись, список токенов
+    toks = corpus.file("../data/dante.txt")
+"""
+import os, re, json, collections
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in os.sys.path:
+    os.sys.path.insert(0, _HERE)
+import metrics as C
+
+START = ("*** START OF", "INCOMINCIASI IL LIBRO DE LA COCINA")
+END = ("*** END OF", "End of Project Gutenberg")
+
+
+def _root():
+    d = _HERE
+    while d != os.path.dirname(d) and not os.path.isdir(os.path.join(d, "data")):
+        d = os.path.dirname(d)
+    return d
+
+
+ROOT = _root()
+
+
+def path(name):
+    """Путь к data/<name> (или к существующему пути как есть)."""
+    if os.path.isabs(name) or os.path.exists(name):
+        return name
+    return os.path.join(ROOT, name)
+
+
+def file(name, cut=True):
+    """Токены файла: нижний регистр, u/v и i/j сведены, только буквы EVA-алфавита."""
+    t = open(path(name), encoding="utf-8", errors="ignore").read()
+    if cut:
+        for m in START:
+            i = t.find(m)
+            if i >= 0:
+                t = t[t.find("\n", i) + 1:]
+        for m in END:
+            i = t.find(m)
+            if i >= 0:
+                t = t[:i]
+                break
+    return [w for w in (C.norm(x) for x in t.split()) if w]
+
+
+def manuscript(lines=False):
+    """Рукопись: абзацные строки из data/eva_lines.jsonl.
+
+    lines=True — список строк (как в ZL); иначе плоский список токенов.
+    Части слов, попавшие в line_type != paragraph (подписи и т.п.), сюда не входят.
+    """
+    import syllables as S
+    pages = S.load_manuscript()
+    if lines:
+        return [p for p in pages.values()]
+    return [w for p in pages.values() for w in p]
+
+
+def sample(toks, n):
+    """Первые n токенов (правило равных объёмов)."""
+    return toks[:n]
+
+
+if __name__ == "__main__":
+    man = manuscript()
+    print("рукопись:", len(man), "токенов,", len(set(man)), "типов,", len(manuscript(True)), "строк")
+    for f in ("data/pliny.txt", "data/dante.txt"):
+        t = file(f)
+        print(f, len(t), "токенов,", len(set(t)), "типов")
