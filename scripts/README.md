@@ -25,7 +25,8 @@
 | сборка устройства | `python3 scripts/corpora/build_device.py` | `device/*.tsv` из рукописи |
 | прогон устройства | `python3 scripts/lib/voynich_device_run.py` | текст устройства + его числа |
 | шифр и декодер | `python3 scripts/lib/voynich_decode.py` | обратимая таблица 84 кода |
-| пересчёт на глифах | `python3 scripts/analysis/voynich_baseline.py --glyph` | те же числа на 31-знаковом алфавите |
+| пересчёт на глифах | `python3 scripts/analysis/glyph_rebase.py` | те же числа на 31-знаковом алфавите |
+| слепой тест механизма | `python3 scripts/analysis/voynich_blind_test.py` | обучающие и тестовые числа раздельно |
 
 ## lib/ (7)
 
@@ -62,6 +63,8 @@
 `voynich_section_check.py`, `voynich_section_xent.py` — разделы.
 `voynich_corpus_check.py` — сверка корпусов (оверлап, OCR, объёмы).
 `voynich_ab.py` — Currier A/B.
+`glyph_rebase.py` — пересчёт всех чисел на глифах.
+`voynich_blind_test.py` — слепой тест (4 обучающих / 4 тестовых числа).
 
 ## mechanisms/ (22)
 
@@ -72,6 +75,7 @@
 Списки и разделы: `voynich_list_generator.py`, `voynich_section_generator.py`, `voynich_trie_gen.py`.
 Шифры: `voynich_cipher_v2.py`, `voynich_cipher_test.py`, `voynich_wordcipher.py`,
 `voynich_wheelcipher.py`, `voynich_rot_cipher.py`, `voynich_shorthand.py`.
+`voynich_morpheme.py` — морфемный код (начала/концы отдельным знаком).
 
 ## corpora/ (6)
 
