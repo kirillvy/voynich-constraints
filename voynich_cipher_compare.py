@@ -117,7 +117,7 @@ def metrics(toks):
         br[w2[0]] += 1
     bound = mi(bi, bl, br, max(1, sum(bi.values())))
     top = sum(c for _, c in pairs.most_common(10)) / tot * 100
-    return dict(types=len(cnt), hapax=100 * hap / n, length=len(flat) / n,
+    return dict(types=len(cnt), hapax=100 * hap / len(cnt), length=len(flat) / n,
                 h2=h2, succ=2 ** hb, top10=top, within=within, boundary=bound)
 
 
