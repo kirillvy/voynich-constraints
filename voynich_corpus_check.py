@@ -10,10 +10,15 @@ REF = dict(types=7109, hapax=68, length=4.97, h2=1.878, succ=5.45,
 
 def text_of(path):
     t = open(path, encoding="utf-8", errors="ignore").read()
-    for mark in ("*** START OF", "INCOMINCIASI IL LIBRO DE LA COCINA", "*** END OF"):
+    for mark in ("*** START OF", "INCOMINCIASI IL LIBRO DE LA COCINA"):
         i = t.find(mark)
         if i >= 0:
             t = t[t.find("\n", i) + 1:]
+    for mark in ("*** END OF", "End of Project Gutenberg", "End of the Project Gutenberg"):
+        i = t.find(mark)
+        if i >= 0:
+            t = t[:i]
+            break
     return t
 
 def orthography(t):
