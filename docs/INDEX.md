@@ -43,7 +43,7 @@
 | стык | 0,164 | 0,174 |
 
 Корпуса и механизмы — [`../results/1-numbers/glyph_rebase.md`](../results/1-numbers/glyph_rebase.md),
-эталонная батарея — `scripts/analysis/voynich_baseline.py`.
+эталонная батарея — `scripts/analysis/baseline.py`.
 
 ---
 

@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+# --- path bootstrap: скрипты переехали в scripts/, общие модули в scripts/lib ---
+import os as _os, sys as _sys
+def _repo(name):
+    import os as _o
+    here = _o.path.dirname(_o.path.abspath(__file__))
+    for d in ("lib", "mechanisms", "analysis", "experiments", "corpora"):
+        q = _o.path.join(here, "..", d, name)
+        if _o.path.exists(q): return q
+    return name
+_sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
+"""Диск с цепным выбором омофона: индекс сдвигается от буквы к букве (ротор с трещоткой)."""
+import random, collections, math, statistics as st, importlib.util
+spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
+w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
+PRE=["","qo","o","y","ot","ok","ol","ch","sh","d","s","a"]
+CORE=["k","t","l","r","m","d","s","ch","sh","n","p"]
+VOW=["e","o","a","i"]
+SUF=["","y","l","n","r","dy"]
+AL="abcdefghilmnopqrstuvx"
+src=" ".join(l.strip() for l in open('data/pliny.txt',errors='ignore') if l.strip())[:70000].lower()
+FR=collections.Counter(c for c in src if c in AL); tot=sum(FR.values())
+def pool(n,seed):
+    R=random.Random(seed); s=set()
+    while len(s)<n: s.add(R.choice(PRE)+R.choice(CORE)+R.choice(VOW)+R.choice(SUF))
+    return sorted(s)
+def table(pool,alloc,H,seed):
+    R=random.Random(seed); T={}
+    for i,c in enumerate(AL):
+        fr=FR[c]/max(1,tot)
+        if alloc=="uniform": h=H
+        elif alloc=="inv": h=max(2,min(16,round(H*(0.03/max(fr,1e-4)))))
+        else: h=max(2,min(16,round(1.1/max(fr,1e-4)**0.6)))
+        T[c]=R.sample(pool,min(h,len(pool)))
+    return T
+def enc(inp,T,wl,seed,step=1):
+    R=random.Random(seed); out=[]; k=0
+    for word in inp.split():
+        L=R.randint(*wl); ws=[]
+        for c in [c for c in word if c in T][:L]:
+            h=T[c]; ws.append(h[k%len(h)])
+            k=(k+ (step if R.random()<0.5 else 1))%17
+        if ws: out.append("".join(ws))
+    return out
+def lines_of(xs,k=8): return [xs[i:i+k] for i in range(0,len(xs),k)]
+def metrics(lines):
+    toks=[x for l in lines for x in l]; c=collections.Counter(toks)
+    cur=collections.Counter(); bi=collections.Counter()
+    for s in ["".join(l) for l in lines]:
+        for a,b in zip(s,s[1:]): cur[a]+=1; bi[(a,b)]+=1
+    hs=[]
+    for g,n in cur.items():
+        if n<200: continue
+        row=[q for (aa,bb),q in bi.items() if aa==g]; ss=sum(row)
+        hs.append((n,-sum(q/ss*math.log2(q/ss) for q in row)))
+    W=sum(n for n,h in hs); succ=sum(n*2**h for n,h in hs)/W
+    totb=sum(bi.values()); top=sum(q for _,q in bi.most_common(10))/totb*100
+    def mi_at(ia,ib):
+        ps=[]
+        for l in lines:
+            for a,b in zip(l,l[1:]):
+                try: ps.append((a[ia] if ia>=0 else a[len(a)+ia], b[ib] if ib>=0 else b[len(b)+ib]))
+                except IndexError: pass
+        if not ps: return 0.0
+        n=len(ps); ax=collections.Counter(x for x,y in ps); by=collections.Counter(y for x,y in ps)
+        real=sum(q/n*math.log2(q*n/(ax[x]*by[y])) for (x,y),q in collections.Counter(ps).items())
+        xs=[x for x,y in ps]; ys=[y for x,y in ps]; R2=random.Random(1); nl=[]
+        for _ in range(2):
+            yy=ys[:]; R2.shuffle(yy)
+            nl.append(sum(q/n*math.log2(q*n/(ax[x]*by[y])) for (x,y),q in collections.Counter(zip(xs,yy)).items()))
+        return real-st.mean(nl)
+    return dict(types=len(c),hapax=100*sum(1 for x,q in c.items() if q==1)/len(c),
+                length=st.mean([len(x) for x in toks]),succ=succ,top=top,
+                boundary=mi_at(-1,0),inside=mi_at(0,0))
+REF=dict(types=7109,hapax=68,length=4.97,succ=5.45,top=36,boundary=0.206,inside=1.67)
+def score(m):
+    return sum(abs(m[k]-REF[k])/REF[k] for k in REF)
+if __name__=="__main__":
+    res=[]
+    for n in (140,200,260):
+        P=pool(n,1)
+        for alloc in ("uniform","inv","tail"):
+            for H in (5,7,9):
+                for wl in ((1,2),(1,3)):
+                    T=table(P,alloc,H,2); L=enc(src,T,wl,3)
+                    m=metrics(lines_of(L)); m["cfg"]=f"n{n}/{alloc}/H{H}/{wl}"
+                    res.append((score(m),m))
+    res.sort(key=lambda x:x[0])
+    for s,m in res[:8]:
+        print("%.3f %-20s типов %5d гапакс %3.0f%% длина %4.2f продолж %4.2f топ10 %3.0f%% стык %+.3f внутр %.2f"%(
+            s,m["cfg"],m["types"],m["hapax"],m["length"],m["succ"],m["top"],m["boundary"],m["inside"]))

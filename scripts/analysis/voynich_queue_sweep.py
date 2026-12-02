@@ -10,7 +10,7 @@ def _repo(name):
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
 """Свип правила расходования списка: закрытый класс + очередь, параметр возврата."""
 import json,re,collections,random,importlib.util,sys
-spec=importlib.util.spec_from_file_location("w", _repo("voynich_wheel_final.py")); w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
+spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py")); w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 recs=[json.loads(l) for l in open('data/eva_lines.jsonl')]
 def cleanv(t):
     t=re.sub(r"<[^>]*>","",t); t=re.sub(r"\[[^\]]*\]","",t)

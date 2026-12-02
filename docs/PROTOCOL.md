@@ -22,7 +22,7 @@
 
 ## 1. Восемь чисел — одна линейка для всех
 
-Считать только через `scripts/lib/voynich_cipher_compare.py::metrics()`.
+Считать только через `scripts/lib/metrics.py::metrics()`.
 Никаких собственных формул: именно разные формулы уже дважды давали ложные выводы
 («стык» и «топ-10»).
 
@@ -38,14 +38,14 @@
 | внутри | MI знаков внутри слова | 1,67 | 1,50 |
 | стык | MI на границе слов (с поправкой на смещение) | 0,164 | 0,174 |
 
-Эталонные значения корпусов — `results/1-numbers/glyph_rebase.md` и `scripts/analysis/voynich_baseline.py`.
+Эталонные значения корпусов — `results/1-numbers/glyph_rebase.md` и `scripts/analysis/baseline.py`.
 
 ## 2. Порядок проверки
 
 ### Шаг 1. Батарея на рукописи
 
 ```
-python3 scripts/analysis/voynich_baseline.py
+python3 scripts/analysis/baseline.py
 ```
 
 Записать восемь чисел механизма рядом с рукописью и тремя корпусами.
@@ -72,8 +72,8 @@ python3 scripts/analysis/voynich_baseline.py
 а нашу настройку.** Это проверка на подгонку, и она важнее всех остальных.
 
 ```
-python3 scripts/analysis/voynich_source_fit.py
-python3 scripts/analysis/voynich_device_tune3.py
+python3 scripts/analysis/source_fit.py
+python3 scripts/analysis/tune_foreign.py
 ```
 
 ### Шаг 4. Пересчёт на глифах
@@ -97,7 +97,7 @@ python3 scripts/analysis/glyph_rebase.py
 Если это шифр — он должен раскодироваться: текст → шифр → текст, с возвратом пробелов.
 
 ```
-python3 scripts/lib/voynich_roundtrip.py
+python3 scripts/lib/roundtrip.py
 ```
 
 Требование: буквы ≥ 99%, слова ≥ 95%. Если хуже — это не шифр, а генератор.

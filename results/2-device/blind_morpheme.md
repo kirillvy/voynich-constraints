@@ -1,7 +1,7 @@
 # Слепой тест морфемного кода (по протоколу)
 
-Прогон: `python3 scripts/analysis/voynich_blind_test.py`
-Механизм: `scripts/mechanisms/voynich_morpheme.py`
+Прогон: `python3 scripts/analysis/blind_morpheme.py`
+Механизм: `scripts/mechanisms/morpheme.py`
 
 ## Предсказание (записано до кода)
 

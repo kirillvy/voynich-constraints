@@ -10,9 +10,9 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "lib"))
 
 import collections
-import voynich_cipher_compare as C
-import voynich_syllables as S
-import voynich_device_run as D
+import metrics as C
+import syllables as S
+import device as D
 
 MAP = [("cth", "C"), ("ckh", "K"), ("cfh", "F"), ("cph", "P"), ("ch", "H"), ("sh", "S")]
 CORPORA = [("Martino", "data/martino_clean.txt"), ("Cucina", "data/cucina.txt"),
