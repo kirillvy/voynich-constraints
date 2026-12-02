@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 .pylibs/
+data/emlap.txt
