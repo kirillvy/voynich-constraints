@@ -149,8 +149,53 @@ def score(path):
         print("  %-28s %.2f" % (name, d))
 
 
+
+
+RATIO = [k for k in METRICS if k != "types"]
+
+
+def robust(rows):
+    """Коридор по «ядру»: выбрасываем группы, дальние от медианы (>2.5 MAD)."""
+    grp = [(t, k, m) for t, k, m in rows if m and k not in ("?",) and "?" not in str(k)]
+    med, mad = {}, {}
+    for k in RATIO:
+        vals = [m[k] for _, _, m in grp]
+        med[k] = st.median(vals)
+        dev = [abs(v - med[k]) for v in vals]
+        mad[k] = (st.median(dev) * 1.4826) or (st.pstdev(vals) or 1e-9)
+    scored = []
+    for t, key, m in grp:
+        z = [(m[k] - med[k]) / mad[k] for k in RATIO]
+        dist = (sum(x * x for x in z)) ** 0.5
+        scored.append((dist, max(abs(x) for x in z), t, key, m))
+    scored.sort()
+    core = [s for s in scored if s[1] <= 2.5]
+    dropped = [s for s in scored if s[1] > 2.5]
+    print("групп всего:", len(scored), "в ядре:", len(core), "выброшено:", len(dropped))
+    print("| группа | расстояние | макс z |")
+    print("|---|---|---|")
+    for d, mz, t, key, _ in scored:
+        print("| %s: %s | %.1f | %.1f |" % (t, key, d, mz))
+    print("\nвыброшено:", ", ".join("%s: %s" % (t, key) for _, _, t, key, _ in dropped) or "—")
+    print("\n| мерка | полный коридор | коридор ядра | сжатие |")
+    print("|---|---|---|---|")
+    full, coreenv = {}, {}
+    for k in RATIO:
+        vals = [m[k] for _, _, m in grp]
+        cv = [m[k] for _, _, _, _, m in core]
+        full[k] = (min(vals), max(vals))
+        coreenv[k] = (min(cv), max(cv)) if cv else (None, None)
+        a, b = full[k]; c, d2 = coreenv[k]
+        print("| %s | %s–%s | %s–%s | %.0f%% |" % (
+            HEAD[k], FMT[k] % a, FMT[k] % b,
+            FMT[k] % c if c is not None else "—", FMT[k] % d2 if d2 is not None else "—",
+            100 * (1 - (d2 - c) / (b - a)) if cv and b > a else 0))
+    return coreenv, dropped
+
 if __name__ == "__main__":
-    if len(sys.argv) > 2 and sys.argv[1] == "score":
+    if len(sys.argv) > 1 and sys.argv[1] == "core":
+        robust(matrix())
+    elif len(sys.argv) > 2 and sys.argv[1] == "score":
         score(sys.argv[2])
     else:
         rows = matrix()
