@@ -167,6 +167,15 @@ python3 voynich_cipher_test.py data/pliny.txt   # шифровальная ба�
 
 Каждый скрипт печатает таблицу метрик; часть пишет результат в `results/`.
 
+**pandas-работа с EMLAP.** Лемматизированный parquet читается в `pandas`-окружении
+(системный Python 3.12 + `../.pylibs`), это ~1 секунда на 6,5 млн токенов:
+
+```bash
+PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 emlap_lemmas.py ../corpora/EMLAP_ETL
+```
+
+Скрипт пишет `results/emlap_lemmas.tsv` (лемма, POS, частота; 131 тыс. лемм).
+
 ---
 
 ## Структура
@@ -184,7 +193,6 @@ build_voynich_table.py сборка Excel-таблицы слов
 voynich_words.xlsx     таблица слов и аффиксов
 pater_encoded.txt      «Отче наш», закодированный через диск омофонов
 voynich_generated_sample.txt  образец сгенерированного текста
-```
 
 ---
 
