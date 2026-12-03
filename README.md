@@ -1,386 +1,402 @@
-# Войнич: устройство «список + колесо + табличка»
+# Voynich: the “list + wheel + table” device
 
-Репозиторий со статистическим анализом текста рукописи Войнича (Beinecke MS 408)
-и попыткой воспроизвести его статистику генератором, доступным в XV веке.
+*Russian version: [README.ru.md](README.ru.md).*
 
-Вопрос, на который отвечает работа: **может ли текст Войнича быть порождён простым
-механическим устройством — перечнем названий, разбитым на слоги и связанным
-таблицей переходов, — а не быть ни языком в обычном смысле, ни шифром.**
+A repository with a statistical analysis of the Voynich Manuscript text (Beinecke MS 408)
+and an attempt to reproduce its statistics with a generator available in the 15th century.
 
-Короткий ответ: **нет ни простого текста, ни простого шифра; профиль рукописи
-описывается двухуровневым устройством «список + табличка» — но описывается
-подгонкой, а не порождается (см. «Что это доказывает и что нет»).** Полный
-отчёт, все таблицы и ограничения — в [RESULTS.md](RESULTS.md).
+The question the work answers: **can the Voynich text have been produced by a simple
+mechanical device — a list of names split into syllables and linked by a transition
+table — rather than being either a language in the ordinary sense or a cipher.**
 
-> Что дальше: [docs/adr/](docs/adr/README.md) — семь линий работы и открытые задачи по ним.
-> Отчёт для внешнего читателя (черновик 6–8 страниц): [docs/report.md](docs/report.md) (RU),
+The short answer: **there is neither plain text nor a simple cipher; the manuscript's
+profile is described by a two-level “list + table” device — but it is described by
+fitting, not generated (see “What this proves and what it does not”).** The full
+report, all tables and limitations are in [RESULTS.md](RESULTS.md).
+
+> What next: [docs/adr/](docs/adr/README.md) — seven lines of work and their open tasks.
+> An externally readable report (6–8 pp. draft): [docs/report.md](docs/report.md) (RU),
 > [docs/report.en.md](docs/report.en.md) (EN).
-> Черновик статьи «Три ограничения на классы объяснений»: [docs/article.md](docs/article.md)
-> (английская версия — [docs/article.en.md](docs/article.en.md)).
-> Навигатор по проекту: [docs/INDEX.md](docs/INDEX.md) — с чего начать,
-> какие числа канонические, как проверять новое.
-> Для агентов: [AGENTS.md](AGENTS.md) — правила, грабли и что считается готовым;
-> процедуры — `.dsh/skills/`, роли субагентов — `.dsh/agents/`.
+> A draft article, “Three Constraints on Classes of Explanations”:
+> [docs/article.md](docs/article.md) (English version — [docs/article.en.md](docs/article.en.md)).
+> Project navigator: [docs/INDEX.md](docs/INDEX.md) — where to start, which numbers are
+> canonical, how to check something new.
+> For agents: [AGENTS.md](AGENTS.md) — rules, pitfalls and what counts as done;
+> procedures — `.dsh/skills/`, subagent roles — `.dsh/agents/`.
 
 ---
 
-## По-человечески
+## In plain words
 
-Эта работа не расшифровала рукопись и не доказала, что она подделка. Она сделала
-две вещи.
+This work has not deciphered the manuscript and has not proved it is a forgery. It did
+two things.
 
-Первая — проверила обычные объяснения и показала, что ни одно не проходит
-целиком: это не латынь, не итальянский, не венецианский рецептарий, не шифр
-простой замены, не сокращённое письмо. Каждое объяснение подгоняется под часть
-чисел, но тогда ломается другая часть — и ломается на настоящих текстах, а не на
-выдуманных.
+First, it tested the usual explanations and showed that none of them passes in full:
+this is not Latin, not Italian, not a Venetian recipe book, not a simple substitution
+cipher, not abbreviated writing. Each explanation fits part of the numbers, but then
+another part breaks — and it breaks on real texts, not on invented ones.
 
-Вторая — нашла, как рукопись устроена: она ведёт себя как список из нескольких
-тысяч коротких единиц, которые расходуются по простому правилу перехода. Такую
-машину можно собрать, и она даст ровно те же числа — но только если её детали
-взяты из самой рукописи. Из чужого текста та же машина выдаёт обычную прозу.
+Second, it found how the manuscript is built: it behaves like a list of several thousand
+short units consumed by a simple transition rule. Such a machine can be built, and it
+will give exactly the same numbers — but only if its details are taken from the
+manuscript itself. Given a foreign text, the same machine produces ordinary prose.
 
-Отсюда главное, что стоит держать в голове: **у нас есть описание, но нет
-объяснения.** Мы знаем, как рукопись выглядит статистически, и не знаем, кто и
-зачем сделал её такой. Воспроизведённые числа не доказывают ни алхимии, ни
-шифра, ни мистификации — они одинаково совместимы со всеми тремя.
+Hence the main thing to keep in mind: **we have a description, but not an explanation.**
+We know what the manuscript looks like statistically, and we do not know who made it so
+and why. The reproduced numbers prove neither alchemy, nor a cipher, nor a hoax — they
+are equally compatible with all three.
 
-## Главный результат
+## Main result
 
-Восемь чисел, которыми рукопись отличается от всего остального, что мы пробовали.
-Вариант устройства с подогнанными параметрами (C=200, r=0.30, eps=0.10, share=0.35):
+The eight numbers that distinguish the manuscript from everything else we tried. A
+device variant with fitted parameters (C=200, r=0.30, eps=0.10, share=0.35):
 
-| метрика | рукопись | устройство | отклонение |
+| metric | manuscript | device | deviation |
 |---|---|---|---|
-| разных слов (типов) | 7045 | 6919 | −1.8% |
-| доля слов, встретившихся 1 раз | 68.0% | 68.5% | +0.7% |
-| средняя длина слова | 4.98 | 4.99 | +0.2% |
-| продолжений на глиф (2^H) | 8.23 | 7.91 | −3.9% |
-| доля топ-10 биграмм | 35.6% | 35.4% | −0.7% |
-| связь на стыке слов, бит | 0.164 | 0.162 | −1.2% |
-| связь внутри слова, бит | 1.67 | 1.66 | −0.6% |
-| связь соседних знаков (h2), бит | 2.32 | 2.33 | +0.2% |
+| distinct words (types) | 7045 | 6919 | −1.8% |
+| share of words seen once | 68.0% | 68.5% | +0.7% |
+| mean word length | 4.98 | 4.99 | +0.2% |
+| continuations per glyph (2^H) | 8.23 | 7.91 | −3.9% |
+| share of top-10 bigrams | 35.6% | 35.4% | −0.7% |
+| word-boundary association, bits | 0.164 | 0.162 | −1.2% |
+| within-word association, bits | 1.67 | 1.66 | −0.6% |
+| adjacent-symbol association (h2), bits | 2.32 | 2.33 | +0.2% |
 
-Средняя ошибка 1,2%, максимальная 3,9%. **Но само по себе это ничего не
-доказывает — см. раздел «Что это доказывает и что нет» ниже.**
+Mean error 1.2%, maximum 3.9%. **But that alone proves nothing — see “What this proves
+and what it does not” below.**
 
-Ни одно из проверенных «естественных» объяснений такого профиля не даёт:
-ни шифр, ни нейросеть, ни n-граммы. Пять реальных корпусов XIV–XV вв.
-(итальянский, венецианский, окситанский, латынь, EMLAP) дают внутри слова 0,52–0,80 и топ-10 14–19%
-против 1,67 и 36% у рукописи — разрыв одинаков для всех, поэтому «плохой корпус»
-исключён как объяснение (таблица в [RESULTS.md](RESULTS.md), раздел 4).
-
----
-
-## Устройство
-
-1. **Список** — 7 тысяч названий (веществ, растений, операций), каждое записано
-   один раз; частые возвращаются в очередь.
-2. **Колесо** — разбивает название на слоги: начало + корень + гласная + хвост;
-   хвост зависит от гласной (после `-e` идут `-dy/-edy/-ey`, после `-o` — `-l/-n/-r`).
-3. **Табличка 12×12** — задаёт, каким словом можно начать следующее, чтобы буква
-   на стыке (`последняя буква` → `первая буква`) была правильной.
-
-Это ровно то устройство, которое алхимик и держал бы: перечень веществ,
-алфавитный указатель слогов для записи и табличка для связок.
-
-**Раскладка.** Строку в рукописи заканчивает не язык, а рисунок: текст писан в
-прямоугольник, который задаёт растение. Внутри абзаца длины строк почти одинаковые
-(CV 0.230 против 0.346, если бы длины брались независимо), 66% строк «полные» —
-следующее слово уже не влезает в ширину абзаца, заполненность 0.839. Первая строка
-длиннее средней (58.6 знака против 51.8), последняя короче (35.1). `layout.py`
-заменяет «длину из общего распределения» на перенос по ширине абзаца: CV 0.205,
-заполненность 0.820, 8.52 слова в строке — против 0.230 / 0.839 / 8.52 у рукописи.
-
-**Где оно лежит.** В `device/` — готовые файлы: `lexicon.tsv` (7109 слов с частотами),
-`transitions.tsv` (243 перехода с условными вероятностями), `lengths.tsv`
-(распределение длины строки) и `wheel.tsv` (45 узлов колеса). Собраны из корпуса
-скриптом `build_device.py`, а `device.py` генерирует текст только из
-этих файлов, к корпусу не обращаясь.
-
-Честный статус артефактов и того, что все восемь чисел не являются независимой
-проверкой, — в следующем разделе.
+None of the tested “natural” explanations gives such a profile: neither a cipher, nor a
+neural network, nor n-grams. Five real 14th–15th-century corpora (Italian, Venetian,
+Occitan, Latin, EMLAP) give within-word association 0.52–0.80 and top-10 14–19%
+against 1.67 and 36% for the manuscript — the gap is the same for all, so “a bad corpus”
+is excluded as an explanation (table in [RESULTS.md](RESULTS.md), section 4).
 
 ---
 
-## Две разные машины — не путать
+## The device
 
-У нас построены две вещи, и они решают разные задачи.
+1. **List** — 7 thousand names (substances, plants, operations), each written once;
+   frequent ones return to the queue.
+2. **Wheel** — splits a name into syllables: onset + root + vowel + tail; the tail
+   depends on the vowel (after `-e` come `-dy/-edy/-ey`, after `-o` — `-l/-n/-r`).
+3. **12×12 table** — sets which word may start the next one so that the letter at the
+   junction (`last letter` → `first letter`) is right.
 
-**1. Шифратор (`decode.py`).** 21 латинская буква → 84 слоговых кода
-(у каждой буквы четыре омофона). Он честно обратим: латинский текст кодируется
-в слоговые токены, затем декодируется обратно — 99,4% букв, 95% слов при
-возврате пробелов (`roundtrip.py`). Это работающий инструмент, на нём
-же сделан рисунок волвеллы и таблицы.
+This is exactly the device an alchemist would have kept: a list of substances, an
+alphabetical index of syllables for writing, and a table for links.
 
-Но его выход **не похож на рукопись**: связь внутри слова 0,74 (у рукописи
-1,67), топ-10 17,5% (35,6%), стык 0,019 (0,164) — потому что 84 кода не
-покрывают даже тысячи латинских слогов, и слова склеиваются.
+**Layout.** A line in the manuscript is ended not by the language but by the drawing:
+the text is written into a rectangle set by a plant. Within a paragraph, line lengths
+are nearly equal (CV 0.230 vs 0.346 if lengths were drawn independently), 66% of lines
+are “full” — the next word no longer fits the paragraph width, fill 0.839. The first
+line is longer than average (58.6 symbols vs 51.8), the last is shorter (35.1).
+`layout.py` replaces “length from a common distribution” with wrapping by paragraph
+width: CV 0.205, fill 0.820, 8.52 words per line — against 0.230 / 0.839 / 8.52 for the
+manuscript.
 
-**1a. Шифр с ротором (`results/mechanisms/CIPHER.md`).** 21 буква → 4 слоговых омофона, сдвиг от последних двух знаков предыдущего слова, сброс на начале строки. Строится из чужого текста и воспроизводит пять чисел: h2 2,33–2,35 у трёх разных корпусов, стык 0,156–0,186, обрыв на границе строки, плотность и гапакс. Не воспроизводит внутрисловную связь (1,4 против 1,67) и профиль строки. Рукопись этим ключом не читается (3,8% слов).
+**Where it lives.** In `device/` are ready files: `lexicon.tsv` (7109 words with
+frequencies), `transitions.tsv` (243 transitions with conditional probabilities),
+`lengths.tsv` (line-length distribution) and `wheel.tsv` (45 wheel nodes). They are
+built from the corpus by `build_device.py`, and `device.py` generates text only from
+these files, never touching the corpus.
 
-**2. Устройство (`device/`, `device.py`).** Это НЕ шифратор. Это
-статистическая модель: список слов с частотами, таблица переходов «последняя
-буква → первая буква следующего слова» и правило очереди, по которому слово
-расходуется и возвращается. Она ничего не кодирует и не декодирует — она
-**генерирует текст с нужными числами**. Её вход — сама рукопись: словарь и
-таблица извлечены из неё, поэтому таблица в разделе «Устройство» описывает не
-шифр, а статистический портрет.
+The honest status of the artefacts and of the fact that all eight numbers are not an
+independent check is in the next section.
 
-Итого: **шифратор у нас есть, но это не шифр Войнича; описание статистики у нас
-есть, но это не объяснение.**
+---
 
-## Что это доказывает и что нет
+## Two different machines — do not confuse them
 
-**Подгонка.** У машины четыре ручки: `C` (размер закрытого класса), `r`
-(вероятность возврата слова в очередь), `eps` (доля выборов мимо таблицы),
-`share` (доля закрытых слов). Перебором все восемь чисел сводятся к рукописи со
-средней ошибкой 1,2% ([results/device/tune.md](results/device/tune.md)). Точка, в которой это
-получается, ничем не выделена — это просто место в четырёхмерной сетке, где
-метрики совпали. Прежнее утверждение «рукопись лежит вне кривой» было следствием
-того, что крутили только `eps` при замороженных `C` и `share`.
+We have built two things, and they solve different problems.
 
-**Источник.** Если собрать ту же машину не из рукописи, а из настоящего текста —
-Cucina, Martino, Плиния — она выдаёт обычную прозу:
+**1. Encoder (`decode.py`).** 21 Latin letters → 84 syllabic codes (each letter has
+four homophones). It is honestly reversible: Latin text is encoded into syllabic
+tokens, then decoded back — 99.4% of letters, 95% of words when spaces are restored
+(`roundtrip.py`). This is a working tool; the volvelle drawing and the tables were made
+with it too.
 
-| источник | внутри слова | h2 | продолжений | топ-10 | средняя ошибка |
+But its output **does not look like the manuscript**: within-word association 0.74
+(the manuscript has 1.67), top-10 17.5% (35.6%), boundary 0.019 (0.164) — because 84
+codes do not cover even a thousand Latin syllables, and words glue together.
+
+**1a. Rotor cipher (`results/mechanisms/CIPHER.md`).** 21 letters → 4 syllabic
+homophones, shifted by the last two symbols of the previous word, reset at line start.
+It is built from a foreign text and reproduces five numbers: h2 2.33–2.35 on three
+different corpora, boundary 0.156–0.186, a break at the line boundary, density and
+hapax. It does not reproduce within-word association (1.4 vs 1.67) or the line profile.
+The manuscript does not read with this key (3.8% of words).
+
+**2. Device (`device/`, `device.py`).** This is NOT an encoder. It is a statistical
+model: a list of words with frequencies, a transition table “last letter → first letter
+of the next word” and a queue rule by which a word is consumed and returned. It encodes
+and decodes nothing — it **generates text with the required numbers**. Its input is the
+manuscript itself: the dictionary and the table are extracted from it, so the table in
+the “Device” section describes not a cipher but a statistical portrait.
+
+In short: **we have an encoder, but it is not the Voynich cipher; we have a description
+of the statistics, but it is not an explanation.**
+
+## What this proves and what it does not
+
+**Fitting.** The machine has four knobs: `C` (closed-class size), `r` (probability of a
+word returning to the queue), `eps` (share of choices bypassing the table), `share`
+(share of closed words). By search, all eight numbers are brought to the manuscript with
+a mean error of 1.2% ([results/device/tune.md](results/device/tune.md)). The point
+where this happens is not distinguished by anything — it is simply a spot in the
+four-dimensional grid where the metrics matched. The earlier claim that “the manuscript
+lies outside the curve” was a consequence of turning only `eps` while `C` and `share`
+were frozen.
+
+**Source.** If the same machine is built not from the manuscript but from a real text —
+Cucina, Martino, Pliny — it produces ordinary prose:
+
+| source | within-word | h2 | continuations | top-10 | mean error |
 |---|---|---|---|---|---|
-| рукопись | 1.63 | 2.37 | 13.1 | 34.5% | **0.020** |
+| manuscript | 1.63 | 2.37 | 13.1 | 34.5% | **0.020** |
 | Cucina | 0.94 | 3.41 | 52.3 | 16.4% | 0.645 |
 | Martino | 1.03 | 3.23 | 43.0 | 18.1% | 0.569 |
-| Плиний | 0.85 | 3.38 | 59.8 | 17.7% | 0.789 |
+| Pliny | 0.85 | 3.38 | 59.8 | 17.7% | 0.789 |
 
-Никакая настройка параметров этого не меняет: числа рукописи получаются только
-тогда, когда в машину уже заложены её собственный словарь и её собственная
-таблица.
+No parameter tuning changes this: the manuscript's numbers are obtained only when its
+own dictionary and its own table are already built into the machine.
 
-**Отложенные страницы.** Машина, обученная на 165 страницах из 207, на
-оставшихся 42 покрывает словарём 86% токенов, но из 837 невиданных типов не
-предсказывает **ни одного** ([results/device/holdout.md](results/device/holdout.md)). Это
-свойство конструкции: генератор берёт слова только из списка и физически не
-может выдать новое, а колесо в финальной машине не участвует.
+**Held-out pages.** A machine trained on 165 of 207 pages covers 86% of tokens on the
+remaining 42 with its dictionary, but of 837 unseen types it predicts **not a single
+one** ([results/device/holdout.md](results/device/holdout.md)). This is a property of
+the construction: the generator takes words only from the list and physically cannot
+produce a new one, and the wheel does not participate in the final machine.
 
-
-**Критерий приёмки.** Средние числа рукописи — не критерий: внутри неё самой
-разброс шире, чем ошибки многих механизмов. Приёмка идёт по **коридору ядра** —
-разбросу между разделами, руками и языками, без четырёх крайних групп
-(биология, космология, руки 4 и 5). Механизм принимается, только если он внутри
-коридора по всем семи «отношенческим» меркам — и в подогнанном виде, и в слепом
-тесте, и при сборке из чужих текстов. Формально — [docs/PROTOCOL.md](docs/PROTOCOL.md),
-шаг 2а; коридор — `CORE_BAND` в `scripts/lib/core/canon.py`, проверка —
+**Acceptance criterion.** The manuscript's average numbers are not a criterion: within
+the manuscript itself the spread is wider than the errors of many mechanisms. Acceptance
+goes by the **core corridor** — the spread between sections, hands and languages,
+without four extreme groups (biology, cosmology, hands 4 and 5). A mechanism is accepted
+only if it is inside the corridor on all seven “relational” measures — both in the
+fitted form, in a blind test, and when assembled from foreign texts. Formally —
+[docs/PROTOCOL.md](docs/PROTOCOL.md), step 2a; the corridor is `CORE_BAND` in
+`scripts/lib/core/canon.py`, the check is
 [results/numbers/acceptance.md](results/numbers/acceptance.md).
 
 ```
-./run -m scripts.analysis.numbers.subset_matrix core     # коридор
-./run -m scripts.analysis.numbers.subset_matrix score X  # проверить текст X
+./run -m scripts.analysis.numbers.subset_matrix core     # corridor
+./run -m scripts.analysis.numbers.subset_matrix score X  # check text X
 ```
 
-**Вывод.** Восемь совпавших чисел — переописание, а не порождение. Они говорят:
-«такая машина может описать рукопись», и не говорят: «рукопись такой машиной
-сделана». Различить это могло бы только предсказание того, чего в рукописи нет
-(новое слово, новая страница), — и такой проверки устройство не проходит.
+**Conclusion.** Eight matched numbers are a redescription, not a generation. They say
+“such a machine can describe the manuscript”, and they do not say “the manuscript was
+made by such a machine”. Only a prediction of something absent from the manuscript (a
+new word, a new page) could distinguish the two — and the device does not pass such a
+check.
 
 ---
 
-## Почему «каталог», а не «язык» и не «шифр»
+## Why a “catalogue” rather than a “language” or a “cipher”
 
-- **Порядок слов почти неинформативен.** Взаимная информация соседних слов — 1%
-  от их энтропии; в латыни — 10–30%. Удаление первого и последнего слова строки
-  ничего не меняет.
-- **Стиль строки сильнее содержания.** Начало строки предсказывает конец слабее
-  шума (0.006 бит против 0.247 у латыни).
-- **Внутри одного рецепта слова повторяются больше случайного, а по всему
-  корпусу — меньше.** Это подпись перечня: каждый рецепт говорит о двух-трёх
-  веществах (и повторяет их), а разные рецепты вводят новые названия.
-- **Лексика привязана к разделу** (U(раздел|начало слова) = 0.29), и эта привязка
-  воспроизводится только если у каждого раздела свой список (общий список даёт 0.10).
+- **Word order is nearly uninformative.** The mutual information of adjacent words is 1%
+  of their entropy; in Latin it is 10–30%. Removing the first and last word of a line
+  changes nothing.
+- **Line style is stronger than content.** The beginning of a line predicts the end
+  weaker than noise (0.006 bits vs 0.247 for Latin).
+- **Within one recipe words repeat more than chance, but across the whole corpus
+  less.** That is the signature of a catalogue: each recipe talks about two or three
+  substances (and repeats them), while different recipes introduce new names.
+- **Vocabulary is tied to the section** (U(section|word start) = 0.29), and this tie is
+  reproduced only if each section has its own list (a common list gives 0.10).
 
 ---
 
-## Что проверено и отвергнуто
+## What has been tested and rejected
 
-| гипотеза | что сделано | вердикт |
+| hypothesis | what was done | verdict |
 |---|---|---|
-| шифр (омофоны, диск) | кодирование латыни через диск омофонов, 4–12 вариантов на букву | связь правильная, словарь рушится (1–5 тыс. типов вместо 7) |
-| шифр, 5 схем | мелкий силлабарий, крупный, с омофонами, с таблицей стыка, λ-свип | ни одна не собирает 8 чисел: короткие коды дают внутри 1,66 при 6 тыс. типов, длинные дают словарь, но слово 7,7 |
-| корпуса XIV–XV вв. | medieval-italian, medieval-latin (HTR), Martino, Frati, изд. 1863 | внутри 0,52–0,80, топ-10 14–16%, есть числовой канал — рукопись вне интервала по трём числам |
-| нейросеть | char-трансформер на MLX, 419 тыс. параметров | 1.86 → 1.81 бита при T=128; латынь выигрывает больше (0.15) |
-| n-граммы | интерполированное дисконтирование, k=1..6 | плато после k=2, невиденные n-граммы не виноваты (21% против 39% у латыни) |
-| «два языка» A/B | кросс-перенос между разделами и руками | разрыв A↔B (+0.87) = разрыв двух латинских авторов (+0.70) |
-| lorem ipsum | сравнение с контрольным «наполнителем» | рукопись ниже lorem по h2 и богаче по словарю |
-| меры и веса | поиск числового слоя | цифр нет ни в одном канале (см. ниже) |
+| cipher (homophones, disc) | encoding Latin through a homophone disc, 4–12 variants per letter | association right, vocabulary collapses (1–5 thousand types instead of 7) |
+| cipher, 5 schemes | small syllabary, large, with homophones, with a junction table, λ-sweep | none collects 8 numbers: short codes give within 1.66 at 6 thousand types, long ones give the vocabulary but a 7.7-symbol word |
+| 14th–15th-century corpora | medieval-italian, medieval-latin (HTR), Martino, Frati, 1863 edition | within 0.52–0.80, top-10 14–16%, there is a numeric channel — the manuscript is outside the interval on three numbers |
+| neural network | char transformer on MLX, 419 thousand parameters | 1.86 → 1.81 bits at T=128; Latin gains more (0.15) |
+| n-grams | interpolated discounting, k=1..6 | plateau after k=2, unseen n-grams are not to blame (21% vs 39% for Latin) |
+| “two languages” A/B | cross-transfer between sections and hands | A↔B gap (+0.87) = gap between two Latin authors (+0.70) |
+| lorem ipsum | comparison with a “filler” control | manuscript is below lorem in h2 and richer in vocabulary |
+| measures and weights | search for a numeric layer | no digits in any channel (see below) |
 
-**Меры и веса.** Римских цифр нет: `i` 3 раза, `ii/iii/v/x` — 0. Арабских цифр нет
-в алфавите EVA, знаки `℥`/`ʒ` — не буквы. Числительное как класс должно было бы
-быть общим для всех разделов и частым — ничего похожего нет.
+**Measures and weights.** There are no Roman numerals: `i` 3 times, `ii/iii/v/x` — 0.
+There are no Arabic numerals in the EVA alphabet, the signs `℥`/`ʒ` are not letters. A
+numeral as a class would have to be common to all sections and frequent — nothing of the
+kind exists.
 
 ---
 
-## Статистика внутри одного рецепта
+## Statistics within a single recipe
 
-Рукопись размечена маркерами `<%>` (начало абзаца) и `<$>` (конец). Получается
-734 рецепта, медиана 39 слов.
+The manuscript is marked with `<%>` (paragraph start) and `<$>` (end) markers. This
+yields 734 recipes, median 39 words.
 
-| | наблюдаемое | ожидаемое при случайном выборе |
+| | observed | expected under random choice |
 |---|---|---|
-| разных слов в рецепте | 38.6 | 41.6 |
-| доля повторов | 14.8% | 8.0% |
+| distinct words in a recipe | 38.6 | 41.6 |
+| repeat share | 14.8% | 8.0% |
 
-То есть внутри рецепта слова повторяются **чаще** случайного (отношение 0.927),
-а по всему корпусу — **реже** (7 045 типов против ожидаемых 5 206, +35%).
-У латыни на тех же размерах отношение 0.978 (Плиний) и 0.982 (Цезарь) — почти
-никакого повторения сверх случайного.
+So within a recipe words repeat **more** often than chance (ratio 0.927), while across
+the whole corpus — **less** (7,045 types against the expected 5,206, +35%). For Latin at
+the same sizes the ratio is 0.978 (Pliny) and 0.982 (Caesar) — almost no repetition
+above chance.
 
-87% рецептов содержат хотя бы одно повторяющееся слово; чаще всего повторяются
-`daiin`, `chedy`, `aiin`, `ol`, `y`, `shedy`, `chol`, `or`. Перекрытие словаря
-соседних рецептов одной страницы — всего 0.066 (Jaccard).
-
----
-
-## Данные
-
-- `data/third_party/eva_lines.jsonl` — транслитерация Zandbergen–Landini (EVA), 5385 строк,
-  с разметкой абзацев, разделов, рук и разрывов строк рисунком.
-- `data/third_party/medit.txt` — HTRomance medieval-italian (HTR, ALTO), 34 653 слова, XIV–XV вв.
-- `data/third_party/medlat.txt` — HTRomance medieval-latin (HTR, ALTO), 109 794 слова.
-- `data/third_party/martino_clean.txt` — Martino da Como, «Libro de arte coquinaria» (тоскан., XV в.),
-  5 241 слово, транскрипция GitHub-корпуса с дегифенированием.
-- `data/third_party/occit.txt` — HTRomance medieval-occitan (HTR, ALTO), 12 008 слов, «livre des sorts».
-- `data/third_party/emlap.txt` — EMLAP, 100 латинских алхимических трудов, 5,0 млн слов (в репозиторий
-  не кладётся, 37 МБ; собрать: `../run -m scripts.corpora.build_emlap ../corpora/EMLAP_ETL`).
-- `data/third_party/frati.txt` — «Libro di cucina» (венец., XIV–XV вв.), изд. Фрати 1899,
-  14 290 слов, с римскими цифрами и дробями.
-- `data/third_party/pliny.txt` — Плиний, естественная история (латинский контроль).
-- `data/third_party/cato.txt` — Катон, «О земледелии» (латинский контроль).
-- `data/third_party/latin.txt` — сплошной латинский поток (для шифровальных тестов).
-- `data/third_party/antidot.txt` — Antidotarium Nicolai (латинский рецептарий).
-- `data/third_party/cucina.txt` — «Libro della cucina» (изд. 1863, итальянский контроль).
-- `data/third_party/dante.txt` — «Divina Commedia» (итальянский контроль).
-- `data/third_party/lorem.txt` — lorem ipsum (контроль «наполнителя»).
+87% of recipes contain at least one repeated word; the most frequent repeats are
+`daiin`, `chedy`, `aiin`, `ol`, `y`, `shedy`, `chol`, `or`. The vocabulary overlap of
+adjacent recipes on one page is only 0.066 (Jaccard).
 
 ---
 
-## Запуск
+## Data
 
-Один интерпретатор на весь проект — python 3.15 из `.venv` (системный 3.9 не годится):
+- `data/third_party/eva_lines.jsonl` — Zandbergen–Landini transliteration (EVA), 5385
+  lines, with paragraph, section, hand and drawing line-break markup.
+- `data/third_party/medit.txt` — HTRomance medieval-italian (HTR, ALTO), 34,653 words,
+  14th–15th c.
+- `data/third_party/medlat.txt` — HTRomance medieval-latin (HTR, ALTO), 109,794 words.
+- `data/third_party/martino_clean.txt` — Martino da Como, “Libro de arte coquinaria”
+  (Tuscan, 15th c.), 5,241 words, transcription of a GitHub corpus with dehyphenation.
+- `data/third_party/occit.txt` — HTRomance medieval-occitan (HTR, ALTO), 12,008 words,
+  “livre des sorts”.
+- `data/third_party/emlap.txt` — EMLAP, 100 Latin alchemical works, 5.0 million words
+  (not stored in the repository, 37 MB; build:
+  `../run -m scripts.corpora.build_emlap ../corpora/EMLAP_ETL`).
+- `data/third_party/frati.txt` — “Libro di cucina” (Venetian, 14th–15th c.), Frati 1899
+  edition, 14,290 words, with Roman numerals and fractions.
+- `data/third_party/pliny.txt` — Pliny, Natural History (Latin control).
+- `data/third_party/cato.txt` — Cato, “On Agriculture” (Latin control).
+- `data/third_party/latin.txt` — continuous Latin stream (for cipher tests).
+- `data/third_party/antidot.txt` — Antidotarium Nicolai (Latin recipe book).
+- `data/third_party/cucina.txt` — “Libro della cucina” (1863 edition, Italian control).
+- `data/third_party/dante.txt` — “Divina Commedia” (Italian control).
+- `data/third_party/lorem.txt` — lorem ipsum (“filler” control).
+
+---
+
+## Running
+
+One interpreter for the whole project — Python 3.15 from `.venv` (system 3.9 will not
+do):
 
 ```bash
-./bootstrap.sh                       # поставит python 3.15 рядом с репо, соберёт .venv,
-                                     # поставит requirements.txt и проверит данные
+./bootstrap.sh                       # installs Python 3.15 next to the repo, builds .venv,
+                                     # installs requirements.txt and checks the data
 ```
 
-**Данные рукописи.** Транслитерация ZL (`data/third_party/eva_lines.jsonl`, 43 МБ)
-в git не входит: скачайте `ZL3b-n.txt` с voynich.nu и разберите
-`./run -m scripts.corpora.build_zl` (подробно — `data/SOURCES.md`). Без файла
-`./run -m scripts.tools.doctor` скажет, чего не хватает; чужие корпуса качает
+**Manuscript data.** The ZL transliteration (`data/third_party/eva_lines.jsonl`, 43 MB)
+is not in git: download `ZL3b-n.txt` from voynich.nu and parse it with
+`./run -m scripts.corpora.build_zl` (details in `data/SOURCES.md`). Without the file,
+`./run -m scripts.tools.doctor` says what is missing; foreign corpora are fetched by
 `./run -m scripts.corpora.fetch_all`.
 
-Дальше всё запускается через `./run` из корня репозитория:
+Then everything runs through `./run` from the repository root:
 
 ```bash
-./run -m scripts.mechanisms.generators.section_gen   # генератор по разделам
-./run -m scripts.analysis.text.paragraphs            # статистика внутри рецепта
-./run -m scripts.mechanisms.generators.list_gen      # двухуровневое устройство
-./run -m scripts.mechanisms.wheels.wheel_final       # колесо
+./run -m scripts.mechanisms.generators.section_gen   # section generator
+./run -m scripts.analysis.text.paragraphs            # statistics within a recipe
+./run -m scripts.mechanisms.generators.list_gen      # two-level device
+./run -m scripts.mechanisms.wheels.wheel_final       # wheel
 ./run -m scripts.experiments.schemes.cipher_schemes data/third_party/pliny.txt
 ```
 
-Каждый скрипт печатает таблицу метрик; часть пишет результат в `results/`.
+Each script prints a metrics table; some write the result to `results/`.
 
-**pandas-работа с EMLAP.** Лемматизированный parquet читается в окружении проекта
-(pandas уже стоит в `.venv`), это ~1 секунда на 6,5 млн токенов:
+**pandas work with EMLAP.** The lemmatised parquet is read in the project environment
+(pandas is already in `.venv`), about 1 second per 6.5 million tokens:
 
 ```bash
 ./run -m scripts.corpora.emlap_lemmas
 ```
 
-Скрипт пишет `results/raw/emlap_lemmas.tsv` (лемма, POS, частота; 131 тыс. лемм).
+The script writes `results/raw/emlap_lemmas.tsv` (lemma, POS, frequency; 131 thousand
+lemmas).
 
 ---
 
-## Структура
+## Structure
 
 ```
-RESULTS.md              полный отчёт: фон, шифры, устройство, ограничения
-SUMMARY.md              резюме на одну страницу (RU/EN)
-AUDIT.md                правила приёмки и реестр отозванного
-TESTING.md              как проверяются скрипты (тесты)
-MECHANISM.md            описание механизмов и их история
-docs/PROTOCOL.md        как проверять новую гипотезу (обязательный порядок шагов)
-scripts/README.md       карта скриптов по папкам
-scripts/lib/            общие модули: метрики, корпус, шифр, декодер, устройство
-scripts/analysis/       измерения и проверки
+RESULTS.md              full report: background, ciphers, device, limitations
+SUMMARY.md              one-page summary (RU/EN)
+AUDIT.md                acceptance rules and the register of withdrawn claims
+TESTING.md              how the scripts are tested (tests)
+MECHANISM.md            description of the mechanisms and their history
+docs/PROTOCOL.md        how to test a new hypothesis (mandatory order of steps)
+scripts/README.md       map of scripts by folder
+scripts/lib/            shared modules: metrics, corpus, cipher, decoder, device
+scripts/analysis/       measurements and checks
   numbers/ device/ blind/ text/
-scripts/mechanisms/     генераторы и шифры
+scripts/mechanisms/     generators and ciphers
   wheels/ paths/ disks/ ciphers/ generators/
-scripts/corpora/        сборка корпусов
-scripts/experiments/    разовые прогоны
+scripts/corpora/        corpus building
+scripts/experiments/    one-off runs
   attacks/ cracking/ cribs/ schemes/ probes/
-data/                   корпуса
-device/                 само устройство: список, таблица переходов, колесо, длины строк
-results/                сводные числа и таблицы
-voynich_words.xlsx      таблица слов и аффиксов
-pater_encoded.txt       «Отче наш», закодированный через диск омофонов
-voynich_generated_sample.txt  образец сгенерированного текста
+data/                   corpora
+device/                 the device itself: list, transition table, wheel, line lengths
+results/                summary numbers and tables
+voynich_words.xlsx      word and affix table
+pater_encoded.txt       “Our Father” encoded through the homophone disc
+voynich_generated_sample.txt  sample of generated text
 ```
 
-Все скрипты запускаются из корня репозитория, например:
+All scripts run from the repository root, for example:
 
 ```
-./run -m scripts.analysis.numbers.baseline     # восемь чисел по всем корпусам
-./run -m scripts.analysis.numbers.glyph_rebase         # то же на глифах
-./run -m scripts.corpora.build_device          # собрать device/
-./run -m scripts.lib.out.device        # прогнать устройство
+./run -m scripts.analysis.numbers.baseline     # eight numbers across all corpora
+./run -m scripts.analysis.numbers.glyph_rebase         # the same on glyphs
+./run -m scripts.corpora.build_device          # build device/
+./run -m scripts.lib.out.device        # run the device
 ```
 
-Новые проверки добавляются по протоколу `docs/PROTOCOL.md`: предсказание,
-слепое деление чисел на обучающие и тестовые, перенос на чужие корпуса, пересчёт
-на глифах, запись в `results/`.
+New checks are added according to `docs/PROTOCOL.md`: a prediction, a blind split of
+numbers into training and test, transfer to foreign corpora, recomputation on glyphs,
+a record in `results/`.
 
 ---
 
-## Ограничения
+## Limitations
 
-- Всё измерено на транслитерации EVA; единица «символ EVA» не равна глифу
-  (ch/sh/cth — один глиф). Пересчёт на глифы даёт ту же форму кривой (+0.2 бита).
-- Сравнение с латынью: корпуса разной эпохи, OCR-шум.
-- Числа «рукопись vs генератор» — совпадение по семи метрикам, а не доказательство
-  того, что устройство было именно таким. Это минимальная модель, воспроизводящая
-  статистику, а не реконструкция мастерской.
-- Содержание (что именно названо) остаётся непрочитанным.
+- Everything is measured on the EVA transliteration; the unit “EVA symbol” is not equal
+  to a glyph (ch/sh/cth are one glyph). Recomputation on glyphs gives the same curve
+  shape (+0.2 bits).
+- Comparison with Latin: corpora of different epochs, OCR noise.
+- The “manuscript vs generator” numbers are a match on seven metrics, not proof that
+  the device was exactly this. This is a minimal model reproducing the statistics, not
+  a reconstruction of a workshop.
+- The content (what exactly is named) remains unread.
 
 ---
 
-## Источники и литература
+## Sources and literature
 
-- Транслитерация: Zandbergen & Landini, EVA (`data/third_party/eva_lines.jsonl`, 5385 строк).
+- Transliteration: Zandbergen & Landini, EVA (`data/third_party/eva_lines.jsonl`, 5385
+  lines).
 - Bowern C., Lindemann L. *The Linguistics of the Voynich Manuscript* // Annual
   Review of Linguistics 7:285–308 (2021). doi:10.1146/annurev-linguistics-011619-030613
 - Rozanova L., Temerev A. *A Glyph Is Not a Letter, a Token Is Not a Word, a Space
   Is Not a Space* // arXiv:2608.17096 (2026).
 - Rugg G. *The Voynich Manuscript: A Modern Forgery?* // Cryptologia 28(1) (2004).
-- Pincar, *Character and word entropy in Voynichese* // Zenodo (2026) — самоизданный
-  препринт, использован только как ориентир по h2.
-- Латинские контроли: Плиний, Катон, Antidotarium Nicolai, Liber Hermetis (OCR-корпуса,
-  данные в `data/`).
+- Pincar, *Character and word entropy in Voynichese* // Zenodo (2026) — self-published
+  preprint, used only as a landmark for h2.
+- Latin controls: Pliny, Cato, Antidotarium Nicolai, Liber Hermetis (OCR corpora,
+  data in `data/`).
 
-- Рагг Г. *An Elegant Hoax? A Possible Solution to the Voynich Manuscript* //
-  Cryptologia 28(1):31–46 (2004) — таблица слогов (префикс/корень/суффикс, 40×12)
-  и модифицированная решётка Кардано как генератор текста.
+- Rugg G. *An Elegant Hoax? A Possible Solution to the Voynich Manuscript* //
+  Cryptologia 28(1):31–46 (2004) — the syllable table (prefix/root/suffix, 40×12)
+  and a modified Cardano grille as a text generator.
 - Aylward L., Rugg G. *Emergent properties in text generation using tables and
-  grilles* — продолжение той же линии, статистика выхода таблицы с решёткой.
-- Фанти М. *The Voynich Manuscript: Identification of the Author* (2018) — чтение
-  двух круглых диаграмм рукописи как волвелл: счётной и подстановочной.
-- Есенов А. *Mechanical-combinatorial reconstruction of the Voynich Manuscript*
-  (Zenodo, 2026) — четырёхдисковая комбинаторная волвелла.
-- Кеведо Винуэса С. *The Industrial Codex* (viXra, 2026) — «слова» как координаты
-  механической волвеллы.
+  grilles* — a continuation of the same line, statistics of the table-with-grille
+  output.
+- Fanti M. *The Voynich Manuscript: Identification of the Author* (2018) — reading
+  the two circular diagrams as volvelles: a counting one and a substitution one.
+- Yesenov A. *Mechanical-combinatorial reconstruction of the Voynich Manuscript*
+  (Zenodo, 2026) — a four-disc combinatorial volvelle.
+- Quevedo Vinuesa C. *The Industrial Codex* (viXra, 2026) — “words” as coordinates of
+  a mechanical volvelle.
 
-**Механизм и чем он отличается от прежних подходов:** MECHANISM.md.
+**The mechanism and how it differs from earlier approaches:** MECHANISM.md.
 
-## Лицензия
+## License
 
-Код (`scripts/`, `tests/`, `run`, `bootstrap.sh`) — MIT, см. [LICENSE](LICENSE).
-Текст, данные и рисунки (`docs/`, `results/`, `data/` кроме `data/third_party/`) —
-CC BY 4.0, см. [LICENSE-CONTENT](LICENSE-CONTENT). Материалы в `data/third_party/`
-распространяются под своими лицензиями и в репозиторий не входят.
+Code (`scripts/`, `tests/`, `run`, `bootstrap.sh`) — MIT, see [LICENSE](LICENSE).
+Text, data and figures (`docs/`, `results/`, `data/` except `data/third_party/`) —
+CC BY 4.0, see [LICENSE-CONTENT](LICENSE-CONTENT). Materials in `data/third_party/`
+are distributed under their own licenses and are not part of the repository.
