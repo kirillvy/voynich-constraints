@@ -67,6 +67,7 @@ REC_BLIND_DEVICE = "blind_device"          # слепой тест устрой�
 REC_BLIND_DEVICE_SELF = "blind_device_self"  # тест устройства из рукописи (не перезаписывает слепой)
 REC_LABELS_CLASSES = "labels_classes"      # банки против объектов
 REC_ACCEPTANCE = "acceptance"              # устройство против коридора ядра
+REC_SCHEMA_CIPHER = "schema_cipher"         # телеграфная схема статьи через шифраторы
 
 # все известные записи; record.save() не пускает незарегистрированное имя
 RECORDS = {
@@ -76,6 +77,7 @@ RECORDS = {
     REC_BLIND_DEVICE_SELF: "устройство из рукописи: ошибки по конфигурациям, режим self (blind_device.py)",
     REC_LABELS_CLASSES: "разметка: банки против объектов (class_test.py)",
     REC_ACCEPTANCE: "приёмка устройства по коридору ядра (core_acceptance.py)",
+    REC_SCHEMA_CIPHER: "телеграфная схема статьи через шифраторы (schema_cipher.py)",
 }
 
 def records():

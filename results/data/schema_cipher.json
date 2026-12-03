@@ -1,0 +1,148 @@
+{
+ "columns": [
+  {
+   "fmt": "{}",
+   "key": "mechanism",
+   "title": "вариант"
+  },
+  {
+   "fmt": "{:d}",
+   "key": "tokens",
+   "title": "слов"
+  },
+  {
+   "fmt": "{:.1f}",
+   "key": "hapax",
+   "title": "hapax"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "length",
+   "title": "length"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "h2",
+   "title": "h2"
+  },
+  {
+   "fmt": "{:.1f}",
+   "key": "succ",
+   "title": "succ"
+  },
+  {
+   "fmt": "{:.1f}",
+   "key": "top10",
+   "title": "top10"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "within",
+   "title": "within"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "boundary",
+   "title": "boundary"
+  }
+ ],
+ "generated_by": "scripts/experiments/cribs/schema_cipher.py",
+ "name": "schema_cipher",
+ "notes": [],
+ "params": {
+  "article": "de agarico",
+  "stopwords": 69,
+  "words_in": 80
+ },
+ "rows": [
+  {
+   "boundary": 0.083,
+   "h2": 2.278,
+   "hapax": 73.239,
+   "length": 6.323,
+   "mechanism": "замена, режим letter",
+   "succ": 10.438,
+   "tokens": 291,
+   "top10": 40.076,
+   "within": 1.573
+  },
+  {
+   "boundary": 0.151,
+   "h2": 2.309,
+   "hapax": 60.571,
+   "length": 6.23,
+   "mechanism": "замена, режим plus1",
+   "succ": 8.953,
+   "tokens": 291,
+   "top10": 38.907,
+   "within": 1.618
+  },
+  {
+   "boundary": 0.676,
+   "h2": 2.308,
+   "hapax": 94.737,
+   "length": 22.25,
+   "mechanism": "ротор rot_cipher",
+   "succ": 7.423,
+   "tokens": 80,
+   "top10": 39.179,
+   "within": 1.459
+  },
+  {
+   "boundary": 0.943,
+   "h2": 2.832,
+   "hapax": 82.812,
+   "length": 3.962,
+   "mechanism": "wheel_cipher",
+   "succ": 7.281,
+   "tokens": 80,
+   "top10": 18.671,
+   "within": 1.408
+  },
+  {
+   "boundary": 0.06,
+   "h2": 2.323,
+   "hapax": 8.198,
+   "length": 6.379,
+   "mechanism": "замена letter (весь травник)",
+   "succ": 11.551,
+   "tokens": 30000,
+   "top10": 39.976,
+   "within": 1.512
+  },
+  {
+   "boundary": 0.125,
+   "h2": 2.329,
+   "hapax": 5.862,
+   "length": 6.368,
+   "mechanism": "замена plus1 (весь травник)",
+   "succ": 9.874,
+   "tokens": 30000,
+   "top10": 39.533,
+   "within": 1.537
+  },
+  {
+   "boundary": 0.001,
+   "h2": 2.319,
+   "hapax": 63.492,
+   "length": 21.977,
+   "mechanism": "ротор (весь травник)",
+   "succ": 11.488,
+   "tokens": 30000,
+   "top10": 39.711,
+   "within": 1.43
+  },
+  {
+   "boundary": 0.156,
+   "h2": 2.335,
+   "hapax": 67.974,
+   "length": 4.946,
+   "mechanism": "рукопись",
+   "succ": 8.185,
+   "tokens": 30000,
+   "top10": 35.084,
+   "within": 1.657
+  }
+ ],
+ "schema": 1
+}
