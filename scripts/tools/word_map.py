@@ -276,7 +276,7 @@ c.addEventListener('mousemove', e=>{
       if (e.shiftKey){ view.x = drag.vx+dx; view.y = drag.vy+dy; }
       else {
         view.a = drag.a + dx*0.006;
-        view.p = Math.max(-1.35, Math.min(1.35, drag.p + dy*0.006));
+        view.p = Math.max(0.02, Math.min(1.30, drag.p + dy*0.006));
       }
       draw();
     }
