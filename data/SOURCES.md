@@ -26,6 +26,7 @@
 | `medit.txt`, `medlat.txt` | HTRomance-Project/medieval-italian, medieval-latin (ALTO) | уточнить (репозиторий) | `fetch_all.py` |
 | `tractatus.txt` | Tractatus de herbis, текст с ancientlibrary.net | уточнить (издание) | `fetch_all.py` |
 | `summa_perfectionis.txt` | Summa perfectionis (изд. W. Newman) | **не свободно** (издание) | вручную из PDF владельца; в git не кладём |
+| `manilius.txt` | Manilius, Astronomica (5 книг), The Latin Library | public domain (текст) | вручную: `curl` thelatinlibrary.com/manilius{1..5}.html, снять HTML |
 | `pliny.txt` | Plinius, Naturalis historia | public domain (текст) | уточнить источник загрузки |
 | `cato.txt` | Cato, De agri cultura | public domain (текст) | уточнить источник загрузки |
 | `latin.txt` | Caesar, Bellum Gallicum | public domain (текст) | уточнить источник загрузки |
