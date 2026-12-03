@@ -33,10 +33,10 @@ def main():
     toc = [m.group(1).split()[0] for line in text.splitlines()
            if (m := re.match(r"De\s+([a-z][a-z ]{2,40})", line))]
     sim = [r["name"] for r in csv.DictReader(
-        open(C.path("data/annotations/simon_names.tsv"), encoding="utf-8"),
+        open(C.path("simon_names.tsv"), encoding="utf-8"),
         delimiter="\t")]
     items = []
-    for line in open("data/annotations/simon_items.txt", encoding="utf-8"):
+    for line in open(C.path("simon_items.txt"), encoding="utf-8"):
         line = line.strip()
         if ":" not in line:
             continue
