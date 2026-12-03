@@ -20,12 +20,13 @@ NAME = "herbal_titles"
 def main():
     text = open(C.path(corpora.CORPORA["tractatus"]["file"]),
                 encoding="utf-8", errors="ignore").read()
+    # оглавление: строки «De <имя>» (нижний регистр) — это и есть список статей;
+    # заголовки в тексте «DE ALOE» дублируют его и дают другой счёт
     titles = []
-    for part in re.split(r"\bDE\s+", text)[1:]:
-        cut = re.split(r"[.:;]", part)[0]
-        ws = [w for w in re.findall(r"[A-Za-z]+", cut) if w.isupper()]
-        if ws:
-            titles.append(ws[:2])
+    for line in text.splitlines():
+        m = re.match(r"De\s+([a-z][a-z ]{2,40})", line)
+        if m:
+            titles.append(m.group(1).split()[:2])
     heads = []
     for r in map(json.loads, open(C.path(C.EVA_LINES))):
         if r.get("section") == "herbal" and r.get("locus_type") == "@P0":
@@ -43,13 +44,14 @@ def main():
          round(statistics.mean(len(h) for h in heads), 2)),
     ]
     md = ["# Заголовки Tractatus против зачинов травника", "",
-          f"Tractatus: {len(titles)} статей (слов в заголовке: "
+          f"Tractatus (оглавление): {len(titles)} статей (слов в заголовке: "
           + ", ".join(f"{k} — {v}" for k, v in sorted(tw.items())) + ").", "",
           "| | Tractatus | травник |", "|---|---|---|"]
     md += [f"| {a} | {b} | {c} |" for a, b, c in rows]
-    md += ["", "Зачины травника — одно слово (6,1 знака), заголовки Tractatus — "
-               "обычно два («ALOE ALOEN», «ASA FETIDA»): имя и его форма. "
-               "Число статей различается в ~4 раза."]
+    md += ["", "В оглавлении Tractatus статьи записаны как «De <имя>» — одно слово "
+               f"({rows[3][1]:.1f} знака с «de»), как и зачины травника (6,1 знака). "
+               "Формы («ALOE ALOEN»), которые давали второй счёт, — это уже заголовки "
+               "в тексте, а не список статей. Статей в 3,5 раза больше, чем зачинов."]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
