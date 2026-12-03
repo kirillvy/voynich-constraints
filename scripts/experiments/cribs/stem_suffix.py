@@ -1,7 +1,8 @@
-"""Канон разбора: префикс + одно глиф-ядро + суффикс.
+"""Границы по повторяемости: основа и суффикс там, где части повторяются.
 
-Глиф = буква EVA или лигатура ch/sh/cth/ckh/cfh/cph (как в линейке глифов).
-Ядро — ровно один глиф; предпочитается лигатура. Считаем покрытие.
+Для каждого типа перебираем разбиения «основа + суффикс» (суффикс из 40
+частых окончаний). Выбор — максимум суммы (частота основы + частота суффикса),
+итеративно, чтобы части были общими между словами.
 
 Запуск: ./run -m scripts.experiments.cribs.stem_suffix
 """
@@ -12,33 +13,6 @@ import re
 from scripts.lib.out import corpus as C, results as R
 
 NAME = "stem_suffix"
-LIG = ["cth", "ckh", "cfh", "cph", "ch", "sh"]
-ALL = sorted(LIG + list("abcdefghilmnopqrstuvx"), key=len, reverse=True)
-
-
-def glyphs(w):
-    out, i = [], 0
-    while i < len(w):
-        for g in ALL:
-            if w.startswith(g, i):
-                out.append(g)
-                i += len(g)
-                break
-        else:
-            out.append(w[i])
-            i += 1
-    return out
-
-
-def parse(w):
-    p = glyphs(w)
-    for k in range(1, len(p) - 1):
-        if p[k] in LIG:
-            return "".join(p[:k]), p[k], "".join(p[k + 1:])
-    if len(p) >= 3:
-        k = len(p) // 2
-        return "".join(p[:k]), p[k], "".join(p[k + 1:])
-    return None
 
 
 def main():
@@ -47,28 +21,42 @@ def main():
         if (r.get("section") or "") == "herbal":
             toks += [w for w in re.split(r"[.\s,]+", r.get("text_clean") or "") if w]
     types = set(toks)
-    P, Co, Sf = collections.Counter(), collections.Counter(), collections.Counter()
-    cov_t = 0
+    end = collections.Counter()
     for t in types:
-        r = parse(t)
-        if r:
-            P[r[0]] += 1
-            Co[r[1]] += 1
-            Sf[r[2]] += 1
-            cov_t += 1
-    cov = sum(1 for t in toks if parse(t))
-    lig = sum(1 for t in types if parse(t) and parse(t)[1] in LIG)
-    md = ["# Канон разбора: префикс + одно глиф-ядро + суффикс", "",
-          f"Типов разобрано {cov_t} из {len(types)} ({100*cov_t/len(types):.0f}%),",
-          f"токенов {cov} из {len(toks)} ({100*cov/len(toks):.0f}%).", "",
-          f"Ядро — один глиф; лигатурных ядер {lig} типов.", "",
-          "| ядро | типов |", "|---|---|"]
-    for c, n in Co.most_common(15):
-        md.append(f"| `{c}` | {n} |")
-    md += ["", f"Уникальных префиксов {len(P)}, суффиксов {len(Sf)}.", "",
-           "`olchedy` → ol + ch + edy (ch — один глиф),",
-           "`qokeedy` → qok + e + edy, `cheedy` → ch + e + edy.",
-           "", "Остаток (10%) — короткие слова из 1–2 глифов, где середины нет."]
+        for L in (2, 3, 4, 5):
+            if len(t) > L:
+                end[t[-L:]] += 1
+    S = [s for s, _ in end.most_common(40)]
+    cand = {t: [(t[:-len(s)], s) for s in S if t.endswith(s) and len(t) > len(s)] for t in types}
+    choice = {t: cs[0] for t, cs in cand.items() if cs}
+    for _ in range(4):
+        st, su = collections.Counter(), collections.Counter()
+        for t, (a, b) in choice.items():
+            st[a] += 1
+            su[b] += 1
+        for t, cs in cand.items():
+            if cs:
+                choice[t] = max(cs, key=lambda x: st[x[0]] + su[x[1]])
+    st, su = collections.Counter(), collections.Counter()
+    for t, (a, b) in choice.items():
+        st[a] += 1
+        su[b] += 1
+    md = ["# Границы по повторяемости", "",
+          f"Покрытие: типов {len(choice)} из {len(types)} ({100*len(choice)/len(types):.0f}%),",
+          f"токенов {sum(1 for t in toks if t in choice)} из {len(toks)} "
+          f"({100*sum(1 for t in toks if t in choice)/len(toks):.0f}%).", "",
+          f"Основ **{len(st)}**, суффиксов **{len(su)}**.", "",
+          "| суффикс | типов |", "|---|---|"]
+    for s, n in su.most_common(10):
+        md.append(f"| -{s} | {n} |")
+    md += ["", "| основа | типов |", "|---|---|"]
+    for s, n in st.most_common(10):
+        md.append(f"| {s} | {n} |")
+    md += ["", "Примеры:",
+           "`daiin` → d + aiin; `olchedy` → olche + dy; `qokeedy` → qoke + edy;",
+           "`cheedy` → che + edy; `chol` → ch + ol.", "",
+           "Граница — не «один глиф-ядро», а повторяемость частей в разных словах;",
+           "поэтому короткие слова вроде `daiin` разбираются как d + aiin."]
     R.write(R.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
