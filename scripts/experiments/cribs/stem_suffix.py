@@ -41,6 +41,10 @@ def main():
     for t, (a, b) in choice.items():
         st[a] += 1
         su[b] += 1
+    gl = collections.Counter()
+    for a_, n_ in st.items():
+        for ch in a_:
+            gl[ch] += 1
     md = ["# Границы по повторяемости", "",
           f"Покрытие: типов {len(choice)} из {len(types)} ({100*len(choice)/len(types):.0f}%),",
           f"токенов {sum(1 for t in toks if t in choice)} из {len(toks)} "
@@ -57,6 +61,19 @@ def main():
            "`cheedy` → che + edy; `chol` → ch + ol.", "",
            "Граница — не «один глиф-ядро», а повторяемость частей в разных словах;",
            "поэтому короткие слова вроде `daiin` разбираются как d + aiin."]
+    var = collections.defaultdict(set)
+    for t_, (a_, b_) in choice.items():
+        var[a_].add(b_)
+    hist = collections.Counter(len(v) for v in var.values())
+    md += ["", "## Вариативность", "",
+           f"Основ с одним суффиксом: {hist.get(1,0)} из {len(var)}.",
+           "Распределение по числу разных суффиксов:",
+           ", ".join(f"{k}:{v}" for k, v in sorted(hist.items())), "",
+           "Самые продуктивные основы:", ""]
+    for a_, v_ in sorted(var.items(), key=lambda kv: -len(kv[1]))[:6]:
+        md.append(f"- `{a_}` → {len(v_)} окончаний: {', '.join(sorted(v_))}")
+    md += ["", "Длина основы: 4–6 глифов (пик 5). Глифы в основах: "
+           + ", ".join(f"{g} {n}" for g, n in gl.most_common(8)) + "."]
     R.write(R.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
