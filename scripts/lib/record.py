@@ -53,7 +53,13 @@ def _caller():
 
 
 def save(rec, section=None):
-    """Записать в results/data/<имя>.json (отсортированные ключи, стабильный float)."""
+    """Записать в results/data/<имя>.json (отсортированные ключи, стабильный float).
+
+    Имя обязано быть объявлено в `results.RECORDS` — иначе это «файл на память»,
+    а не запись проекта.
+    """
+    if section in (None, R.DATA) and rec["name"] not in R.RECORDS:
+        raise ValueError("запись %r не объявлена в results.RECORDS" % rec["name"])
     p = R.path(section or R.DATA, rec["name"] + ".json")
     with open(p, "w", encoding="utf-8") as f:
         json.dump(rec, f, ensure_ascii=False, indent=1, sort_keys=True)

@@ -58,6 +58,20 @@ RAW_ANNEAL = "anneal.txt"
 RAW_EMLAP_LEMMAS = "emlap_lemmas.tsv"
 
 
+# --- типизированные записи (results/data/<имя>.json) ------------------------
+REC_LABELS_CLASSES = "labels_classes"      # банки против объектов
+
+# все известные записи; record.save() не пускает незарегистрированное имя
+RECORDS = {
+    REC_LABELS_CLASSES: "разметка: банки против объектов (class_test.py)",
+}
+
+
+def records():
+    """Что за типизированные записи мы пишем."""
+    return dict(RECORDS)
+
+
 def path(section, name):
     """Путь к записи; каталог создаётся. Падает, если раздел не из списка."""
     if section not in SECTIONS:

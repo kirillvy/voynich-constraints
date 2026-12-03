@@ -289,6 +289,8 @@ class TestRecords(unittest.TestCase):
             self.assertEqual(rec.get("schema"), 1, name + ": schema")
             self.assertIn("columns", rec, name)
             self.assertIn("rows", rec, name)
+            import results as R
+            self.assertIn(rec["name"], R.RECORDS, name + ": имя не в results.RECORDS")
             keys = {c["key"] for c in rec["columns"]}
             for row in rec["rows"]:
                 self.assertTrue(set(row) <= keys, name + ": колонка вне схемы")
