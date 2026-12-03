@@ -30,8 +30,10 @@ def main():
     heads = []
     for r in map(json.loads, open(C.path(C.EVA_LINES))):
         if r.get("section") == "herbal" and r.get("locus_type") == "@P0":
-            t = hv.clean(r.get("text_clean") or "")
-            if t:
+            raw = r.get("text_clean") or ""
+            t = hv.clean(raw)
+            # «c@216;…» — обрыв разметки: первый токен 'c', а не слово
+            if t and not (t[0] == "c" and raw.startswith("c@")):
                 heads.append(t[0])
     # подписи фармацевтики: строки-label, отдельные слова
     pharma = []
