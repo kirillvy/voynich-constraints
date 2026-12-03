@@ -18,6 +18,8 @@ import corpus
 from repo import find_file as _repo  # пути к файлам scripts/
 import collections
 import itertools
+import multiprocessing as mp
+import os
 import metrics as C
 import syllables as S
 import device as D
@@ -48,6 +50,43 @@ def set_source(lines):
     D.LEN = [len(ln) for ln in lines]
 
 
+
+def _source_lines(mode, man_lines):
+    if mode == "self":
+        return man_lines
+    src_toks = load(corpus.path(corpus.CUCINA)) + load(corpus.path(corpus.MARTINO))
+    out, cur = [], []
+    for w in src_toks:
+        cur.append(w)
+        if len(cur) >= 8:
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+def _cfg(cfg):
+    c, r, e, sh, rs = cfg
+    return "C=%d r=%.2f eps=%.2f share=%.2f reset=%s" % (c, r, e, sh, rs)
+
+
+def _init(lines, tgt):
+    global _TGT
+    _TGT = tgt
+    set_source(lines)
+
+
+def _run_one(cfg):
+    c, r, e, sh, rs = cfg
+    D.C_CLOSED, D.RETURN = c, r
+    out = D.gen(seed=3, nlines=4100, eps=e, mix=0.0, share=sh, reset=rs)
+    toks = [w for ln in out for w in ln]
+    m = C.metrics([to_glyphs(w) for w in toks])
+    tr = sum(rel(m[k], _TGT[k]) for k in TRAIN) / len(TRAIN)
+    te = sum(rel(m[k], _TGT[k]) for k in TEST) / len(TEST)
+    return (tr, te, cfg, m)
+
+
 def rel(a, b):
     return abs(a - b) / max(1e-9, abs(b))
 
@@ -58,34 +97,32 @@ if __name__ == "__main__":
     man_lines = list(man_pages.values())
     man_toks = [w for p in man_pages.values() for w in p]
     tgt = C.metrics([to_glyphs(w) for w in man_toks])
-    if mode == "self":
-        src_lines = man_lines
-        label = "устройство из рукописи"
-    else:
-        src_toks = load(corpus.path(corpus.CUCINA)) + load(corpus.path(corpus.MARTINO))
-        src_lines, cur = [], []
-        for w in src_toks:
-            cur.append(w)
-            if len(cur) >= 8:
-                src_lines.append(cur); cur = []
-        if cur: src_lines.append(cur)
-        label = "устройство из Cucina+Martino"
+    _TGT = tgt
+    src_lines = _source_lines(mode, man_lines)
+    label = ("устройство из рукописи" if mode == "self"
+             else "устройство из Cucina+Martino")
     print("%s: словарь %d слов, строк %d" % (label, len(set(w for ln in src_lines for w in ln)), len(src_lines)))
     print("цель (рукопись, глифы): " + " ".join("%s=%.3f" % (k, tgt[k]) for k in TRAIN + TEST))
     set_source(src_lines)
 
     res = []
     grid = list(itertools.product((60, 100, 200), (0.15, 0.30, 0.45), (0.0, 0.10), (0.35, 0.55), (False, True)))
-    for i, (c, r, e, sh, rs) in enumerate(grid, 1):
-        print("  [%d/%d] C=%d r=%.2f eps=%.2f share=%.2f reset=%s" % (
-            i, len(grid), c, r, e, sh, rs), flush=True)
-        D.C_CLOSED, D.RETURN = c, r
-        out = D.gen(seed=3, nlines=4100, eps=e, mix=0.0, share=sh, reset=rs)
-        toks = [w for ln in out for w in ln]
-        m = C.metrics([to_glyphs(w) for w in toks])
-        tr = sum(rel(m[k], tgt[k]) for k in TRAIN) / len(TRAIN)
-        te = sum(rel(m[k], tgt[k]) for k in TEST) / len(TEST)
-        res.append((tr, te, (c, r, e, sh, rs), m))
+    workers = int(os.environ.get("WORKERS", "0")) or (os.cpu_count() or 4)
+    if workers > 1:
+        workers = min(workers, len(grid))
+        print("конфигураций %d, процессов %d" % (len(grid), workers), flush=True)
+        ctx = mp.get_context("spawn")
+        with ctx.Pool(workers, initializer=_init, initargs=(src_lines, dict(tgt))) as pool:
+            for i, item in enumerate(pool.imap_unordered(_run_one, grid), 1):
+                tr, te, cfg, m = item
+                print("  [%d/%d] %s обуч %.1f%% тест %.1f%%" % (
+                    i, len(grid), _cfg(cfg), 100 * tr, 100 * te), flush=True)
+                res.append(item)
+    else:
+        for i, (c, r, e, sh, rs) in enumerate(grid, 1):
+            print("  [%d/%d] C=%d r=%.2f eps=%.2f share=%.2f reset=%s" % (
+                i, len(grid), c, r, e, sh, rs), flush=True)
+            res.append(_run_one((c, r, e, sh, rs)))
     res.sort(key=lambda x: x[0])
     best = res[0]
     rows = []
@@ -114,6 +151,8 @@ if __name__ == "__main__":
     for lo, hi in ((0, 0.05), (0.05, 0.10), (0.10, 0.20), (0.20, 9)):
         grp = [x for x in res if lo <= x[0] < hi]
         if grp:
-            rep.note("обуч. %3.0f–%3.0f%%: конфигураций %2d, тестовая %.1f%% (лучшая %.1f%%)" % (
-                100 * lo, 100 * hi, len(grp), 100 * sum(x[1] for x in grp) / len(grp),
+            span = ("%.0f%%+" % (100 * lo) if hi >= 9
+                    else "%.0f–%.0f%%" % (100 * lo, 100 * hi))
+            rep.note("обуч. %s: конфигураций %2d, тестовая %.1f%% (лучшая %.1f%%)" % (
+                span, len(grp), 100 * sum(x[1] for x in grp) / len(grp),
                 100 * min(x[1] for x in grp)))
