@@ -21,7 +21,7 @@ TEXTS = {
     "ru": {
         "title": "Карта словаря Войнича",
         "h1": "Карта словаря",
-        "hint": "точка — слово; клик — подробности; ищите по слову",
+        "hint": "точка — слово; клик — подробности; колесо — зум, перетаскивание — сдвиг",
         "placeholder": "слово или часть слова",
         "total": "всего слов",
         "private": "приватных (1 раздел)",
@@ -37,7 +37,7 @@ TEXTS = {
     "en": {
         "title": "Voynich vocabulary map",
         "h1": "Vocabulary map",
-        "hint": "a dot is a word; click for details; search by word",
+        "hint": "a dot is a word; click for details; wheel — zoom, drag — pan",
         "placeholder": "word or part of a word",
         "total": "words in total",
         "private": "private (1 section)",
@@ -115,7 +115,7 @@ a.lang{float:right;font-size:11px;color:#8a6a3a}
 const SECTIONS = __SECTIONS__, L = __T__;
 const DATA = __DATA__;
 const c = document.getElementById('cv'), ctx = c.getContext('2d');
-let W = 1400, H = 900, pts = [], hover = null, query = '';
+let W = 1400, H = 900, pts = [], hover = null, query = '', view = {s:1, x:0, y:0};
 const COL = {};
 SECTIONS.forEach((s,i)=>{ COL[s] = 'hsl('+(i*45%360)+',55%,42%)'; });
 const cloudCol = n=>'hsl('+(n*40%360)+',40%,55%)';
@@ -147,7 +147,7 @@ function layout(){
   SECTIONS.forEach((s,i)=>{
     const list = bySec[s], n0 = nodes[s];
     const a = n0.a, half = Math.PI/SECTIONS.length*0.92;
-    const r0 = 70, r1 = Math.min(W,H)*0.40;
+    const r0 = 70, r1 = Math.min(W,H)*0.33;
     const perRing = Math.max(8, Math.floor((r1-r0)/6));
     const rings = Math.max(1, Math.ceil(list.length/perRing));
     const step = rings>1 ? (r1-r0)/(rings-1) : 1;
@@ -170,17 +170,33 @@ function layout(){
                 kind:'b', color:'#b06a20', r:1.9});
     });
   }
-  for (const n of [3,4,5,6,7,8]){
-    const list = clouds[n], rr = 150 - (n-3)*22;
-    list.forEach((it,j)=>{
-      const ang = j*2.399, rad = rr * Math.sqrt(j/Math.max(1,list.length))*1.6;
-      pts.push({x: W/2+rad*Math.cos(ang), y: H/2+rad*Math.sin(ang), w: it[0], arr: it[1],
-                kind:'c'+n, color:cloudCol(n), r: n===8?4:n===7?3.2:2.4});
-    });
+  // clouds: over the fields of their home section (outer arc), drawn last
+  const cloudBySec = {};
+  SECTIONS.forEach(s=>cloudBySec[s]=[]);
+  for (const n of [3,4,5,6,7,8]) for (const it of clouds[n]) {
+    let home = it[1][0][0];
+    for (const a of it[1]) if (a[1] > (it[1].find(q=>q[0]===home)||{1:0})[1]) home = a[0];
+    cloudBySec[home].push({it, n});
   }
+  SECTIONS.forEach((s)=>{
+    const list = cloudBySec[s];
+    if (!list.length) return;
+    const a = nodes[s].a, half = Math.PI/SECTIONS.length*0.9;
+    const rr0 = Math.min(W,H)*0.33 + 14;
+    list.forEach((c, j)=>{
+      const t = list.length === 1 ? 0.5 : 0.06 + 0.88*j/(list.length-1);
+      const rr = rr0 + 22*(j%3);
+      const aa = a - half + 2*half*t;
+      pts.push({x: W/2+rr*Math.cos(aa), y: H/2+rr*Math.sin(aa), w: c.it[0], arr: c.it[1],
+                kind:'c'+c.n, color:cloudCol(c.n), r: c.n===8?4.6:c.n===7?3.8:3});
+    });
+  });
 }
 function draw(){
-  ctx.clearRect(0,0,W,H);
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,c.width,c.height);
+  ctx.setTransform(devicePixelRatio*view.s,0,0,devicePixelRatio*view.s,
+                   view.x*devicePixelRatio, view.y*devicePixelRatio);
   ctx.font = '13px Georgia';
   const cnt = {};
   for (const p of pts) if (p.kind==='b'){
@@ -192,31 +208,57 @@ function draw(){
     ctx.strokeStyle='rgba(176,106,32,0.10)';
     ctx.lineWidth=Math.max(1, Math.min(10, cnt[k]/60)); ctx.stroke();
   }
-  for (const p of pts){
+  const order = pts.slice().sort((a,b)=> (a.kind[0]==='c') - (b.kind[0]==='c'));
+  for (const p of order){
     if (query && !p.w.includes(query)) continue;
     ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fillStyle = p.color; ctx.fill();
+    if (p.kind[0]==='c'){ ctx.lineWidth=1.2; ctx.strokeStyle='rgba(244,239,226,0.9)'; ctx.stroke(); }
     if (hover === p){ ctx.strokeStyle='#000'; ctx.lineWidth=1.5; ctx.stroke(); }
   }
   SECTIONS.forEach(s=>{
-    const n = nodes[s], rl = Math.min(W,H)*0.47;
+    const n = nodes[s], rl = Math.min(W,H)*0.44;
     const tx = W/2 + rl*Math.cos(n.a), ty = H/2 + rl*Math.sin(n.a);
     ctx.textAlign='center'; ctx.lineWidth=3; ctx.strokeStyle='#f4efe2';
     ctx.strokeText(L.names[s], tx, ty); ctx.fillStyle = COL[s];
     ctx.fillText(L.names[s], tx, ty);
   });
 }
+function toWorld(e){
+  const r = c.getBoundingClientRect();
+  return {x: ((e.clientX-r.left) - view.x)/view.s, y: ((e.clientY-r.top) - view.y)/view.s};
+}
 function pick(x,y){
-  let best=null, bd=81;
+  let best=null, bd=81/view.s;
   for (const p of pts){ const d=(p.x-x)**2+(p.y-y)**2; if(d<bd){bd=d;best=p;} }
   return best;
 }
+let drag = null, moved = 0;
+c.addEventListener('mousedown', e=>{ drag = {x:e.clientX, y:e.clientY, vx:view.x, vy:view.y}; moved = 0; });
+window.addEventListener('mouseup', ()=>{ drag = null; });
 c.addEventListener('mousemove', e=>{
-  const r=c.getBoundingClientRect(), p=pick(e.clientX-r.left, e.clientY-r.top);
+  if (drag){
+    const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
+    if (Math.abs(dx)+Math.abs(dy) > 2){ moved = 1; view.x = drag.vx+dx; view.y = drag.vy+dy; draw(); }
+    return;
+  }
+  const w = toWorld(e), p = pick(w.x, w.y);
   if (p!==hover){ hover=p; draw(); }
   c.title = p ? p.w : '';
 });
+c.addEventListener('wheel', e=>{
+  e.preventDefault();
+  const r = c.getBoundingClientRect();
+  const mx = e.clientX-r.left, my = e.clientY-r.top;
+  const k = Math.exp(-e.deltaY*0.0012);
+  const ns = Math.min(8, Math.max(0.5, view.s*k));
+  const kk = ns/view.s;
+  view.x = mx - (mx-view.x)*kk; view.y = my - (my-view.y)*kk; view.s = ns;
+  draw();
+}, {passive:false});
+c.addEventListener('dblclick', ()=>{ view = {s:1,x:0,y:0}; draw(); });
 c.addEventListener('click', e=>{
-  const r=c.getBoundingClientRect(), p=pick(e.clientX-r.left, e.clientY-r.top);
+  if (moved) return;
+  const w = toWorld(e), p = pick(w.x, w.y);
   if (!p) return;
   const arr = p.arr.map(a=>`${L.names[a[0]]}: ${a[1]}`).join('<br>');
   document.getElementById('card').innerHTML =
