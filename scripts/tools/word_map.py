@@ -4,25 +4,58 @@
 точки внутри сектора, слова из двух разделов — на хорде между ними,
 слова из 3+ разделов — «облака» в центре. Любая точка кликабельна.
 
-Запуск: ./run -m scripts.tools.word_map
+Запуск: ./run -m scripts.tools.word_map ru|en
 """
 import collections
 import json
 import pathlib
+import sys
 
 from scripts import REPO
 from scripts.lib.out import corpus as C
 
-NAME = "word_map"
 ORDER = ["herbal", "pharmaceutical", "astronomical", "zodiac",
          "cosmological", "biological", "stars", "text_only"]
-RU = {"herbal": "травник", "pharmaceutical": "фармацевтика",
-      "astronomical": "астрономия", "zodiac": "зодиак",
-      "cosmological": "космология", "biological": "биология",
-      "stars": "звёзды", "text_only": "текст"}
+
+TEXTS = {
+    "ru": {
+        "title": "Карта словаря Войнича",
+        "h1": "Карта словаря",
+        "hint": "точка — слово; клик — подробности; ищите по слову",
+        "placeholder": "слово или часть слова",
+        "total": "всего слов",
+        "private": "приватных (1 раздел)",
+        "bridges": "мостиков (2)",
+        "clouds": "облаков (3+)",
+        "sections": "разделов:",
+        "names": {"herbal": "травник", "pharmaceutical": "фармацевтика",
+                  "astronomical": "астрономия", "zodiac": "зодиак",
+                  "cosmological": "космология", "biological": "биология",
+                  "stars": "звёзды", "text_only": "текст"},
+        "lang": "en", "lang_label": "English",
+    },
+    "en": {
+        "title": "Voynich vocabulary map",
+        "h1": "Vocabulary map",
+        "hint": "a dot is a word; click for details; search by word",
+        "placeholder": "word or part of a word",
+        "total": "words in total",
+        "private": "private (1 section)",
+        "bridges": "bridges (2)",
+        "clouds": "clouds (3+)",
+        "sections": "sections:",
+        "names": {"herbal": "herbal", "pharmaceutical": "pharmaceutical",
+                  "astronomical": "astronomy", "zodiac": "zodiac",
+                  "cosmological": "cosmology", "biological": "biological",
+                  "stars": "stars", "text_only": "text"},
+        "lang": "ru", "lang_label": "Русский",
+    },
+}
 
 
 def main():
+    lang = sys.argv[1] if len(sys.argv) > 1 else "ru"
+    T = TEXTS[lang]
     freq = collections.Counter()
     for r in map(json.loads, open(C.path(C.EVA_LINES))):
         sec = r.get("section") or "?"
@@ -35,17 +68,26 @@ def main():
         words[w][sec] = n
     data = [[w, [[s, n] for s, n in sorted(d.items())]]
             for w, d in sorted(words.items())]
-    page = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False))
-    page = page.replace("__SECTIONS__", json.dumps(ORDER))
-    page = page.replace("__RU__", json.dumps(RU, ensure_ascii=False))
-    out = pathlib.Path(REPO) / "results" / "structure" / f"{NAME}.html"
+    page = (TEMPLATE
+            .replace("__DATA__", json.dumps(data, ensure_ascii=False))
+            .replace("__SECTIONS__", json.dumps(ORDER))
+            .replace("__T__", json.dumps(T, ensure_ascii=False))
+            .replace("__TITLE__", T["title"])
+            .replace("__H1__", T["h1"])
+            .replace("__HINT__", T["hint"])
+            .replace("__PLACEHOLDER__", T["placeholder"])
+            .replace("__OTHER__", "word_map.html" if lang == "en" else "word_map.en.html")
+            .replace("__OTHER_LABEL__", T["lang_label"])
+            .replace("__LANG__", lang))
+    suffix = "" if lang == "ru" else ".en"
+    out = pathlib.Path(REPO) / "results" / "structure" / f"word_map{suffix}.html"
     out.write_text(page, encoding="utf-8")
     print(out)
 
 
 TEMPLATE = """<!doctype html>
-<html lang="ru"><meta charset="utf-8">
-<title>Карта словаря Войнича</title>
+<html lang="__LANG__"><meta charset="utf-8">
+<title>__TITLE__</title>
 <style>
 html,body{height:100%;margin:0;overflow:hidden}
 body{font:13px/1.35 Georgia,serif;background:#f4efe2;color:#3a2a12}
@@ -54,30 +96,30 @@ body{font:13px/1.35 Georgia,serif;background:#f4efe2;color:#3a2a12}
 canvas{display:block}
 #side{width:320px;border-left:2px solid #8a6a3a;padding:10px;overflow:auto;background:#fbf6ea}
 h1{font-size:15px;margin:6px 0}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 small{color:#6b5433}
 input{width:100%;padding:4px;margin:4px 0;font:12px monospace}
+a.lang{float:right;font-size:11px;color:#8a6a3a}
 </style>
 <div id="wrap">
- <canvas id="c"></canvas>
+ <div id="c"><canvas id="cv"></canvas></div>
  <div id="side">
-  <h1>Карта словаря</h1>
-  <small>точка — слово; клик — подробности; ищите по слову</small>
-  <input id="q" placeholder="слово или часть слова">
+  <a class="lang" href="__OTHER__">__OTHER_LABEL__</a>
+  <h1>__H1__</h1>
+  <small>__HINT__</small>
+  <input id="q" placeholder="__PLACEHOLDER__">
   <div id="card"></div>
   <div id="legend"></div>
  </div>
 </div>
 <script>
-const SECTIONS = __SECTIONS__, RU = __RU__;
+const SECTIONS = __SECTIONS__, L = __T__;
 const DATA = __DATA__;
-const c = document.getElementById('c'), ctx = c.getContext('2d');
-let W = 0, H = 0, pts = [], hover = null, query = '';
+const c = document.getElementById('cv'), ctx = c.getContext('2d');
+let W = 1400, H = 900, pts = [], hover = null, query = '';
 const COL = {};
 SECTIONS.forEach((s,i)=>{ COL[s] = 'hsl('+(i*45%360)+',55%,42%)'; });
 const cloudCol = n=>'hsl('+(n*40%360)+',40%,55%)';
 function resize(){
-  W = 1400; H = 900;
   c.width = W*devicePixelRatio; c.height = H*devicePixelRatio;
   c.style.width = W+'px'; c.style.height = H+'px';
   ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
@@ -92,10 +134,8 @@ function layout(){
     nodes[s] = {x: cx+R*Math.cos(a), y: cy+R*Math.sin(a), a};
   });
   pts = [];
-  // private words: polar grid inside sector band
-  const bySec = {};
+  const bySec = {}, byPair = {}, clouds = {3:[],4:[],5:[],6:[],7:[],8:[]};
   SECTIONS.forEach(s=>bySec[s]=[]);
-  const byPair = {}, clouds = {3:[],4:[],5:[],6:[],7:[],8:[]};
   for (const [w, arr] of DATA){
     const secs = arr.map(a=>a[0]);
     if (secs.length === 1) bySec[secs[0]].push([w, arr]);
@@ -115,13 +155,13 @@ function layout(){
       const ring = Math.floor(j/perRing), k = j%perRing;
       const rr = r0 + ring*step, t = perRing<=1?0.5:k/(perRing-1);
       const aa = a - half + 2*half*t;
-      pts.push({x: cx0()+rr*Math.cos(aa), y: cy0()+rr*Math.sin(aa), w: it[0], arr: it[1], kind:'p', sec:s, color:COL[s], r:2.1});
+      pts.push({x: W/2+rr*Math.cos(aa), y: H/2+rr*Math.sin(aa), w: it[0], arr: it[1],
+                kind:'p', sec:s, color:COL[s], r:2.1});
     });
   });
-  // bridges on chords
   for (const k in byPair){
     const [a,b] = k.split('|'), A = nodes[a], B = nodes[b], list = byPair[k];
-    const mx = (A.x+B.x)/2, my = (A.y+B.y)/2, dx = B.x-A.x, dy = B.y-A.y, len = Math.hypot(dx,dy);
+    const dx = B.x-A.x, dy = B.y-A.y, len = Math.hypot(dx,dy);
     const nx = -dy/len, ny = dx/len;
     list.forEach((it,j)=>{
       const t = 0.18 + 0.64*((j*0.618)%1);
@@ -130,22 +170,18 @@ function layout(){
                 kind:'b', color:'#b06a20', r:1.9});
     });
   }
-  // clouds at centre
-  const ccx = W/2, ccy = H/2;
   for (const n of [3,4,5,6,7,8]){
     const list = clouds[n], rr = 150 - (n-3)*22;
     list.forEach((it,j)=>{
       const ang = j*2.399, rad = rr * Math.sqrt(j/Math.max(1,list.length))*1.6;
-      pts.push({x: ccx+rad*Math.cos(ang), y: ccy+rad*Math.sin(ang), w: it[0], arr: it[1],
+      pts.push({x: W/2+rad*Math.cos(ang), y: H/2+rad*Math.sin(ang), w: it[0], arr: it[1],
                 kind:'c'+n, color:cloudCol(n), r: n===8?4:n===7?3.2:2.4});
     });
   }
 }
-function cx0(){ return W/2; } function cy0(){ return H/2; }
 function draw(){
   ctx.clearRect(0,0,W,H);
   ctx.font = '13px Georgia';
-  // chord lines: thickness by number of bridge words
   const cnt = {};
   for (const p of pts) if (p.kind==='b'){
     const k = p.arr.map(a=>a[0]).sort().join('|'); cnt[k]=(cnt[k]||0)+1;
@@ -164,10 +200,9 @@ function draw(){
   SECTIONS.forEach(s=>{
     const n = nodes[s], rl = Math.min(W,H)*0.47;
     const tx = W/2 + rl*Math.cos(n.a), ty = H/2 + rl*Math.sin(n.a);
-    ctx.textAlign='center';
-    ctx.lineWidth=3; ctx.strokeStyle='#f4efe2';
-    ctx.strokeText(RU[s], tx, ty); ctx.fillStyle = COL[s];
-    ctx.fillText(RU[s], tx, ty);
+    ctx.textAlign='center'; ctx.lineWidth=3; ctx.strokeStyle='#f4efe2';
+    ctx.strokeText(L.names[s], tx, ty); ctx.fillStyle = COL[s];
+    ctx.fillText(L.names[s], tx, ty);
   });
 }
 function pick(x,y){
@@ -183,22 +218,20 @@ c.addEventListener('mousemove', e=>{
 c.addEventListener('click', e=>{
   const r=c.getBoundingClientRect(), p=pick(e.clientX-r.left, e.clientY-r.top);
   if (!p) return;
-  const arr = p.arr.map(a=>`${RU[a[0]]}: ${a[1]}`).join('<br>');
-  document.getElementById('card').innerHTML = `<b>${p.w}</b><br>разделов: ${p.arr.length}<br>${arr}`;
+  const arr = p.arr.map(a=>`${L.names[a[0]]}: ${a[1]}`).join('<br>');
+  document.getElementById('card').innerHTML =
+    `<b>${p.w}</b><br>${L.sections} ${p.arr.length}<br>${arr}`;
 });
 document.getElementById('q').addEventListener('input', e=>{
   query = e.target.value.trim().toLowerCase(); draw();
 });
+const n1=DATA.filter(d=>d[1].length===1).length,
+      n2=DATA.filter(d=>d[1].length===2).length,
+      n3=DATA.filter(d=>d[1].length>=3).length;
+document.getElementById('legend').innerHTML =
+  `<hr><b>${L.total}: ${DATA.length}</b><br>${L.private}: ${n1}<br>`+
+  `${L.bridges}: ${n2}<br>${L.clouds}: ${n3}`;
 resize();
-function stat(){
-  const n1=DATA.filter(d=>d[1].length===1).length, n2=DATA.filter(d=>d[1].length===2).length,
-        n3=DATA.filter(d=>d[1].length>=3).length;
-  document.getElementById('legend').innerHTML =
-    `<hr><b>всего слов: ${DATA.length}</b><br>
-     приватных (1 раздел): ${n1}<br> мостиков (2): ${n2}<br>
-     облаков (3+): ${n3}`;
-}
-stat();
 </script></html>
 """
 
