@@ -23,7 +23,7 @@ when-to-use: Когда добавляешь новый текст в data/ ил
 Только функцией проекта, не своим regex:
 
 ```bash
-./run -c "import sys; sys.path.insert(0,'scripts/lib'); import metrics as C; print(C.norm('Vinum & JACTARE'))"
+./run -c "from scripts.lib.core import metrics as C; print(C.norm('Vinum & JACTARE'))"
 # uinumiactare
 ```
 
@@ -42,10 +42,8 @@ when-to-use: Когда добавляешь новый текст в data/ ил
 нормализации и бери первые 30 000:
 
 ```bash
-../run - <<'PY'
-import sys
-sys.path.insert(0, "scripts/lib")
-import metrics as C
+./run - <<'PY'
+from scripts.lib.core import metrics as C
 toks = [C.norm(w) for w in open("data/<name>.txt", encoding="utf-8").read().split()]
 toks = [w for w in toks if w]
 print("токенов:", len(toks), "| 30k:", "да" if len(toks) >= 30000 else "нет")

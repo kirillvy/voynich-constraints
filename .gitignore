@@ -8,3 +8,4 @@ data/third_party/*
 !data/third_party/.gitkeep
 .venv/
 .uvpython/
+results/raw/

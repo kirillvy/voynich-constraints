@@ -36,6 +36,7 @@ KNOWN = {
                                       "baseline.json", "baseline.md",
                                       "compare_corpora.json", "compare_corpora.md",
                                       "blind_device.json", "blind_device.md",
+                                      "blind_device_self.json", "blind_device_self.md",
                                       "acceptance.json", "acceptance.md"},
     "device": {"lexicon.tsv", "transitions.tsv", "lengths.tsv", "widths.tsv",
                "wheel.tsv", "paragraph_lines.tsv", "README.md"},

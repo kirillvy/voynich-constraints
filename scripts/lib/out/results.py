@@ -63,7 +63,8 @@ RAW_EMLAP_LEMMAS = "emlap_lemmas.tsv"
 # --- типизированные записи (results/data/<имя>.json) ------------------------
 REC_BASELINE = "baseline"                  # все корпуса на одной линейке (EVA)
 REC_COMPARE = "compare_corpora"            # равные объёмы, 30 000 токенов
-REC_BLIND_DEVICE = "blind_device"          # слепой тест устройства
+REC_BLIND_DEVICE = "blind_device"          # слепой тест устройства (чужие корпуса)
+REC_BLIND_DEVICE_SELF = "blind_device_self"  # тест устройства из рукописи (не перезаписывает слепой)
 REC_LABELS_CLASSES = "labels_classes"      # банки против объектов
 REC_ACCEPTANCE = "acceptance"              # устройство против коридора ядра
 
@@ -72,6 +73,7 @@ RECORDS = {
     REC_BASELINE: "все корпуса на одной линейке, EVA (baseline.py)",
     REC_COMPARE: "сравнение при равном объёме 30 000 токенов (compare.py)",
     REC_BLIND_DEVICE: "слепой тест устройства (blind_device.py)",
+    REC_BLIND_DEVICE_SELF: "устройство из рукописи: ошибки по конфигурациям, режим self (blind_device.py)",
     REC_LABELS_CLASSES: "разметка: банки против объектов (class_test.py)",
     REC_ACCEPTANCE: "приёмка устройства по коридору ядра (core_acceptance.py)",
 }

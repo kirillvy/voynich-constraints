@@ -27,7 +27,7 @@ cd "$(git rev-parse --show-toplevel)"
 
 ```bash
 ./run -m scripts.<папка>.<скрипт> [аргументы]
-./run scripts/corpora/emlap_lemmas.py ../corpora/EMLAP_ETL
+./run -m scripts.corpora.emlap_lemmas ../corpora/EMLAP_ETL
 ```
 
 Bootstrap встроен в каждый скрипт: он поднимается до `scripts/` и добавляет
@@ -39,10 +39,10 @@ Bootstrap встроен в каждый скрипт: он поднимаетс
 ```bash
 ./run -m scripts.analysis.numbers.baseline                  # восемь чисел по корпусам
 ./run -m scripts.analysis.numbers.glyph_rebase              # то же на глифах
-./run -m scripts.analysis.numbers.corpus_check data/medit.txt
+./run -m scripts.analysis.numbers.corpus_check data/third_party/medit.txt
 ./run -m scripts.analysis.numbers.subset_matrix             # матрица по группам
 ./run -m scripts.analysis.numbers.subset_matrix core        # коридор ядра
-./run -m scripts.analysis.numbers.subset_matrix score data/medit.txt
+./run -m scripts.analysis.numbers.subset_matrix score data/third_party/medit.txt
 ./run -m scripts.analysis.numbers.claims                    # проверка заявленных чисел
 ./run -m scripts.analysis.blind.blind_device self           # подогнанный тест устройства
 ./run -m scripts.analysis.blind.blind_morpheme              # слепой тест морфем

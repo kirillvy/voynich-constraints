@@ -28,6 +28,7 @@ from scripts.lib.text import syllables as S
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
 from scripts.lib.out import record as rec  # типизированная запись
+from scripts.lib.out import results as R
 from scripts.lib.out import report as rep  # вывод
 from scripts.lib.out.tables import HEAD as NAMES  # единые подписи
 
@@ -124,8 +125,9 @@ if __name__ == "__main__":
                      "ошибка": round(100 * rel(best[3][k], tgt[k]), 1),
                      "режим": "обучение" if k in TRAIN else "ТЕСТ"})
     med = sorted(x[1] for x in res)[len(res) // 2]
+    name = R.REC_BLIND_DEVICE_SELF if mode == "self" else R.REC_BLIND_DEVICE
     r = rec.make(
-        "blind_device",
+        name,
         columns=[("метрика", "метрика", "%s"), ("рукопись", "рукопись", "%.3f"),
                  ("устройство", "устройство", "%.3f"), ("ошибка", "ошибка %", "%.1f"),
                  ("режим", "режим", "%s")],

@@ -116,7 +116,7 @@ within 0.4–0.6, boundary 0.0–0.05, and does not reproduce the manuscript (me
 error 37–44%). On held-out pages it predicts 0 unseen words out of 837: it does
 not "understand" the text, it recodes it.
 
-The blind test (train on some pages, test on the rest) gives 34.6% agreement —
+The blind test (train on some pages, test on the rest) gives 39.9% agreement —
 above chance, far from reproduction. Hence the main conclusion — "a description,
 not an explanation": we know **how the profile is built**, not **what produced
 it**.
