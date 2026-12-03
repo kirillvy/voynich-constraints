@@ -154,6 +154,20 @@ def main() -> None:
         lines.append(f"| {key} | {100 * first[0] / max(first[1], 1):.1f} | "
                      f"{100 * mid[0] / max(mid[1], 1):.1f} |")
 
+    # заголовок абзаца против тела
+    hd = [line[0] for r, line in ls if r.get("locus_type", "").startswith("@")]
+    body = [w for r, line in ls
+            for w in (line[1:] if r.get("locus_type", "").startswith("@") else line)]
+    lines += ["", "## Первое слово абзаца против остального текста", "",
+              "| | слов | типов | гапакс | длина | на o | на q |", "|---|---|---|---|---|---|---|"]
+    for name, toks in (("1-е слово абзаца", hd), ("остальной текст", body)):
+        c = collections.Counter(toks)
+        hap = 100 * sum(1 for q in c.values() if q == 1) / len(c)
+        lines.append(f"| {name} | {len(toks)} | {len(c)} | {hap:.1f}% | "
+                     f"{sum(map(len, toks)) / len(toks):.2f} | "
+                     f"{100 * sum(w.startswith('o') for w in toks) / len(toks):.1f}% | "
+                     f"{100 * sum(w.startswith('q') for w in toks) / len(toks):.1f}% |")
+
     lines += ["", f"Первые 2000 токенов: гапакс {hapax_share(head):.1f}%; "
               f"последние 2000: {hapax_share(tail):.1f}%.",
               f"Типов в хвосте, которых не было в начале: {unseen_tail}.", "",
