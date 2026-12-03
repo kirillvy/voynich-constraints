@@ -86,7 +86,7 @@ class TestNoLocalInventories(unittest.TestCase):
     """L4e/L4f: инвентари слогов и формула метрик — только в lib/."""
 
     def test_inventories(self):
-        pat = re.compile(r"^(ONS_FULL|ONS|COD|CODAS|ONSETS|MULTI|VOW)\s*=\s*[\[\{]")
+        pat = re.compile(r"^(ONS_FULL|ONS|COD|CODAS|ONSETS|MULTI|VOW|PRE|CORE|SUF|NUCLEI|ARROWS|RHYMES)\s*=\s*[\[\{]")
         allowed = {os.path.join("scripts", "lib", "inventory.py"),
                    os.path.join("scripts", "lib", "syllables.py")}
         bad = []

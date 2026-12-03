@@ -9,10 +9,10 @@ import inventory as _inv  # единый инвентарь слогов
 from canon import EVA as REF  # единственный источник
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
-PRE=["","qo","o","y","ot","ok","ol","ch","sh","d","s","a"]
-CORE=["k","t","l","r","m","d","s","ch","sh","n","p"]
+PRE = _inv.PRE_CHAIN
+CORE = _inv.CORE_CHAIN
 VOW = _inv.VOW
-SUF=["","y","l","n","r","dy"]
+SUF = _inv.SUF_CHAIN
 AL="abcdefghilmnopqrstuvx"
 src=" ".join(l.strip() for l in open(corpus.path('pliny.txt'), errors='ignore') if l.strip())[:70000].lower()
 FR=collections.Counter(c for c in src if c in AL); tot=sum(FR.values())

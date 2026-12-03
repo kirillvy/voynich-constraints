@@ -8,10 +8,10 @@ import inventory as _inv  # единый инвентарь слогов
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 
-PRE=["","qo","o","y","ai","ot","ok","ol","ch","sh","d","s","a"]
-CORE=["k","t","l","r","m","d","s","ch","sh","n","p"]
+PRE = _inv.PRE_CHAIN
+CORE = _inv.CORE_CHAIN
 VOW = _inv.VOW
-SUF=["","y","l","n","r","dy"]
+SUF = _inv.SUF_CHAIN
 def build_lexicon(n_lex=8000, seed=3):
     R=random.Random(seed); seen=set()
     while len(seen)<n_lex:

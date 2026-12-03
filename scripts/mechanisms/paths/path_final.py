@@ -3,6 +3,7 @@ import os as _os
 from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Таблица путей v2: короткие слоги (1-2 знака), ветвление, вход по последней букве."""
 import random, collections, math, statistics as st, importlib.util, sys
+import inventory as _inv  # единый инвентарь
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 
@@ -13,7 +14,7 @@ SYL=["qo","ok","ol","ot","ai","ch","sh","dy","ke","ko","ka","ki","te","to","ta",
      "ke","ta","pa","da","sa","ka","te","pe","de","se","me","ne","le","re","he"]
 R0=random.Random(4); SYL=sorted(set(SYL)); R0.shuffle(SYL)
 RC={"k":0,"t":1,"p":2,"l":3,"r":4,"m":5,"d":6,"s":7,"h":8,"n":9,"y":10,"e":11,"a":11,"o":11,"i":11}
-AR=["→","↓","↗","↘","↑"]
+AR = _inv.ARROWS
 def step(r,c,a,nr,nc):
     if a=="→": return r,(c+1)%nc
     if a=="↓": return (r+1)%nr,c

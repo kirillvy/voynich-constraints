@@ -151,7 +151,7 @@ CODES = make_codes()
 # структурные коды: onset + гласная + coda из маленьких инвентарей
 import inventory as _inv  # единый инвентарь
 ONSETS = _inv.ONS_BASE
-NUCLEI = ["o", "e", "a", "i"]
+NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE
 
 

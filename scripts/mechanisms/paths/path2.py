@@ -13,7 +13,7 @@ while len(POOL)<156: POOL.add(R.choice(ONS)+R.choice(VOW)+R.choice(COD))
 POOL=sorted(POOL); R.shuffle(POOL)
 RC={"k":0,"t":1,"p":2,"l":3,"r":4,"m":5,"d":6,"s":7,"h":8,"n":9,"y":10,"e":11,"a":11,"o":11,"i":11}
 ROWS=12; COLS=13
-ARROWS=["→","↓","↗","↘","↑"]
+ARROWS = _inv.ARROWS
 def step(r,c,a):
     if a=="→": return r,(c+1)%COLS
     if a=="↓": return (r+1)%ROWS,c

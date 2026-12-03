@@ -52,11 +52,10 @@ with open("device/lengths.tsv", "w", encoding="utf-8") as f:
     for n, q in sorted(ln.items()):
         f.write("%d\t%d\n" % (n, q))
 
-PRE  = ["", "qo", "o", "y", "ai", "a", "ot", "ok", "ol", "ch", "sh", "d", "s"]
-CORE = ["k", "t", "p", "l", "r", "m", "d", "s", "ch", "sh", "n", "q", "c"]
+PRE  = _inv.PRE_WHEEL
+CORE = _inv.CORE_WHEEL
 VOW = _inv.VOW
-SUF  = ["", "dy", "edy", "aiin", "iin", "ol", "or", "ar", "al", "y", "am",
-        "ey", "l", "n", "s"]
+SUF  = _inv.SUF_WHEEL
 # ширина абзаца и число строк в абзаце (нужно для раскладки по рисунку)
 paras = []; cur = []
 for r in recs:

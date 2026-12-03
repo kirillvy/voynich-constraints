@@ -50,7 +50,7 @@ lens = [len(ws) for ws in voy_lines]
 # имитация тем же генератором, что и раньше
 import inventory as _inv  # единый инвентарь
 ONSETS = _inv.ONS_BASE
-NUCLEI = ["o", "e", "a", "i"]
+NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE
 lat_txt = open(corpus.path("antidot.txt"), encoding="utf-8", errors="ignore").read().lower()
 lat_txt = re.sub(r"[^a-z ]", " ", lat_txt)

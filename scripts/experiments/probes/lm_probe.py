@@ -42,7 +42,7 @@ lens = [len(ws) for ws in voy]
 # ---------------------------------------------------------------- имитация
 import inventory as _inv  # единый инвентарь
 ONSETS = _inv.ONS_BASE
-NUCLEI = ["o", "e", "a", "i"]
+NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE
 
 lat_txt = open(corpus.path("antidot.txt"), encoding="utf-8", errors="ignore").read().lower()

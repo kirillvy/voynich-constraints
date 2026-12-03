@@ -24,7 +24,8 @@ import re, random, collections
 
 import inventory as _inv  # единый инвентарь
 ONSETS = _inv.ONS_DECODE
-RHYMES = ["a", "o", "iin", "edy", "ey", "ol"]
+import inventory as _inv  # единый инвентарь
+RHYMES = _inv.RHYMES
 CODES = [o + r for o in ONSETS for r in RHYMES]          # 84 штуки
 AL = "abcdefghilmnopqrstuvx"                              # 21 буква
 
