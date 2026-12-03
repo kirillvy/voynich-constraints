@@ -50,6 +50,18 @@ def main():
            "Вывод: травяная латынь лучше Трактата по продолжениям и стыку",
            "(7,98 против 8,44 при цели 7,87), но типы выше на 8% и длина ниже",
            "на 5%. h2 подтягивается только вместе с продолжениями (q=0,15)."]
+    md += ["", "## Как выглядит травник, закодированный в него", "",
+           "Мартино, q=0,05, семя 0:", "", "```",
+           "ch omshim qosh in olgamch or olee orqody inorqo olqo iram alsh ch inom dyamor qoimin",
+           "amim dy imeech dyircharchar chqo ardyim alar orin ch eearshomch irom qo olir alqoalalar",
+           "```", "", "Рукопись, травник (для сравнения):", "", "```",
+           "kchsy.chydaiin.ol.o,l,tchey.char.cfhar,am",
+           "yteey.char.or.ochy.dcho.lkody.okodar.chody",
+           "da,ckhy.ckhockhy.shy.dksheey.cthy.kotchody.dal",
+           "```", "",
+           "Форма слов похожа: короткие блоки по 1–3 знака и длинные цепочки пар.",
+           "Отличие — в рукописи больше одиночных знаков и точек-разделителей;",
+           "наш код почти не даёт «пустых» слов из одного знака."]
     R.write(R.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
