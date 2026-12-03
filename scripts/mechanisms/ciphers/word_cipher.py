@@ -7,6 +7,7 @@ from scripts.lib.out import corpus
 84 + 84² = 7140 — примерно словарь рукописи (см. canon.EVA).
 """
 import collections
+import itertools
 
 from scripts.lib.core import metrics as C
 from scripts.lib.out import report as rep  # вывод
@@ -24,7 +25,7 @@ def codes_from_manuscript():
         words += [w for w in o["text_clean"].split(".") if w]
     bg = collections.Counter()
     for w in words:
-        for a, b in zip(w, w[1:]): bg[a + b] += 1
+        for a, b in itertools.pairwise(w): bg[a + b] += 1
     return [b for b, _ in bg.most_common(84)]
 
 def syllabify(w):
@@ -59,13 +60,14 @@ def encode(words, smap, codes, rotor=True):
         out.append(word); prev = word[-2:] if len(word) >= 2 else word
     return out
 
-def main(corpus=corpus.path(corpus.CUCINA), rotor=True):
+def main(path=None, rotor=True):
+    path = path or corpus.path(corpus.CUCINA)
     codes = codes_from_manuscript()
     smap, _ = make_map(codes)
-    words = [w for w in LETTER_RUN.findall(open(corpus, encoding="utf-8").read())]
+    words = [w for w in LETTER_RUN.findall(open(path, encoding="utf-8").read())]
     enc = encode(words[:40000], smap, codes, rotor)
     m = C.metrics(enc)
-    rep.line(corpus.split("/")[-1][:16], m, pre=("rotor=%s" % rotor,))
+    rep.line(path.split("/")[-1][:16], m, pre=(f"rotor={rotor}",))
     return m
 
 if __name__ == "__main__":

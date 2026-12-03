@@ -27,8 +27,7 @@ class TestNoMagicTargets(unittest.TestCase):
                 txt = open(p, encoding="utf-8", errors="ignore").read()
                 if PAT.search(txt):
                     bad.append(rel)
-        self.assertEqual(bad, [], "свои копии эталона (импортируйте canon/target): %s"
-                         % ", ".join(sorted(bad)))
+        self.assertEqual(bad, [], "свои копии эталона (импортируйте canon/target): {}".format(", ".join(sorted(bad))))
 
 
 class TestNoDuplicatedLists(unittest.TestCase):
@@ -55,7 +54,7 @@ class TestNoDuplicatedLists(unittest.TestCase):
                     if pat.search(txt):
                         bad.append(rel)
                         break
-        self.assertEqual(bad, [], "свои копии MAP/списка корпусов: %s" % ", ".join(sorted(set(bad))))
+        self.assertEqual(bad, [], "свои копии MAP/списка корпусов: {}".format(", ".join(sorted(set(bad)))))
 
 
 class TestNoLocalTableCode(unittest.TestCase):
@@ -78,8 +77,7 @@ class TestNoLocalTableCode(unittest.TestCase):
                 txt = open(p, encoding="utf-8", errors="ignore").read()
                 if any(pat.search(txt) for pat in self.PAT):
                     bad.append(rel)
-        self.assertEqual(bad, [], "своё оформление таблиц (импортируйте tables): %s"
-                         % ", ".join(sorted(bad)))
+        self.assertEqual(bad, [], "своё оформление таблиц (импортируйте tables): {}".format(", ".join(sorted(bad))))
 
 
 class TestNoLocalInventories(unittest.TestCase):
@@ -100,8 +98,7 @@ class TestNoLocalInventories(unittest.TestCase):
                     continue
                 if any(pat.match(ln) for ln in open(p, encoding="utf-8", errors="ignore")) :
                     bad.append(rel)
-        self.assertEqual(bad, [], "свои инвентари слогов (импортируйте inventory): %s"
-                         % ", ".join(sorted(bad)))
+        self.assertEqual(bad, [], "свои инвентари слогов (импортируйте inventory): {}".format(", ".join(sorted(bad))))
 
     def test_metrics_definition(self):
         allowed = {os.path.join("scripts", "lib", "core", "metrics.py"),
@@ -118,8 +115,7 @@ class TestNoLocalInventories(unittest.TestCase):
                                                      encoding="utf-8",
                                                      errors="ignore").read(), re.MULTILINE):
                     bad.append(rel)
-        self.assertEqual(bad, [], "свои формулы метрик (импортируйте metrics): %s"
-                         % ", ".join(sorted(bad)))
+        self.assertEqual(bad, [], "свои формулы метрик (импортируйте metrics): {}".format(", ".join(sorted(bad))))
 
 
 class TestNoBootstrap(unittest.TestCase):
@@ -138,7 +134,7 @@ class TestNoBootstrap(unittest.TestCase):
                              errors="ignore").read()):
                     bad.append(os.path.relpath(os.path.join(base, f), ROOT))
         self.assertEqual(bad, [], "уберите _scripts_root(): запускайте через -m "
-                                  "scripts.<путь>: %s" % ", ".join(sorted(bad)))
+                                  "scripts.<путь>: {}".format(", ".join(sorted(bad))))
 
 
 class TestNoDataPaths(unittest.TestCase):
@@ -157,8 +153,7 @@ class TestNoDataPaths(unittest.TestCase):
                 p = os.path.join(base, f)
                 if any(self.PAT.match(ln) for ln in open(p, encoding="utf-8", errors="ignore")):
                     bad.append(os.path.relpath(p, ROOT))
-        self.assertEqual(bad, [], "пути к данным — через corpus.path(): %s"
-                         % ", ".join(sorted(bad)))
+        self.assertEqual(bad, [], "пути к данным — через corpus.path(): {}".format(", ".join(sorted(bad))))
 
 
 class TestCorpusNameConstants(unittest.TestCase):

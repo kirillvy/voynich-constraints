@@ -21,7 +21,7 @@ def syllables(w):
         else: out.append(cur)
     return [s for s in out if any(c in V for c in s)]
 def build_codes(syls, homophones=1):
-    rng=random.Random(5); tab={}
+    random.Random(5); tab={}
     for i,s in enumerate(sorted(syls)):
         if homophones==1:
             tab[s]=[CODES[i%len(CODES)]+CODES[(i*3+1)%len(CODES)]]

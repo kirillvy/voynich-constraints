@@ -31,7 +31,7 @@ def main():
         D.RETURN = r
         L = D.gen(1, eps=eps, share=share)
         m = metrics_of_lines(L)
-        s, mx, d = score(m)
+        s, mx, _d = score(m)
         rows.append((s, mx, Cc, r, eps, share, m))
         print("C=%-4d r=%.2f eps=%.2f sh=%.2f | мср %.3f макс %.3f | %d %.0f%% %.2f %.2f %.1f %.1f %.2f %.3f" % (
             Cc, r, eps, share, s, mx, m["types"], m["hapax"], m["length"], m["h2"],
@@ -42,7 +42,7 @@ def main():
         print("мср %.3f макс %.3f  C=%d r=%.2f eps=%.2f share=%.2f" % (s, mx, Cc, r, eps, share))
         print("   ", {k: round(v, 3) for k, v in m.items()})
     print("рукопись:", MS)
-    json.dump([dict(score=s, max=mx, C=Cc, r=r, eps=eps, share=share, m=m)
+    json.dump([{"score": s, "max": mx, "C": Cc, "r": r, "eps": eps, "share": share, "m": m}
                for s, mx, Cc, r, eps, share, m in rows[:10]],
               open(R.raw_path(R.RAW_TUNE), "w"), ensure_ascii=False, indent=1)
     # отдельно: какие метрики остаются плохими у лучшего

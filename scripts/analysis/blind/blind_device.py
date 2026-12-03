@@ -40,7 +40,7 @@ def set_source(lines):
     tr = collections.defaultdict(collections.Counter)
     last = collections.Counter()
     for ln in lines:
-        for a, b in zip(ln, ln[1:]):
+        for a, b in itertools.pairwise(ln):
             tr[a[-1]][b[0]] += 1
             last[a[-1]] += 1
     D.LEX = [(w, c) for w, c in lex.items()]
@@ -93,8 +93,8 @@ if __name__ == "__main__":
     src_lines = _source_lines(mode, man_lines)
     label = ("устройство из рукописи" if mode == "self"
              else "устройство из Cucina+Martino")
-    print("%s: словарь %d слов, строк %d" % (label, len(set(w for ln in src_lines for w in ln)), len(src_lines)))
-    print("цель (рукопись, глифы): " + " ".join("%s=%.3f" % (k, tgt[k]) for k in TRAIN + TEST))
+    print("%s: словарь %d слов, строк %d" % (label, len({w for ln in src_lines for w in ln}), len(src_lines)))
+    print("цель (рукопись, глифы): " + " ".join(f"{k}={tgt[k]:.3f}" for k in TRAIN + TEST))
     set_source(src_lines)
 
     res = []
@@ -133,7 +133,7 @@ if __name__ == "__main__":
         params={"режим": label, "конфигураций": len(res),
                 "лучшая": "C=%d r=%.2f eps=%.2f share=%.2f reset=%s" % best[2],
                 "порог коридора": "PASS_MAX"},
-        notes=["обучающая ошибка %.1f%%, тестовая %.1f%%" % (100 * best[0], 100 * best[1]),
+        notes=[f"обучающая ошибка {100 * best[0]:.1f}%, тестовая {100 * best[1]:.1f}%",
                "медиана тестовой по всем конфигурациям %.1f%%" % (100 * med),
                "лучшая тестовая %.1f%%" % (100 * min(x[1] for x in res))],
         source="scripts/analysis/blind/blind_device.py")
@@ -144,7 +144,7 @@ if __name__ == "__main__":
         grp = [x for x in res if lo <= x[0] < hi]
         if grp:
             span = ("%.0f%%+" % (100 * lo) if hi >= 9
-                    else "%.0f–%.0f%%" % (100 * lo, 100 * hi))
+                    else f"{100 * lo:.0f}–{100 * hi:.0f}%")
             rep.note("обуч. %s: конфигураций %2d, тестовая %.1f%% (лучшая %.1f%%)" % (
                 span, len(grp), 100 * sum(x[1] for x in grp) / len(grp),
                 100 * min(x[1] for x in grp)))

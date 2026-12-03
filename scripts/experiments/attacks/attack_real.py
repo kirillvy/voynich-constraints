@@ -11,6 +11,7 @@ FIT(text) = средний лог-шанс буквы по биграммам и
 Запуск: python3 attack_real.py
 """
 import collections
+import itertools
 import math
 import random
 
@@ -40,7 +41,7 @@ def inventory(toks, n=N_SYL):
 def build_lm(path):
     t = "".join(ch for ch in open(path, encoding="utf-8").read().lower() if ch.isalpha())
     ctx = collections.defaultdict(collections.Counter)
-    for a, b in zip(t, t[1:]):
+    for a, b in itertools.pairwise(t):
         ctx[a][b] += 1
     return ctx
 
@@ -101,8 +102,8 @@ def kmeans_np(X, k, seed=0, iters=100, restarts=10):
     return best[1]
 
 def main():
-    pages, toks = load()
-    inv, cnt = inventory(toks)
+    _pages, toks = load()
+    inv, _cnt = inventory(toks)
     seqs = []
     for t in toks:
         s = [x if x in inv else None for x in S.syllabify(t)]
@@ -126,12 +127,12 @@ def main():
     for j, ch in zip(clusters, letters):
         base[j] = ch
     rep.note("\n1) КАК ЕСТЬ: привязка по частоте кластеров")
-    print("   FIT = %.3f бита/буква" % fit(flat, {s: base[lab[idx[s]]] for s in inv if s in idx}, ctx))
+    print(f"   FIT = {fit(flat, {s: base[lab[idx[s]]] for s in inv if s in idx}, ctx):.3f} бита/буква")
     perm = dict(base)
     vals = list(perm.values())
     rnd.shuffle(vals)
     perm = {k: v for k, v in zip(perm.keys(), vals)}
-    print("   случайная привязка: FIT = %.3f" % fit(flat, {s: perm[lab[idx[s]]] for s in inv if s in idx}, ctx))
+    print(f"   случайная привязка: FIT = {fit(flat, {s: perm[lab[idx[s]]] for s in inv if s in idx}, ctx):.3f}")
 
     rep.note("\n2) УЛУЧШЕНИЕ: подбор привязки под языковую модель (перебор перестановок)")
     def sylmap(cl):
@@ -148,7 +149,7 @@ def main():
         sc = fit(flat, sylmap(trial), ctx)
         if sc > best:
             best, cl_letters = sc, trial
-    print("   FIT = %.3f бита/буква (было %.3f)" % (best, start_fit))
+    print(f"   FIT = {best:.3f} бита/буква (было {start_fit:.3f})")
     cur = sylmap(cl_letters)
 
     text = "".join(cur.get(s, "?") for s in flat)
@@ -164,7 +165,7 @@ def main():
         for j in range(i + 1, len(inv)):
             same += int((l1[i] == l1[j]) == (l2[i] == l2[j]))
             tot += 1
-    print("   согласие разбивок: %.1f%% (случайно ~%.1f%%)" % (100 * same / tot, 100 * (1 / K + (1 - 1 / K) * 1.0 / K)))
+    print(f"   согласие разбивок: {100 * same / tot:.1f}% (случайно ~{100 * (1 / K + (1 - 1 / K) * 1.0 / K):.1f}%)")
 
 
 if __name__ == "__main__":

@@ -23,8 +23,8 @@ class TestCorpus(unittest.TestCase):
         self.assertEqual(len(set(toks)), 7045, "канон: 7 045 типов")
 
     def test_same_from_any_cwd(self):
-        code = ("import sys; sys.path.insert(0, %r); from scripts.lib.out import corpus; "
-                "print(len(corpus.manuscript()))" % _sys_path)
+        code = (f"import sys; sys.path.insert(0, {_sys_path!r}); from scripts.lib.out import corpus; "
+                "print(len(corpus.manuscript()))")
         a = subprocess.run([sys.executable, "-c", code], cwd=_repo,
                            capture_output=True, text=True).stdout.strip()
         b = subprocess.run([sys.executable, "-c", code], cwd="/tmp",

@@ -13,6 +13,7 @@ from scripts.lib.out import corpus
 Запуск: python3 phonotactics.py
 """
 import collections
+import itertools
 import json
 import math
 import random
@@ -66,17 +67,17 @@ def parts(s, vow=VOW, multi=MULTI, son=SON):
 
 def ssp(cl, son):
     vals = [son.get(c, 3) for c in cl]
-    return all(a < b for a, b in zip(vals, vals[1:]))   # начало растёт
+    return all(a < b for a, b in itertools.pairwise(vals))   # начало растёт
 
 def ssp_down(cl, son):
     vals = [son.get(c, 3) for c in cl]
-    return all(a > b for a, b in zip(vals, vals[1:]))   # хвост падает
+    return all(a > b for a, b in itertools.pairwise(vals))   # хвост падает
 
 def analyse(name, words, vow, multi, son):
     sy = [s for w in words for s in syllabify(w, vow, multi)]
     ons, cod = collections.Counter(), collections.Counter()
     for s in sy:
-        o, v, c = parts(s, vow, multi, son)
+        o, _v, c = parts(s, vow, multi, son)
         ons["".join(o) or "∅"] += 1; cod["".join(c) or "∅"] += 1
 
     def cover(cnt):
@@ -116,7 +117,7 @@ if __name__ == "__main__":
     pairs = collections.Counter()
     for w in mw:
         s = syllabify(w)
-        for a, b in zip(s, s[1:]): pairs[(a, b)] += 1
+        for a, b in itertools.pairwise(s): pairs[(a, b)] += 1
     top = [s for s, _ in collections.Counter(msy).most_common(50)]
     idx = {s: i for i, s in enumerate(top)}
     seen = sum(1 for (a, b) in pairs if a in idx and b in idx)
@@ -133,13 +134,13 @@ if __name__ == "__main__":
     bi = collections.Counter()
     for p, ss in pages.items():
         if p in out: continue
-        for a, b in zip(ss, ss[1:]): bi[(a, b)] += 1
+        for a, b in itertools.pairwise(ss): bi[(a, b)] += 1
     ctx = collections.defaultdict(collections.Counter)
     for (a, b), q in bi.items(): ctx[a][b] += q
     tot = sum(bi.values())
     def perplex(ss):
         n = 0; bits = 0.0
-        for a, b in zip(ss, ss[1:]):
+        for a, b in itertools.pairwise(ss):
             row = ctx.get(a)
             if not row or b not in row:
                 n += 1; bits += 11.0   # штраф за невиденную пару

@@ -3,6 +3,7 @@ from scripts.lib.out import corpus
 
 """Двухуровневое устройство: список слов (номенклатура) + табличка переходов на колене."""
 import collections
+import itertools
 import random
 
 from scripts.lib.text import inventory as _inv  # единый инвентарь слогов
@@ -41,7 +42,7 @@ def build_table():
     lines=[[x for x in cleanv(r.get('text_clean') or '') if x] for r in recs]
     C=collections.Counter()
     for l in lines:
-        for a,b in zip(l,l[1:]): C[(a[-1],b[0])]+=1
+        for a,b in itertools.pairwise(l): C[(a[-1],b[0])]+=1
     lastchars=collections.Counter(a for (a,b),q in C.items() for _ in range(q))
     return C, lastchars
 
@@ -55,7 +56,7 @@ if __name__=="__main__":
     firsts=sorted(by_first)
     # матрица условных частот по первой букве
     M={}
-    for a in set(x for x,y in C):
+    for a in {x for x,y in C}:
         tot=sum(q for (x,y),q in C.items() if x==a)
         M[a]={y:q/tot for (x,y),q in C.items() if x==a}
     def draw_next(prev, rank_pow=1.0):

@@ -57,4 +57,4 @@ if __name__ == "__main__":
     from scripts.lib.core.canon import EVA
     C.show("РУКОПИСЬ", dict(EVA))
     for lam in (0.0, 0.25, 0.5, 0.75, 1.0):
-        C.show("λ=%.2f" % lam, C.metrics(encode(lam)))
+        C.show(f"λ={lam:.2f}", C.metrics(encode(lam)))

@@ -3,11 +3,11 @@
 Модуль-данные: только значения. Всё остальное (отклонения, приёмка) — в `target.py`.
 Менять здесь = менять канон; после изменения перегенерировать baseline/compare/glyph.
 """
-EVA = dict(types=7045, hapax=68.0, length=4.98, h2=2.32,
-           succ=8.23, top10=35.6, within=1.67, boundary=0.164)
+EVA = {"types": 7045, "hapax": 68.0, "length": 4.98, "h2": 2.32,
+           "succ": 8.23, "top10": 35.6, "within": 1.67, "boundary": 0.164}
 
-GLYPH = dict(types=7045, hapax=68.02, length=4.456, h2=2.503,
-             succ=9.699, top10=34.23, within=1.503, boundary=0.174)
+GLYPH = {"types": 7045, "hapax": 68.02, "length": 4.456, "h2": 2.503,
+             "succ": 9.699, "top10": 34.23, "within": 1.503, "boundary": 0.174}
 
 CORRIDOR = {
     "hapax":    (66.4, 83.4),

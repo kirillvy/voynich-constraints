@@ -4,6 +4,7 @@ from scripts.lib.out import corpus
 Вопрос: предсказывает ли машина то, чего в ней нет, или только пересчитывает виденное.
 """
 import collections
+import itertools
 import json
 import random
 
@@ -38,7 +39,7 @@ def build(lines):
     lex_sorted = [(w, c) for w, c in lex.most_common()]
     tr_raw = collections.defaultdict(collections.Counter)
     for _, l in lines:
-        for a, b in zip(l, l[1:]):
+        for a, b in itertools.pairwise(l):
             tr_raw[a[-1]][b[0]] += 1
     tr = {}
     for a, d in tr_raw.items():
@@ -86,7 +87,7 @@ def gen(lex, tr, lens, Cc=200, r=0.30, eps=0.10, share=0.35, seed=1, nlines=4100
 
 def report(name, train, test):
     lex, tr, lens = build(train)
-    LEX = set(w for w, _ in lex)
+    LEX = {w for w, _ in lex}
     gen_toks = gen(lex, tr, lens)
     GEN = collections.Counter(gen_toks)
     tt = [w for _, l in test for w in l]
@@ -97,7 +98,7 @@ def report(name, train, test):
     hit_tok = sum(v for w, v in unseen.items() if w in GEN)
     rep.note("%-22s обучение: %d типов | тест: %d токенов, покрытие словарём %.1f%% | невиданных типов %d (%d токенов), из них предсказано %d (%.1f%% типов, %.1f%% токенов)" % (
         name, len(lex), len(tt), cov, len(unseen), unseen_tok, hit, 100 * hit / max(1, len(unseen)), 100 * hit_tok / max(1, unseen_tok)))
-    return dict(cover=cov, unseen=len(unseen), unseen_tok=unseen_tok, hit=hit, hit_tok=hit_tok)
+    return {"cover": cov, "unseen": len(unseen), "unseen_tok": unseen_tok, "hit": hit, "hit_tok": hit_tok}
 
 def main():
     lines = manuscript_lines()

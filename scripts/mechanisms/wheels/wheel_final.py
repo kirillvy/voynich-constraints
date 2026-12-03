@@ -21,6 +21,8 @@ from scripts.lib.out import corpus
 from scripts.lib.text import inventory as _inv  # единый инвентарь
 
 EVA = corpus.path(corpus.EVA_LINES)
+import itertools
+
 from scripts.lib.text.regexes import (  # именованные регулярки
     BRACKETS,
     NOT_LETTER_DOT,
@@ -67,11 +69,11 @@ def mi(ps, nulls=3):
 
 def report(name, lines):
     toks = list(lines) if lines and isinstance(lines[0], str) else [w for l in lines for w in l]
-    c = collections.Counter(toks)
+    collections.Counter(toks)
     cur = collections.Counter()
     bi = collections.Counter()
     for s in ["".join(l) for l in lines]:
-        for a, b in zip(s, s[1:]):
+        for a, b in itertools.pairwise(s):
             cur[a] += 1
             bi[(a, b)] += 1
     hs = []
@@ -82,11 +84,11 @@ def report(name, lines):
         ss = sum(row)
         hs.append((n, -sum(q / ss * math.log2(q / ss) for q in row)))
     W = sum(n for n, h in hs) or 1
-    succ = sum(n * 2 ** h for n, h in hs) / W
+    sum(n * 2 ** h for n, h in hs) / W
     tot = sum(bi.values())
-    top = sum(q for _, q in bi.most_common(10)) / tot * 100
-    bnd = mi([(a[-1], b[0]) for l in lines for a, b in zip(l, l[1:]) if a and b])
-    inn = mi([(x, y) for l in lines for w in l for x, y in zip(w, w[1:])])
+    sum(q for _, q in bi.most_common(10)) / tot * 100
+    mi([(a[-1], b[0]) for l in lines for a, b in itertools.pairwise(l) if a and b])
+    mi([(x, y) for l in lines for w in l for x, y in itertools.pairwise(w)])
     from scripts.lib.core import metrics as _C  # единая линейка
     from scripts.lib.out import report as _rep  # вывод
     m = _C.metrics(toks)
@@ -126,4 +128,4 @@ if __name__ == "__main__":
     report("РУКОПИСЬ", corpus.manuscript())
     for skew in (1.0, 1.2, 1.4):
         for two in (0.35, 0.45, 0.55):
-            report("s%.1f t%.2f" % (skew, two), gen(skew=skew, two=two))
+            report(f"s{skew:.1f} t{two:.2f}", gen(skew=skew, two=two))

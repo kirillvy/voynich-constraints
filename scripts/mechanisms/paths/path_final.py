@@ -17,13 +17,13 @@ def step(r,c,a,nr,nc):
     if a=="↘": return (r+1)%nr,(c+1)%nc
     return (r-1)%nr,c
 def build(nr,nc,seed=1):
-    R=random.Random(seed); T={}
+    random.Random(seed); T={}
     for r in range(nr):
         for c in range(nc):
             i=r*nc+c; T[(r,c)]=(SYL[i%len(SYL)], [AR[(i*3+k)%5] for k in range(4)])
     return T
 def gen(nl=4100,T=None,nr=12,nc=16,seed=1,nsyl=(3,3,2),branch=4):
-    R=random.Random(seed); R0=random.Random(seed+1); lines=[]; last="a"
+    R=random.Random(seed); random.Random(seed+1); lines=[]; last="a"
     for _ in range(nl):
         n=R.choice([4,5,6,7,7,8,8,9,9,10,11,12]); ws=[]
         for _ in range(n):

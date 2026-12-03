@@ -18,7 +18,7 @@ class TestMetrics(unittest.TestCase):
         m = C.metrics(["daiin", "chol", "chol", "daiin"])
         for k in ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"):
             self.assertIn(k, m)
-            self.assertTrue(m[k] == m[k], "%s = NaN" % k)
+            self.assertTrue(m[k] == m[k], f"{k} = NaN")
 
     def test_no_information(self):
         # a->a всегда: нулевая неопределённость и нулевая связь

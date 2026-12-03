@@ -198,7 +198,7 @@ for name, (trn, tst) in S.items():
     m = CharLM(order=6)
     m.train(trn)
     M[name] = m
-    print("%-10s" % name + "".join("%7.2f" % m.bits(tst, k) for k in range(1, 7)))
+    print("%-10s" % name + "".join(f"{m.bits(tst, k):7.2f}" for k in range(1, 7)))
 
 rep.note("\n=== почему кривая ломается: доля n-грамм теста, не виденных в обучении ===")
 print("%-10s" % "" + "".join("%7s" % ("k=%d" % k) for k in range(1, 7)))
@@ -214,4 +214,4 @@ for name, (trn, tst) in S.items():
                     unseen += 1
                 tot += 1
         row.append(100 * unseen / tot)
-    print("%-10s" % name + "".join("%6.0f%%" % x for x in row))
+    print("%-10s" % name + "".join(f"{x:6.0f}%" for x in row))

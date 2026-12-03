@@ -59,7 +59,7 @@ def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False, tau=None
     byf_open = collections.defaultdict(list)
     for wd in openq: byf_open[wd[0]].append(wd)
     closed_w = {wd: q for wd, q in LEX}
-    out, prev, used = [], "a", 0
+    out, prev, _used = [], "a", 0
     while len(out) < nlines:
         n = R.choice(LEN); ws = []
         if reset: prev = None

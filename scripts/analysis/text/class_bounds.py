@@ -29,10 +29,8 @@ rep.note("=== СЛОВА В НАЧАЛЕ СТРОК ===")
 first=[l[0] for l in lines]
 fc=collections.Counter(first)
 rep.note("строк %d, разных первых слов %d (в корпусе %d)" % (len(first), len(fc), len(cnt)))
-rep.note("топ-10 доля: %.1f%%; топ-3: %s" % (100*sum(v for _,v in fc.most_common(10))/len(first), fc.most_common(3)))
-rep.note("длина первых слов %.2f, слогов %.2f (в корпусе %.2f/%.2f)" % (
-    sum(len(w) for w in first)/len(first), sum(syl(w) for w in first)/len(first),
-    sum(len(w)*c for w,c in cnt.items())/len(ms), sum(syl(w)*c for w,c in cnt.items())/len(ms)))
+rep.note(f"топ-10 доля: {100*sum(v for _,v in fc.most_common(10))/len(first):.1f}%; топ-3: {fc.most_common(3)}")
+rep.note(f"длина первых слов {sum(len(w) for w in first)/len(first):.2f}, слогов {sum(syl(w) for w in first)/len(first):.2f} (в корпусе {sum(len(w)*c for w,c in cnt.items())/len(ms):.2f}/{sum(syl(w)*c for w,c in cnt.items())/len(ms):.2f})")
 rep.note("\n=== ГРАНИЦА БУКВЕННОГО ШИФРА: типы по длине ===")
 for name,words in [("рукопись",ms),("Данте",it(corpus.path(corpus.DANTE))),("Cucina",it(corpus.path(corpus.CUCINA))),("medlat",it(corpus.path(corpus.MEDLAT)))]:
     c=collections.Counter(set(words)); by=collections.Counter(len(w) for w in c)

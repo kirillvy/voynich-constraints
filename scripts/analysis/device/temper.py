@@ -4,6 +4,7 @@ from scripts.lib.out import corpus
 w(ch|prev) ∝ marg(ch) * (p(ch|prev)/marg(ch))**beta
 beta=1 -> исходная таблица, beta=0 -> независимые начала (MI=0)."""
 import collections
+import itertools
 import json
 import random
 
@@ -26,7 +27,7 @@ FIRST=collections.Counter(l[0][0] for l in LINES if l)
 marg={k:v/sum(FIRST.values()) for k,v in FIRST.items()}
 TR=collections.defaultdict(collections.Counter)
 for l in LINES:
-    for a,b in zip(l,l[1:]): TR[a[-1]][b[0]]+=1
+    for a,b in itertools.pairwise(l): TR[a[-1]][b[0]]+=1
 TR={k:{y:q/sum(v.values()) for y,q in v.items()} for k,v in TR.items()}
 LEN=[len(l) for l in LINES]
 LEX=[(r["word"],int(r["count"])) for r in D.load(D.path(D.LEXICON))]

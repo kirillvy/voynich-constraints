@@ -59,8 +59,8 @@ for it in range(iters):
     if s>=cur or random.random()<math.exp((s-cur)/max(temp,1e-9)):
         mp,cur=m,s
         if s>bs: bs,best=s,dict(m)
-print("seed",seed,"лучший вес %.2f"%bs)
-print(" ".join("%s->%s"%(k,v) for k,v in sorted(best.items())))
+print("seed",seed,f"лучший вес {bs:.2f}")
+print(" ".join(f"{k}->{v}" for k,v in sorted(best.items())))
 exact=0
 for w,f in freq.items():
     d="".join(best.get(c,"") for c in w)

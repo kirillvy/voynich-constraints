@@ -10,6 +10,7 @@ from scripts.lib.out import corpus
 таблицы переходов корпуса).
 """
 import collections
+import itertools
 import json
 import random
 
@@ -31,7 +32,7 @@ def cleanv(t):
 LINES=[[x for x in cleanv(r.get('text_clean') or '') if x] for r in recs if r.get('line_type')=='paragraph']
 FIRST=collections.Counter(l[0][0] for l in LINES if l)
 LAST=collections.Counter(l[-1][-1] for l in LINES if l)
-BIG=collections.Counter((a[-1],b[0]) for l in LINES for a,b in zip(l,l[1:]))
+BIG=collections.Counter((a[-1],b[0]) for l in LINES for a,b in itertools.pairwise(l))
 G=string=sorted({g for w in FIRST for g in [w]}|{a for a,b in BIG}|{b for a,b in BIG})
 G=sorted(set(G)|{a for a,b in BIG}|{b for a,b in BIG})
 ix={g:i for i,g in enumerate(G)}; n=len(G)
@@ -90,7 +91,7 @@ if __name__=="__main__":
         if mi(J)<target_mi: lo=mid
         else: hi=mid
     J=ipf((lo+hi)/2,r,marg)
-    print("подобрано theta=%.3f, MI матрицы=%.3f"%( (lo+hi)/2, mi(J)))
+    print(f"подобрано theta={(lo+hi)/2:.3f}, MI матрицы={mi(J):.3f}")
     P=J/J.sum()
     rows={g:P[ix[g]] for g in G}
     def choices(prev):

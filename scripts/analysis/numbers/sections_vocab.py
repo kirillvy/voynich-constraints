@@ -31,6 +31,7 @@ for l in gen(allines,2): shared.append(l)
 sizes=[len(BY[s]) for s in BY]; names=list(BY)
 out=[]; i=0
 for s,k in zip(names,sizes):
-    for l in shared[i:i+k]: out.append((w[:3],s) for w in l) if False else out.extend([(w[:3],s) for w in l])
+    for l in shared[i:i+k]:
+        out.extend([(w[:3], s) for w in l])
     i+=k
 print("ГЕН общий список H(section)=%.2f  H(section|onset)=%.2f  U=%.3f  (n=%d)"%(*u_section_onset(out),len(out)))

@@ -31,17 +31,17 @@ METRIC_COLUMNS = [(k, _T.HEAD[k], _T.FMT[k]) for k in _T.METRICS]
 
 def make(name, columns, rows, params=None, notes=None, source=None):
     """Собрать запись. rows — список словарей; ключи обязаны быть в columns."""
-    cols = [dict(key=k, title=t, fmt=f) for k, t, f in columns]
+    cols = [{"key": k, "title": t, "fmt": f} for k, t, f in columns]
     keys = {c["key"] for c in cols}
     for i, row in enumerate(rows):
         extra = set(row) - keys
         if extra:
             raise ValueError("%s: строка %d содержит колонки вне схемы: %s"
                              % (name, i, ", ".join(sorted(extra))))
-    return dict(schema=SCHEMA, name=name,
-                generated_by=source or _caller(),
-                params=params or {}, notes=list(notes or []),
-                columns=cols, rows=rows)
+    return {"schema": SCHEMA, "name": name,
+                "generated_by": source or _caller(),
+                "params": params or {}, "notes": list(notes or []),
+                "columns": cols, "rows": rows}
 
 def _caller():
     try:
@@ -66,7 +66,7 @@ def save(rec, section=None):
     а не запись проекта.
     """
     if section in (None, R.DATA) and rec["name"] not in R.RECORDS:
-        raise ValueError("запись %r не объявлена в results.RECORDS" % rec["name"])
+        raise ValueError("запись {!r} не объявлена в results.RECORDS".format(rec["name"]))
     p = R.path(section or R.DATA, rec["name"] + ".json")
     with open(p, "w", encoding="utf-8") as f:
         json.dump(_stable(rec), f, ensure_ascii=False, indent=1, sort_keys=True)
@@ -127,15 +127,15 @@ def compare(a, b, keys=("types", "hapax", "length", "h2", "succ", "top10", "with
         cols += [(k + "_было", k + " было", "%.3f"), (k + "_стало", k + " стало", "%.3f"),
                  (k + "_разн", k + " разн", "%+.3f")]
     return make(a["name"] + "_vs_" + b["name"], cols, rows,
-                params={"сравнение": "%s → %s" % (a["name"], b["name"])},
+                params={"сравнение": "{} → {}".format(a["name"], b["name"])},
                 source="scripts/lib/record.py::compare")
 
 def write_md(rec, section=None, name=None):
     """Записать markdown-версию записи (по умолчанию — рядом с json)."""
     name = name or rec["name"]
-    head = "# %s\n\n" % name
+    head = f"# {name}\n\n"
     if rec.get("params"):
-        head += ", ".join("%s: %s" % kv for kv in rec["params"].items()) + "\n\n"
+        head += ", ".join("{}: {}".format(*kv) for kv in rec["params"].items()) + "\n\n"
     return R.write(section or R.DATA, name + ".md", head + render(rec) + "\n")
 
 

@@ -8,6 +8,7 @@ from scripts.lib.out import corpus
 Запуск: python3 build_device.py
 """
 import collections
+import itertools
 import json
 import os
 
@@ -45,7 +46,7 @@ with open(_DEV.path(_DEV.LEXICON), "w", encoding="utf-8") as f:
 
 tr = collections.Counter()
 for l in lines:
-    for a, b in zip(l, l[1:]):
+    for a, b in itertools.pairwise(l):
         tr[(a[-1], b[0])] += 1
 rowtot = collections.Counter()
 for (a, b), q in tr.items():
@@ -86,7 +87,7 @@ with open(_DEV.path(_DEV.PARAGRAPH_LINES), "w", encoding="utf-8") as f:
 with open(_DEV.path(_DEV.WHEEL), "w", encoding="utf-8") as f:
     f.write("slot\tsymbol\tweight\n")
     for slot, inv in (("prefix", PRE), ("core", CORE), ("vowel", VOW), ("suffix", SUF)):
-        f.writelines("%s\t%s\t1\n" % (slot, s or "∅") for s in inv)
+        f.writelines("{}\t{}\t1\n".format(slot, s or "∅") for s in inv)
 
 print("устройство собрано: %d слов, %d переходов, %d строк, %d узлов колеса"
       % (len(freq), len(tr), len(ln), len(PRE) + len(CORE) + len(VOW) + len(SUF)))

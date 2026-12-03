@@ -82,7 +82,7 @@ def gen_wrap(seed=1, npar=740, scale=0.88, soft=0.08, first=1.17, last=0.72):
             f = R.gauss(1.0, soft)
             if k == 0: f *= first
             if k == n - 1 and n > 2: f *= last
-            target = max(10, int(round(W * scale * max(0.5, min(1.4, f)))))
+            target = max(10, round(W * scale * max(0.5, min(1.4, f))))
             ws, ln = [], 0
             while True:
                 wd = _next(R, prev, queue)
@@ -122,14 +122,14 @@ def layout_stats(pars):
 def main(seed=1):
     ms = manuscript()
     c1, f1, n1 = layout_stats(ms)
-    print("рукопись:  CV внутри абзаца %.3f  заполн %.3f  слов/стр %.2f" % (c1, f1, n1))
+    print(f"рукопись:  CV внутри абзаца {c1:.3f}  заполн {f1:.3f}  слов/стр {n1:.2f}")
     w.report("РУКОПИСЬ", [x.split() for p in ms for x in p])
     for name, gen in (("длины из общего распределения", gen_global),
                       ("перенос по ширине абзаца", gen_wrap)):
         pars = gen(seed)
         w.report("ГЕНЕРАТОР " + name, [x.split() for p in pars for x in p])
         c, f, n = layout_stats(pars)
-        print("   раскладка: CV %.3f  заполн %.3f  слов/стр %.2f" % (c, f, n))
+        print(f"   раскладка: CV {c:.3f}  заполн {f:.3f}  слов/стр {n:.2f}")
 
 
 if __name__ == "__main__":

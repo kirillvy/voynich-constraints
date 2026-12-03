@@ -21,40 +21,40 @@ from scripts.lib.out import corpus
 
 # ключ → заголовок в таблицах, файл, семья, примечание
 CORPORA = {
-    "manuscript": dict(title="Рукопись Войнича", file=None, family="рукопись",
-                       note="34 960 токенов, 7 045 типов"),
-    "martino":    dict(title="Martino (изд.)", file="martino_clean.txt", family="венетский",
-                       note="издание Faccioli 1966"),
-    "frati":      dict(title="Frati (венец.)", file="frati.txt", family="венетский",
-                       note="издание 1899 г."),
-    "cucina":     dict(title="Cucina", file="cucina.txt", family="венетский",
-                       note="издание 1863 г."),
-    "dante":      dict(title="Данте", file="dante.txt", family="итальянский",
-                       note="Gutenberg #1000"),
-    "occit":      dict(title="Окситан", file="occit.txt", family="окситанский",
-                       note="livre des sorts"),
-    "latin":      dict(title="Цезарь", file="latin.txt", family="латынь",
-                       note="классическая проза"),
-    "pliny":      dict(title="Плиний", file="pliny.txt", family="латынь",
-                       note="естественная история"),
-    "cato":       dict(title="Катон", file="cato.txt", family="латынь",
-                       note="de agri cultura"),
-    "tractatus":  dict(title="Tractatus", file="tractatus.txt", family="латынь",
-                       note="травник, Egerton 747"),
-    "summa":      dict(title="Сумма совершенства", file="summa_perfectionis.txt",
-                       family="латынь", note="алхимия, издание Newman"),
-    "emlap":      dict(title="EMLAP", file="emlap.txt", family="латынь",
-                       note="алхимия 1515–1648"),
-    "emlap_early": dict(title="EMLAP ранняя", file="emlap_early.txt", family="латынь",
-                        note="только тексты ≤1540"),
-    "medit":      dict(title="medit", file="medit.txt", family="итальянский",
-                       note="ALTO, рукописи"),
-    "medlat":     dict(title="medlat", file="medlat.txt", family="латынь",
-                       note="ALTO, рукописи"),
-    "surzhyk":    dict(title="Суржик", file="surzhyk.txt", family="смесь",
-                       note="наш синтетический контроль"),
-    "lorem":      dict(title="Lorem", file="lorem.txt", family="латынь",
-                       note="заполнитель"),
+    "manuscript": {"title": "Рукопись Войнича", "file": None, "family": "рукопись",
+                       "note": "34 960 токенов, 7 045 типов"},
+    "martino":    {"title": "Martino (изд.)", "file": "martino_clean.txt", "family": "венетский",
+                       "note": "издание Faccioli 1966"},
+    "frati":      {"title": "Frati (венец.)", "file": "frati.txt", "family": "венетский",
+                       "note": "издание 1899 г."},
+    "cucina":     {"title": "Cucina", "file": "cucina.txt", "family": "венетский",
+                       "note": "издание 1863 г."},
+    "dante":      {"title": "Данте", "file": "dante.txt", "family": "итальянский",
+                       "note": "Gutenberg #1000"},
+    "occit":      {"title": "Окситан", "file": "occit.txt", "family": "окситанский",
+                       "note": "livre des sorts"},
+    "latin":      {"title": "Цезарь", "file": "latin.txt", "family": "латынь",
+                       "note": "классическая проза"},
+    "pliny":      {"title": "Плиний", "file": "pliny.txt", "family": "латынь",
+                       "note": "естественная история"},
+    "cato":       {"title": "Катон", "file": "cato.txt", "family": "латынь",
+                       "note": "de agri cultura"},
+    "tractatus":  {"title": "Tractatus", "file": "tractatus.txt", "family": "латынь",
+                       "note": "травник, Egerton 747"},
+    "summa":      {"title": "Сумма совершенства", "file": "summa_perfectionis.txt",
+                       "family": "латынь", "note": "алхимия, издание Newman"},
+    "emlap":      {"title": "EMLAP", "file": "emlap.txt", "family": "латынь",
+                       "note": "алхимия 1515–1648"},
+    "emlap_early": {"title": "EMLAP ранняя", "file": "emlap_early.txt", "family": "латынь",
+                        "note": "только тексты ≤1540"},
+    "medit":      {"title": "medit", "file": "medit.txt", "family": "итальянский",
+                       "note": "ALTO, рукописи"},
+    "medlat":     {"title": "medlat", "file": "medlat.txt", "family": "латынь",
+                       "note": "ALTO, рукописи"},
+    "surzhyk":    {"title": "Суржик", "file": "surzhyk.txt", "family": "смесь",
+                       "note": "наш синтетический контроль"},
+    "lorem":      {"title": "Lorem", "file": "lorem.txt", "family": "латынь",
+                       "note": "заполнитель"},
 }
 
 # канонический порядок таблиц сравнения (как в results/numbers/compare.md)
@@ -85,7 +85,7 @@ def load(key, n=None):
     else:
         f = CORPORA[key].get("file")
         if not f:
-            raise KeyError("у корпуса %r нет файла" % key)
+            raise KeyError(f"у корпуса {key!r} нет файла")
         toks = corpus.file(f)
     return toks[:n] if n else toks
 

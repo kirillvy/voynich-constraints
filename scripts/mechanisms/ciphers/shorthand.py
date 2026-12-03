@@ -10,6 +10,7 @@ from scripts.lib.out import corpus
 """
 import collections
 import glob
+import itertools
 import math
 import random
 import re
@@ -39,7 +40,7 @@ def h2(words):
     c = collections.Counter()
     for w in words:
         s = " " + w + " "
-        for a, b in zip(s, s[1:]): c[(a, b)] += 1
+        for a, b in itertools.pairwise(s): c[(a, b)] += 1
     tot = sum(c.values()); prev = collections.Counter()
     for (a, b), n in c.items(): prev[a] += n
     return -sum(n/tot*math.log2(n/prev[a]) for (a, b), n in c.items())
@@ -55,7 +56,7 @@ def within(words):
 
 def bound(words):
     c1 = collections.Counter(); c2 = collections.Counter(); cn = collections.Counter()
-    for a, b in zip(words, words[1:]):
+    for a, b in itertools.pairwise(words):
         if not a or not b: continue
         c1[a[-1]] += 1; c2[b[0]] += 1; cn[(a[-1], b[0])] += 1
     n = sum(cn.values())

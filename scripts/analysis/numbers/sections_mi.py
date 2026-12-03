@@ -29,5 +29,5 @@ M={s:BY[s] for s in ("herbal","pharmaceutical","stars","biological")}
 rep.note("перекрёстная энтропия, бит/символ, модель обучена на ботанике (k=2):")
 for name,D in (("РУКОПИСЬ",M),("ГЕНЕРАТОР",G)):
     mtr=train(D["herbal"])
-    row=" ".join("%s %.2f"%(s[:6],xent(mtr,D[s])) for s in ("herbal","pharmaceutical","stars","biological"))
+    row=" ".join(f"{s[:6]} {xent(mtr,D[s]):.2f}" for s in ("herbal","pharmaceutical","stars","biological"))
     print("  %-10s %s"%(name,row))

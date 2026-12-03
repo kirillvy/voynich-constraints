@@ -81,8 +81,7 @@ def records():
 def path(section, name):
     """Путь к записи; каталог создаётся. Падает, если раздел не из списка."""
     if section not in SECTIONS:
-        raise ValueError("неизвестный раздел results/%s (есть: %s)"
-                         % (section, ", ".join(SECTIONS)))
+        raise ValueError("неизвестный раздел results/{} (есть: {})".format(section, ", ".join(SECTIONS)))
     p = os.path.join(DIR, section, name)
     os.makedirs(os.path.dirname(p) or DIR, exist_ok=True)
     return p
@@ -91,7 +90,7 @@ def write(section, name, text, note=True):
     """Записать текстовую запись. Возвращает путь (для печати)."""
     p = path(section, name)
     if note and not text.lstrip().startswith("#"):
-        text = "# %s\n\n" % name.replace(".md", "") + text
+        text = "# {}\n\n".format(name.replace(".md", "")) + text
     with open(p, "w", encoding="utf-8") as f:
         f.write(text if text.endswith("\n") else text + "\n")
     return p

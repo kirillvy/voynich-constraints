@@ -3,6 +3,7 @@ from scripts.lib.out import corpus
 """Генератор по разделам: у каждого раздела свои список слов и табличка переходов.
 Проверяем, воспроизводится ли привязка лексики к разделу (U(section|stem)=0.276)."""
 import collections
+import itertools
 import json
 import math
 import random
@@ -42,23 +43,23 @@ def stats(lines):
     c=collections.Counter(V)
     lens=[len(x) for x in V]
     # стык и внутри
-    bp=[(a[-1],b[0]) for l in lines for a,b in zip(l,l[1:])]
+    bp=[(a[-1],b[0]) for l in lines for a,b in itertools.pairwise(l)]
     ip=[(a[i],a[i+1]) for l in lines for a in l for i in range(len(a)-1)]
     def mi(pairs):
         if not pairs: return 0.0
         joint=collections.Counter(pairs); A=collections.Counter(a for a,_ in pairs); B=collections.Counter(b for _,b in pairs); n=len(pairs)
         return sum(q/n*math.log2(q*n/(A[a]*B[b])) for (a,b),q in joint.items())
-    return dict(N=N,V=len(c),hap=100*sum(1 for x in set(V) if c[x]==1)/max(1,len(c)),
-                ml=st.mean(lens), h2=(cond_entropy([(a[i],a[i+1]) for a in V for i in range(len(a)-1)])[0]),
-                succ=2**cond_entropy([(a[i],a[i+1]) for a in V for i in range(len(a)-1)])[0],
-                top10=100*sum(q for _,q in c.most_common(10))/max(1,N),
-                bmi=mi(bp), imi=mi(ip))
+    return {"N": N,"V": len(c),"hap": 100*sum(1 for x in set(V) if c[x]==1)/max(1,len(c)),
+                "ml": st.mean(lens), "h2": (cond_entropy([(a[i],a[i+1]) for a in V for i in range(len(a)-1)])[0]),
+                "succ": 2**cond_entropy([(a[i],a[i+1]) for a in V for i in range(len(a)-1)])[0],
+                "top10": 100*sum(q for _,q in c.most_common(10))/max(1,N),
+                "bmi": mi(bp), "imi": mi(ip)}
 
 def build(lines):
     c=collections.Counter(x for l in lines for x in l)
     tr=collections.defaultdict(collections.Counter)
     for l in lines:
-        for a,b in zip(l,l[1:]): tr[a[-1]][b[0]]+=1
+        for a,b in itertools.pairwise(l): tr[a[-1]][b[0]]+=1
     tr={k:{y:q/sum(v.values()) for y,q in v.items()} for k,v in tr.items()}
     LEN=[len(l) for l in lines]
     return c,tr,LEN

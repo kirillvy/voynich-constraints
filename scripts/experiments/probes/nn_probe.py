@@ -47,7 +47,6 @@ lens = [len(ws) for ws in voy_lines]
 
 # имитация тем же генератором, что и раньше
 from scripts.lib.out import report as rep  # вывод
-from scripts.lib.out import tables as T  # эталон и таблицы
 from scripts.lib.text import inventory as _inv  # единый инвентарь
 from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
     BRACKETS,
@@ -223,7 +222,7 @@ def run(name, T, steps=700, d=128, h=4, L=2, bs=32, lr=3e-4, seed=0):
     best = 1e9
     for step in range(steps):
         x, y = next(gen)
-        loss, grads = lg(model, x, y)
+        _loss, grads = lg(model, x, y)
         opt.update(model, grads)
         mx.eval(model.parameters(), opt.state)
         if step % 100 == 99 or step == steps - 1:

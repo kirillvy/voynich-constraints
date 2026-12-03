@@ -11,6 +11,7 @@
 топ-10 биграмм, MI внутри слова, MI на стыке.
 """
 import collections
+import itertools
 import math
 import random
 
@@ -77,9 +78,9 @@ def metrics(toks):
     hap = sum(1 for w, c in cnt.items() if c == 1)
     # h2 по всем соседним парам букв
     pairs = collections.Counter()
-    for a, b in zip(flat, flat[1:]):
+    for a, b in itertools.pairwise(flat):
         pairs[(a, b)] += 1
-    single = collections.Counter(flat)
+    collections.Counter(flat)
     tot = sum(pairs.values())
     # знаменатель для P(b|a) — сколько раз a вообще имеет следующую букву
     # (последний символ текста пары не образует)
@@ -91,7 +92,7 @@ def metrics(toks):
     # условная энтропия H(первый глиф | последний глиф) — для 2^H («продолжений»)
     # и собственная MI на стыке (с поправкой на смещение малой выборки)
     b = collections.Counter()
-    for w1, w2 in zip(toks, toks[1:]):
+    for w1, w2 in itertools.pairwise(toks):
         b[(w1[-1], w2[0])] += 1
     tb = sum(b.values())
     # знаменатель для P(первая буква | последняя буква) — сколько СЛОВ кончается
@@ -119,7 +120,7 @@ def metrics(toks):
         return s
     wi, wl, wr = collections.Counter(), collections.Counter(), collections.Counter()
     for w in toks:
-        for a, b2 in zip(w, w[1:]):
+        for a, b2 in itertools.pairwise(w):
             wi[(a, b2)] += 1
             wl[a] += 1
             wr[b2] += 1
@@ -127,16 +128,16 @@ def metrics(toks):
     bound = _mi(b, tb)
     if tb > 200:
         Rg = random.Random(17)
-        a = [w1[-1] for w1, w2 in zip(toks, toks[1:])]
-        c2 = [w2[0] for w1, w2 in zip(toks, toks[1:])]
+        a = [w1[-1] for w1, w2 in itertools.pairwise(toks)]
+        c2 = [w2[0] for w1, w2 in itertools.pairwise(toks)]
         nulls = []
         for _ in range(6):
             Rg.shuffle(c2)
             nulls.append(_mi(collections.Counter(zip(a, c2)), tb))
         bound -= sum(nulls) / len(nulls)
     top = sum(c for _, c in pairs.most_common(10)) / tot * 100
-    return dict(types=len(cnt), hapax=100 * hap / len(cnt), length=len(flat) / n,
-                h2=h2, succ=2 ** cond, top10=top, within=within, boundary=bound)
+    return {"types": len(cnt), "hapax": 100 * hap / len(cnt), "length": len(flat) / n,
+                "h2": h2, "succ": 2 ** cond, "top10": top, "within": within, "boundary": bound}
 
 def show(name, m):
     from scripts.lib.out import report  # вывод: одна шапка на весь проект

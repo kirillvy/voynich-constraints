@@ -3,6 +3,7 @@ from scripts.lib.out import corpus
 
 """Двухуровневое устройство: список слов (номенклатура) + табличка переходов."""
 import collections
+import itertools
 import json
 import random
 
@@ -27,7 +28,7 @@ TOT=sum(FREQ.values())
 # табличка: последняя буква -> распределение первой буквы
 TR=collections.defaultdict(collections.Counter)
 for l in LINES:
-    for a,b in zip(l,l[1:]): TR[a[-1]][b[0]]+=1
+    for a,b in itertools.pairwise(l): TR[a[-1]][b[0]]+=1
 TR={k:{y:q/sum(v.values()) for y,q in v.items()} for k,v in TR.items()}
 # линии: распределение длин и первые слова
 LEN=[len(l) for l in LINES]

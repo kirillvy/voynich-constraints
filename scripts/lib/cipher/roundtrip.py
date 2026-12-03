@@ -11,6 +11,7 @@
 Запуск: python3 roundtrip.py
 """
 import collections
+import itertools
 import math
 import re
 
@@ -37,7 +38,7 @@ def take(ws, n):
 def train_letter_lm(path):
     t = D.norm(open(path, encoding="utf-8").read())
     ctx = collections.defaultdict(collections.Counter)
-    for a, b in zip(t, t[1:]):
+    for a, b in itertools.pairwise(t):
         ctx[a][b] += 1
     return ctx
 
@@ -131,8 +132,8 @@ def main():
     f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0
     rep.note("\n2) ГРАНИЦЫ СЛОВ (словарь из Плиния, тест на Катоне)")
     print("   границ в оригинале %d, у декода %d" % (len(real), len(db)))
-    print("   точность %.1f%%, полнота %.1f%%, F1 %.1f%%" % (100 * prec, 100 * rec, 100 * f1))
-    same, tot = 0, 0
+    print(f"   точность {100 * prec:.1f}%, полнота {100 * rec:.1f}%, F1 {100 * f1:.1f}%")
+    same, _tot = 0, 0
     for tag, i1, i2, j1, j2 in __import__("difflib").SequenceMatcher(None, orig, got, autojunk=False).get_opcodes():
         if tag == "equal":
             same += i2 - i1

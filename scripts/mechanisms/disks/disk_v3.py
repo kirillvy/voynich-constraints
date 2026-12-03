@@ -71,4 +71,4 @@ if __name__=="__main__":
         for rule in ("random","zipf","context"):
             T=table(kind,6)
             words=encode(words_src,T,rule=rule)
-            w.report("%s/%s"%(kind,rule), lines_of(words))
+            w.report(f"{kind}/{rule}", lines_of(words))

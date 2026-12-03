@@ -8,6 +8,7 @@ from scripts.lib.out import corpus
 порядке, что и есть контроль).
 """
 import collections
+import itertools
 import json
 import random
 import statistics
@@ -28,7 +29,7 @@ def tokens():
 
 def runs(seq):
     r=1
-    for a,b in zip(seq,seq[1:]):
+    for a,b in itertools.pairwise(seq):
         if a!=b: r+=1
     return r
 
@@ -37,7 +38,7 @@ def spearman(x,y):
         s=sorted(range(len(v)),key=lambda i:v[i]); r=[0]*len(v)
         for k,i in enumerate(s): r[i]=k
         return r
-    rx,ry=rank(x),rank(y); n=len(x)
+    rx,ry=rank(x),rank(y); len(x)
     mx,my=statistics.mean(rx),statistics.mean(ry)
     num=sum((a-mx)*(b-my) for a,b in zip(rx,ry))
     den=(sum((a-mx)**2 for a in rx)*sum((b-my)**2 for b in ry))**.5
@@ -49,7 +50,7 @@ def test(groups, label, nperm=1000, seed=3):
     freq=collections.Counter(g for seq in groups for g in seq)
     order={g:i for i,(g,_) in enumerate(freq.most_common())}
     obs_runs=sum(runs(s) for s in groups)
-    obs_same=sum(1 for s in groups for a,b in zip(s,s[1:]) if a==b)
+    obs_same=sum(1 for s in groups for a,b in itertools.pairwise(s) if a==b)
     obs_rho=[spearman([order[g] for g in s], list(range(len(s)))) for s in groups if len(s)>2]
     null_runs=[]; null_same=[]; null_rho=[]
     flat=[(i,g) for i,s in enumerate(groups) for g in s]
@@ -58,16 +59,14 @@ def test(groups, label, nperm=1000, seed=3):
         new=[[] for _ in groups]
         for i,g in flat: new[i].append(g)
         null_runs.append(sum(runs(s) for s in new))
-        null_same.append(sum(1 for s in new for a,b in zip(s,s[1:]) if a==b))
+        null_same.append(sum(1 for s in new for a,b in itertools.pairwise(s) if a==b))
         null_rho += [spearman([order[g] for g in s], list(range(len(s)))) for s in new if len(s)>2]
     print("== %s: групп %d, элементов %d, знаков %d"%(label,len(groups),sum(map(len,groups)),len(freq)))
     print("   одинаковых соседних: %d (нуль %.1f ± %.1f, p=%.3f)"%(
         obs_same, statistics.mean(null_same), statistics.stdev(null_same),
         (sum(1 for x in null_same if x>=obs_same)+1)/(nperm+1)))
     print("   серий: %d (нуль %.1f ± %.1f)"%(obs_runs, statistics.mean(null_runs), statistics.stdev(null_runs)))
-    print("   сдвиг вперёд по алфавиту: ρ=%.3f (нуль %.3f ± %.3f)"%(
-        statistics.mean(obs_rho) if obs_rho else 0,
-        statistics.mean(null_rho), statistics.stdev(null_rho)))
+    print(f"   сдвиг вперёд по алфавиту: ρ={statistics.mean(obs_rho) if obs_rho else 0:.3f} (нуль {statistics.mean(null_rho):.3f} ± {statistics.stdev(null_rho):.3f})")
 
 if __name__=="__main__":
     pages=collections.defaultdict(list)

@@ -55,7 +55,8 @@ def stats(name, words):
                 100 * (1 - sum(grow) / len(grow) / V)))
     return V, chao
 
-def load_latin(path=corpus.path(corpus.PLINY)):
+def load_latin(path=None):
+    path = path or corpus.path(corpus.PLINY)
     txt = open(path, encoding="utf-8", errors="ignore").read().lower()
     txt = txt.replace("æ", "e").replace("œ", "oe").replace("j", "i").replace("u", "v")
     return [w for w in re.split(NOT_LOWER_PLUS, txt) if w]

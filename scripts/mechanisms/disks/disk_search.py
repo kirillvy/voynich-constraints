@@ -36,12 +36,12 @@ def make_table(pool, alloc, H, seed):
     return TAB
 
 def encode(inp,TAB,wl,seed):
-    R=random.Random(seed); out=[]; prev=""
+    R=random.Random(seed); out=[]; 
     for word in inp.split():
         L=R.randint(*wl)
         ws=[]
         for c in [c for c in word if c in TAB][:L]:
-            h=TAB[c]; k=R.randrange(len(h)); ws.append(h[k]); prev=c
+            h=TAB[c]; k=R.randrange(len(h)); ws.append(h[k]); 
         if ws: out.append("".join(ws))
     return out
 
@@ -78,4 +78,4 @@ for n in (120,180,240):
                 best.append((score(m),m))
 best.sort(key=lambda x:x[0])
 for s,m in best[:8]:
-    rep.line(str(m["cfg"]), dict(types=m["types"], hapax=m["hapax"], length=m["length"], h2=0.0, succ=m["succ"], top10=m["top"], within=m["inside"], boundary=m["boundary"]), pre=("%.3f" % s,))
+    rep.line(str(m["cfg"]), {"types": m["types"], "hapax": m["hapax"], "length": m["length"], "h2": 0.0, "succ": m["succ"], "top10": m["top"], "within": m["inside"], "boundary": m["boundary"]}, pre=(f"{s:.3f}",))

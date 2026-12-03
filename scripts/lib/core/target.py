@@ -62,7 +62,7 @@ def report(m, unit="eva", corridor=False):
     for k, t in target(unit).items():
         if k not in m:
             continue
-        row = dict(key=k, value=m[k], target=t, dev=dev(m[k], k, unit))
+        row = {"key": k, "value": m[k], "target": t, "dev": dev(m[k], k, unit)}
         if corridor and k in CORRIDOR:
             lo, hi = CORRIDOR[k]
             row.update(lo=lo, hi=hi, ok=(lo <= m[k] <= hi))
@@ -76,14 +76,14 @@ def check(toks, glyphs=True):
     rows, failed = [], []
     for k, (lo, hi) in CORRIDOR.items():
         ok = lo <= m[k] <= hi
-        rows.append(dict(key=k, value=m[k], lo=lo, hi=hi, ok=ok))
+        rows.append({"key": k, "value": m[k], "lo": lo, "hi": hi, "ok": ok})
         if not ok:
             failed.append(k)
-    return dict(rows=rows, failed=failed, ok=not failed, metrics=m)
+    return {"rows": rows, "failed": failed, "ok": not failed, "metrics": m}
 
 def show(name, toks, glyphs=True):
     r = check(toks, glyphs)
-    print("=== %s: %s ===" % (name, "В КОРИДОРЕ" if r["ok"] else "ВНЕ КОРИДОРА"))
+    print("=== {}: {} ===".format(name, "В КОРИДОРЕ" if r["ok"] else "ВНЕ КОРИДОРА"))
     for row in r["rows"]:
         print("  %-9s %7.3f   коридор %6.2f–%6.2f   %s"
               % (row["key"], row["value"], row["lo"], row["hi"], "ок" if row["ok"] else "НЕТ"))

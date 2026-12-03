@@ -67,7 +67,7 @@ def inverse(H):
     inv = {}
     for ch, hs in H.items():
         for h in hs:
-            assert h not in inv, "таблица не инъективна: %s" % h
+            assert h not in inv, f"таблица не инъективна: {h}"
             inv[h] = ch
     return inv
 

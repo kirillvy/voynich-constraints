@@ -37,7 +37,7 @@ def gutenberg(num, name):
             if len(t) > 10000:
                 return save(name, t)
         except Exception as e:
-            print("  %s: %s" % (url, e))
+            print(f"  {url}: {e}")
     print("  НЕ СКАЧАЛОСЬ:", name)
 
 def martino():

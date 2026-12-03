@@ -7,6 +7,7 @@ from scripts.lib.out import tables as T  # эталон и таблицы
 Корень берётся таблицей стыка (шум eps), дальше ветви выбираются по весам,
 остановка — по доле токенов, кончающихся в узле."""
 import collections
+import itertools
 import json
 import random
 
@@ -44,7 +45,6 @@ for w,c in CNT.items():
         if node is None:
             node=N(); 
             # переустановить: нужно знать родителя
-        node=node
 # аккуратная сборка через рекурсивный проход
 ROOT=N()
 for w,c in CNT.items():
@@ -55,7 +55,7 @@ for w,c in CNT.items():
     node.term+=c
 TR=collections.defaultdict(dict)
 for l in L:
-    for a,b in zip(l,l[1:]): TR[a[-1]][b[0]]=TR[a[-1]].get(b[0],0)+1
+    for a,b in itertools.pairwise(l): TR[a[-1]][b[0]]=TR[a[-1]].get(b[0],0)+1
 TR={k:{y:q/sum(v.values()) for y,q in v.items()} for k,v in TR.items()}
 LENL=[len(l) for l in L]
 WLEN=[len(w) for w in tok]

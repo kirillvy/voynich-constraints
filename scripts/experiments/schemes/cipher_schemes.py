@@ -20,6 +20,7 @@ from scripts.lib.text.regexes import (  # именованные регуляр�
 которые даёт Rozanova & Temerev (2026) и мои собственные замеры.
 """
 import collections
+import itertools
 import json
 import math
 import random
@@ -37,7 +38,7 @@ def entropy(xs):
 def h2_char(letters):
     s = "".join(letters)
     ctx = collections.defaultdict(collections.Counter)
-    for a, b in zip(s[1:], s[2:]):
+    for a, b in itertools.pairwise(s):
         ctx[a][b] += 1
     tot = sum(sum(c.values()) for c in ctx.values())
     if not tot:
@@ -61,7 +62,7 @@ def capped_mi(lines, cap=2000, reps=8):
     keep = {t for t, _ in cnt.most_common(cap)}
     def f(t):
         return t if t in keep else "<other>"
-    real = [(f(a), f(b)) for ws in lines for a, b in zip(ws, ws[1:])]
+    real = [(f(a), f(b)) for ws in lines for a, b in itertools.pairwise(ws)]
     base = mi_pairs(real)
     acc = 0.0
     for _ in range(reps):
@@ -69,13 +70,13 @@ def capped_mi(lines, cap=2000, reps=8):
         for ws in lines:
             p = [f(x) for x in ws]
             random.shuffle(p)
-            null += list(zip(p, p[1:]))
+            null += list(itertools.pairwise(p))
         acc += mi_pairs(null)
     return base - acc / reps, entropy([f(t) for ws in lines for t in ws])
 
 
 def edge_mi(lines, reps=8):
-    real = [(a[-1], b[0]) for ws in lines for a, b in zip(ws, ws[1:])]
+    real = [(a[-1], b[0]) for ws in lines for a, b in itertools.pairwise(ws)]
     base = mi_pairs(real)
     acc = 0.0
     for _ in range(reps):
@@ -83,7 +84,7 @@ def edge_mi(lines, reps=8):
         for ws in lines:
             p = ws[:]
             random.shuffle(p)
-            null += [(a[-1], b[0]) for a, b in zip(p, p[1:])]
+            null += [(a[-1], b[0]) for a, b in itertools.pairwise(p)]
         acc += mi_pairs(null)
     return base - acc / reps
 
@@ -303,6 +304,6 @@ rep.note("%-6s %7s %8s %8s %7s %8s %8s" % ("q", "типов", "гапак%", "д
 for q in (1.0, 0.98, 0.95, 0.90, 0.80, 0.60, 0.40, 0.20, 0.0):
     t = gen_mixed(words, q, TARGET)
     L2 = wrap(t, lens)
-    b = battery(L2, "q=%.2f" % q)
+    b = battery(L2, f"q={q:.2f}")
     rep.note("%-6.2f %7d %7.0f%% %8.2f %7.2f %7.2f%% %8.3f" % (
         q, b["types"], b["hapax_pct"], b["mean_len"], b["h2"], b["adj_mi_pct"], b["edge_mi"]))

@@ -15,6 +15,7 @@ dy, ly, ry — это C+V).
 Запуск: python3 syllables.py
 """
 import collections
+import itertools
 import json
 import math
 import random
@@ -47,7 +48,6 @@ def syllabify(w):
     if not vpos: return [w]
     starts = []
     for k, v in enumerate(vpos):
-        s = v
         # начало: согласные перед гласной, но не заходя в предыдущий слог
         lim = (vpos[k - 1] + 1) if k else 0
         j = v
@@ -91,7 +91,7 @@ def fit(words):
     return syl, per
 
 def report(name, words, holed=None):
-    syl, per = fit(words)
+    syl, _per = fit(words)
     tot = sum(syl.values())
     rank = [q for _, q in syl.most_common()]
     cov20 = sum(rank[:20]) / tot * 100
@@ -113,7 +113,7 @@ def report(name, words, holed=None):
     print("%-14s слов %6d  слогов в словаре %5d  на слово %4.2f  топ-20 %4.1f%%  "
           "топ-50 %4.1f%%  топ-200 %4.1f%%  наклон Zipf %+.2f%s"
           % (name, len(words), len(syl), tot / len(words), cov20, cov50, covall, slope,
-             "" if oov is None else "  новых слогов %4.1f%%" % oov))
+             "" if oov is None else f"  новых слогов {oov:4.1f}%"))
     return syl
 
 WORDS_OUT = set()
@@ -141,12 +141,12 @@ if __name__ == "__main__":
     for w in allw:
         s = syllabify(w)
         if len(s) >= 2:
-            for a, b in zip(s, s[1:]): pairs[(a, b)] += 1
+            for a, b in itertools.pairwise(s): pairs[(a, b)] += 1
             starts[s[0]] += 1
     print("слоговых пар (тип) %d, токенов пар %d; начальных слогов %d (топ-5: %s)"
           % (len(pairs), sum(pairs.values()), len(starts),
              ", ".join("%s %d" % (a, q) for a, q in starts.most_common(5))))
-    print("топ слогов: %s" % ", ".join("%s(%d)" % (s, q) for s, q in m.most_common(15)))
-    print("примеры разбора: %s" % "; ".join(
-        "%s → %s" % (w, "-".join(syllabify(w)))
-        for w in ["qokeedy", "daiin", "chedy", "okeol", "otar", "qokaiin", "shedy", "chol"]))
+    print("топ слогов: {}".format(", ".join("%s(%d)" % (s, q) for s, q in m.most_common(15))))
+    print("примеры разбора: {}".format("; ".join(
+        "{} → {}".format(w, "-".join(syllabify(w)))
+        for w in ["qokeedy", "daiin", "chedy", "okeol", "otar", "qokaiin", "shedy", "chol"])))

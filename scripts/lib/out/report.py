@@ -76,14 +76,14 @@ def params(**cfg):
     out = []
     for k, v in cfg.items():
         if isinstance(v, float):
-            out.append("%s=%.2f" % (k, v))
+            out.append(f"{k}={v:.2f}")
         else:
-            out.append("%s=%s" % (k, v))
+            out.append(f"{k}={v}")
     return " ".join(out)
 
 def scored(name, m, mean, worst, pre=(), extra=()):
     """Строка с оценкой: имя, средняя и худшая ошибка, затем числа метрик."""
-    line(name, m, pre=("ср %.3f" % mean, "макс %.3f" % worst) + tuple(pre),
+    line(name, m, pre=(f"ср {mean:.3f}", f"макс {worst:.3f}") + tuple(pre),
          extra=extra)
 
 def audit(root=None):

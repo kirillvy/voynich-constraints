@@ -50,7 +50,7 @@ if __name__ == "__main__":
     try:
         from scripts.lib.core.canon import EVA
     except ImportError:
-        EVA = dict(types=0, hapax=0, length=0, h2=0, succ=0, top10=0, within=0, boundary=0)
+        EVA = {"types": 0, "hapax": 0, "length": 0, "h2": 0, "succ": 0, "top10": 0, "within": 0, "boundary": 0}
     show([("рукопись", EVA)])
 
 def reference(unit="eva"):

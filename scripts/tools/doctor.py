@@ -3,6 +3,7 @@
     ./run -m scripts.tools.doctor
 """
 import os
+import importlib
 import sys
 
 from scripts import REPO
@@ -10,9 +11,9 @@ from scripts import REPO
 MIN = (3, 11)
 
 def main():
-    print("python      %s" % sys.version.split()[0])
-    print("исполняемый %s" % sys.executable)
-    print("префикс     %s" % sys.prefix)
+    print(f"python      {sys.version.split()[0]}")
+    print(f"исполняемый {sys.executable}")
+    print(f"префикс     {sys.prefix}")
     problems = []
     if sys.version_info < MIN:
         problems.append("нужен python >= %d.%d" % MIN)
@@ -23,10 +24,10 @@ def main():
             mod = __import__(m)
             print("%-11s %s" % (m, getattr(mod, "__version__", "?")))
         except Exception as e:
-            problems.append("%s не установлен (%s)" % (m, e))
+            problems.append(f"{m} не установлен ({e})")
     try:
         import mlx.core
-        print("mlx         %s" % getattr(mlx.core if False else __import__("mlx.core", fromlist=["x"]), "__version__", "есть"))
+        print("mlx         {}".format(getattr(importlib.import_module("mlx.core"), "__version__", "есть")))
     except Exception:
         print("mlx         нет (необязательно: нейросетевые зонды)")
     d = os.path.join(REPO, "data", "third_party", "eva_lines.jsonl")

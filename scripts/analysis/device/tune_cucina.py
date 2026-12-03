@@ -1,5 +1,6 @@
 """Можно ли подогнать параметры так, чтобы машина из Cucina дала метрики рукописи?"""
 import collections
+import itertools
 import json
 import sys
 
@@ -28,7 +29,7 @@ def build(lines):
     lex_sorted = [(w, c) for w, c in lex.most_common()]
     trr = collections.defaultdict(collections.Counter)
     for l in lines:
-        for a, b in zip(l, l[1:]):
+        for a, b in itertools.pairwise(l):
             trr[a[-1]][b[0]] += 1
     tr = {a: {b: v / sum(d.values()) for b, v in d.items()} for a, d in trr.items()}
     return lex_sorted, tr, [len(l) for l in lines]
@@ -53,9 +54,9 @@ def main():
     rep.note("источник: %s | типов: %d" % (src, len(lex)))
     rep.title("лучшие 5 точек")
     for s, mx, Cc, r, eps, sh, m in best[:5]:
-        rep.line(rep.params(C=Cc, r=r, eps=eps, share=share), m, pre=("ср %.3f" % s, "макс %.3f" % mx))
+        rep.line(rep.params(C=Cc, r=r, eps=eps, share=share), m, pre=(f"ср {s:.3f}", f"макс {mx:.3f}"))
     rep.line("рукопись", T.reference())
-    json.dump([dict(Cc=Cc, r=r, eps=e, share=sh, score=s, max=mx, m=m) for s, mx, Cc, r, e, sh, m in best[:10]],
+    json.dump([{"Cc": Cc, "r": r, "eps": e, "share": sh, "score": s, "max": mx, "m": m} for s, mx, Cc, r, e, sh, m in best[:10]],
               open(R.raw_path(R.RAW_TUNE_CUCINA), "w"), ensure_ascii=False, indent=1)
 
 

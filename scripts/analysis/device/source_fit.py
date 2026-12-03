@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Строит устройство (список+таблица) из ЧУЖОГО текста и сравнивает выход с рукописью."""
 import collections
+import itertools
 import os
 import random
 import sys
@@ -18,11 +19,11 @@ def tokens_of(path):
 def build(toks):
     freq = collections.Counter(toks)
     tr = collections.defaultdict(collections.Counter)
-    for a, b in zip(toks, toks[1:]):
+    for a, b in itertools.pairwise(toks):
         if a and b: tr[a[-1]][b[0]] += 1
     tr = {k: {y: q / sum(v.values()) for y, q in v.items()} for k, v in tr.items()}
     byfirst = collections.defaultdict(list)
-    for w, q in freq.items(): byfirst[w[0]].append(w)
+    for w in freq: byfirst[w[0]].append(w)
     return freq, tr, byfirst
 
 def gen(freq, tr, byfirst, seed=1, n=TARGET_TOKENS):
@@ -51,7 +52,7 @@ def show(name, toks):
     for k, lab in (("types","типы"),("hapax","гапакс"),("length","длина"),("h2","h2"),
                    ("succ","продолж"),("top10","топ-10"),("within","внутри"),("boundary","стык")):
         ref = REF[k]; got = m[k]
-        far.append("%s %s" % (lab, ("+" if got > ref else "−") + ("%.2f" % abs(got - ref))))
+        far.append("{} {}".format(lab, ("+" if got > ref else "−") + (f"{abs(got - ref):.2f}")))
     print("| %s | %d | %.1f%% | %.2f | %.2f | %.2f | %.1f%% | %.2f | %.3f | %s |" % (
         name, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"],
         m["within"], m["boundary"], " ".join(far[:2]) + " / " + " ".join(far[6:])))

@@ -221,6 +221,26 @@ rep["failed"]                   # список мер, по которым не 
 **3. Модули колёс падали после переезда** (`wheel.py`, `wheel_table.py`,
 `wheel_final.py` искали `data/eva_lines.jsonl`). Поймано смоуком, починено.
 
+**4. После `ruff check --fix --unsafe-fixes` — проверка 2026-12-03.**
+70 файлов, 293 вставки / 278 удалений, в основном f-строки, `itertools.pairwise`,
+литералы словарей и множеств. Числа не сдвинулись (baseline и glyph_rebase дают
+тот же канон), 32 теста и 57 смоуков зелёные. Найдено и починено попутно:
+
+| что | где | почему опасно |
+|---|---|---|
+| `collections.Counter()` без присваивания | `device/queue_sweep.py` | остаток автофикса F841 |
+| `mlx.core if False else __import__(…)` | `tools/doctor.py` | мёртвая ветка в рабочем коде |
+| `out.append(…) if False else out.extend(…)` | `numbers/sections_vocab.py` | недостижимая ветка |
+| `hits = … if False else 0` | `experiments/cracking/crack_self2.py` | всегда ноль |
+| `for T in (32, 128)` затенял `tables as T`; лишний импорт | `probes/nn_probe.py` | затенение |
+| `for C in (60, 100, 150)` затенял `metrics as C` | `device/tune_draft.py` | затенение |
+| `node = node` | `generators/trie_gen.py` | пустое присваивание |
+| `path=corpus.path(…)` в значении по умолчанию | `text/lexicon.py`, `ciphers/rot_cipher.py`, `ciphers/word_cipher.py` | вызов при импорте |
+
+Правило на будущее: после unsafe-фиксов смотреть `--select B,F —statistics`
+и прогонять смоук; стилевые предупреждения (`UP031` 184, `SIM115` 118,
+`EXE001` 56, `BLE001` 11) оставлены сознательно — они не меняют чисел.
+
 ## Открыто
 
 - исправить знаменатель в «продолжениях», перегенерировать канон и все таблицы

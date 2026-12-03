@@ -3,6 +3,7 @@
 из текста-источника, затем те же параметры перебора, что и в tune_grid.py.
 """
 import collections
+import itertools
 import json
 import random
 
@@ -32,7 +33,7 @@ def build(words, lo=6, hi=12):
     tr = collections.defaultdict(dict)
     raw = collections.defaultdict(collections.Counter)
     for l in lines:
-        for a, b in zip(l, l[1:]):
+        for a, b in itertools.pairwise(l):
             raw[a[-1]][b[0]] += 1
     for a, d in raw.items():
         s = sum(d.values())
@@ -115,9 +116,9 @@ def main():
                             best = (s, mx, Cc, r, eps, share, m)
         s, mx, Cc, r, eps, share, m = best
         rows.append((name, len(lex), s, mx, m))
-        rep.line(name, m, pre=("ср %.3f" % s, "макс %.3f" % mx))
+        rep.line(name, m, pre=(f"ср {s:.3f}", f"макс {mx:.3f}"))
     rep.line("рукопись", T.reference())
-    json.dump([dict(source=n, types=l, score=s, max=mx, m=m) for n, l, s, mx, m in rows],
+    json.dump([{"source": n, "types": l, "score": s, "max": mx, "m": m} for n, l, s, mx, m in rows],
               open(R.raw_path(R.RAW_TUNE_SOURCES), "w"), ensure_ascii=False, indent=1)
 
 

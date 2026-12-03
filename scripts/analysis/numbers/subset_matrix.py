@@ -81,13 +81,13 @@ def envelope(rows):
         lo, hi = min(vals), max(vals)
         mean = st.mean(vals)
         cv = 100 * st.pstdev(vals) / mean if mean else 0.0
-        env[k] = dict(lo=lo, hi=hi, mean=mean, sd=st.pstdev(vals), cv=cv,
-                      ratio=hi / lo if lo else float("inf"))
+        env[k] = {"lo": lo, "hi": hi, "mean": mean, "sd": st.pstdev(vals), "cv": cv,
+                      "ratio": hi / lo if lo else float("inf")}
     return env
 
 def fmt_row(name, m):
     if not m:
-        return "| %s | | | | | | | | | |" % name
+        return f"| {name} | | | | | | | | | |"
     return "| %s | %d | " % (name, m["tokens"]) + " | ".join(FMT[k] % m[k] for k in METRICS) + " |"
 
 def write_md(rows, env):
@@ -99,7 +99,7 @@ def write_md(rows, env):
     envrows = []
     for k in METRICS:
         e = env[k]
-        envrows.append("| %s | %s | %s | %s | %.0f%% | %.1f× |" % (
+        envrows.append("| {} | {} | {} | {} | {:.0f}% | {:.1f}× |".format(
             HEAD[k], FMT[k] % e["lo"], FMT[k] % e["hi"], FMT[k] % e["mean"], e["cv"], e["ratio"]))
     md = ("# Матрица восьми чисел по подмножествам\n\n"
           "Глифовая линейка (31 знак), только строки абзацев, минимум %d токенов в группе.\n"
@@ -126,7 +126,7 @@ def score(path):
     rep.note("|---|---|---|---|---|")
     for k in METRICS:
         z = (m[k] - env[k]["mean"]) / env[k]["sd"] if env[k]["sd"] else 0.0
-        print("| %s | %s | %s | %+.1f | %s–%s |" % (
+        print("| {} | {} | {} | {:+.1f} | {}–{} |".format(
             HEAD[k], FMT[k] % m[k], FMT[k] % env[k]["mean"], z,
             FMT[k] % env[k]["lo"], FMT[k] % env[k]["hi"]))
     # ближайшая группа по нормированному расстоянию
@@ -162,8 +162,8 @@ def robust(rows):
     rep.note("| группа | расстояние | макс z |")
     rep.note("|---|---|---|")
     for d, mz, t, key, _ in scored:
-        print("| %s: %s | %.1f | %.1f |" % (t, key, d, mz))
-    rep.note("\nвыброшено:", ", ".join("%s: %s" % (t, key) for _, _, t, key, _ in dropped) or "—")
+        print(f"| {t}: {key} | {d:.1f} | {mz:.1f} |")
+    rep.note("\nвыброшено:", ", ".join(f"{t}: {key}" for _, _, t, key, _ in dropped) or "—")
     rep.note("\n| мерка | полный коридор | коридор ядра | сжатие |")
     rep.note("|---|---|---|---|")
     full, coreenv = {}, {}
@@ -173,7 +173,7 @@ def robust(rows):
         full[k] = (min(vals), max(vals))
         coreenv[k] = (min(cv), max(cv)) if cv else (None, None)
         a, b = full[k]; c, d2 = coreenv[k]
-        print("| %s | %s–%s | %s–%s | %.0f%% |" % (
+        print("| {} | {}–{} | {}–{} | {:.0f}% |".format(
             HEAD[k], FMT[k] % a, FMT[k] % b,
             FMT[k] % c if c is not None else "—", FMT[k] % d2 if d2 is not None else "—",
             100 * (1 - (d2 - c) / (b - a)) if cv and b > a else 0))

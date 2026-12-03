@@ -52,10 +52,10 @@ def distinct_exp(p):
 obs = [distinct_obs(p) for p in paras]
 exp = [distinct_exp(p) for p in paras]
 rep.note("\nразных слов в абзаце (наблюдаемое против ожидаемого при случайном выборе из словаря):")
-print("  наблюдаемое: %.2f" % st.mean(obs))
-print("  ожидаемое:   %.2f" % st.mean(exp))
+print(f"  наблюдаемое: {st.mean(obs):.2f}")
+print(f"  ожидаемое:   {st.mean(exp):.2f}")
 print("  отношение:   %.3f" % (st.mean(obs)/st.mean(exp)))
-print("  доля повторов: наблюдаемая %.1f%%, ожидаемая %.1f%%" % (
+print("  доля повторов: наблюдаемая {:.1f}%, ожидаемая {:.1f}%".format(
     100*(1 - sum(obs)/sum(len(p['words']) for p in paras)),
     100*(1 - sum(exp)/sum(len(p['words']) for p in paras))))
 
@@ -73,4 +73,4 @@ for i in range(1, len(paras)):
     if paras[i]["page"] == paras[i-1]["page"]:
         a, b = set(paras[i-1]["words"]), set(paras[i]["words"])
         if a and b: ov.append(len(a & b)/len(a | b))
-rep.note("\nперекрытие словаря соседних абзацев одной страницы (Jaccard): %.3f" % st.mean(ov) if ov else "")
+rep.note(f"\nперекрытие словаря соседних абзацев одной страницы (Jaccard): {st.mean(ov):.3f}" if ov else "")

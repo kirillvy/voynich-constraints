@@ -57,7 +57,8 @@ def encode(seq, mode="plain", seed=0, lastv=0):
             seed = (seed + ord(w[-1]) + len(w)) % 4
     return out, seed, lastv
 
-def load_entries(path=corpus.path(corpus.TRACTATUS)):
+def load_entries(path=None):
+    path = path or corpus.path(corpus.TRACTATUS)
     raw = open(path, encoding="utf-8").read()
     parts = DE_HEADING.split(raw)
     out = []

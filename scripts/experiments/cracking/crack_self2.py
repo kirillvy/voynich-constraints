@@ -31,7 +31,7 @@ def greedy(tok, m):
 
 def run(cipher, codes, lm, DICT, seed, iters=8000):
     R = random.Random(seed)
-    freq = collections.Counter(cipher.replace(" ", "")[i:i+1] for i in range(1))  # заглушка
+    collections.Counter(cipher.replace(" ", "")[i:i+1] for i in range(1))  # заглушка
     cnt = collections.Counter()
     toks = cipher.split()
     # частота кодов (жадно по известному инвентарю)
@@ -52,7 +52,7 @@ def run(cipher, codes, lm, DICT, seed, iters=8000):
             p = lm.get((a, b), {}).get(x)
             v += math.log(p) if p else math.log(0.1 / 27)
         return v / max(1, len(s))
-    best = full(); bs = sc(best); cur, cs = best, bs
+    best = full(); bs = sc(best); _cur, cs = best, bs
     keys = list(m); T0, T1 = 0.8, 0.01
     for it in range(iters):
         T = T0 * (T1 / T0) ** (it / iters)
@@ -77,6 +77,5 @@ if __name__ == "__main__":
     for seed in range(2):
         best, bs = run(cipher, set(codes), lm, DICT, seed)
         acc = sum(1 for a, b in zip(best, truth) if a == b) / max(1, min(len(best), len(truth)))
-        hits = sum(1 for w in best.split() if w in DICT) if False else 0
         print("seed %d: %.1f%% букв, score %.3f" % (seed, 100*acc, bs))
         print("   ", best[:110])

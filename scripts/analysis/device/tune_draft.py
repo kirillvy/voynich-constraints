@@ -62,12 +62,11 @@ def gen(lex, tr, lens, C=100, r=0.30, eps=0.0, ntok=35200, seed=1, maxlen=9):
         by_first[w[0]].append(w)
     queue = list(openw)
     rnd.shuffle(queue)
-    pos = 0
     firsts = sorted(by_first)
     last = None
     out = []
     for _ in range(ntok):
-        L = rnd.choices([l for l, _ in lens], [p for _, p in lens])[0]
+        rnd.choices([l for l, _ in lens], [p for _, p in lens])[0]
         if last is None or last not in tr or rnd.random() < eps:
             g = rnd.choice(firsts)
         else:
@@ -93,10 +92,10 @@ def main():
     lex, tr, lens = load()
     best = []
     grid = []
-    for C in (60, 100, 150):
+    for nc in (60, 100, 150):
         for r in (0.15, 0.30, 0.45):
             for eps in (0.0, 0.10, 0.25):
-                grid.append((C, r, eps))
+                grid.append((nc, r, eps))
     for C, r, eps in grid:
         toks = gen(lex, tr, lens, C=C, r=r, eps=eps)
         m = metrics_of_lines(toks)

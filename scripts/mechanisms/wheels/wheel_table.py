@@ -14,6 +14,7 @@
         python3 wheel_table.py --gen 200   # сгенерировать строки
 """
 import collections
+import itertools
 import json
 import math
 import random
@@ -58,10 +59,10 @@ def mi(ps, nulls=3):
     return real - st.mean(out)
 
 def boundary_pairs(lines):
-    return [(a[-1], b[0]) for l in lines for a, b in zip(l, l[1:]) if a and b]
+    return [(a[-1], b[0]) for l in lines for a, b in itertools.pairwise(l) if a and b]
 
 def inside_pairs(lines):
-    return [(x, y) for l in lines for w in l for x, y in zip(w, w[1:])]
+    return [(x, y) for l in lines for w in l for x, y in itertools.pairwise(w)]
 
 def metrics_of_lines(lines_or_toks):
     """Единая линейка: см. scripts/lib/metrics.py (своих формул не держим)."""
@@ -105,8 +106,8 @@ from scripts.lib.text.regexes import (  # именованные регуляр�
     TAGS,
 )
 
-TARGET = dict(types=_C["types"], hapax=_C["hapax"], length=_C["length"],
-              succ=_C["succ"], top10=_C["top10"], bnd=_C["boundary"], inn=_C["within"])
+TARGET = {"types": _C["types"], "hapax": _C["hapax"], "length": _C["length"],
+              "succ": _C["succ"], "top10": _C["top10"], "bnd": _C["boundary"], "inn": _C["within"]}
 
 def dist(m):
     # нормированные отклонения по пяти числам, которые колесо вообще может задать
@@ -178,7 +179,7 @@ if __name__ == "__main__":
     ons = ONS_FULL[:n_on]
     for eps in (0.03, 0.06, 0.10, 0.15, 0.25):
         m = metrics_of_lines(wheel_with_table(4100, ons, skew, ts, eps, seed=7))
-        show("+таблица eps=%.2f" % eps, m)
+        show(f"+таблица eps={eps:.2f}", m)
 
     # тонкий подбор: ищем, где сходится максимум чисел сразу
     rep.note("\nтонкий подбор (типы/гапакс/длина/продолж/топ10/стык):")

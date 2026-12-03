@@ -53,7 +53,7 @@ def show(path):
     top = sum(c for _, c in syl.most_common(50)) / max(1, sum(syl.values())) * 100
     print("  слогов %d, на слово %.2f, топ-50 = %.1f%%" % (len(syl), sum(syl.values()) / max(1, len(words)), top))
     f = orthography(t)
-    print("  орфография на 1000 знаков: " + ", ".join("%s %.2f" % (k, v) for k, v in f.items()))
+    print("  орфография на 1000 знаков: " + ", ".join(f"{k} {v:.2f}" for k, v in f.items()))
 
 if __name__ == "__main__":
     for p in sys.argv[1:]:

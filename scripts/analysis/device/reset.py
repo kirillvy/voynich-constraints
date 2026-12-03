@@ -8,6 +8,7 @@ from scripts.lib.out import corpus
 и ЧЕРЕЗ границу строк, с поправкой на смещение маленькой выборки.
 """
 import collections
+import itertools
 import json
 import math
 import random
@@ -33,7 +34,7 @@ def corr(pairs, seed=1, trials=12):
 
 def split(L):
     within=[(l[i][-1],l[i+1][0]) for l in L for i in range(len(l)-1)]
-    across=[(A[-1][-1],B[0][0]) for A,B in zip(L,L[1:])]
+    across=[(A[-1][-1],B[0][0]) for A,B in itertools.pairwise(L)]
     R=random.Random(7)
     sub=[within[R.randrange(len(within))] for _ in range(len(across))]
     return corr(sub), corr(across)
@@ -42,10 +43,10 @@ MS=[ [w for w in json.loads(x)["text_clean"].split(".") if w]
      for x in open(corpus.path(corpus.EVA_LINES),encoding="utf-8")
      if json.loads(x).get("line_type")=="paragraph"]
 MS=[l for l in MS if len(l)>=3]
-print("рукопись: внутри %.3f | через строку %.3f" % split(MS))
-for name, kw in (("без сброса", dict(reset=False)),
-                 ("со сбросом", dict(reset=True)),
-                 ("сброс, eps=0.10", dict(reset=True, eps=0.10))):
+print("рукопись: внутри {:.3f} | через строку {:.3f}".format(*split(MS)))
+for name, kw in (("без сброса", {"reset": False}),
+                 ("со сбросом", {"reset": True}),
+                 ("сброс, eps=0.10", {"reset": True, "eps": 0.10})):
     L=D.gen(1, nlines=2000, **kw)
     m=C.metrics([w for l in L for w in l])
     got=(m.get("types"), m.get("hapax"), m.get("len"), m.get("h2"),

@@ -5,6 +5,7 @@ A adjMI  B внутрисловная/стыковая MI  C новизна сл
 Запуск из корня репозитория: python3 claims.py
 """
 import collections
+import itertools
 import math
 import re
 
@@ -56,7 +57,7 @@ def compute(name, lines):
     gx, gy = [], []
     for l in lines:
         for w in l:
-            for a, b in zip(w, w[1:]):
+            for a, b in itertools.pairwise(w):
                 gx.append(a)
                 gy.append(b)
     wmi = mi(gx, gy)
@@ -80,10 +81,10 @@ def compute(name, lines):
         nov.append(100 * new / len(ch))
     # числовой слой: только многосимвольные последовательности римских цифр
     roman = sum(1 for w in words if re.fullmatch(r"[ivxlcdm]{2,}", w))
-    return dict(name=name, tok=len(words), types=len(set(words)), wmi=wmi, bmi=bmi,
-                nov_avg=(sum(nov) / len(nov) if nov else 0),
-                nov_end=(sum(nov[-10:]) / min(10, len(nov)) if nov else 0),
-                roman=1000 * roman / len(words))
+    return {"name": name, "tok": len(words), "types": len(set(words)), "wmi": wmi, "bmi": bmi,
+                "nov_avg": (sum(nov) / len(nov) if nov else 0),
+                "nov_end": (sum(nov[-10:]) / min(10, len(nov)) if nov else 0),
+                "roman": 1000 * roman / len(words)}
 
 def predictive(lines, lam=0.6, K=1.0):
     tr = [l for i, l in enumerate(lines) if i % 5]
@@ -129,7 +130,7 @@ def main():
     rep.note("|---|---|---|---|---|")
     for name, lines in corpora:
         b, u, g = predictive(lines)
-        print("| %s | %.3f | %.3f | %+.3f | %+.1f%% |" % (name, b, u, u - b, 100 * g))
+        print(f"| {name} | {b:.3f} | {u:.3f} | {u - b:+.3f} | {100 * g:+.1f}% |")
 
 
 if __name__ == "__main__":

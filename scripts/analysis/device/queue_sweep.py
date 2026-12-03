@@ -2,6 +2,7 @@ from scripts.lib.out import corpus
 
 """Свип правила расходования списка: закрытый класс + очередь, параметр возврата."""
 import collections
+import itertools
 import json
 import random
 
@@ -22,7 +23,7 @@ LINES=[l for l in LINES if len(l)>=2]
 FREQ=collections.Counter(x for l in LINES for x in l)
 TR=collections.defaultdict(collections.Counter)
 for l in LINES:
-    for a,b in zip(l,l[1:]): TR[a[-1]][b[0]]+=1
+    for a,b in itertools.pairwise(l): TR[a[-1]][b[0]]+=1
 TR={k:{y:q/sum(v.values()) for y,q in v.items()} for k,v in TR.items()}
 LEN=[len(l) for l in LINES]; FIRST=collections.Counter(l[0] for l in LINES)
 words=sorted(FREQ,key=lambda x:-FREQ[x])
@@ -31,7 +32,6 @@ def gen(C=200,r=0.2,seed=1,nlines=4100):
     closed=words[:C]; openq=[x for x in words[C:]]; R.shuffle(openq)
     byf_open=collections.defaultdict(list)
     for x in openq: byf_open[x[0]].append(x)
-    ptr=collections.Counter()
     out=[]
     for _ in range(nlines):
         n=R.choice(LEN); ws=[R.choices(list(FIRST),weights=list(FIRST.values()))[0]]

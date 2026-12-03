@@ -46,7 +46,7 @@ for it in range(800):
     if s>=cur or random.random()<math.exp((s-cur)/max(temp,1e-9)):
         mp,cur=m,s
         if s>bs: bs,cur=s,s; best=dict(m)
-print("отжиг: лучший вес %.1f"%bs)
+print(f"отжиг: лучший вес {bs:.1f}")
 hits=[(w,decode(w,best),f) for w,f in freq.items() if decode(w,best) in names]
 print("попаданий типов:",len(hits),"токенов:",sum(f for _,_,f in hits),"из",sum(freq.values()))
 for h in hits[:15]: print("  ",h)

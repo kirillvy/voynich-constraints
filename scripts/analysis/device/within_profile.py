@@ -60,8 +60,8 @@ print("Cucina:  ", " ".join("%d:%.3f" % (k, v[0]) for k, v in profile(it).items(
 from scripts.lib.out import device as D
 
 D.C_CLOSED = 200; D.RETURN = 0.30
-for name, kw in (("устр тау=25", dict(reset=True, share=0.35, tau=25)),
-                 ("устр без зат", dict(reset=True, share=0.35)),
-                 ("устр без сбр", dict(reset=False, share=0.35))):
+for name, kw in (("устр тау=25", {"reset": True, "share": 0.35, "tau": 25}),
+                 ("устр без зат", {"reset": True, "share": 0.35}),
+                 ("устр без сбр", {"reset": False, "share": 0.35})):
     L = D.gen(1, nlines=1500, **kw)
     print("%-11s" % name, " ".join("%d:%.3f" % (k, v[0]) for k, v in profile(L, upto=6).items()))

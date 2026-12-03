@@ -60,8 +60,8 @@ def file(name, cut=True):
     _p = path(name)
     if not os.path.exists(_p):
         raise FileNotFoundError(
-            "%s нет на диске. Тексты корпусов не лежат в репозитории (см. data/SOURCES.md); "
-            "соберите их: python3 scripts/corpora/fetch_all.py" % name)
+            f"{name} нет на диске. Тексты корпусов не лежат в репозитории (см. data/SOURCES.md); "
+            "соберите их: python3 scripts/corpora/fetch_all.py")
     t = open(_p, encoding="utf-8", errors="ignore").read()
     if cut:
         for m in START:

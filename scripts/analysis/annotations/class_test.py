@@ -47,7 +47,7 @@ def main():
         rows=[dict(**{"class": "банки"}, n=len(jar), length=mj, top_onset=sj, diversity=dj),
               dict(**{"class": "объекты"}, n=len(obj), length=mo, top_onset=so, diversity=do)],
         params={"подписей": len(jar) + len(obj)},
-        notes=["перестановочный тест по длине: p = %.3f (разница %.2f)" % (p_value, obs),
+        notes=[f"перестановочный тест по длине: p = {p_value:.3f} (разница {obs:.2f})",
                "пересечение словаря банок и объектов: %d из %d" % (overlap, len(set(jar)))],
         source="scripts/analysis/annotations/class_test.py")
     rec.save(r)

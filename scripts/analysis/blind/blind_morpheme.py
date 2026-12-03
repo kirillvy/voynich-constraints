@@ -46,7 +46,7 @@ if __name__ == "__main__":
     tgt = target()
     src = load(corpus.path(corpus.CUCINA)) + load(corpus.path(corpus.MARTINO))
     print("источник настройки: Cucina+Martino, %d токенов" % len(src))
-    print("цель (рукопись, глифы): " + " ".join("%s=%.3f" % (k, tgt[k]) for k in TRAIN + TEST))
+    print("цель (рукопись, глифы): " + " ".join(f"{k}={tgt[k]:.3f}" for k in TRAIN + TEST))
 
     grid = list(itertools.product([0, 3, 5], [0, 3, 5], [8, 11, 14, 21], [False, True]))
     res = []
@@ -60,8 +60,8 @@ if __name__ == "__main__":
     res.sort(key=lambda x: x[0])
     print("\nвсего конфигураций: %d" % len(res))
     best = res[0]
-    print("\n=== ЛУЧШАЯ ПО ОБУЧАЮЩИМ (%s) ===" % (best[2],))
-    print("обучающая ошибка %.1f%%, тестовая %.1f%%" % (100 * best[0], 100 * best[1]))
+    print(f"\n=== ЛУЧШАЯ ПО ОБУЧАЮЩИМ ({best[2]}) ===")
+    print(f"обучающая ошибка {100 * best[0]:.1f}%, тестовая {100 * best[1]:.1f}%")
     for k in TRAIN + TEST:
         mark = "обуч" if k in TRAIN else "ТЕСТ"
         print("  %-10s %8.3f   рукопись %8.3f   ошибка %5.1f%%  [%s]" % (

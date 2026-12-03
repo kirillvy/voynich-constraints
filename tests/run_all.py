@@ -32,7 +32,7 @@ class TestNoHardcodedDataPaths(unittest.TestCase):
                 for i, line in enumerate(src.splitlines(), 1):
                     if re.search(r'open\(\s*["\']data/', line):
                         bad.append("%s:%d" % (os.path.relpath(p, _repo), i))
-        self.assertEqual(bad, [], "прямые пути к data/: %s" % ", ".join(bad[:5]))
+        self.assertEqual(bad, [], "прямые пути к data/: {}".format(", ".join(bad[:5])))
 
 
 def main():

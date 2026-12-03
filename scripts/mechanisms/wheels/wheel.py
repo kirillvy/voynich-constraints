@@ -37,6 +37,8 @@ def load_voynich():
     return [l for l in lines if len(l) >= 2]
 
 # ---------------------------------------------------------------- устройство
+import itertools
+
 from scripts.lib.text.regexes import (  # именованные регулярки
     BRACKETS,
     NOT_LETTER_DOT,
@@ -91,7 +93,7 @@ def pairs_of(lines):
     """пары (последний символ, первый символ) на стыке слов."""
     ps = []
     for l in lines:
-        for a, b in zip(l, l[1:]):
+        for a, b in itertools.pairwise(l):
             if a and b:
                 ps.append((a[-1], b[0]))
     return ps
@@ -100,16 +102,16 @@ def inside_pairs(lines):
     ps = []
     for l in lines:
         for w in l:
-            ps.extend(zip(w, w[1:]))
+            ps.extend(itertools.pairwise(w))
     return ps
 
 def report(name, lines):
     toks = list(lines) if lines and isinstance(lines[0], str) else [w for l in lines for w in l]
-    c = collections.Counter(toks)
+    collections.Counter(toks)
     cur = collections.Counter()
     bi = collections.Counter()
     for s in ["".join(l) for l in lines]:
-        for a, b in zip(s, s[1:]):
+        for a, b in itertools.pairwise(s):
             cur[a] += 1
             bi[(a, b)] += 1
     hs = []
@@ -120,9 +122,9 @@ def report(name, lines):
         ss = sum(row)
         hs.append((n, -sum(q / ss * math.log2(q / ss) for q in row)))
     W = sum(n for n, h in hs)
-    succ = sum(n * 2 ** h for n, h in hs) / W
+    sum(n * 2 ** h for n, h in hs) / W
     tot = sum(bi.values())
-    top10 = sum(q for _, q in bi.most_common(10)) / tot * 100
+    sum(q for _, q in bi.most_common(10)) / tot * 100
     from scripts.lib.core import metrics as _C  # единая линейка
     from scripts.lib.out import report as _rep  # вывод
     _rep.line(name, _C.metrics(toks))
@@ -131,4 +133,4 @@ if __name__ == "__main__":
     random.seed(SEED)
     report("РУКОПИСЬ", corpus.manuscript())
     for skew in (1.0, 1.5, 2.0):
-        report("колесо %.1f" % skew, wheel(skew=skew))
+        report(f"колесо {skew:.1f}", wheel(skew=skew))

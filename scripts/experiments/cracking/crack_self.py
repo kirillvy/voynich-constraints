@@ -49,7 +49,7 @@ def attack(cipher, codes_list, lm, seed, iters=20000):
     def full():
         return "".join(greedy(t, m) for t in tokens)
     best = full(); bs = score(best, lm)
-    cur, cs = best, bs
+    _cur, cs = best, bs
     keys = list(m)
     T0, T1 = 3.0, 0.05
     for it in range(iters):
@@ -59,7 +59,7 @@ def attack(cipher, codes_list, lm, seed, iters=20000):
         m[a], m[b] = m[b], m[a]
         nxt = full(); ns = score(nxt, lm)
         if ns > cs or R.random() < math.exp((ns - cs) / T):
-            cur, cs = nxt, ns
+            _cur, cs = nxt, ns
             if ns > bs: best, bs = nxt, ns
         else:
             m[a], m[b] = m[b], m[a]

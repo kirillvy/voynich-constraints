@@ -97,7 +97,7 @@ def texts(pages, test_frac=0.5):
     return tr, te
 
 def show(target, sources, k=5):
-    tr, te = texts(groups[target])
+    _tr, te = texts(groups[target])
     print("\nцель: %s %s — тест %d строк" % (target[0], target[1], len(te)))
     for src in sources:
         m = CharLM()
@@ -130,4 +130,4 @@ for name, tr, te in (("A→A", Atr, Ate), ("B→B", Btr, Bte),
                      ("A→B", Atr, Bte), ("B→A", Btr, Ate)):
     m = CharLM()
     m.train(tr)
-    print("  %-5s " % name + " ".join("%.2f" % m.bits(te, kk) for kk in range(1, 7)))
+    print("  %-5s " % name + " ".join(f"{m.bits(te, kk):.2f}" for kk in range(1, 7)))
