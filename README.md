@@ -319,7 +319,7 @@ voynich_generated_sample.txt  образец сгенерированного т
 ./run -m scripts.analysis.numbers.baseline     # восемь чисел по всем корпусам
 ./run -m scripts.analysis.numbers.glyph_rebase         # то же на глифах
 ./run -m scripts.corpora.build_device          # собрать device/
-./run -m scripts.lib.device        # прогнать устройство
+./run -m scripts.lib.out.device        # прогнать устройство
 ```
 
 Новые проверки добавляются по протоколу `docs/PROTOCOL.md`: предсказание,

@@ -8,6 +8,7 @@ import json
 import random
 
 from scripts.lib.out import results as R  # куда писать
+from scripts.lib.out import report as rep  # вывод
 from scripts.lib.text.regexes import (  # именованные регулярки
     BRACKETS,
     LETTER_RUN,
@@ -94,7 +95,7 @@ def report(name, train, test):
     unseen_tok = sum(unseen.values())
     hit = sum(1 for w in unseen if w in GEN)
     hit_tok = sum(v for w, v in unseen.items() if w in GEN)
-    print("%-22s обучение: %d типов | тест: %d токенов, покрытие словарём %.1f%% | невиданных типов %d (%d токенов), из них предсказано %d (%.1f%% типов, %.1f%% токенов)" % (
+    rep.note("%-22s обучение: %d типов | тест: %d токенов, покрытие словарём %.1f%% | невиданных типов %d (%d токенов), из них предсказано %d (%.1f%% типов, %.1f%% токенов)" % (
         name, len(lex), len(tt), cov, len(unseen), unseen_tok, hit, 100 * hit / max(1, len(unseen)), 100 * hit_tok / max(1, unseen_tok)))
     return dict(cover=cov, unseen=len(unseen), unseen_tok=unseen_tok, hit=hit, hit_tok=hit_tok)
 

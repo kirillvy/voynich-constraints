@@ -115,33 +115,10 @@ def mi(ps, nulls=3):
 def report(name, lines):
     toks = [w for l in lines for w in l]
     if not toks:
-        print("%-14s —" % name)
+        rep.note("%-14s —" % name)
         return
-    c = collections.Counter(toks)
-    cur = collections.Counter()
-    bi = collections.Counter()
-    for s in ["".join(l) for l in lines]:
-        for a, b in zip(s, s[1:]):
-            cur[a] += 1
-            bi[(a, b)] += 1
-    hs = []
-    for g, n in cur.items():
-        if n < 30:
-            continue
-        row = [q for (a, b), q in bi.items() if a == g]
-        ss = sum(row)
-        hs.append((n, -sum(q / ss * math.log2(q / ss) for q in row)))
-    W = sum(n for n, h in hs) or 1
-    succ = sum(n * 2 ** h for n, h in hs) / W
-    tot = sum(bi.values())
-    top = sum(q for _, q in bi.most_common(10)) / tot * 100
-    bnd = mi([(a[-1], b[0]) for l in lines for a, b in zip(l, l[1:]) if a and b])
-    inn = mi([(x, y) for l in lines for w in l for x, y in zip(w, w[1:])])
-    print("%-14s типов %5d  гапакс %3.0f%%  длина %4.2f  продолж %4.2f  "
-          "топ10 %3.0f%%  |  стык %+.3f  внутри %.2f"
-          % (name, len(c),
-             100 * sum(1 for w, q in c.items() if q == 1) / len(c),
-             st.mean([len(w) for w in toks]), succ, top, bnd, inn))
+    from scripts.lib.core import metrics as C  # единая линейка
+    rep.line(name, C.metrics(toks))
 
 PATER = ("Pater noster qui es in caelis sanctificetur nomen tuum adveniat "
          "regnum tuum fiat voluntas tua sicut in caelo et in terra panem "

@@ -128,10 +128,8 @@ def search():
     return best
 
 def show(tag, m):
-    print("%-18s типов %5d  гапакс %3.0f%%  длина %4.2f  продолж %4.2f  "
-          "топ10 %3.0f%%  |  стык %+.3f  внутри %.3f"
-          % (tag, m["types"], m["hapax"], m["length"], m["succ"],
-             m["top10"], m["bnd"], m["inn"]))
+    from scripts.lib.out import report as _rep  # вывод
+    _rep.line(tag, m)
 
 # ------------------------------------------------------------- таблица
 # «чем кончилось -> чем начинать»: 8 правил, которые писец держит в голове.
@@ -170,7 +168,7 @@ def wheel_with_table(n_lines, ons, skew, two_syll, eps, seed):
 
 if __name__ == "__main__":
     random.seed(1)
-    show("РУКОПИСЬ", metrics_of_lines(load_voynich()))
+    show("РУКОПИСЬ", C.metrics(corpus.manuscript()))
     res = search()
     rep.note("\nлучшие 5 конфигураций колеса:")
     for d, n_on, skew, ts, m in res[:5]:

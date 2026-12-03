@@ -48,7 +48,7 @@ Bootstrap встроен в каждый скрипт: он поднимаетс
 ./run -m scripts.analysis.blind.blind_morpheme              # слепой тест морфем
 ./run -m scripts.analysis.device.source_fit                 # устройство из чужого текста
 ./run -m scripts.analysis.device.tune_foreign               # перенос на чужие корпуса
-./run -m scripts.lib.roundtrip                              # обратимость шифра
+./run -m scripts.lib.cipher.roundtrip                              # обратимость шифра
 ```
 
 Долгие переборы (`blind_device.py`, `tune_foreign.py`) запускай в фоне и не дублируй:

@@ -139,10 +139,8 @@ def metrics(toks):
                 h2=h2, succ=2 ** cond, top10=top, within=within, boundary=bound)
 
 def show(name, m):
-    print("%-26s типы %5d  гапакс %4.1f%%  длина %4.2f  h2 %4.2f  продолж %5.2f  "
-          "топ10 %4.1f%%  внутри %5.3f  стык %5.3f"
-          % (name, m["types"], m["hapax"], m["length"], m["h2"],
-             m["succ"], m["top10"], m["within"], m["boundary"]))
+    from scripts.lib.out import report  # вывод: одна шапка на весь проект
+    report.line(name, m)
 
 def main():
     raw = open(corpus.path(corpus.CATO), encoding="utf-8").read()

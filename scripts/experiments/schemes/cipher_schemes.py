@@ -108,10 +108,10 @@ def battery(lines, name):
 
 
 def show(b):
-    print("%-12s строк %5d | токенов %6d | типов %5d | гапаксов %4.0f%% | "
-          "дл. %.2f | ток/стр %4.1f | h2 %.2f | adjMI %4.2f%% | edgeMI %.3f"
-          % (b["name"], b["lines"], b["tokens"], b["types"], b["hapax_pct"],
-             b["mean_len"], b["tok_per_line"], b["h2"], b["adj_mi_pct"], b["edge_mi"]))
+    rep.note("%-12s строк %5d | токенов %6d | типов %5d | гапаксов %4.0f%% | "
+             "дл. %.2f | ток/стр %4.1f | h2 %.2f | adjMI %4.2f%% | edgeMI %.3f"
+             % (b["name"], b["lines"], b["tokens"], b["types"], b["hapax_pct"],
+                b["mean_len"], b["tok_per_line"], b["h2"], b["adj_mi_pct"], b["edge_mi"]))
 
 
 # ---------------- рукопись ----------------
@@ -299,10 +299,10 @@ def gen_mixed(words, q, target_tokens, mean_len=4.95):
 
 
 rep.note("\n--- смешанная модель: q = доля пробелов, притянутых к границе кода ---")
-print("%-6s %7s %8s %8s %7s %8s %8s" % ("q", "типов", "гапак%", "дл.", "h2", "adjMI", "edgeMI"))
+rep.note("%-6s %7s %8s %8s %7s %8s %8s" % ("q", "типов", "гапак%", "дл.", "h2", "adjMI", "edgeMI"))
 for q in (1.0, 0.98, 0.95, 0.90, 0.80, 0.60, 0.40, 0.20, 0.0):
     t = gen_mixed(words, q, TARGET)
     L2 = wrap(t, lens)
     b = battery(L2, "q=%.2f" % q)
-    print("%-6.2f %7d %7.0f%% %8.2f %7.2f %7.2f%% %8.3f" % (
+    rep.note("%-6.2f %7d %7.0f%% %8.2f %7.2f %7.2f%% %8.3f" % (
         q, b["types"], b["hapax_pct"], b["mean_len"], b["h2"], b["adj_mi_pct"], b["edge_mi"]))

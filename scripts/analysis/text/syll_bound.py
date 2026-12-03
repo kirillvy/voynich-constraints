@@ -29,8 +29,8 @@ def it(p):
 for name,words in [("рукопись",ms()),("Cucina",it(corpus.path(corpus.CUCINA))),("Martino",it(corpus.path(corpus.MARTINO)))]:
     cnt=collections.Counter(words)
     by=collections.Counter(syl(w) for w in cnt)
-    print("%-10s типов %5d; по слогам: %s"%(name,len(cnt),
-          " ".join("%d:%d"%(k,v) for k,v in sorted(by.items()) if k<=5)))
+    rep.note(("%-10s типов %5d; по слогам: %s" % (name, len(cnt),
+          " ".join("%d:%d"%(k,v) for k,v in sorted(by.items()) if k<=5))))
 # необходимое условие биекции: для каждого k типов рукописи <= типов итальянского
 cms=collections.Counter(syl(w) for w in collections.Counter(ms()))
 cit=collections.Counter(syl(w) for w in collections.Counter(it(corpus.path(corpus.CUCINA))))
@@ -40,5 +40,5 @@ for k in sorted(set(cms)|set(cit)):
     if k>6: continue
     good=cms.get(k,0)<=cit.get(k,0)
     ok&=good
-    print("  %d слога: рукопись %d, Cucina %d %s"%(k,cms.get(k,0),cit.get(k,0),"ок" if good else "НЕВОЗМОЖНО"))
-print("\nвывод: биекция по слогам %s"%("возможна" if ok else "невозможна — у рукописи больше слов данной длины, чем есть в итальянском"))
+    rep.note("  %d слога: рукопись %d, Cucina %d %s" % (k, cms.get(k,0), cit.get(k,0), "ок" if good else "НЕВОЗМОЖНО"))
+rep.note("вывод: биекция по слогам %s" % ("возможна" if ok else "невозможна — у рукописи больше слов данной длины, чем есть в итальянском"))

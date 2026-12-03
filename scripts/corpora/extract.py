@@ -14,8 +14,12 @@ def text_of(p):
         elif tag=="Unicode" and el.text:
             out.append(el.text)
     return "\n".join(out)
-src,dst=sys.argv[1],sys.argv[2]
-parts=[text_of(p) for p in Path(src).rglob("*.xml")]
-t="\n".join(x for x in parts if x)
-open(dst,"w",encoding="utf-8").write(t)
-print(dst,"файлов",len(parts),"слов",len(t.split()))
+if __name__ == "__main__":
+    if len(sys.argv) < 3:
+        print("extract.py <каталог с ALTO.xml> <куда записать .txt>")
+        sys.exit(0)
+    src, dst = sys.argv[1], sys.argv[2]
+    parts = [text_of(p) for p in Path(src).rglob("*.xml")]
+    t = "\n".join(x for x in parts if x)
+    open(dst, "w", encoding="utf-8").write(t)
+    print(dst, "файлов", len(parts), "слов", len(t.split()))

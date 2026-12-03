@@ -104,7 +104,7 @@ def inside_pairs(lines):
     return ps
 
 def report(name, lines):
-    toks = [w for l in lines for w in l]
+    toks = list(lines) if lines and isinstance(lines[0], str) else [w for l in lines for w in l]
     c = collections.Counter(toks)
     cur = collections.Counter()
     bi = collections.Counter()
@@ -123,15 +123,12 @@ def report(name, lines):
     succ = sum(n * 2 ** h for n, h in hs) / W
     tot = sum(bi.values())
     top10 = sum(q for _, q in bi.most_common(10)) / tot * 100
-    print("%-12s типов %5d  гапакс %3.0f%%  длина %4.2f  "
-          "продолж %4.2f  топ10 %3.0f%%  |  стык %.3f  внутри %.3f"
-          % (name, len(c),
-             100 * sum(1 for w, q in c.items() if q == 1) / len(c),
-             st.mean([len(w) for w in toks]), succ, top10,
-             mi(pairs_of(lines)), mi(inside_pairs(lines))))
+    from scripts.lib.core import metrics as _C  # единая линейка
+    from scripts.lib.out import report as _rep  # вывод
+    _rep.line(name, _C.metrics(toks))
 
 if __name__ == "__main__":
     random.seed(SEED)
-    report("РУКОПИСЬ", load_voynich())
+    report("РУКОПИСЬ", corpus.manuscript())
     for skew in (1.0, 1.5, 2.0):
         report("колесо %.1f" % skew, wheel(skew=skew))

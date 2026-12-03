@@ -3,6 +3,8 @@ from scripts.lib.out import corpus
 """Генератор по разделам: у каждого раздела свои список слов и табличка переходов.
 Проверяем, воспроизводится ли привязка лексики к разделу (U(section|stem)=0.276)."""
 import collections
+
+from scripts.lib.out import report as rep  # вывод
 import json
 import math
 import random
@@ -87,8 +89,8 @@ def gen(lines, seed, nlines=None):
     return out
 
 SECT=["herbal","pharmaceutical","biological","stars","text_only","cosmological"]
-print("%-14s %5s %6s %5s %5s %6s %6s | %6s %6s"%("раздел","N","типы","гап%","длин","прод","стык","типыг","стыкг"))
+rep.note("%-14s %5s %6s %5s %5s %6s %6s | %6s %6s" % ("раздел", "N", "типы", "гап%", "длин", "прод", "стык", "типыг", "стыкг"))
 for s in SECT:
-    lines=BY[s]; g=gen(lines,1)
-    a=stats(lines); b=stats(g)
-    print("%-14s %5d %6d %5.0f %5.2f %5.1f %6.3f | %6d %6.3f"%(s,a['N'],a['V'],a['hap'],a['ml'],a['succ'],a['bmi'],b['V'],b['bmi']))
+    lines = BY[s]; g = gen(lines, 1)
+    a = stats(lines); b = stats(g)
+    rep.note("%-14s %5d %6d %5.0f %5.2f %5.1f %6.3f | %6d %6.3f" % (s, a['N'], a['V'], a['hap'], a['ml'], a['succ'], a['bmi'], b['V'], b['bmi']))

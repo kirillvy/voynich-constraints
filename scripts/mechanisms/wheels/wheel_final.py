@@ -66,7 +66,7 @@ def mi(ps, nulls=3):
     return real - st.mean(out)
 
 def report(name, lines):
-    toks = [w for l in lines for w in l]
+    toks = list(lines) if lines and isinstance(lines[0], str) else [w for l in lines for w in l]
     c = collections.Counter(toks)
     cur = collections.Counter()
     bi = collections.Counter()
@@ -87,14 +87,12 @@ def report(name, lines):
     top = sum(q for _, q in bi.most_common(10)) / tot * 100
     bnd = mi([(a[-1], b[0]) for l in lines for a, b in zip(l, l[1:]) if a and b])
     inn = mi([(x, y) for l in lines for w in l for x, y in zip(w, w[1:])])
-    print("%-16s типов %5d  гапакс %3.0f%%  длина %4.2f  продолж %4.2f  "
-          "топ10 %3.0f%%  |  стык %+.3f  внутри %.2f"
-          % (name, len(c),
-             100 * sum(1 for w, q in c.items() if q == 1) / len(c),
-             st.mean([len(w) for w in toks]), succ, top, bnd, inn))
-    return dict(types=len(c), hapax=100*sum(1 for w, q in c.items() if q == 1)/len(c),
-                length=st.mean([len(w) for w in toks]), succ=succ, top10=top,
-                bnd=bnd, inn=inn)
+    from scripts.lib.core import metrics as _C  # единая линейка
+    from scripts.lib.out import report as _rep  # вывод
+    m = _C.metrics(toks)
+    m["bnd"], m["inn"] = m["boundary"], m["within"]  # старые имена для генератора
+    _rep.line(name, m)
+    return m
 
 # ------------------------------------------------------------------ генератор
 def gen(n_lines=4100, skew=1.2, two=0.45, eps=0.20, seed=7):
@@ -125,7 +123,7 @@ def gen(n_lines=4100, skew=1.2, two=0.45, eps=0.20, seed=7):
 
 if __name__ == "__main__":
     random.seed(1)
-    report("РУКОПИСЬ", load_voynich())
+    report("РУКОПИСЬ", corpus.manuscript())
     for skew in (1.0, 1.2, 1.4):
         for two in (0.35, 0.45, 0.55):
             report("s%.1f t%.2f" % (skew, two), gen(skew=skew, two=two))

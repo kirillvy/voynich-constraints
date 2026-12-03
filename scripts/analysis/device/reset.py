@@ -14,6 +14,7 @@ import random
 
 from scripts.lib.core import metrics as C
 from scripts.lib.out import device as D
+from scripts.lib.out import report as rep  # вывод
 
 
 def mi(pairs):
@@ -50,5 +51,5 @@ for name, kw in (("без сброса", dict(reset=False)),
     got=(m.get("types"), m.get("hapax"), m.get("len"), m.get("h2"),
          m.get("succ"), m.get("top10"), m.get("within"), m.get("boundary"))
     w,a=split(L)
-    print("%-18s внутри %.3f | через строку %.3f | типы %s гапакс %s длина %s h2 %s прод %s топ-10 %s внутри %s стык %s"%(
-        (name,w,a)+tuple(round(x,3) if isinstance(x,float) else x for x in got)))
+    rep.note("%-18s внутри %.3f | через строку %.3f | типы %s гапакс %s длина %s h2 %s прод %s топ-10 %s внутри %s стык %s" % (
+        (name, w, a) + tuple(round(x, 3) if isinstance(x, float) else x for x in got)))

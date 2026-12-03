@@ -18,7 +18,8 @@ import random
 import re
 
 from scripts.lib.text import layout as _m_layout
-from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text.regexes import (  # именованные регулярки
     NOT_LOWER_PLUS,
     PUNCT,
     TAGS,
@@ -47,11 +48,11 @@ def stats(name, words):
     for _ in range(20):
         half = [R.choice(words) for _ in range(len(words))]
         grow.append(len(set(half)))
-    print("%-16s токенов %6d  типов %5d  гапаксов %5d  дублей %4d  "
-          "Chao1 %6.0f  при том же объёме новых типов %5.0f (%.0f%%)"
-          % (name, len(words), V, f1, f2, chao,
-             len(set(words)) - sum(grow) / len(grow),
-             100 * (1 - sum(grow) / len(grow) / V)))
+    rep.note("%-16s токенов %6d  типов %5d  гапаксов %5d  дублей %4d  "
+             "Chao1 %6.0f  при том же объёме новых типов %5.0f (%.0f%%)"
+             % (name, len(words), V, f1, f2, chao,
+                len(set(words)) - sum(grow) / len(grow),
+                100 * (1 - sum(grow) / len(grow) / V)))
     return V, chao
 
 def load_latin(path=corpus.path(corpus.PLINY)):
