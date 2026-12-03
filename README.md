@@ -14,16 +14,6 @@ profile is described by a two-level “list + table” device — but it is desc
 fitting, not generated (see “What this proves and what it does not”).** The full
 report, all tables and limitations are in [RESULTS.md](RESULTS.md).
 
-> What next: [docs/adr/](docs/adr/README.md) — seven lines of work and their open tasks.
-> An externally readable report (6–8 pp. draft): [docs/report.md](docs/report.md) (RU),
-> [docs/report.en.md](docs/report.en.md) (EN).
-> A draft article, “Three Constraints on Classes of Explanations”:
-> [docs/article.md](docs/article.md) (English version — [docs/article.en.md](docs/article.en.md)).
-> Project navigator: [docs/INDEX.md](docs/INDEX.md) — where to start, which numbers are
-> canonical, how to check something new.
-> For agents: [AGENTS.md](AGENTS.md) — rules, pitfalls and what counts as done;
-> procedures — `.dsh/skills/`, subagent roles — `.dsh/agents/`.
-
 ---
 
 ## In plain words
