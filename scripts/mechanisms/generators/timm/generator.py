@@ -116,6 +116,7 @@ class SelfCitationTextGenerator:
             source = self.chooser.choose(
                 self.line_arrays, self.paragraph_initial_arrays, groups,
                 is_paragraph_initial, is_line_initial, 1)
+            source = self._select_source(source, last_generated)
 
             use_source = False
             if source[0].token_count() > 5:
@@ -208,6 +209,31 @@ class SelfCitationTextGenerator:
             self.paragraph_initial_arrays.append(groups)
         return line
 
+    def _carrier_target(self, previous):
+        """Самый частый первый глиф после последнего глифа прошлого слова."""
+        counts = self.carrier.get(previous.tokens[-1])
+        if not counts:
+            return None
+        best = max(counts.values())
+        return sorted(k for k, v in counts.items() if v == best)[0]
+
+    def _select_source(self, source, previous):
+        """Режим select: источник выбирается по носителю, а не переписывается."""
+        if (self.stitch_mode != "select" or self.stitch <= 0
+                or previous is None):
+            return source
+        if self.rng.rand(1000) >= self.stitch * 1000:
+            return source
+        target = self._carrier_target(previous)
+        if target is None:
+            return source
+        candidates = [g for g in self.statistics.valid_groups
+                      if g.tokens and g.tokens[0] == target]
+        if not candidates:
+            return source
+        chosen = candidates[self.rng.rand(len(candidates))]
+        return [chosen, source[1]]
+
     def _stitch(self, morphed, previous):
         """Перенос последнего глифа прошлого слова в начало следующего.
 
@@ -220,7 +246,8 @@ class SelfCitationTextGenerator:
                     этого глифа по уже сгенерированному тексту (таблица
                     переходов, как «носитель» в устройстве).
         """
-        if self.stitch <= 0 or previous is None or not morphed:
+        if (self.stitch <= 0 or previous is None or not morphed
+                or self.stitch_mode == "select"):
             return morphed
         if self.rng.rand(1000) >= self.stitch * 1000:
             return morphed
