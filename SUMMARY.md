@@ -56,6 +56,14 @@
 нотация); он не подтверждён и не отвергнут, потому что для проверки нужен внешний
 якорь: пара «написанное слово ↔ известное название».
 
+**Внутренние маршруты криба закрыты.** Имена Симона по фармацевтическим подписям —
+0 решений (`results/mechanisms/crib_labels.md`); градусы по опубликованным спискам —
+все классы отвергнуты, замкнутого списка 20–25 имён на страницу нет
+(`results/mechanisms/crib_degrees.md`, `docs/research/degree_lists_survey.md`);
+префиксы подписей не привязаны к знаку (0,24 внутри знака против 0,24 между,
+`results/structure/zodiac_prefix_sets.md`). Значит, внешнего ключа нет, и получить
+его из статистики самой рукописи нельзя — нужен независимый источник.
+
 **Что проверено и отвергнуто.** Простая замена (шифр Цезаря и омофоническая):
 выход не воспроизводит связь внутри слова. Сокращённое письмо и лигатуры: чтобы
 поднять плотность, нужно ~100 лигатур — алфавит вчетверо больше рукописного.
@@ -126,4 +134,12 @@ We have a precise description, not an explanation.
 **What it means.** The manuscript behaves like a compact sign system with a reduced
 inventory — a list of a few thousand units consumed by a simple rule. That is equally
 compatible with an alchemical catalogue, a cipher, and an imitation; telling them apart
-requires an external key (label-to-image or label-to-name), which does not yet exist.
+requires an external key (label-to-image or label-to-name).
+
+**Internal crib routes are closed.** Simon's names against the pharmaceutical labels —
+0 solutions (`results/mechanisms/crib_labels.md`); degrees against published lists — every
+class rejected, and no closed list of 20–25 names per page exists
+(`results/mechanisms/crib_degrees.md`, `docs/research/degree_lists_survey.md`); label
+prefixes are not tied to the sign (0.24 within a sign vs 0.24 between,
+`results/structure/zodiac_prefix_sets.md`). So there is no external key, and statistics
+of the manuscript itself cannot supply one.
