@@ -369,7 +369,44 @@ Hence the formulation: the device describes **which** associations exist in the
 text, but not **where** they come from. It is useful as a compact record of the
 profile and as proof that the profile is attainable.
 
-## 10. What this does and does not prove
+## 10. A map of word classes
+
+A separate result is not a translation but a description: words of the
+manuscript can be laid out in classes by three stable features. We tested each
+as a crib "anchor", and each time the outcome was the same: the feature is
+stable, but it does not yield meaning.
+
+The first feature is **scope** (in how many sections a word occurs). Forty-five
+words occur in all eight sections and account for 20% of the text; 78% of types
+occur in one section only and account for 22% of the text; words in two or
+three sections form an intermediate layer.
+
+The second is **position in the line**. The share of occurrences at the start of
+a line is stable between corpus halves (r = 0.80), while the expected share is
+13.8%. Some frequent words lean to the start (`daiin` 19%, `dar` 13%,
+`qokeey` 10%), others to the end (`aiin` 0%, `chedy` 1.2%, `ol` 5.7%). In Latin
+the classes differ: function words never start an article (0%), while `de`
+does — 76%.
+
+The third is **neighbourhood**. The right-neighbour profile is stable but
+weakly discriminative: a word recognises itself in the other half in only 21%
+of cases, against 77% in Latin. Neighbourhood works as a consistency check, not
+as a translation.
+
+The intersection of the three features yields a class table: "word of three to
+seven sections in the body" (135 words, `shedy`, `qokeedy`, `qokain`), "word of
+all sections in the opening" (3 words, `saiin`, `dair`, `sal`), "word of three to
+seven sections at the end" (13, `cthy`, `dam`, `oly`). Unique and two-section
+words hardly enter the classes: only 213 words of 9,945 pass the threshold of 25
+occurrences (counted over the whole markup, labels and headings included; in
+the body proper there are 7,045 types).
+
+This result must be read literally: we have a map of classes, not a dictionary.
+A class says "this word stands in the opening and occurs in three sections", not
+"this is a plant name". That is the sense in which the manuscript is described
+but not explained.
+
+## 11. What this does and does not prove
 
 Proved:
 
@@ -397,7 +434,7 @@ corridor was built on the device and may be biased; equal volume of 30,000
 words is unavailable for short corpora; distances are a heuristic, not a
 probability.
 
-## 11. Conclusion
+## 12. Conclusion
 
 The statistics of the manuscript give no key to reading: all internal crib
 routes (Simon's names, degrees, label prefixes) are closed by negative results,
@@ -420,7 +457,7 @@ fitted to any of them, and there is no way to distinguish fitting from
 explanation. The internal crib routes (names, degrees, label prefixes) are
 already closed by negative results; repeating them without new data is pointless.
 
-## 12. Reproduction
+## 13. Reproduction
 
 ```bash
 ./bootstrap.sh
