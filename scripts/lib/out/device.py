@@ -28,7 +28,8 @@ PARAGRAPH_LINES = "device/paragraph_lines.tsv"
 
 def path(name):
     """Путь к файлу устройства по имени (корень репозитория считается от этого файла)."""
-    root = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    from repo import REPO
+    root = REPO
     return _os.path.join(root, name)
 
 def load(path):

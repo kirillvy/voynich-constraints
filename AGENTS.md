@@ -40,13 +40,13 @@
 
 Нарушение любого пункта означает, что результат не принимается — не «потом поправим».
 
-1. **Одна линейка.** Все числа — только через `scripts/lib/metrics.py::metrics()`,
-   целевые — только из `scripts/lib/canon.py` (импорт `from canon import EVA, GLYPH,
-   CORRIDOR`; отклонения и приёмка — `scripts/lib/target.py`). Свои формулы и свои
+1. **Одна линейка.** Все числа — только через `scripts/lib/core/metrics.py::metrics()`,
+   целевые — только из `scripts/lib/core/canon.py` (импорт `from canon import EVA, GLYPH,
+   CORRIDOR`; отклонения и приёмка — `scripts/lib/core/target.py`). Свои формулы и свои
    копии эталона запрещены: и то и другое уже давало ложные выводы, тест `L4b` это ловит.
 2. **Сравнивать можно только равные объёмы.** При сравнении текстов — 30 000 токенов
    (или явное выравнивание с оговоркой). Плотность 0,266 против 0,221 — это не свойство
-   языка, а разный объём. Набор корпусов — из `scripts/lib/corpora.py` (`pairs()`,
+   языка, а разный объём. Набор корпусов — из `scripts/lib/out/corpora.py` (`pairs()`,
    `load(key, n)`, `table(keys)`); подмножество задаётся ключами, свой список запрещён.
 3. **Слепое деление чисел.** Настраивать механизм можно только на четырёх:
    `типы, длина, внутри, топ-10`. Тестовые — `h2, продолжения, гапакс, стык`;
@@ -69,17 +69,17 @@
 
    | модуль | что держит | тест |
    |---|---|---|
-   | `canon.py` | эталонные числа (EVA/GLYPH), коридор | `L4b`, `L4j` |
-   | `target.py` | отклонение от эталона, приёмка | — |
-   | `metrics.py` | все формулы | `L4f` |
-   | `tables.py` | оформление таблиц, `ref_line()` | `L4d` |
-   | `inventory.py` | наборы знаков и слогов | `L4e` |
-   | `corpus.py` | чужие тексты: `corpus.CUCINA`, `corpus.path()` | `L4h` |
-   | `device.py` | файлы устройства: `device.path(device.LEXICON)` | — |
-   | `results.py` | куда писать: `results.write(...)`, `results.raw(...)` | `L4k` |
-   | `regexes.py` | именованные регулярки с комментарием «зачем» | `L4i` |
-   | `record.py` | типизированная запись: json → таблица (`results/data/`) | `L5` |
-   | `outputs.py` | инвентарь того, что проект пишет (`results/`, `data/`, `device/`) | `L6` |
+   | `core/canon.py` | эталонные числа (EVA/GLYPH), коридор | `L4b`, `L4j` |
+   | `core/target.py` | отклонение от эталона, приёмка | — |
+   | `core/metrics.py` | все формулы | `L4f` |
+   | `out/tables.py` | оформление таблиц, `ref_line()` | `L4d` |
+   | `text/inventory.py` | наборы знаков и слогов | `L4e` |
+   | `out/corpus.py` | чужие тексты: `corpus.CUCINA`, `corpus.path()` | `L4h` |
+   | `out/device.py` | файлы устройства: `device.path(device.LEXICON)` | — |
+   | `out/results.py` | куда писать: `results.write(...)`, `results.raw(...)` | `L4k` |
+   | `text/regexes.py` | именованные регулярки с комментарием «зачем» | `L4i` |
+   | `out/record.py` | типизированная запись: json → таблица (`results/data/`) | `L5` |
+   | `out/outputs.py` | инвентарь того, что проект пишет (`results/`, `data/`, `device/`) | `L6` |
 
 10. **Число в тексте — только со ссылкой на файл.** Канонические числа живут в
    `docs/INDEX.md`; всё в `results/` — архив опытов, ссылаться на архивный файл можно,
@@ -100,6 +100,7 @@ TODO.md              открытые задачи: гипотеза, предс
 docs/PROTOCOL.md     как проверять (обязательный порядок)
 docs/INDEX.md        навигатор и канонические числа
 scripts/             код, по папкам (lib, analysis, mechanisms, experiments, corpora), в каждой свой README
+                     lib/ разбит на core/ text/ out/ cipher/
 data/                данные: third_party/ (чужие тексты, не в git), corpora/ (наши),
                      annotations/ (разметка), notes/; правила — data/README.md
 device/              само устройство: список, таблица переходов, колесо, ширины строк

@@ -12,7 +12,7 @@ import os
 
 import results as R
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from repo import REPO as ROOT  # корень репозитория
 
 # каталог -> (что это, кто пишет, строгий ли учёт)
 # строгий: имя файла должно быть в KNOWN; свободный: имена задаются по ходу опыта,
@@ -34,7 +34,9 @@ DIRS = {
 # файлы, которые проект пишет сознательно (остальные в этих каталогах — сюрприз)
 KNOWN = {
     os.path.join("results", R.DATA): {"labels_classes.json", "labels_classes.md",
-                                      "baseline.json", "baseline.md"},
+                                      "baseline.json", "baseline.md",
+                                      "compare_corpora.json", "compare_corpora.md",
+                                      "blind_device.json", "blind_device.md"},
     "device": {"lexicon.tsv", "transitions.tsv", "lengths.tsv", "widths.tsv",
                "wheel.tsv", "paragraph_lines.tsv", "README.md"},
     os.path.join("data", "annotations"): {"labels.tsv", "botanical_list.json",

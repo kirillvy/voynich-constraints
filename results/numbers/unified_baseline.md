@@ -1,13 +1,13 @@
 # Единый загрузчик: что изменилось и что уцелело
 
 **Вопрос.** В проекте было две загрузки текстов, и таблицы расходились. После сведения
-к `scripts/lib/corpus.py` — меняются ли выводы?
+к `scripts/lib/out/corpus.py` — меняются ли выводы?
 
 **Предсказание (записано до прогона).** На 30 000 токенов рукопись даст 6 298 типов
 (0,210 на токен); четыре факта (внутрисловная связь, стык, h2, топ-10) сохранятся,
 плотность словаря окажется в норме.
 
-**Что сделано.** `scripts/lib/corpus.py` — единственный загрузчик (`manuscript()`,
+**Что сделано.** `scripts/lib/out/corpus.py` — единственный загрузчик (`manuscript()`,
 `file()`, `sample()`); на него переведены `baseline.py`, `glyph_rebase.py`,
 `compare.py`, `corpus_check.py`, `source_fit.py`, `blind_device.py`,
 `blind_morpheme.py`, `boundary_codes.py`, `cipher_v2.py`. `metrics.REF` и

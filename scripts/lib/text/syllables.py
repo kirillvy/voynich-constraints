@@ -14,7 +14,7 @@ dy, ly, ry — это C+V).
 """
 import json, re, collections, statistics, random, math
 
-from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки# именованные регулярки
+from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 
 
@@ -52,7 +52,7 @@ def syllabify(w):
 
 
 def load_manuscript():
-    _root = _os.path.dirname(_SCRIPTS)
+    from repo import REPO as _root  # корень репозитория
     _p = _os.path.join(_root, "data", "third_party", "eva_lines.jsonl")
     if not _os.path.exists(_p):
         _p = _os.path.join(_root, "data", "eva_lines.jsonl")

@@ -21,11 +21,13 @@ import itertools
 import metrics as C
 import syllables as S
 import device as D
+from target import to_glyphs  # EVA -> глифы
 
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
 from tables import HEAD as NAMES  # единые подписи
 import report as rep  # вывод
+import record as rec  # типизированная запись
 
 
 
@@ -86,17 +88,32 @@ if __name__ == "__main__":
         res.append((tr, te, (c, r, e, sh, rs), m))
     res.sort(key=lambda x: x[0])
     best = res[0]
-    print("\nконфигураций: %d" % len(res))
-    print("=== ЛУЧШАЯ ПО ОБУЧАЮЩИМ: C=%d r=%.2f eps=%.2f share=%.2f reset=%s ===" % best[2])
-    print("обучающая ошибка %.1f%%, тестовая %.1f%%" % (100 * best[0], 100 * best[1]))
+    rows = []
     for k in TRAIN + TEST:
-        print("  %-10s %8.3f   рукопись %8.3f   ошибка %5.1f%%  [%s]" % (
-            NAMES[k], best[3][k], tgt[k], 100 * rel(best[3][k], tgt[k]),
-            "обуч" if k in TRAIN else "ТЕСТ"))
-    rep.note("\n=== СВЯЗЬ ОБУЧАЮЩЕЙ И ТЕСТОВОЙ ===")
+        rows.append({"метрика": NAMES[k], "рукопись": round(tgt[k], 3),
+                     "устройство": round(best[3][k], 3),
+                     "ошибка": round(100 * rel(best[3][k], tgt[k]), 1),
+                     "режим": "обучение" if k in TRAIN else "ТЕСТ"})
+    med = sorted(x[1] for x in res)[len(res) // 2]
+    r = rec.make(
+        "blind_device",
+        columns=[("метрика", "метрика", "%s"), ("рукопись", "рукопись", "%.3f"),
+                 ("устройство", "устройство", "%.3f"), ("ошибка", "ошибка %", "%.1f"),
+                 ("режим", "режим", "%s")],
+        rows=rows,
+        params={"режим": label, "конфигураций": len(res),
+                "лучшая": "C=%d r=%.2f eps=%.2f share=%.2f reset=%s" % best[2],
+                "порог коридора": "PASS_MAX"},
+        notes=["обучающая ошибка %.1f%%, тестовая %.1f%%" % (100 * best[0], 100 * best[1]),
+               "медиана тестовой по всем конфигурациям %.1f%%" % (100 * med),
+               "лучшая тестовая %.1f%%" % (100 * min(x[1] for x in res))],
+        source="scripts/analysis/blind/blind_device.py")
+    rec.save(r, section=None)
+    rec.write_md(r, section=None)
+    print(rec.render(r, md=False))
     for lo, hi in ((0, 0.05), (0.05, 0.10), (0.10, 0.20), (0.20, 9)):
         grp = [x for x in res if lo <= x[0] < hi]
         if grp:
-            print("  обуч. %3.0f–%3.0f%%: конфигураций %2d, тестовая %.1f%% (лучшая %.1f%%)" % (
+            rep.note("обуч. %3.0f–%3.0f%%: конфигураций %2d, тестовая %.1f%% (лучшая %.1f%%)" % (
                 100 * lo, 100 * hi, len(grp), 100 * sum(x[1] for x in grp) / len(grp),
                 100 * min(x[1] for x in grp)))

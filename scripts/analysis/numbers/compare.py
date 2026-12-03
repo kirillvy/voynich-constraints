@@ -16,13 +16,28 @@ import metrics as C, corpus
 
 import corpora  # единый реестр: какие корпуса и в каком порядке
 import tables  # единое оформление таблиц
+import record as rec  # типизированная запись
 
-def main(n=30000):
-    rows = [("**Рукопись Войнича**", C.metrics(corpus.sample(corpus.manuscript(), n)))]
-    base = rows[0][1]["within"]
-    rows += [(n, m) for n, m, _t in corpora.table(n=n)]
-    tables.show(rows, extra_head=("внутри/рук.",),
-                extras=[("%.2f×" % (m["within"] / base),) for _n, m in rows])
+def run(n=30000):
+    """Запись «рукопись и корпуса при равном объёме»."""
+    m_ms = C.metrics(corpus.sample(corpus.manuscript(), n))
+    base = m_ms["within"]
+    out = [dict({"корпус": "Рукопись Войнича", "токенов": n,
+                 "внутри/рук.": 1.0}, **m_ms)]
+    for name, m, ntok in corpora.table(n=n):
+        out.append(dict({"корпус": name, "токенов": ntok,
+                         "внутри/рук.": round(m["within"] / base, 2)}, **m))
+    return rec.make(
+        "compare_corpora",
+        columns=[("корпус", "корпус", "%s"), ("токенов", "токенов", "%d")]
+        + rec.METRIC_COLUMNS + [("внутри/рук.", "внутри/рук.", "%.2f")],
+        rows=out,
+        params={"объём": n, "линейка": "EVA"},
+        notes=["все корпуса обрезаны до одного объёма; стык на таком объёме шумит"],
+        source="scripts/analysis/numbers/compare.py")
+
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 30000)
+    r = run(int(sys.argv[1]) if len(sys.argv) > 1 else 30000)
+    rec.save(r); rec.write_md(r)
+    print(rec.render(r, md=False))

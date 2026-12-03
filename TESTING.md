@@ -72,7 +72,7 @@ python3 -m scripts.analysis.numbers.baseline
 ## Инвентари слогов — из одного места
 
 Наборы знаков (начала, гласные, концы, диграфы для разбора) живут в
-`scripts/lib/inventory.py`; `MULTI` там же выводится из `canon.MAP`, а не копируется.
+`scripts/lib/text/inventory.py`; `MULTI` там же выводится из `canon.MAP`, а не копируется.
 
 ```python
 from inventory import ONS_FULL, VOW, COD, ONS_PATH, ONS_CIPHER
@@ -84,7 +84,7 @@ from inventory import ONS_FULL, VOW, COD, ONS_PATH, ONS_CIPHER
 
 ## Таблицы — из одного места
 
-Все таблицы собирает `scripts/lib/tables.py`: один список мерок, одни подписи, одни
+Все таблицы собирает `scripts/lib/out/tables.py`: один список мерок, одни подписи, одни
 форматы, одинаковый порядок колонок в любом прогоне.
 
 ```python
@@ -100,7 +100,7 @@ tables.cell("hapax", 68.03)                                    # '68.0%'
 
 ## Корпуса — из одного реестра
 
-Список текстов для сравнения живёт в `scripts/lib/corpora.py`, а не в каждом скрипте:
+Список текстов для сравнения живёт в `scripts/lib/out/corpora.py`, а не в каждом скрипте:
 
 ```python
 import corpora
@@ -114,7 +114,7 @@ corpora.table(["cucina","pliny"])# готовые метрики по одной
 
 ## Где живут целевые числа
 
-Один импорт на весь проект: `scripts/lib/canon.py` (значения) и `scripts/lib/target.py`
+Один импорт на весь проект: `scripts/lib/core/canon.py` (значения) и `scripts/lib/core/target.py`
 (среднее, коридор, отклонение, приёмка). Свои копии чисел в скриптах запрещены —
 это ловит тест `L4b` (`tests/test_no_magic.py`).
 

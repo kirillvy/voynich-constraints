@@ -11,7 +11,7 @@ import sys
 import unittest
 
 _repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_sys_path = os.path.join(_repo, "scripts", "lib")
+_sys_path = _repo  # корень репозитория: пакет scripts выставит пути сам
 
 
 class TestCorpus(unittest.TestCase):
@@ -23,7 +23,7 @@ class TestCorpus(unittest.TestCase):
         self.assertEqual(len(set(toks)), 7045, "канон: 7 045 типов")
 
     def test_same_from_any_cwd(self):
-        code = ("import sys; sys.path.insert(0, %r); import corpus; "
+        code = ("import sys; sys.path.insert(0, %r); import scripts; import corpus; "
                 "print(len(corpus.manuscript()))" % _sys_path)
         a = subprocess.run([sys.executable, "-c", code], cwd=_repo,
                            capture_output=True, text=True).stdout.strip()

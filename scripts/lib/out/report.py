@@ -105,7 +105,8 @@ def audit(root=None):
     Это не запрет, а счётчик долга: перевод на line() идёт постепенно.
     """
     import os, re
-    root = root or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    if root is None:
+        from repo import ROOT as root
     pat = re.compile(r'print\(\s*"%[-\d]*\w*.*тип')
     found = []
     for base, _d, files in os.walk(root):

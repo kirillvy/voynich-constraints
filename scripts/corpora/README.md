@@ -1,18 +1,13 @@
-# `corpora/` — сборка текстов
+# `scripts/corpora` — сборка данных
 
-Запуск из корня репозитория:
-
-```
-PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12 scripts/<путь>/<скрипт>.py
-```
-
-`PYTHONPATH` нужен только скриптам, которые читают parquet (`corpora/emlap_lemmas.py`).
+Запуск из корня: `python3 -m scripts.corpora.<имя>`.
 
 | файл | что делает |
 |---|---|
-| `build_device.py` | извлечение подписей → `device/*.tsv` |
-| `build_emlap.py` | parquet EMLAP → текст |
-| `build_words_xlsx.py` | строит `voynich_words.xlsx` |
-| `emlap_lemmas.py` | лемматизация EMLAP (нужен `PYTHONPATH=.pylibs`) |
-| `extract.py` | ALTO → текст (cremma, medieval-latin/italian/occitan) |
-| `fetch_tractatus.py` | Tractatus de herbis (ancientlibrary) |
+| `build_device.py` | собрать device/*.tsv из рукописи (список, таблица, длины, ширины) |
+| `build_emlap.py` | parquet EMLAP → data/emlap.txt (тяжёлый, нужен python3.12 + pyarrow) |
+| `build_words_xlsx.py` | словоформы и аффиксы рукописи → voynich_words.xlsx |
+| `emlap_lemmas.py` | леммы и части речи EMLAP → results/raw/emlap_lemmas.tsv (нужен pandas) |
+| `extract.py` | ALTO-разметка HTRomance → текст (medit.txt / medlat.txt) |
+| `fetch_all.py` | скачать всё, что качается автоматически; печатает список ручного |
+| `fetch_tractatus.py` | страницы ancientlibrary.net → data/tractatus.txt |

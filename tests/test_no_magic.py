@@ -8,8 +8,8 @@ import re
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ALLOWED = {os.path.join("scripts", "lib", "canon.py"),
-           os.path.join("scripts", "lib", "metrics.py")}  # metrics: резервный REF без импорта
+ALLOWED = {os.path.join("scripts", "lib", "core", "canon.py"),
+           os.path.join("scripts", "lib", "core", "metrics.py")}  # metrics: резервный REF без импорта
 PAT = re.compile(r"""["']?types["']?\s*[:=]\s*7045""")
 
 
@@ -34,9 +34,9 @@ class TestNoMagicTargets(unittest.TestCase):
 class TestNoDuplicatedLists(unittest.TestCase):
     """L4c: MAP и списки корпусов живут только в lib (canon.py / corpora.py)."""
 
-    ALLOWED = {os.path.join("scripts", "lib", "canon.py"),
-               os.path.join("scripts", "lib", "corpora.py"),
-               os.path.join("scripts", "lib", "metrics.py")}
+    ALLOWED = {os.path.join("scripts", "lib", "core", "canon.py"),
+               os.path.join("scripts", "lib", "out", "corpora.py"),
+               os.path.join("scripts", "lib", "core", "metrics.py")}
     PAT = [re.compile(r"^MAP\s*=\s*\[", re.M),
            re.compile(r"^(FILES|CORPORA)\s*=\s*\[", re.M)]
 
@@ -61,7 +61,7 @@ class TestNoDuplicatedLists(unittest.TestCase):
 class TestNoLocalTableCode(unittest.TestCase):
     """L4d: список мерок, подписи и форматы — только в lib/tables.py."""
 
-    ALLOWED = {os.path.join("scripts", "lib", "tables.py")}
+    ALLOWED = {os.path.join("scripts", "lib", "out", "tables.py")}
     PAT = [re.compile(r"^(METRICS|HEAD|FMT)\s*=\s*[\[{]", re.M),
            re.compile(r'\| корпус \| типы')]
 
@@ -87,8 +87,8 @@ class TestNoLocalInventories(unittest.TestCase):
 
     def test_inventories(self):
         pat = re.compile(r"^(ONS_FULL|ONS|COD|CODAS|ONSETS|MULTI|VOW|PRE|CORE|SUF|NUCLEI|ARROWS|RHYMES|RC|SYL|TABLE_START|AVOID_START|NAMES)\s*=\s*[\[\{]")
-        allowed = {os.path.join("scripts", "lib", "inventory.py"),
-                   os.path.join("scripts", "lib", "syllables.py")}
+        allowed = {os.path.join("scripts", "lib", "text", "inventory.py"),
+                   os.path.join("scripts", "lib", "text", "syllables.py")}
         bad = []
         for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
             for f in files:
@@ -104,7 +104,7 @@ class TestNoLocalInventories(unittest.TestCase):
                          % ", ".join(sorted(bad)))
 
     def test_metrics_definition(self):
-        allowed = {os.path.join("scripts", "lib", "metrics.py"),
+        allowed = {os.path.join("scripts", "lib", "core", "metrics.py"),
                    os.path.join("scripts", "experiments", "attacks", "attack.py")}
         bad = []
         for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
@@ -186,7 +186,7 @@ class TestNamedRegexes(unittest.TestCase):
     """L4i: повторяющиеся регулярки — из regexes.py, а не литералом на месте."""
 
     PAT = re.compile(r're\.(?:sub|findall|search)\(\s*r"(?:<\[\^>\]\*>|\\\[\[\^\\\]\]\*\\\]|\[\^a-zA-Z\.\])"')
-    ALLOW = {"scripts/lib/regexes.py"}
+    ALLOW = {"scripts/lib/text/regexes.py"}
 
     def test_no_repeated_literals(self):
         bad = []
@@ -209,7 +209,7 @@ class TestNoHardcodedReference(unittest.TestCase):
     """L4j: эталонные числа не пишутся в скриптах — только из canon.py/tables.py."""
 
     NUM = re.compile(r"\b(7045|7121|8\.23|12\.78|35\.6|1\.667|1\.670|0\.171|0\.164)\b")
-    ALLOW = {"lib/canon.py", "lib/tables.py", "lib/target.py"}
+    ALLOW = {"lib/core/canon.py", "lib/out/tables.py", "lib/core/target.py"}
 
     def test_no_reference_numbers(self):
         bad = []
@@ -245,7 +245,7 @@ class TestResultsRegistry(unittest.TestCase):
                 if not f.endswith(".py"):
                     continue
                 rel = os.path.relpath(os.path.join(base, f), os.path.join(ROOT, "scripts"))
-                if rel in ("lib/results.py",):
+                if rel in ("lib/out/results.py",):
                     continue
                 for i, ln in enumerate(open(os.path.join(base, f), encoding="utf-8", errors="ignore"), 1):
                     code = re.sub(r"#.*$", "", ln)
@@ -268,7 +268,7 @@ class TestRawNames(unittest.TestCase):
                 if not f.endswith(".py"):
                     continue
                 rel = os.path.relpath(os.path.join(base, f), os.path.join(ROOT, "scripts"))
-                if rel == "lib/results.py":
+                if rel == "lib/out/results.py":
                     continue
                 for i, ln in enumerate(open(os.path.join(base, f), encoding="utf-8", errors="ignore"), 1):
                     if self.PAT.search(re.sub(r"#.*$", "", ln)):

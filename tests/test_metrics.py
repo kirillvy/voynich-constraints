@@ -9,7 +9,7 @@ import sys as _sys
 import unittest
 
 _d = _os.path.dirname(_os.path.abspath(__file__))
-_sys.path.insert(0, _os.path.join(_os.path.dirname(_d), "scripts", "lib"))
+import _boot  # noqa: F401  — корень репозитория и пути
 import metrics as C  # noqa: E402
 
 

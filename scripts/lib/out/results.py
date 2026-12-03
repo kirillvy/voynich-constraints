@@ -13,7 +13,7 @@
 """
 import json, os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from repo import REPO as ROOT  # корень репозитория
 DIR = os.path.join(ROOT, "results")
 
 # --- разделы ---------------------------------------------------------------
@@ -60,11 +60,15 @@ RAW_EMLAP_LEMMAS = "emlap_lemmas.tsv"
 
 # --- типизированные записи (results/data/<имя>.json) ------------------------
 REC_BASELINE = "baseline"                  # все корпуса на одной линейке (EVA)
+REC_COMPARE = "compare_corpora"            # равные объёмы, 30 000 токенов
+REC_BLIND_DEVICE = "blind_device"          # слепой тест устройства
 REC_LABELS_CLASSES = "labels_classes"      # банки против объектов
 
 # все известные записи; record.save() не пускает незарегистрированное имя
 RECORDS = {
     REC_BASELINE: "все корпуса на одной линейке, EVA (baseline.py)",
+    REC_COMPARE: "сравнение при равном объёме 30 000 токенов (compare.py)",
+    REC_BLIND_DEVICE: "слепой тест устройства (blind_device.py)",
     REC_LABELS_CLASSES: "разметка: банки против объектов (class_test.py)",
 }
 
