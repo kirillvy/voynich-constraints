@@ -33,21 +33,29 @@ def main():
             t = hv.clean(r.get("text_clean") or "")
             if t:
                 heads.append(t[0])
+    # подписи фармацевтики: строки-label, отдельные слова
+    pharma = []
+    for r in map(json.loads, open(C.path(C.EVA_LINES))):
+        if r.get("section") == "pharmaceutical" and r.get("line_type") == "label":
+            t = hv.clean(r.get("text_clean") or "")
+            if t:
+                pharma.extend(t)
+    pmean = round(statistics.mean(len(h) for h in pharma), 2) if pharma else 0
 
     tw = collections.Counter(len(t) for t in titles)
     rows = [
-        ("статей", len(titles), len(heads)),
-        ("уникальных имён", len({t[0] for t in titles}), len(set(heads))),
-        ("слов в зачине (среднее)", round(statistics.mean(len(t) for t in titles), 2), 1.0),
-        ("знаков в зачине (среднее)",
+        ("статей", len(titles), len(heads), len(pharma)),
+        ("уникальных имён", len({t[0] for t in titles}), len(set(heads)), len(set(pharma))),
+        ("слов в записи (среднее)", round(statistics.mean(len(t) for t in titles), 2), 1.0, 1.0),
+        ("знаков (среднее)",
          round(statistics.mean(len(" ".join(t)) for t in titles), 2),
-         round(statistics.mean(len(h) for h in heads), 2)),
+         round(statistics.mean(len(h) for h in heads), 2), pmean),
     ]
-    md = ["# Заголовки Tractatus против зачинов травника", "",
+    md = ["# Заголовки Tractatus против зачинов травника и подписей фармацевтики", "",
           f"Tractatus (оглавление): {len(titles)} статей (слов в заголовке: "
           + ", ".join(f"{k} — {v}" for k, v in sorted(tw.items())) + ").", "",
-          "| | Tractatus | травник |", "|---|---|---|"]
-    md += [f"| {a} | {b} | {c} |" for a, b, c in rows]
+          "| | Tractatus | травник | фармацевтика |", "|---|---|---|---|"]
+    md += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in rows]
     md += ["", "В оглавлении Tractatus статьи записаны как «De <имя>» — одно слово "
                f"({rows[3][1]:.1f} знака с «de»), как и зачины травника (6,1 знака). "
                "Формы («ALOE ALOEN»), которые давали второй счёт, — это уже заголовки "
