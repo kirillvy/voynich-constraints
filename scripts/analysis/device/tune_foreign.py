@@ -137,7 +137,7 @@ def main():
                             best = (s, mx, Cc, r, eps, share, m)
         s, mx, Cc, r, eps, share, m = best
         rows.append((name, len(lex), s, mx, m))
-        print("%-22s типов в источнике %5d | мср %.3f макс %.3f | %d %.0f%% %.2f %.2f %.1f %.1f %.2f %.3f" % (
+        print("%-22s типов в источнике %5d | мср %.3f макс %.3f | %d %.0f%% %.2f %.2f %.2f %.1f%% %.2f %.3f" % (
             name, len(lex), s, mx, m["types"], m["hapax"], m["length"], m["h2"],
             m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
     print("рукопись:                       7045 |           |     | 7045 68% 4.98 2.32 8.23 35.6 1.67 0.164")

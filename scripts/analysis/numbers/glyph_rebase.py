@@ -31,19 +31,12 @@ import device as D
 from canon import MAP  # noqa: F401  (единственный источник)
 from target import to_glyphs  # noqa: F401
 import corpora  # единый реестр корпусов
+import tables  # единое оформление таблиц
 
 
 def file_tokens(path):
     return corpus.file(path)
 
-
-def row(name, toks):
-    m = C.metrics(toks)
-    A = len(set("".join(toks)))
-    conc = m["top10"] / (10.0 / (A * A) * 100)
-    return "| %s | %d | %d | %.1f%% | %.2f | %.2f | %.2f | %.1f%% | %.1f× | %.2f | %.3f |" % (
-        name, len(toks), m["types"], m["hapax"], m["length"], m["h2"], m["succ"],
-        m["top10"], conc, m["within"], m["boundary"])
 
 
 if __name__ == "__main__":
@@ -55,10 +48,16 @@ if __name__ == "__main__":
             ("устройство EVA", dev), ("устройство глиф", [to_glyphs(w) for w in dev])]
     for name, key in corpora.pairs():
         rows.append((name, corpora.load(key)[:40000]))
-    head = ("| корпус | токен | типы | гапакс | длина | h2 | продолж | топ-10 | концентрация | внутри | стык |\n"
-            "|---|---|---|---|---|---|---|---|---|---|---|")
-    table = "\n".join([row(n, t) for n, t in rows])
-    print(head)
+    mrows, pres, exts = [], [], []
+    for name, t in rows:
+        m = C.metrics(t)
+        A = len(set("".join(t)))
+        mrows.append((name, m))
+        pres.append((len(t),))
+        exts.append(("%.1f×" % (m["top10"] / (10.0 / (A * A) * 100)),))
+    head = tables.header(pre_head=("токен",), extra_head=("концентрация",))
+    table = tables.table(mrows, pre_head=("токен",), extra_head=("концентрация",),
+                         pres=pres, extras=exts)
     print(table)
     out = ("# Пересчёт восьми чисел на глифах\n\n"
            "`ch/sh/cth/ckh/cfh/cph` — один знак (31-знаковый алфавит вместо 26 EVA).\n"

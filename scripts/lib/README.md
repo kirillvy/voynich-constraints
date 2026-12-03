@@ -4,6 +4,7 @@
 
 | файл | что делает |
 |---|---|
+| `tables.py` | единое оформление таблиц: `METRICS`, `HEAD`, `FMT`, `show` |
 | `corpora.py` | реестр корпусов: `CORPORA`, `load`, `sample`, `table`, `pairs` |
 | `canon.py` | **единственный источник** целевых чисел: `EVA`, `GLYPH`, `CORRIDOR` |
 | `target.py` | отклонения и приёмка: `dev`, `report`, `check` |

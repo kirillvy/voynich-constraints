@@ -56,6 +56,22 @@ python3 scripts/analysis/blind/blind_device.py self   # ~40 минут
 ```
 
 
+## Таблицы — из одного места
+
+Все таблицы собирает `scripts/lib/tables.py`: один список мерок, одни подписи, одни
+форматы, одинаковый порядок колонок в любом прогоне.
+
+```python
+import tables
+tables.show([("Cucina", m)])                                   # печать
+tables.show(rows, pre_head=("токенов",), pres=[(len(t),)])     # колонка слева
+tables.show(rows, extra_head=("внутри/рук.",), extras=[("0.48×",)])
+tables.cell("hapax", 68.03)                                    # '68.0%'
+```
+
+Свой `METRICS`/`HEAD`/`FMT` или своя шапка `| корпус | типы …` в скрипте запрещены —
+тест `L4d`.
+
 ## Корпуса — из одного реестра
 
 Список текстов для сравнения живёт в `scripts/lib/corpora.py`, а не в каждом скрипте:

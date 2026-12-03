@@ -35,15 +35,12 @@ def file_tokens(p):
     return corpus.file(p)
 
 import corpora  # единый реестр корпусов
+import tables  # единое оформление таблиц
 
 if __name__ == "__main__":
     rows = [("Войнич", man_tokens())]
     for name, key in corpora.pairs():
         rows.append((name, corpora.load(key)))
-    print("| корпус | токенов | типов | гапакс | длина | h2 | продолж | топ-10 | внутри | стык |")
-    print("|---|---|---|---|---|---|---|---|---|---|")
-    for name, toks in rows:
-        m = C.metrics(toks)
-        print("| %s | %d | %d | %.1f%% | %.2f | %.2f | %.2f | %.1f%% | %.2f | %.3f |" % (
-            name, len(toks), m["types"], m["hapax"], m["length"], m["h2"],
-            m["succ"], m["top10"], m["within"], m["boundary"]))
+    mrows = [(name, C.metrics(toks)) for name, toks in rows]
+    tables.show(mrows, pre_head=("токенов",),
+                pres=[(len(toks),) for _n, toks in rows])

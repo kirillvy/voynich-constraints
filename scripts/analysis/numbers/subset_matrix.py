@@ -35,12 +35,7 @@ import metrics as C
 import corpus
 import syllables as S
 
-METRICS = ["types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"]
-HEAD = {"types": "типы", "hapax": "гапакс", "length": "длина", "h2": "h2",
-        "succ": "продолж", "top10": "топ-10", "within": "внутри", "boundary": "стык"}
-FMT = {"types": "%.0f", "hapax": "%.1f", "length": "%.2f", "h2": "%.2f", "succ": "%.2f",
-       "top10": "%.1f", "within": "%.2f", "boundary": "%.3f"}
-MIN_TOK = 300
+from tables import METRICS, HEAD, FMT, MIN_TOK  # единое оформление (scripts/lib/tables.py)
 
 
 

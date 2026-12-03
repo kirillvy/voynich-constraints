@@ -56,3 +56,27 @@ class TestNoDuplicatedLists(unittest.TestCase):
                         bad.append(rel)
                         break
         self.assertEqual(bad, [], "свои копии MAP/списка корпусов: %s" % ", ".join(sorted(set(bad))))
+
+
+class TestNoLocalTableCode(unittest.TestCase):
+    """L4d: список мерок, подписи и форматы — только в lib/tables.py."""
+
+    ALLOWED = {os.path.join("scripts", "lib", "tables.py")}
+    PAT = [re.compile(r"^(METRICS|HEAD|FMT)\s*=\s*[\[{]", re.M),
+           re.compile(r'\| корпус \| типы')]
+
+    def test_tables(self):
+        bad = []
+        for base, _dirs, files in os.walk(os.path.join(ROOT, "scripts")):
+            for f in files:
+                if not f.endswith(".py"):
+                    continue
+                p = os.path.join(base, f)
+                rel = os.path.relpath(p, ROOT)
+                if rel in self.ALLOWED:
+                    continue
+                txt = open(p, encoding="utf-8", errors="ignore").read()
+                if any(pat.search(txt) for pat in self.PAT):
+                    bad.append(rel)
+        self.assertEqual(bad, [], "своё оформление таблиц (импортируйте tables): %s"
+                         % ", ".join(sorted(bad)))
