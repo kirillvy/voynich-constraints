@@ -55,7 +55,7 @@
 
 **Почему это не объяснение.** Восемь чисел можно воспроизвести машиной «список слов
 + таблица переходов», но только если её детали взяты из самой рукописи: из любого
-чужого текста та же машина выдаёт обычную прозу (средняя ошибка 58–79%, до 370% по отдельным меркам). То есть у нас
+чужого текста та же машина выдаёт обычную прозу (средняя ошибка 37–44%, до 96% по отдельным мерам). То есть у нас
 есть точное **описание**, но не **объяснение**.
 
 **Что это значит.** Рукопись ведёт себя как компактная знаковая система с урезанным
@@ -96,7 +96,7 @@ from a cipher; a pure noun catalogue behaves like ordinary prose.
 
 **Why this is not an explanation.** The eight numbers can be reproduced by a "word list
 + transition table" device, but only when its parts are taken from the manuscript
-itself; fed any real text, the same device produces ordinary prose (mean error 58–79%, up to 370% on single measures).
+itself; fed any real text, the same device produces ordinary prose (mean error 37–44%, up to 96% on single measures).
 We have a precise description, not an explanation.
 
 **What it means.** The manuscript behaves like a compact sign system with a reduced

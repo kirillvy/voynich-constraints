@@ -36,7 +36,7 @@ import math, random, collections
 import syllables as S
 
 # Пересчитано baseline.py (одна выгрузка, одна функция метрик).
-REF = dict(types=7045, hapax=68.0, length=4.98, h2=2.32, succ=12.78,
+REF = dict(types=7045, hapax=68.0, length=4.98, h2=2.32, succ=8.23,
            top10=35.6, within=1.67, boundary=0.164)
 
 POOL = ["chet", "chedy", "chol", "chor", "daiin", "dar", "dal", "dan",
@@ -106,19 +106,25 @@ def metrics(toks):
         pairs[(a, b)] += 1
     single = collections.Counter(flat)
     tot = sum(pairs.values())
+    # знаменатель для P(b|a) — сколько раз a вообще имеет следующую букву
+    # (последний символ текста пары не образует)
+    den_h2 = collections.Counter(flat[:-1])
     h2 = 0.0
     for (a, b), c in pairs.items():
         p = c / tot
-        h2 -= p * math.log2(c / single[a])
+        h2 -= p * math.log2(c / den_h2[a])
     # условная энтропия H(первый глиф | последний глиф) — для 2^H («продолжений»)
     # и собственная MI на стыке (с поправкой на смещение малой выборки)
     b = collections.Counter()
     for w1, w2 in zip(toks, toks[1:]):
         b[(w1[-1], w2[0])] += 1
     tb = sum(b.values())
+    # знаменатель для P(первая буква | последняя буква) — сколько СЛОВ кончается
+    # на x, а не сколько раз x встречается во всём тексте (прежняя ошибка)
+    ends = collections.Counter(w[-1] for w in toks[:-1])
     cond = 0.0
     for (x, y), c in b.items():
-        cond -= (c / tb) * math.log2(c / single[x])
+        cond -= (c / tb) * math.log2(c / ends[x])
     def _mi(counter, n):
         L = collections.Counter(); Rh = collections.Counter()
         for (x, y), c in counter.items():
@@ -174,7 +180,7 @@ def main():
     letters = plain.replace(" ", "")
     print("проверка:", "(эталон)" , REF)
     print("%-26s типы %5d  гапакс %4.0f%%  длина %4.2f  h2 %4.2f  продолж %4.2f  топ10 %4.1f%%  внутри %5.2f  стык %5.3f" % (
-        "РУКОПИСЬ", 7109, 68, 4.97, 1.878, 5.45, 36.0, 1.667, 0.206))
+        "РУКОПИСЬ", 7045, 68, 4.98, 2.32, 8.23, 36.0, 1.667, 0.164))
 
     H = {ch: POOL[(i * 4) % len(POOL):(i * 4) % len(POOL) + 4] for i, ch in enumerate(AL)}
     for ch in AL:

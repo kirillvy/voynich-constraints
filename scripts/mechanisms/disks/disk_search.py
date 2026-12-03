@@ -92,7 +92,7 @@ def metrics(lines):
                 length=st.mean([len(x) for x in toks]), h2=None, succ=succ, top=top,
                 boundary=mi_at(-1,0), inside=mi_at(0,0))
 
-REF=dict(types=7109,hapax=68,length=4.97,succ=5.45,top=36,boundary=0.206,inside=1.67)
+REF=dict(types=7045,hapax=68,length=4.98,succ=8.23,top=36,boundary=0.164,inside=1.67)
 def score(m):
     s=0
     s+=abs(m["types"]-REF["types"])/REF["types"]

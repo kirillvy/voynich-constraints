@@ -34,7 +34,7 @@ def load(name, path):
 C = load("C", _repo("metrics.py"))
 
 MS = dict(types=7045, hapax=68.0, length=4.98, h2=2.32,
-          succ=12.78, top10=35.6, within=1.667, boundary=0.164)
+          succ=8.23, top10=35.6, within=1.667, boundary=0.164)
 
 
 def corpus_words(path):
@@ -141,7 +141,7 @@ def main():
         print("%-22s типов в источнике %5d | мср %.3f макс %.3f | %d %.0f%% %.2f %.2f %.1f %.1f %.2f %.3f" % (
             name, len(lex), s, mx, m["types"], m["hapax"], m["length"], m["h2"],
             m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
-    print("рукопись:                       7045 |           |     | 7045 68% 4.98 2.32 12.78 35.6 1.67 0.164")
+    print("рукопись:                       7045 |           |     | 7045 68% 4.98 2.32 8.23 35.6 1.67 0.164")
     json.dump([dict(source=n, types=l, score=s, max=mx, m=m) for n, l, s, mx, m in rows],
               open("results/raw/tune_sources.json", "w"), ensure_ascii=False, indent=1)
 

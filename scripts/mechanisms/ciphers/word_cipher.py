@@ -25,7 +25,7 @@ import corpus
 
 Идея: алфавит 31 знак не даёт 84 однознаковых кода, но 84 ДВУХзнаковых кода —
 даёт. Тогда слово из 1–2 кодов имеет длину 2–6, набор возможных слов —
-84 + 84² = 7140, что совпадает со словарём рукописи (7109).
+84 + 84² = 7140, что совпадает со словарём рукописи (7045).
 """
 import re, sys, collections, importlib.util, glob
 
@@ -90,7 +90,7 @@ def main(corpus="data/cucina.txt", rotor=True):
     return m
 
 if __name__ == "__main__":
-    print("рукопись:      типы 7109 гапакс 68% длина 4.98 h2 2.32 продолж 12.8 топ-10 35.6% внутри 1.67 стык 0.164")
+    print("рукопись:      типы 7045 гапакс 68% длина 4.98 h2 2.32 продолж 12.8 топ-10 35.6% внутри 1.67 стык 0.164")
     for c in ("data/cucina.txt", "data/medit.txt", "data/martino_clean.txt"):
         try: main(c, True); main(c, False)
         except FileNotFoundError: pass

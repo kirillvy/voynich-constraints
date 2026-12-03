@@ -83,7 +83,7 @@ def run(path, rotor=True):
     print("%-16s rotor=%d | типы %d гапакс %.0f%% длина %.2f h2 %.2f продолж %.1f топ-10 %.1f%% внутри %.2f стык %.3f"%(
         path.split("/")[-1],rotor,m["types"],m["hapax"],m["length"],m["h2"],m["succ"],m["top10"],m["within"],m["boundary"]))
 if __name__=="__main__":
-    print("рукопись        rotor - | типы 7109 гапакс 68% длина 4.98 h2 2.32 продолж 12.8 топ-10 35.6% внутри 1.67 стык 0.164")
+    print("рукопись        rotor - | типы 7045 гапакс 68% длина 4.98 h2 2.32 продолж 12.8 топ-10 35.6% внутри 1.67 стык 0.164")
     for p in ("data/cucina.txt","data/medit.txt","data/martino_clean.txt"):
         try:
             run(p,True); run(p,False)

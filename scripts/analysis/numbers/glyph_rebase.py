@@ -61,7 +61,7 @@ if __name__ == "__main__":
     rows = [("Войнич EVA", toks), ("Войнич глиф", gl),
             ("устройство EVA", dev), ("устройство глиф", [to_glyphs(w) for w in dev])]
     for name, f in CORPORA:
-        if _os.path.exists(f):
+        if _os.path.exists(corpus.path(f)):
             t = file_tokens(f)[:40000]
             rows.append((name, t))
     head = ("| корпус | токен | типы | гапакс | длина | h2 | продолж | топ-10 | концентрация | внутри | стык |\n"

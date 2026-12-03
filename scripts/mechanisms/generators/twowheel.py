@@ -64,9 +64,9 @@ def run(path, count_mode="cycle", homophones=3, seed=1):
         out.append(w); k+=1
     m=C.metrics(out)
     return m
-MAN={"types":7109,"hapax":68.0,"length":4.98,"h2":2.32,"succ":12.78,"top10":35.6,"within":1.67,"boundary":0.164}
+MAN={"types":7045,"hapax":68.0,"length":4.98,"h2":2.32,"succ":8.23,"top10":35.6,"within":1.67,"boundary":0.164}
 print("%-10s %-7s %-3s | %6s %5s %6s %5s %6s %6s %5s %6s"%("корпус","счёт","омо","типы","гап%","длина","h2","прод","топ10","внут","стык"))
-print("%-10s %-7s %-3s | %6d %5.0f %6.2f %5.2f %6.1f %5.1f %5.2f %6.3f"%("рукопись","-","-",7109,68.0,4.98,2.32,12.78,35.6,1.67,0.164))
+print("%-10s %-7s %-3s | %6d %5.0f %6.2f %5.2f %6.1f %5.1f %5.2f %6.3f"%("рукопись","-","-",7045,68.0,4.98,2.32,8.23,35.6,1.67,0.164))
 for p in ("data/cucina.txt","data/medit.txt","data/martino_clean.txt"):
     for cm in ("cycle","plain","square"):
         for h in (1,3):

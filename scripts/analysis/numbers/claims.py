@@ -36,10 +36,8 @@ def clean_v(t):
 
 
 def load_ms():
-    recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
-    L = [[w for w in clean_v(r.get("text_clean") or "") if w]
-         for r in recs if r.get("line_type") == "paragraph"]
-    return [l for l in L if l]
+    # один загрузчик для всего проекта: те же 34 960 токенов, что в baseline.py
+    return [l for l in corpus.manuscript(lines=True) if l]
 
 
 def load_plain(path):

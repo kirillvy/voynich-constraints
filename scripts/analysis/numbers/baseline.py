@@ -43,7 +43,7 @@ FILES = [("Tractatus", "data/tractatus.txt"), ("Cucina", "data/cucina.txt"),
 if __name__ == "__main__":
     rows = [("Войнич", man_tokens())]
     for name, f in FILES:
-        if os.path.exists(f):
+        if os.path.exists(corpus.path(f)):
             rows.append((name, file_tokens(f)))
     print("| корпус | токенов | типов | гапакс | длина | h2 | продолж | топ-10 | внутри | стык |")
     print("|---|---|---|---|---|---|---|---|---|---|")

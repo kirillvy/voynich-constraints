@@ -81,7 +81,7 @@ def gen(beta,seed=1,nlines=4100):
         out.append(ws)
     return out
 if __name__=="__main__":
-    print("рукопись    типы 7045 гапакс 68.0% длина 4.98 продолж 12.78 топ10 35.6% внутри 1.667 стык 0.171")
+    print("рукопись    типы 7045 гапакс 68.0% длина 4.98 продолж 8.23 топ10 35.6% внутри 1.667 стык 0.171")
     for beta in (0.2,0.35,0.5,0.7,0.85,1.0):
         L=gen(beta); flat=[w for l in L for w in l]; m=C.metrics(flat)
         print("beta=%.2f   типы %d гапакс %.1f%% длина %.2f продолж %.2f топ10 %.1f%% внутри %.3f стык %.3f"%(beta,m['types'],m['hapax'],m['length'],m['succ'],m['top10'],m['within'],m['boundary']))

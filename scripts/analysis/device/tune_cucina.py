@@ -32,8 +32,8 @@ def imp(name, path):
 C = imp("C", "metrics.py")
 T = imp("T", "tune_foreign.py")
 
-MS = {"types": 7121, "hapax": 68.0, "length": 4.98, "h2": 2.32,
-      "succ": 12.78, "top10": 35.6, "within": 1.667, "boundary": 0.171}
+MS = {"types": 7045, "hapax": 68.0, "length": 4.98, "h2": 2.32,
+      "succ": 8.23, "top10": 35.6, "within": 1.667, "boundary": 0.171}
 
 
 def corpus(path):
@@ -79,7 +79,7 @@ def main():
     for s, mx, Cc, r, eps, sh, m in best[:5]:
         print("  C=%3d r=%.2f eps=%.2f share=%.2f | мср %.3f макс %.3f | типы %d гап %.1f длина %.2f h2 %.2f прод %.1f топ %.1f внутр %.2f стык %.3f" % (
             Cc, r, eps, sh, s, mx, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]))
-    print("рукопись:                        | 7121 68.0 4.98 2.32 12.8 35.6 1.67 0.171")
+    print("рукопись:                        | 7045 68.0 4.98 2.32 12.8 35.6 1.67 0.171")
     json.dump([dict(Cc=Cc, r=r, eps=e, share=sh, score=s, max=mx, m=m) for s, mx, Cc, r, e, sh, m in best[:10]],
               open("results/raw/tune_cucina.json", "w"), ensure_ascii=False, indent=1)
 

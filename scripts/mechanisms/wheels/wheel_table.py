@@ -131,13 +131,13 @@ def wheel_lines(n_lines, ons, skew, two_syll, seed):
     return out
 
 # ------------------------------------------------------------- подбор колеса
-TARGET = dict(types=7109, hapax=68.0, length=4.97, succ=5.45,
-              top10=36.0, bnd=0.206, inn=1.667)
+TARGET = dict(types=7045, hapax=68.0, length=4.98, succ=8.23,
+              top10=36.0, bnd=0.164, inn=1.667)
 
 def dist(m):
     # нормированные отклонения по пяти числам, которые колесо вообще может задать
-    return (abs(m["types"] - 7109) / 7109 + abs(m["hapax"] - 68) / 68
-            + abs(m["length"] - 4.97) / 4.97 + abs(m["succ"] - 5.45) / 5.45
+    return (abs(m["types"] - 7045) / 7045 + abs(m["hapax"] - 68) / 68
+            + abs(m["length"] - 4.98) / 4.98 + abs(m["succ"] - 8.23) / 8.23
             + abs(m["top10"] - 36) / 36)
 
 def search():
@@ -216,10 +216,10 @@ if __name__ == "__main__":
                     ons = ONS_FULL[:n_on]
                     m = metrics(wheel_with_table(4100, ons, skew, ts, eps,
                                                  seed=13))
-                    d = (abs(m["types"] - 7109) / 7109
+                    d = (abs(m["types"] - 7045) / 7045
                          + abs(m["hapax"] - 68) / 68
-                         + abs(m["length"] - 4.97) / 4.97
-                         + abs(m["succ"] - 5.45) / 5.45
+                         + abs(m["length"] - 4.98) / 4.98
+                         + abs(m["succ"] - 8.23) / 8.23
                          + abs(m["top10"] - 36) / 36
                          + abs(m["bnd"] - 0.207) / 0.207)
                     best.append((d, n_on, skew, ts, eps, m))

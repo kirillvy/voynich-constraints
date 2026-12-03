@@ -28,7 +28,7 @@ import metrics as C
 import corpus
 import syllables as S
 
-REF = dict(types=7045, hapax=68.0, length=4.98, h2=2.32, succ=12.78,
+REF = dict(types=7045, hapax=68.0, length=4.98, h2=2.32, succ=8.23,
            top10=35.6, within=1.67, boundary=0.164)  # канон: docs/INDEX.md
 
 def text_of(path):

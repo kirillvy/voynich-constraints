@@ -56,7 +56,7 @@ def run(src, n=35201, seed=5):
         out.append(a+m+c)
     return C.metrics(out)
 print("%-14s | %5s %4s %5s %4s %5s %5s %4s %5s"%("источник","типы","гап","дл","h2","прод","топ","вн","стык"))
-print("%-14s | %5d %4.0f %5.2f %4.2f %5.1f %5.1f %4.2f %5.3f"%("рукопись",7109,68,4.98,2.32,12.8,35.6,1.67,0.164))
+print("%-14s | %5d %4.0f %5.2f %4.2f %5.1f %5.1f %4.2f %5.3f"%("рукопись",7045,68,4.98,2.32,12.8,35.6,1.67,0.164))
 for src in ("data/cucina.txt","data/medit.txt","data/martino_clean.txt"):
     try: m=run(src)
     except FileNotFoundError: continue
