@@ -81,9 +81,9 @@ def run(path, **kw):
 
 def main():
     rows = [("рукопись", C.metrics(corpus.manuscript()))]
-    for key in ("cucina", "medit", "martino_clean"):
+    for key, name in ((corpus.CUCINA, "cucina"), (corpus.MEDIT, "medit"), (corpus.MARTINO, "martino")):
         try:
-            rows.append((key, run(corpus.path(f"{key}.txt"))))
+            rows.append((name, run(corpus.path(key))))
         except FileNotFoundError:
             continue
     errs = {}

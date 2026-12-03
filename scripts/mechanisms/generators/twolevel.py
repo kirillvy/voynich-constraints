@@ -25,7 +25,7 @@ N = 30_000
 
 
 def load_words():
-    return [w.lower() for w in corpus.file(corpus.path("martino_clean.txt")) if w.isalpha()][:N]
+    return [w.lower() for w in corpus.file(corpus.MARTINO) if w.isalpha()][:N]
 
 
 def glue_pairs(words, k):
