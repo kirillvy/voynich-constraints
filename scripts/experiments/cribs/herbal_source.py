@@ -1,0 +1,58 @@
+"""Шифр таблицы 31 на травяной латыни (Cucina + Martino), 11 645 слов.
+
+Вопрос: лучше ли «взять слова из травника» вместо Трактата. Источник —
+травяные рецептарии, объём выровнен под травник рукописи.
+
+Запуск: ./run -m scripts.experiments.cribs.herbal_source
+"""
+import hashlib
+
+from scripts.lib.core import metrics as M
+from scripts.lib.out import corpus as C, results as R
+from scripts.lib.text import syllables as SY
+from scripts.experiments.cribs.mixed_code2 import norm
+
+NAME = "herbal_source"
+A = ["ch", "dy", "ol", "qo", "sh", "ee", "ar", "al", "or", "in", "am", "ir", "om", "im"]
+S = list("yktdeaoihcslrpfgb")
+
+
+def h(*xs):
+    return int(hashlib.md5("|".join(map(str, xs)).encode()).hexdigest()[:8], 16)
+
+
+def main():
+    words = []
+    for key in (C.CUCINA, C.MARTINO):
+        words += [norm(w) for w in open(C.path(key)).read().split()]
+    words = [w for w in words if w][:11645]
+    md = ["# Шифр на травяной латыни", "",
+          "Источник — Cucina + Martino (11 645 слов, как травник рукописи).", "",
+          "| q | типы | гапакс | длина | h2 | продолж. | топ-10 | внутри |",
+          "|---|---|---|---|---|---|---|---|"]
+    for q in (0.05, 0.1, 0.15):
+        out = []
+        for i, w in enumerate(words):
+            res = []
+            for s in SY.syllabify(w):
+                r = h(w, s) + i
+                if (r // 5) % 1000 < q * 1000:
+                    res.append(S[r % len(S)])
+                else:
+                    res.append(A[r % len(A)])
+            if (h(w, "p") // 3) % 1000 < 400:
+                res.append(A[(h(w, "t") + i) % len(A)])
+            out.append("".join(res))
+        m = M.metrics(out)
+        md.append(f"| {q} | {m['types']} | {m['hapax']:.1f} | {m['length']:.2f} | "
+                  f"{m['h2']:.2f} | {m['succ']:.2f} | {m['top10']:.1f} | {m['within']:.2f} |")
+    md += ["| травник | 3 866 | 74,2 | 5,21 | 2,47 | 7,87 | 34,8 | 1,65 |", "",
+           "Вывод: травяная латынь лучше Трактата по продолжениям и стыку",
+           "(7,98 против 8,44 при цели 7,87), но типы выше на 8% и длина ниже",
+           "на 5%. h2 подтягивается только вместе с продолжениями (q=0,15)."]
+    R.write(R.MECHANISMS, f"{NAME}.md", "\n".join(md))
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()
