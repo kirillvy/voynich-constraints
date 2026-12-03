@@ -44,6 +44,7 @@ def _parse_args(argv):
     lines = LINES_TO_CREATE
     seed = RANDOM_SEED
     limit = 34960
+    stitch = 0.0
     i = 0
     while i < len(argv):
         key = argv[i]
@@ -59,15 +60,18 @@ def _parse_args(argv):
         elif key in ("--words", "-w"):
             limit = int(argv[i + 1])
             i += 2
+        elif key == "--stitch":
+            stitch = float(argv[i + 1])
+            i += 2
         else:
             raise SystemExit("неизвестный аргумент %r (см. --help)" % key)
-    return lines, seed, limit
+    return lines, seed, limit, stitch
 
 
 def main(argv=None):
     """Сгенерировать текст и напечатать восемь чисел рядом с джаром и каноном."""
-    lines, seed, limit = _parse_args(sys.argv[1:] if argv is None else argv)
-    words = generate_words(lines=lines, seed=seed)
+    lines, seed, limit, stitch = _parse_args(sys.argv[1:] if argv is None else argv)
+    words = generate_words(lines=lines, seed=seed, stitch=stitch)
     glyphs = [to_glyphs(word) for word in words]
     taken = min(limit, len(glyphs))
 
@@ -76,7 +80,7 @@ def main(argv=None):
     rep.note("глифовая линейка: ch/sh/cth/ckh/cfh/cph — один знак")
 
     rows = []
-    reference = _reference_words(taken) if seed == RANDOM_SEED else []
+    reference = _reference_words(taken) if (seed == RANDOM_SEED and stitch == 0) else []
     if seed != RANDOM_SEED:
         rep.note("эталон джара снят с seed=%d; при другом seed сравнение не печатается"
                  % RANDOM_SEED)

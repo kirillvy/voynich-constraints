@@ -18,5 +18,6 @@ SlimGroupMorpher, проверку CurveLineCanFollow и статистику St
   generator — главный цикл и публичные функции.
 """
 from .generator import generate, generate_words  # noqa: F401
+from .generator import SelfCitationTextGenerator  # noqa: F401
 
-__all__ = ["generate", "generate_words"]
+__all__ = ["generate", "generate_words", "SelfCitationTextGenerator"]

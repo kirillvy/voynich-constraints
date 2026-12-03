@@ -18,8 +18,10 @@ class SelfCitationTextGenerator:
     """Главный цикл SelfCitationTextGenerator.generateText/generateLine."""
 
     def __init__(self, seed=RANDOM_SEED, lines=LINES_TO_CREATE,
-                 initial_lines=INITIAL_LINES):
+                 initial_lines=INITIAL_LINES, stitch=0.0, stitch_mode="replace"):
         self.seed = seed
+        self.stitch = stitch
+        self.stitch_mode = stitch_mode
         self.lines_to_create = lines
         self.initial_lines = initial_lines
         self.rng = JavaRandom(seed)
@@ -173,6 +175,8 @@ class SelfCitationTextGenerator:
             if not use_morphed and not force_usage:
                 continue
 
+            morphed = self._stitch(morphed, last_generated)
+
             count = 0
             for index, morphed_group in enumerate(morphed):
                 if available - len(morphed_group.glyph_group) <= 0:
@@ -201,6 +205,28 @@ class SelfCitationTextGenerator:
         if is_paragraph_initial:
             self.paragraph_initial_arrays.append(groups)
         return line
+
+    def _stitch(self, morphed, previous):
+        """Перенос последнего глифа прошлого слова в начало следующего.
+
+        Механизма связи слов у Тима нет; это добавка, которой в оригинале нет.
+        С вероятностью `stitch` первый глиф нового слова заменяется последним
+        глифом предыдущего — так же, как «носитель» в нашем устройстве.
+        """
+        if self.stitch <= 0 or previous is None or not morphed:
+            return morphed
+        if self.rng.rand(1000) >= self.stitch * 1000:
+            return morphed
+        last = previous.tokens[-1]
+        first = morphed[0]
+        tokens = first.tokens[:]
+        if self.stitch_mode == "prepend":
+            if tokens and tokens[0] == last:
+                return morphed
+            tokens = [last] + tokens
+        else:
+            tokens[0] = last
+        return [GlyphGroup(tokens, first.generate_type)] + morphed[1:]
 
     @staticmethod
     def _try_to_trim(group, available):
@@ -234,13 +260,21 @@ class SelfCitationTextGenerator:
 
 
 def generate(lines=LINES_TO_CREATE, seed=RANDOM_SEED,
-             initial_lines=INITIAL_LINES):
-    """Сгенерировать `lines` строк; список строк, как в файле джара."""
+             initial_lines=INITIAL_LINES, stitch=0.0, stitch_mode="replace"):
+    """Сгенерировать `lines` строк; список строк, как в файле джара.
+
+    `stitch` — вероятность переноса последнего глифа в начало следующего
+    слова (0 — оригинальное поведение Тима).
+    """
     return SelfCitationTextGenerator(seed=seed, lines=lines,
-                                     initial_lines=initial_lines).run()
+                                     initial_lines=initial_lines,
+                                     stitch=stitch,
+                                     stitch_mode=stitch_mode).run()
 
 
-def generate_words(lines=LINES_TO_CREATE, seed=RANDOM_SEED):
+def generate_words(lines=LINES_TO_CREATE, seed=RANDOM_SEED, stitch=0.0,
+                   stitch_mode="replace"):
     """Плоский список слов сгенерированного текста."""
-    return [word for line in generate(lines=lines, seed=seed)
+    return [word for line in generate(lines=lines, seed=seed, stitch=stitch,
+                                      stitch_mode=stitch_mode)
             for word in line.split() if word]
