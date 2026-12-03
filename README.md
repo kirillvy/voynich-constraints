@@ -2,6 +2,9 @@
 
 *Russian version: [README.ru.md](README.ru.md).*
 
+Interactive vocabulary map: **https://kirillvy.github.io/voynich-constraints/** —
+9,236 unique words, private words, bridges and clouds (Russian: [ru.html](https://kirillvy.github.io/voynich-constraints/ru.html)).
+
 A repository with a statistical analysis of the Voynich Manuscript text (Beinecke MS 408)
 and an attempt to reproduce its statistics with a generator available in the 15th century.
 
