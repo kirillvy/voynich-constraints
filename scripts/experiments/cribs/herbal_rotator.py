@@ -123,6 +123,7 @@ def main():
                 if best is None or score < best[0]:
                     best = (score, pt, al, pv, m, toks)
     score, pt, al, pv, m, toks = best
+    base = M.metrics(build(words, 1.0, 1.0, 0.9))
 
     names = {"types": "типы", "hapax": "гапакс", "length": "длина", "h2": "h2",
              "succ": "продолжения", "top10": "топ-10", "within": "внутри", "boundary": "стык"}
@@ -133,7 +134,12 @@ def main():
     for k in ("hapax", "length", "h2", "succ", "top10", "within", "boundary"):
         out_md.append(f"| {names[k]} | {m[k]:.2f} | {man[k]:.2f} |")
     bad = [k for k, (lo, hi) in T.CORE_BAND.items() if not lo <= m[k] <= hi]
-    out_md += ["", f"Вне коридора канона: {len(bad)} из 7 ({', '.join(bad)})."]
+    bad_base = [k for k, (lo, hi) in T.CORE_BAND.items() if not lo <= base[k] <= hi]
+    out_md += ["", "Без подбора (частоты источника как есть, p_table=1,0, голос хвоста 0,9):",
+               "| мера | без подбора | рукопись |", "|---|---|---|"]
+    for k in ("hapax", "length", "h2", "succ", "top10", "within", "boundary"):
+        out_md.append(f"| {names[k]} | {base[k]:.2f} | {man[k]:.2f} |")
+    out_md += ["", f"Вне коридора канона: подобрано — {len(bad)} из 7, без подбора — {len(bad_base)} из 7."]
     R.write(R.NUMBERS, f"{NAME}.md", "\n".join(out_md))
     cols = [("metric", "мера", "{}"), ("rotator", "ротатор", "{:.2f}"),
             ("manuscript", "рукопись", "{:.2f}")]
