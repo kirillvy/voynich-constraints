@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Обратный ход: текст в духе Войнича -> латинские буквы.
 
@@ -25,6 +23,7 @@ import re, random, collections
 import inventory as _inv  # единый инвентарь
 ONSETS = _inv.ONS_DECODE
 import inventory as _inv  # единый инвентарь
+from regexes import NOT_LOWER  # именованные регулярки
 RHYMES = _inv.RHYMES
 CODES = [o + r for o in ONSETS for r in RHYMES]          # 84 штуки
 AL = "abcdefghilmnopqrstuvx"                              # 21 буква
@@ -40,7 +39,7 @@ def build_table(seed=2):
 
 def norm(t):
     t = t.lower().replace("v", "u").replace("j", "i")
-    return re.sub(r"[^a-z]", "", t)
+    return NOT_LOWER.sub("", t)
 
 
 def encode(text, H, mode="letter", seed=3, word_len=(1, 2)):

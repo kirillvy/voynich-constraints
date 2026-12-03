@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Полный круг: латинский рецепт -> текст в духе Войнича -> обратно.
 
 Три шага, каждый со своим счётом:

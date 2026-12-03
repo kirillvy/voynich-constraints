@@ -1,18 +1,18 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Темперированная таблица переходов: маргинал держим, силу связи крутим.
 w(ch|prev) ∝ marg(ch) * (p(ch|prev)/marg(ch))**beta
 beta=1 -> исходная таблица, beta=0 -> независимые начала (MI=0)."""
 import json,re,collections,random,importlib.util,math
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 w=load("w","wheel_final.py"); C=load("c","metrics.py"); D=load("d","device.py")
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
-    t=re.sub(r"<[^>]*>","",t); t=re.sub(r"\[[^\]]*\]","",t)
+    t=TAGS.sub("",t); t=BRACKETS.sub("",t)
     t=t.replace(",",".").replace(";",".").replace("?",".")
-    return [x.lower() for x in re.sub(r"[^a-zA-Z.]",".",t).split(".") if x]
+    return [x.lower() for x in NOT_LETTER_DOT.sub(".",t).split(".") if x]
 LINES=[[x for x in cleanv(r.get('text_clean') or '') if x] for r in recs if r.get('line_type')=='paragraph']
 FIRST=collections.Counter(l[0][0] for l in LINES if l)
 marg={k:v/sum(FIRST.values()) for k,v in FIRST.items()}
@@ -21,7 +21,7 @@ for l in LINES:
     for a,b in zip(l,l[1:]): TR[a[-1]][b[0]]+=1
 TR={k:{y:q/sum(v.values()) for y,q in v.items()} for k,v in TR.items()}
 LEN=[len(l) for l in LINES]
-LEX=[(r["word"],int(r["count"])) for r in D.load("device/lexicon.tsv")]
+LEX=[(r["word"],int(r["count"])) for r in D.load(D.path(D.LEXICON))]
 LEX.sort(key=lambda x:-x[1])
 C_CLOSED=100; RETURN=0.30
 def gen(beta,seed=1,nlines=4100):

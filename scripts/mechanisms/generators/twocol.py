@@ -1,8 +1,7 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Две колонки-колеса (начало и конец) + средняя колонка из чужого языка."""
 import json, collections, random, importlib.util
+from repo import find_file as _repo  # пути к файлам scripts/
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("C","metrics.py")

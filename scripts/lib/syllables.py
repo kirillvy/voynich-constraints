@@ -14,6 +14,7 @@ import json, re, collections, statistics, random, math
 
 import inventory as _inv  # единый инвентарь
 import corpus  # пути к данным (data/third_party и т.д.)
+from regexes import TAGS  # именованные регулярки
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 
 
@@ -59,7 +60,7 @@ def load_manuscript():
     pages = collections.defaultdict(list)
     for r in recs:
         if r.get("line_type") != "paragraph": continue
-        t = re.sub(r"<[^>]*>", " ", r.get("text_clean") or "")
+        t = TAGS.sub(" ", r.get("text_clean") or "")
         for tok in re.split(r"[.,;?]", t):
             tok = tok.strip().lower()
             if tok and re.fullmatch(r"[a-z]+", tok): pages[r["page_id"]].append(tok)

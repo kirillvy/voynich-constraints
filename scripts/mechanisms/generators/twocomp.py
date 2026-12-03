@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Два компонента: маргинал начал из корпуса + слабый указатель (матрица стыка).
 
@@ -12,14 +10,16 @@ import corpus
 """
 import json,re,collections,random,math,importlib.util
 import numpy as np
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("c","metrics.py"); D=load("d","device.py")
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
-    t=re.sub(r"<[^>]*>","",t); t=re.sub(r"\[[^\]]*\]","",t)
+    t=TAGS.sub("",t); t=BRACKETS.sub("",t)
     t=t.replace(",",".").replace(";",".").replace("?",".")
-    return [x.lower() for x in re.sub(r"[^a-zA-Z.]",".",t).split(".") if x]
+    return [x.lower() for x in NOT_LETTER_DOT.sub(".",t).split(".") if x]
 LINES=[[x for x in cleanv(r.get('text_clean') or '') if x] for r in recs if r.get('line_type')=='paragraph']
 FIRST=collections.Counter(l[0][0] for l in LINES if l)
 LAST=collections.Counter(l[-1][-1] for l in LINES if l)
@@ -42,8 +42,8 @@ def ipf(theta,r,c,it=200):
 def mi(J):
     P=J/J.sum(); pr=P.sum(1); pc=P.sum(0)
     return float(np.sum(P*np.log2(P/(pr[:,None]*pc[None,:]+1e-12)+1e-12)))
-LEX=sorted([(r["word"],int(r["count"])) for r in D.load("device/lexicon.tsv")],key=lambda x:-x[1])
-LENL=[int(r["words_per_line"]) for r in D.load("device/lengths.tsv") for _ in range(int(r["lines"]))]
+LEX=sorted([(r["word"],int(r["count"])) for r in D.load(D.path(D.LEXICON))],key=lambda x:-x[1])
+LENL=[int(r["words_per_line"]) for r in D.load(D.path(D.LENGTHS)) for _ in range(int(r["lines"]))]
 def gen_from_choices(choices,seed=1,closed=100,ret=0.30):
     R=random.Random(seed)
     cl=[x for x,q in LEX[:closed]]; cw=dict(LEX)

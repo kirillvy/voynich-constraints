@@ -11,8 +11,6 @@
 Параметры P (начал), S (концов), M (букв в один знак), ONSET (да/нет).
 Модуль импортируется: from morpheme import encode_corpus, SYM.
 """
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 
 import collections
 import metrics as C
@@ -21,6 +19,7 @@ ALPHA = _inv.EVA_ALPHABET
 PREFIX_CODES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 SUFFIX_CODES = "0123456789"
 import inventory as _inv  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
 ONSETS = _inv.ONS_MORPH
 ONSET_CODE = "!@#$%^&*()"
 

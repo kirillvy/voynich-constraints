@@ -1,14 +1,14 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Свип правила расходования списка: закрытый класс + очередь, параметр возврата."""
 import json,re,collections,random,importlib.util,sys
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py")); w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
-    t=re.sub(r"<[^>]*>","",t); t=re.sub(r"\[[^\]]*\]","",t)
+    t=TAGS.sub("",t); t=BRACKETS.sub("",t)
     t=t.replace(",",".").replace(";",".").replace("?",".")
-    return [x.lower() for x in re.sub(r"[^a-zA-Z.]",".",t).split(".") if x]
+    return [x.lower() for x in NOT_LETTER_DOT.sub(".",t).split(".") if x]
 LINES=[[x for x in cleanv(r.get('text_clean') or '') if x] for r in recs if r.get('line_type')=='paragraph']
 LINES=[l for l in LINES if len(l)>=2]
 FREQ=collections.Counter(x for l in LINES for x in l)

@@ -180,3 +180,26 @@ class TestCorpusNameConstants(unittest.TestCase):
                     if m:
                         bad.append("%s:%d %s" % (os.path.relpath(p, ROOT), i, m.group(1)))
         self.assertEqual(bad, [], "имена файлов — через corpus.<ИМЯ>: " + ", ".join(bad[:8]))
+
+
+class TestNamedRegexes(unittest.TestCase):
+    """L4i: повторяющиеся регулярки — из regexes.py, а не литералом на месте."""
+
+    PAT = re.compile(r're\.(?:sub|findall|search)\(\s*r"(?:<\[\^>\]\*>|\\\[\[\^\\\]\]\*\\\]|\[\^a-zA-Z\.\])"')
+    ALLOW = {"scripts/lib/regexes.py"}
+
+    def test_no_repeated_literals(self):
+        bad = []
+        for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
+            if "__pycache__" in base:
+                continue
+            for f in files:
+                if not f.endswith(".py"):
+                    continue
+                rel = os.path.relpath(os.path.join(base, f), ROOT)
+                if rel in self.ALLOW:
+                    continue
+                txt = open(os.path.join(base, f), encoding="utf-8", errors="ignore").read()
+                if self.PAT.search(txt):
+                    bad.append(rel)
+        self.assertEqual(bad, [], "регулярки — из regexes.py: " + ", ".join(sorted(bad)))

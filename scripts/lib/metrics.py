@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Три способа шифровать и замер: какой ближе к рукописи.
 
 1. Гомофоническая замена: буква -> один из четырёх слогов; пробел по счёту.
@@ -15,6 +13,7 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 import math, random, collections
 import syllables as S
 import inventory as _inv  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
 
 # Пересчитано baseline.py (одна выгрузка, одна функция метрик).
 try:

@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Скачивает латинский текст Tractatus de herbis (Egerton 747) с ancientlibrary.net.
 
 Источник: https://ancientlibrary.net/anonymous-tractatus-de-herbis/1/ … /6/

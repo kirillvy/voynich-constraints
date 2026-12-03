@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Разметка «подпись → объект» для страниц с банками (фармацевтический раздел).
 
@@ -14,6 +12,8 @@ import corpus
 Выход: data/annotations/labels.tsv
 """
 import json, re, collections
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import SPACES, TAGS  # именованные регулярки
 
 PHARMA = ["f88r", "f88v", "f89r1", "f89r2", "f89v1", "f89v2",
           "f99r", "f99v", "f100r", "f100v", "f101r", "f101v",
@@ -25,7 +25,7 @@ def main():
     for line in open(corpus.path(corpus.EVA_LINES), encoding="utf-8"):
         r = json.loads(line)
         if r["page_id"] in PHARMA:
-            t = re.sub(r"<[^>]*>", " ", r.get("text_clean") or "").strip()
+            t = TAGS.sub(" ", r.get("text_clean") or "").strip()
             recs[r["page_id"]].append((r["line_index"], r["line_type"], t))
 
     out = ["page\trow\torder\tline_id\tlabel\tkind\tconf"]
@@ -49,7 +49,7 @@ def main():
         for gi, g in enumerate(groups, 1):
             for oi, (idx, txt) in enumerate(g):
                 kind = "jar" if oi == 0 else "object"
-                clean = re.sub(r"\s+", "", txt).replace(".", "/").replace(",", "/")
+                clean = SPACES.sub("", txt).replace(".", "/").replace(",", "/")
                 out.append(f"{page}\t{gi}\t{oi+1}\t{page}:{idx}\t{clean}\t{kind}\t{conf}")
     open(corpus.path(corpus.LABELS), "w", encoding="utf-8").write("\n".join(out) + "\n")
 

@@ -12,8 +12,6 @@ share, reset. Настройка только на четырёх числах (
 
 Запуск из корня: python3 scripts/analysis/blind_device.py [self|blind]
 """
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 
 import sys
 import collections
@@ -26,6 +24,7 @@ import device as D
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
 from tables import HEAD as NAMES  # единые подписи
+from repo import find_file as _repo  # пути к файлам scripts/
 
 
 

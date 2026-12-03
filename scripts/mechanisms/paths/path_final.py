@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Таблица путей v2: короткие слоги (1-2 знака), ветвление, вход по последней букве."""
 import random, collections, math, statistics as st, importlib.util, sys
 import inventory as _inv  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 

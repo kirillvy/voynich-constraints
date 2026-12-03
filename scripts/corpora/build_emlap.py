@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Собирает data/emlap.txt из корпуса EMLAP (Early Modern Latin Alchemical Prints).
 

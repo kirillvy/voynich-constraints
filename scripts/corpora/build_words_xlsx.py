@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Строит таблицу всех словоформ Войнича: слово / начало / конец / разбор.
 
 Вход: line-level транскрипция ZL (eva_lines.jsonl).
@@ -14,16 +12,17 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
 import corpus  # путь к данным  # единый инвентарь
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 
 CORPUS = corpus.path(corpus.EVA_LINES)
 OUT = "voynich_words.xlsx"
 
 # ---------- данные ----------
 def clean(t):
-    t = re.sub(r"<[^>]*>", "", t)
-    t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", t)
+    t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [w.lower() for w in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if w]
+    return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
 
 lines = []

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Генерация только из файлов устройства (device/), без обращения к корпусу.
 
 Правило: закрытый класс (C самых частых слов) берётся свободно; остальной
@@ -14,20 +13,34 @@ reset=True — на первом слове строки таблица не п�
 Запуск: python3 device.py [seed]
 """
 import sys, random, collections, importlib.util
+from repo import find_file as _repo  # пути к файлам scripts/
 
 spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
+
+# Имена файлов устройства. Скрипты передают эти константы, а не строки.
+LEXICON = "device/lexicon.tsv"
+TRANSITIONS = "device/transitions.tsv"
+LENGTHS = "device/lengths.tsv"
+WIDTHS = "device/widths.tsv"
+WHEEL = "device/wheel.tsv"
+PARAGRAPH_LINES = "device/paragraph_lines.tsv"
+
+def path(name):
+    """Путь к файлу устройства по имени (корень репозитория считается от этого файла)."""
+    root = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+    return _os.path.join(root, name)
 
 def load(path):
     with open(path, encoding="utf-8") as f:
         head = f.readline().rstrip("\n").split("\t")
         return [dict(zip(head, l.rstrip("\n").split("\t"))) for l in f]
 
-LEX = [(r["word"], int(r["count"])) for r in load("device/lexicon.tsv")]
+LEX = [(r["word"], int(r["count"])) for r in load(path(LEXICON))]
 TR = collections.defaultdict(dict)
-for r in load("device/transitions.tsv"):
+for r in load(path(TRANSITIONS)):
     TR[r["last_glyph"]][r["first_glyph"]] = float(r["p"])
-LEN = [int(r["words_per_line"]) for r in load("device/lengths.tsv")
+LEN = [int(r["words_per_line"]) for r in load(path(LENGTHS))
        for _ in range(int(r["lines"]))]
 
 C_CLOSED = 100

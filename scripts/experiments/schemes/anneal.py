@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Отжиг по матрице «слог рукописи → слог открытого текста».
 
 Задача: подобрать отображение так, чтобы расшифрованный поток букв получил
@@ -16,12 +14,14 @@ import inventory as _inv  # единый инвентарь
 
 AL = _inv.LATIN_ALPHABET
 import corpus  # пути к данным
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import NOT_LOWER  # именованные регулярки
 
 
 def load_words(path):
     out = []
     for w in open(path, encoding="utf-8", errors="ignore").read().split():
-        w = re.sub(r"[^a-z]", "", w.lower())
+        w = NOT_LOWER.sub("", w.lower())
         if w:
             out.append(w)
     return out

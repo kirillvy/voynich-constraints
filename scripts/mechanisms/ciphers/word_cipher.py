@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Шифр на уровне слова: слово = 1–2 кода из таблицы 84 двухзнаковых кодов.
 
@@ -8,6 +6,8 @@ import corpus
 84 + 84² = 7140, что совпадает со словарём рукописи (7045).
 """
 import re, sys, collections, importlib.util, glob
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import LETTER_RUN  # именованные регулярки
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, _repo(path))
@@ -37,7 +37,7 @@ def syllabify(w):
 
 def make_map(codes):
     """слог по рангу частоты -> код"""
-    words = [w.lower() for w in re.findall(r"[A-Za-z]+", open(corpus.path(corpus.CUCINA), encoding="utf-8").read())]
+    words = [w.lower() for w in LETTER_RUN.findall(open(corpus.path(corpus.CUCINA), encoding="utf-8").read())]
     cnt = collections.Counter(s for w in words for s in syllabify(w))
     table = {}
     for i, (s, _) in enumerate(cnt.most_common(400)):
@@ -62,7 +62,7 @@ def encode(words, smap, codes, rotor=True):
 def main(corpus=corpus.path(corpus.CUCINA), rotor=True):
     codes = codes_from_manuscript()
     smap, _ = make_map(codes)
-    words = [w for w in re.findall(r"[A-Za-z]+", open(corpus, encoding="utf-8").read())]
+    words = [w for w in LETTER_RUN.findall(open(corpus, encoding="utf-8").read())]
     enc = encode(words[:40000], smap, codes, rotor)
     m = C.metrics(enc)
     print("%s rotor=%s | типы %d гапакс %.0f%% длина %.2f h2 %.2f продолж %.1f топ-10 %.1f%% внутри %.2f стык %.3f" % (

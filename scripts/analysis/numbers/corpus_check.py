@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Прогон любого корпуса той же батареей, что и рукопись.
 Использование: python3 corpus_check.py data/файл.txt [...]
 Печатает семь чисел + слоговой профиль + орфографические флажки эпохи."""
@@ -9,6 +7,7 @@ import corpus
 import syllables as S
 
 from canon import EVA as REF  # канон: scripts/lib/canon.py (docs/INDEX.md)
+from repo import find_file as _repo  # пути к файлам scripts/
 
 def text_of(path):
     t = open(path, encoding="utf-8", errors="ignore").read()

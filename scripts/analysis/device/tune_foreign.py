@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Проверка: зависит ли пригодность устройства от выбора корпуса-источника.
 Устройство (список слов + таблица переходов + распределение длин строк) строится
 из текста-источника, затем те же параметры перебора, что и в tune_grid.py.
@@ -14,11 +12,14 @@ def load(name, path):
 C = load("C", _repo("metrics.py"))
 
 from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
+import device as _DEV  # имена файлов устройства
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import LETTER_RUN  # именованные регулярки
 
 
 def corpus_words(path):
     raw = open(corpus.path(path), encoding="utf-8").read()
-    return [w.lower() for w in re.findall(r"[A-Za-z]+", raw)]
+    return [w.lower() for w in LETTER_RUN.findall(raw)]
 
 
 def build(words, lo=6, hi=12):
@@ -90,16 +91,16 @@ def main():
     for name, path in sources:
         if path is None:
             lex, tr, lens = [], collections.defaultdict(dict), []
-            for line in open("device/lexicon.tsv", encoding="utf-8"):
+            for line in open(_DEV.path(_DEV.LEXICON), encoding="utf-8"):
                 p = line.rstrip("\n").split("\t")
                 if len(p) >= 3 and p[0] != "word":
                     lex.append((p[0], int(p[1])))
             lex.sort(key=lambda x: -x[1])
-            for line in open("device/transitions.tsv", encoding="utf-8"):
+            for line in open(_DEV.path(_DEV.TRANSITIONS), encoding="utf-8"):
                 p = line.rstrip("\n").split("\t")
                 if len(p) == 4 and p[0] != "last_glyph":
                     tr[p[0]][p[1]] = float(p[3])
-            for line in open("device/lengths.tsv", encoding="utf-8"):
+            for line in open(_DEV.path(_DEV.LENGTHS), encoding="utf-8"):
                 p = line.rstrip("\n").split("\t")
                 if len(p) == 2 and p[0] != "words_per_line":
                     lens += [int(p[0])] * int(p[1])

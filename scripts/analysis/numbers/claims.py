@@ -1,18 +1,18 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Одна выгрузка: четыре уцелевших утверждения о рукописи против контролей.
 A adjMI  B внутрисловная/стыковая MI  C новизна словаря  D числовой слой
 Запуск из корня репозитория: python3 claims.py
 """
 import json, re, math, collections
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
 
 
 def clean_v(t):
-    t = re.sub(r"<[^>]*>", "", t)
-    t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", t)
+    t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [x.lower() for x in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if x]
+    return [x.lower() for x in NOT_LETTER_DOT.sub(".", t).split(".") if x]
 
 
 def load_ms():
@@ -22,7 +22,7 @@ def load_ms():
 
 def load_plain(path):
     raw = open(path, encoding="utf-8").read()
-    return [w.lower() for w in re.findall(r"[A-Za-z]+", raw)]
+    return [w.lower() for w in LETTER_RUN.findall(raw)]
 
 
 def lineify(words, lo=6, hi=12):

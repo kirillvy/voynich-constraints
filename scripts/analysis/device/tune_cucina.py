@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Можно ли подогнать параметры так, чтобы машина из Cucina дала метрики рукописи?"""
 import collections, importlib.util, json, random, re, sys
 
@@ -14,11 +12,13 @@ T = imp("T", "tune_foreign.py")
 
 from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
 import corpus  # пути к данным
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import LETTER_RUN  # именованные регулярки
 
 
 def corpus(path):
     raw = open(path, encoding="utf-8").read()
-    w = [x.lower() for x in re.findall(r"[A-Za-z]+", raw)]
+    w = [x.lower() for x in LETTER_RUN.findall(raw)]
     L, i = [], 0
     while i < len(w):
         k = 6 + (i % 7); L.append(w[i:i + k]); i += k

@@ -1,12 +1,12 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 import re,json,collections,random,math,sys
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import NOT_LOWER  # именованные регулярки
 names=set()
 for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):
     p=line.rstrip("\n").split("\t")
     if len(p)<2 or p[0]=="modern": continue
-    n=re.sub(r"[^a-z]","",p[1].lower())
+    n=NOT_LOWER.sub("",p[1].lower())
     if 4<=len(n)<=14: names.add(n)
 recs=[json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
 lab=[w for r in recs if r.get("line_type")=="label" for w in re.split(r"[.,\s<>]+",(r.get("text_clean") or "").lower()) if w]

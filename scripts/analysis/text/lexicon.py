@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Словарный дешифратор: сколько в тексте разных «имён» и замыкается ли список.
 
@@ -14,6 +12,8 @@ import corpus
 Запуск: python3 lexicon.py
 """
 import json, re, collections, random, importlib.util
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import TAGS  # именованные регулярки
 
 
 def load_manuscript():
@@ -21,7 +21,7 @@ def load_manuscript():
     pages = collections.defaultdict(list)
     for r in recs:
         if r.get("line_type") != "paragraph": continue
-        t = re.sub(r"<[^>]*>", " ", r.get("text_clean") or "")
+        t = TAGS.sub(" ", r.get("text_clean") or "")
         pages[r["page_id"]].extend(tok for tok in re.split(r"[.,;?]", t)
                                    if tok.strip() and re.fullmatch(r"[a-z]+", tok.strip()))
     return pages

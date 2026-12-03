@@ -7,6 +7,7 @@
 Запуск: python3 scripts/corpora/fetch_all.py [имя ...]
 """
 import os, re, sys, html, subprocess, urllib.request
+from regexes import DOTALL_TAGS  # именованные регулярки
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "third_party")
@@ -47,7 +48,7 @@ def martino():
 def frati():
     t = get("https://www.uni-giessen.de/de/fbz/fb05/germanistik/absprache/sprachverwendung/gloning/tx/frati.htm")
     t = re.sub(r"(?is)<(script|style).*?</\1>", " ", t)
-    t = re.sub(r"(?s)<[^>]+>", " ", t)
+    t = DOTALL_TAGS.sub(" ", t)
     save("frati.txt", html.unescape(t))
 
 
@@ -59,7 +60,7 @@ def tractatus():
     out = []
     for i in range(1, 7):
         t = get("https://ancientlibrary.net/anonymous-tractatus-de-herbis/%d/" % i)
-        t = re.sub(r"(?s)<[^>]+>", " ", t)
+        t = DOTALL_TAGS.sub(" ", t)
         out.append(html.unescape(t))
     save("tractatus.txt", "\n".join(out))
 

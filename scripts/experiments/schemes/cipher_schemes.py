@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Проверка гипотезы «слово, распластанное по строке».
 
@@ -111,10 +109,10 @@ def show(b):
 
 # ---------------- рукопись ----------------
 def clean(t):
-    t = re.sub(r"<[^>]*>", "", t)
-    t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", t)
+    t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [w.lower() for w in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if w]
+    return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
 
 corpus = []
@@ -129,8 +127,8 @@ GLYPHS = list("abcdefghiklmnopqrstvxy")          # 22 глифа
 SRC = sys.argv[1] if len(sys.argv) > 1 else corpus.path(corpus.LATIN)
 print("источник:", SRC)
 latin = open(SRC, encoding="utf-8", errors="ignore").read().lower()
-latin = re.sub(r"[^a-z ]", " ", latin)
-latin = re.sub(r"\s+", " ", latin)
+latin = NOT_LOWER_SPACE.sub(" ", latin)
+latin = SPACES.sub(" ", latin)
 LETTERS = sorted(set(latin.replace(" ", "")))
 print("алфавит источника: %d букв; глифов: %d" % (len(LETTERS), len(GLYPHS)))
 
@@ -150,6 +148,8 @@ CODES = make_codes()
 
 # структурные коды: onset + гласная + coda из маленьких инвентарей
 import inventory as _inv  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER_SPACE, SPACES, TAGS  # именованные регулярки
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE

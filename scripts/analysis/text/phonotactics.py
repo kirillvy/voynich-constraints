@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Фонотактика: какие начала и хвосты слогов легальны и похоже ли это на язык.
 
@@ -16,6 +14,8 @@ import corpus
 import json, re, collections, math, statistics, random
 
 import inventory as _inv  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import TAGS  # именованные регулярки
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 SON = {"p": 1, "t": 1, "k": 1, "q": 1, "c": 1, "cth": 1, "ckh": 1, "cph": 1, "cfh": 1,
        "f": 2, "s": 2, "sh": 2, "ch": 2, "h": 2,
@@ -102,7 +102,7 @@ if __name__ == "__main__":
     mw = []
     for r in recs:
         if r.get("line_type") != "paragraph": continue
-        t = re.sub(r"<[^>]*>", " ", r.get("text_clean") or "")
+        t = TAGS.sub(" ", r.get("text_clean") or "")
         mw += [x.strip().lower() for x in re.split(r"[.,;?]", t)
                if x.strip() and re.fullmatch(r"[A-Za-z]+", x.strip())]
     msy = analyse("рукопись", mw, VOW, MULTI, SON)
@@ -123,7 +123,7 @@ if __name__ == "__main__":
     pages = collections.defaultdict(list)
     for r in recs:
         if r.get("line_type") != "paragraph": continue
-        pages[r["page_id"]].extend(s for x in re.split(r"[.,;?]", re.sub(r"<[^>]*>", " ", r.get("text_clean") or ""))
+        pages[r["page_id"]].extend(s for x in re.split(r"[.,;?]", TAGS.sub(" ", r.get("text_clean") or ""))
                                    if x.strip() and re.fullmatch(r"[A-Za-z]+", x.strip()) for s in syllabify(x))
     ps = sorted(pages); random.Random(11).shuffle(ps)
     out = set(ps[:int(len(ps) * 0.1)])

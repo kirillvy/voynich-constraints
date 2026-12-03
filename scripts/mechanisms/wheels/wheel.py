@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Колесо Войнича: генератор текста средневековым устройством + батарея метрик.
 
 Идея: три обода (начало / гласная / конец) и указатель, который на каждом шаге
@@ -20,10 +18,10 @@ SEED = 1
 
 # ---------------------------------------------------------------- корпус
 def clean(tok):
-    t = re.sub(r"<[^>]*>", "", tok)
-    t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", tok)
+    t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [w.lower() for w in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if w]
+    return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
 def load_voynich():
     recs = [json.loads(l) for l in open(corpus.path(EVA))]
@@ -34,6 +32,8 @@ def load_voynich():
 # ---------------------------------------------------------------- устройство
 import inventory as _inv  # единый инвентарь слогов
 import corpus  # путь к данным  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 ONS, VOW, COD = _inv.ONS_FULL[:18], _inv.VOW, _inv.COD
 
 def wheel(n_lines=4100, on=ONS, vow=VOW, cod=COD, skew=1.5, two_syll=0.5,

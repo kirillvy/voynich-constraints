@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Строит устройство (список+таблица) из ЧУЖОГО текста и сравнивает выход с рукописью."""
 import sys, os, random, collections, re
 import metrics as C
 import corpus
+from repo import find_file as _repo  # пути к файлам scripts/
 
 REF = C.REF
 TARGET_TOKENS = 35000

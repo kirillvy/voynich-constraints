@@ -70,6 +70,9 @@
    **Имена файлов данных — только константами**: `corpus.CUCINA`, `corpus.LATIN`,
    `corpus.EVA_LINES`, … Строковые имена (`corpus.path("latin.txt")`) — рецидив,
    тест `L4h` их ловит. Константы живут в `scripts/lib/corpus.py` рядом с резолвером.
+   **Повторяющиеся регулярки** — `regexes.py` с именем и комментарием «зачем»
+   (`BRACKETS`, `TAGS`, `NOT_LETTER_DOT`, …); литерал на месте ловит тест `L4i`.
+   Файлы устройства — через `device.path(device.LEXICON)`, не строкой.
 10. **Число в тексте — только со ссылкой на файл.** Канонические числа живут в
    `docs/INDEX.md`; всё в `results/` — архив опытов, ссылаться на архивный файл можно,
    только пометив его как архив.
@@ -111,7 +114,7 @@ python3 -m scripts.analysis.device.tune_foreign       # устройство и�
 Скрипты с parquet (`corpora/emlap_lemmas.py`) требуют pandas:
 
 ```bash
-PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12 -m scripts.corpora.emlap_lemmas
+PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 -m scripts.corpora.emlap_lemmas
 ```
 
 Скрипты — модули пакета `scripts`, пути к `lib/mechanisms/experiments/corpora`

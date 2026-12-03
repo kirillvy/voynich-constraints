@@ -1,14 +1,14 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 import re,json,collections,random,math,importlib.util
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import NOT_LOWER  # именованные регулярки
 spec=importlib.util.spec_from_file_location("s", _repo("syllables.py")); S=importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 def sy(w): return S.syllabify(w)
 names=set()
 for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):
     p=line.rstrip("\n").split("\t")
     if len(p)<2 or p[0]=="modern": continue
-    n=re.sub(r"[^a-z]","",p[1].lower())
+    n=NOT_LOWER.sub("",p[1].lower())
     if 3<=len(n)<=14: names.add(n)
 name_syl=collections.Counter(s for n in names for s in sy(n))
 print("имён:",len(names),"| слогов в именах:",len(name_syl))

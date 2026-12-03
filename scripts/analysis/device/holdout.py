@@ -1,10 +1,10 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Проверка устройства на отложенных страницах: 80% страниц — обучение, 20% — проверка.
 Вопрос: предсказывает ли машина то, чего в ней нет, или только пересчитывает виденное.
 """
 import collections, importlib.util, json, random, re
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
 
 
 def load(name, path):
@@ -13,9 +13,9 @@ def load(name, path):
 
 
 def clean_v(t):
-    t = re.sub(r"<[^>]*>", "", t); t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", t); t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [x.lower() for x in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if x]
+    return [x.lower() for x in NOT_LETTER_DOT.sub(".", t).split(".") if x]
 
 
 def manuscript_lines():
@@ -109,7 +109,7 @@ def main():
     a = report("рукопись (80/20)", train, test)
     # контроль: устройство из Cucina против тех же тестовых страниц
     raw = open(corpus.path(corpus.CUCINA), encoding="utf-8").read()
-    w = [x.lower() for x in re.findall(r"[A-Za-z]+", raw)]
+    w = [x.lower() for x in LETTER_RUN.findall(raw)]
     lines2, i = [], 0
     while i < len(w):
         k = 6 + (i % 7); lines2.append(("p", w[i:i + k])); i += k

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Диск с неравномерной раздачей омофонов: подбор таблицы под словарь рукописи."""
 import random, sys, collections, importlib.util
 import inventory as _inv  # единый инвентарь слогов
+from repo import find_file as _repo  # пути к файлам scripts/
 spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 

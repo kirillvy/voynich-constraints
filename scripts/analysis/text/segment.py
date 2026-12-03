@@ -1,11 +1,11 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 from canon import MAP  # noqa: F401  (единственный источник)
 from target import to_glyphs  # noqa: F401
 import corpus
 """Сегментация сплошного потока глифов по дереву-словарю (DP по лог-частотам).
 Контроль — та же процедура на латыни."""
 import json,re,collections,math,importlib.util
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 def glyphs(t):
@@ -16,9 +16,9 @@ def glyphs(t):
         else: out.append(t[i]); i+=1
     return out
 def cleanv(t):
-    t=re.sub(r"<[^>]*>","",t); t=re.sub(r"\[[^\]]*\]","",t)
+    t=TAGS.sub("",t); t=BRACKETS.sub("",t)
     t=t.replace(",",".").replace(";",".").replace("?",".")
-    return [x.lower() for x in re.sub(r"[^a-zA-Z.]",".",t).split(".") if x]
+    return [x.lower() for x in NOT_LETTER_DOT.sub(".",t).split(".") if x]
 def segment(stream, freq, maxlen):
     n=len(stream); NEG=-1e18
     dp=[NEG]*(n+1); back=[0]*(n+1); dp[0]=0.0
@@ -74,7 +74,7 @@ if __name__=="__main__":
             lines.append([ "".join(glyphs(w)) for w in toks])
     run("рукопись", lines)
     raw=open(corpus.path('pliny.txt'),encoding='utf-8').read()
-    wl=[w.lower() for w in re.findall(r"[A-Za-z]+",raw)]
+    wl=[w.lower() for w in LETTER_RUN.findall(raw)]
     latin=[]
     for i in range(0,len(wl)-12,12):
         latin.append(wl[i:i+12])

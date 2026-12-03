@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Колесо v2: слот-таблица (префикс + корень + гласная + хвост), как в EVA,
 плюс таблица переходов на стыке слов.
 
@@ -18,6 +16,8 @@ import json, corpus, math, random, re, collections, statistics as st
 EVA = corpus.path(corpus.EVA_LINES)
 import inventory as _inv  # единый инвентарь
 import corpus  # путь к данным  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 PRE = _inv.PRE_WHEEL
 CORE = _inv.CORE_WHEEL
 VOW = _inv.VOW
@@ -27,10 +27,10 @@ AVOID = _inv.AVOID_START
 
 # ------------------------------------------------------------------ метрики
 def clean(tok):
-    t = re.sub(r"<[^>]*>", "", tok)
-    t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", tok)
+    t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [w.lower() for w in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if w]
+    return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
 def load_voynich():
     recs = [json.loads(l) for l in open(corpus.path(EVA))]

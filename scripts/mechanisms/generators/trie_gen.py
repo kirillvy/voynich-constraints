@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 from canon import MAP  # noqa: F401  (единственный источник)
 from target import to_glyphs  # noqa: F401
 import corpus
@@ -7,6 +5,8 @@ import corpus
 Корень берётся таблицей стыка (шум eps), дальше ветви выбираются по весам,
 остановка — по доле токенов, кончающихся в узле."""
 import json,re,collections,random,importlib.util
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("c","metrics.py"); D=load("d","device.py")
@@ -19,9 +19,9 @@ def glyphs(t):
     return out
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
-    t=re.sub(r"<[^>]*>","",t); t=re.sub(r"\[[^\]]*\]","",t)
+    t=TAGS.sub("",t); t=BRACKETS.sub("",t)
     t=t.replace(",",".").replace(";",".").replace("?",".")
-    return [x.lower() for x in re.sub(r"[^a-zA-Z.]",".",t).split(".") if x]
+    return [x.lower() for x in NOT_LETTER_DOT.sub(".",t).split(".") if x]
 L=[[x for x in cleanv(r.get('text_clean') or '') if x] for r in recs if r.get('line_type')=='paragraph']
 tok=[glyphs(w) for l in L for w in l]
 CNT=collections.Counter(tuple(w) for w in tok)

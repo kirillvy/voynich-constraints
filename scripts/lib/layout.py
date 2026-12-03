@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Раскладка: строка кончается не по распределению длин, а по ширине абзаца.
 
@@ -12,15 +10,18 @@ import corpus
 Запуск: python3 layout.py [seed]
 """
 import json, re, random, collections, statistics, importlib.util
+import device as _DEV  # имена файлов устройства
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 
 spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 
 
 def clean(t):
-    t = re.sub(r"<[^>]*>", "", t); t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", t); t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [x.lower() for x in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if x]
+    return [x.lower() for x in NOT_LETTER_DOT.sub(".", t).split(".") if x]
 
 
 def load(p):
@@ -41,15 +42,15 @@ def manuscript():
     return [p for p in out if len(p) >= 2]
 
 
-LEX = [(r["word"], int(r["count"])) for r in load("device/lexicon.tsv")]
+LEX = [(r["word"], int(r["count"])) for r in load(_DEV.path(_DEV.LEXICON))]
 TR = collections.defaultdict(dict)
-for r in load("device/transitions.tsv"):
+for r in load(_DEV.path(_DEV.TRANSITIONS)):
     TR[r["last_glyph"]][r["first_glyph"]] = float(r["p"])
-WIDTHS = [int(r["paragraph_width_chars"]) for r in load("device/widths.tsv")
+WIDTHS = [int(r["paragraph_width_chars"]) for r in load(_DEV.path(_DEV.WIDTHS))
           for _ in range(int(r["paragraphs"]))]
-PLINES = [int(r["lines_in_paragraph"]) for r in load("device/paragraph_lines.tsv")
+PLINES = [int(r["lines_in_paragraph"]) for r in load(_DEV.path(_DEV.PARAGRAPH_LINES))
           for _ in range(int(r["paragraphs"]))]
-LEN = [int(r["words_per_line"]) for r in load("device/lengths.tsv")
+LEN = [int(r["words_per_line"]) for r in load(_DEV.path(_DEV.LENGTHS))
        for _ in range(int(r["lines"]))]
 BY = collections.defaultdict(list)
 for wd, q in LEX: BY[wd[0]].append(wd)

@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Скоропись и сокращения: три эксперимента, на которых держится один тезис.
 
@@ -11,6 +9,7 @@ import corpus
 """
 import re, glob, collections, math, random, sys
 import xml.etree.ElementTree as ET
+from repo import find_file as _repo  # пути к файлам scripts/
 
 def load_cremma():
     dipp, expp = [], []

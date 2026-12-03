@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Ротационный шифр: код слова зависит от предыдущего слова (идея пользователя).
 
 Проверяем, может ли ротация объяснить три вещи одновременно:
@@ -9,6 +7,8 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 """
 import importlib.util, re
 import corpus  # пути к данным
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import LETTER_RUN  # именованные регулярки
 
 
 def imp(name, path):
@@ -72,7 +72,7 @@ def load_entries(path=corpus.path(corpus.TRACTATUS)):
     parts = re.split(r"\bDE\s+", raw)
     out = []
     for p in parts[1:]:
-        toks = re.findall(r"[A-Za-z]+", p)
+        toks = LETTER_RUN.findall(p)
         if len(toks) >= 5:
             out.append((toks[:2], toks[2:]))
     return out

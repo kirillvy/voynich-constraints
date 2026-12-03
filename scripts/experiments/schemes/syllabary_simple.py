@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Простейший шифр: один знак на слог (силлабарий, без омофонов, без позиционных правил).
 Код = слог рукописи; соответствие — по рангу частоты: i-й итальянский слог -> i-й код.
@@ -20,8 +18,10 @@ for w in ms:
 codes = [s for s, _ in inv.most_common()]
 
 import re
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import LETTER_RUN  # именованные регулярки
 raw = open(corpus.path(corpus.CUCINA), encoding="utf-8").read()
-words = [w.lower() for w in re.findall(r"[A-Za-z]+", raw)]
+words = [w.lower() for w in LETTER_RUN.findall(raw)]
 
 it_inv = collections.Counter()
 for w in words:

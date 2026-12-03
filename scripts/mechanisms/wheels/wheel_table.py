@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Колесо + таблица переходов: генератор в духе XV века и проверка на семи числах.
 
 Устройство:
@@ -24,10 +22,10 @@ ONS_FULL, VOW, COD = _inv.ONS_FULL, _inv.VOW, _inv.COD
 
 # ------------------------------------------------------------- измерения
 def clean(tok):
-    t = re.sub(r"<[^>]*>", "", tok)
-    t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", tok)
+    t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [w.lower() for w in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if w]
+    return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
 def load_voynich():
     recs = [json.loads(l) for l in open(corpus.path(EVA))]
@@ -93,6 +91,8 @@ def wheel_lines(n_lines, ons, skew, two_syll, seed):
 from canon import EVA as _C  # единственный источник (scripts/lib/canon.py)
 import metrics as C  # единая линейка
 import corpus  # путь к данным  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 TARGET = dict(types=_C["types"], hapax=_C["hapax"], length=_C["length"],
               succ=_C["succ"], top10=_C["top10"], bnd=_C["boundary"], inn=_C["within"])
 

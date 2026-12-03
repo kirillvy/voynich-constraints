@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import sys, re, xml.etree.ElementTree as ET
 from pathlib import Path
 def text_of(p):

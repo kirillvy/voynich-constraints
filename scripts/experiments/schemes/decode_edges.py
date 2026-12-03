@@ -1,8 +1,7 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Попытка расшифровки краёв: первый/последний знак = позиции колёс (23/24)."""
 import json, collections
+from repo import find_file as _repo  # пути к файлам scripts/
 def it_words(p):
     out=[]
     for w in open(p,encoding="utf-8").read().lower().split():

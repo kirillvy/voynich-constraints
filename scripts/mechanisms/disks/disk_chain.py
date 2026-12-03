@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Диск с цепным выбором омофона: индекс сдвигается от буквы к букве (ротор с трещоткой)."""
 import random, collections, math, statistics as st, importlib.util
 import metrics as C  # единая линейка
 import inventory as _inv  # единый инвентарь слогов
 from canon import EVA as REF  # единственный источник
+from repo import find_file as _repo  # пути к файлам scripts/
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 PRE = _inv.PRE_CHAIN

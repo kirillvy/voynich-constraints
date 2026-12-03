@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Банки против объектов: отличаются ли подписи статистически.
 
@@ -9,6 +7,7 @@ import corpus
 мазь) может давать свой морфологический класс.
 """
 import random, statistics, collections
+from repo import find_file as _repo  # пути к файлам scripts/
 
 def load():
     rows = [l.rstrip("\n").split("\t") for l in open(corpus.path(corpus.LABELS), encoding="utf-8")][1:]

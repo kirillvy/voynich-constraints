@@ -1,6 +1,5 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import json,re,random,math,collections
+from repo import find_file as _repo  # пути к файлам scripts/
 exec(open(_repo("section_gen.py")).read().split('SECT=')[0])
 def train(lines,k=2):
     c=collections.Counter(); ctx=collections.Counter()

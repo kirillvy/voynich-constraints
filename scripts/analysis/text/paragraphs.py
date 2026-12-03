@@ -1,14 +1,14 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Статистика внутри отдельного рецепта (абзаца) против всего корпуса.
 Абзацы размечены маркерами <%> ... <$> в поле text."""
 import json, re, math, collections, statistics as st
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 
 def clean(t):
-    t = re.sub(r"<[^>]*>", "", t); t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", t); t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [x.lower() for x in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if x]
+    return [x.lower() for x in NOT_LETTER_DOT.sub(".", t).split(".") if x]
 
 recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
 recs = [r for r in recs if r.get("line_type") == "paragraph"]

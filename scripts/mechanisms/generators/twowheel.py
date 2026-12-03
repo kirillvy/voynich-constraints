@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Два колеса по Фанти: счётное (сколько слогов в слове) + подстановочное (слог → код).
 
 Счётное колесо задаёт число слогов независимо от открытого текста; подстановочное
@@ -30,7 +28,7 @@ def build_codes(syls, homophones=1):
     return tab
 def run(path, count_mode="cycle", homophones=3, seed=1):
     txt=open(path,encoding="utf-8").read()
-    words=[w.lower() for w in re.findall(r"[A-Za-z]+",txt)][:40000]
+    words=[w.lower() for w in LETTER_RUN.findall(txt)][:40000]
     syll_lists=[syllables(w) for w in words if syllables(w)]
     allsyl=sorted({s for ss in syll_lists for s in ss})
     tab=build_codes(allsyl,homophones)
@@ -47,6 +45,8 @@ def run(path, count_mode="cycle", homophones=3, seed=1):
 from canon import EVA as MAN  # единственный источник (scripts/lib/canon.py)
 import inventory as _inv  # единый инвентарь
 import corpus  # пути к данным
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import LETTER_RUN  # именованные регулярки
 print("%-10s %-7s %-3s | %6s %5s %6s %5s %6s %6s %5s %6s"%("корпус","счёт","омо","типы","гап%","длина","h2","прод","топ10","внут","стык"))
 print("%-10s %-7s %-3s | %6d %5.0f %6.2f %5.2f %6.1f %5.1f %5.2f %6.3f"%("рукопись","-","-",7045,68.0,4.98,2.32,8.23,35.6,1.67,0.164))
 for p in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):

@@ -1,10 +1,10 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Омофоны той же длины + настоящая таблица стыка; латынь и рецептарий."""
 import collections, random
 import metrics as C
 import corpus
 import syllables as S
+import device as _DEV  # имена файлов устройства
+from repo import find_file as _repo  # пути к файлам scripts/
 
 ms = [t for p in S.load_manuscript().values() for t in p]
 cnt = collections.Counter(s for t in ms for s in S.syllabify(t))
@@ -12,7 +12,7 @@ TWO = [s for s, _ in cnt.most_common() if len(s) == 2]
 THREE = [s for s, _ in cnt.most_common() if len(s) == 3]
 
 TAB = collections.defaultdict(dict)
-for line in open("device/transitions.tsv", encoding="utf-8"):
+for line in open(_DEV.path(_DEV.TRANSITIONS), encoding="utf-8"):
     p = line.rstrip("\n").split("\t")
     if len(p) < 4 or p[0] == "last_glyph":
         continue

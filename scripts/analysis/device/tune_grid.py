@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Перебор параметров устройства (список + табличка + очередь) под 8 чисел рукописи.
 Использует тот же генератор, что device.py, и ту же функцию метрик,
 что остальные скрипты.
@@ -14,6 +12,7 @@ D = load("D", _repo("device.py"))
 C = load("C", _repo("metrics.py"))
 
 from canon import EVA as MS  # единственный источник
+from repo import find_file as _repo  # пути к файлам scripts/
 def metrics_of_lines(lines):
     return C.metrics([w for l in lines for w in l])
 

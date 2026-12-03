@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Криб-атака на СВОЙ шифр: сколько нужно известных слов, чтобы прочитать остальное."""
 import re, collections, importlib.util
+from repo import find_file as _repo  # пути к файлам scripts/
 spec = importlib.util.spec_from_file_location("d", _repo("decode.py"))
 d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
 H = d.build_table(2); inv = d.inverse(H)

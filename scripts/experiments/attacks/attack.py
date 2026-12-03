@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Два опыта: длинный текст с ключом и атака без ключа.
 
 A) Ключ известен. Берём всё больше текста и смотрим, растут ли буквы и слова.
@@ -19,6 +17,7 @@ import numpy as np
 import decode as D
 import roundtrip as R
 import corpus  # пути к данным
+from repo import find_file as _repo  # пути к файлам scripts/
 
 
 def metrics(plain, orig, n):

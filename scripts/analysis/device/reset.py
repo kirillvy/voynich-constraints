@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Сброс таблицы переходов на начале строки: что меняется.
 
@@ -9,6 +7,7 @@ import corpus
 и ЧЕРЕЗ границу строк, с поправкой на смещение маленькой выборки.
 """
 import json, random, collections, math, importlib.util
+from repo import find_file as _repo  # пути к файлам scripts/
 spec = importlib.util.spec_from_file_location("c", _repo("metrics.py"))
 C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
 spec = importlib.util.spec_from_file_location("d", _repo("device.py"))

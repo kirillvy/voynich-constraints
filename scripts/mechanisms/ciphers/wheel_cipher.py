@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Шифр «колесо + ротор»: слог = начало + гласная + конец, слово = 1–2 слога.
 
 Начало/гласная/конец берутся из классов, поэтому слово остаётся длиной ~5, а
@@ -8,6 +6,8 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 import re, collections, importlib.util
 import inventory as _inv  # единый инвентарь слогов
 import corpus  # пути к данным
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import LETTER_RUN  # именованные регулярки
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("C","metrics.py")
@@ -54,7 +54,7 @@ def encode_word(w, shift, rng):
         out+=oo+v[0]+cc
     return out
 def run(path, rotor=True):
-    ws=[w for w in re.findall(r"[A-Za-z]+", open(path,encoding="utf-8").read())]
+    ws=[w for w in LETTER_RUN.findall(open(path,encoding="utf-8").read())]
     out=[]; prev=""
     for w in ws[:40000]:
         sh=sum(ord(ch) for ch in prev[-2:])%2 if (rotor and prev) else 0

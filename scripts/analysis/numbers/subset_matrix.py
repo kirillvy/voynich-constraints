@@ -12,8 +12,6 @@
 """
 import os as _os, sys as _sys
 
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 from canon import MAP  # noqa: F401  (единственный источник)
 from target import to_glyphs  # noqa: F401
 
@@ -25,6 +23,8 @@ import corpus
 import syllables as S
 
 from tables import METRICS, HEAD, FMT, MIN_TOK  # единое оформление (scripts/lib/tables.py)
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import TAGS  # именованные регулярки
 
 
 
@@ -35,7 +35,7 @@ def load_lines():
             d = json.loads(line)
             if d.get("line_type") != "paragraph":
                 continue
-            raw = re.sub(r"<[^>]*>", " ", d.get("text_clean") or "")
+            raw = TAGS.sub(" ", d.get("text_clean") or "")
             toks = [w.strip().lower() for w in re.split(r"[.,;?]", raw)]
             toks = [to_glyphs(w) for w in toks if w and re.fullmatch(r"[a-z]+", w)]
             if not toks:

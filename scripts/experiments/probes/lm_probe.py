@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Зонд сложности: сколько бит на символ остаётся после модели заданной ёмкости.
 
@@ -23,10 +21,10 @@ random.seed(20261201)
 
 # ---------------------------------------------------------------- данные
 def clean(t):
-    t = re.sub(r"<[^>]*>", "", t)
-    t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", t)
+    t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [w.lower() for w in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if w]
+    return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
 
 pages = collections.defaultdict(list)
@@ -41,12 +39,14 @@ lens = [len(ws) for ws in voy]
 
 # ---------------------------------------------------------------- имитация
 import inventory as _inv  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE
 
 lat_txt = open(corpus.path(corpus.ANTIDOT), encoding="utf-8", errors="ignore").read().lower()
-lat_txt = re.sub(r"[^a-z ]", " ", lat_txt)
+lat_txt = NOT_LOWER_SPACE.sub(" ", lat_txt)
 lat_words = lat_txt.split()
 LETTERS = sorted(set("".join(lat_words)))
 
@@ -95,7 +95,7 @@ def gen_lines(n_tokens):
 
 imi = gen_lines(N_TOK)
 
-caesar = re.findall(r"[a-z]+", re.sub(r"[^a-z ]", " ", open(corpus.path(corpus.LATIN), encoding="utf-8", errors="ignore").read().lower()))
+caesar = re.findall(r"[a-z]+", NOT_LOWER_SPACE.sub(" ", open(corpus.path(corpus.LATIN), encoding="utf-8", errors="ignore").read().lower()))
 lat_words = lat_words + caesar
 lat, i = [], 0
 while i < len(lat_words) and sum(len(x) for x in lat) < N_TOK:

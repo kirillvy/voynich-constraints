@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Шифр «диск с омофонами»: латинский текст -> текст в духе Войнича.
 
@@ -20,6 +18,8 @@ h2, связь внутри слова, связь через пробел, до
 """
 import json, math, random, re, collections, statistics as st
 import inventory as _inv  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER, TAGS  # именованные регулярки
 
 # ---------------------------------------------------------------- шифр
 SILL = ["a", "ai", "aiin", "ar", "al", "am", "ar", "chal", "chel", "char",
@@ -44,7 +44,7 @@ def build_table(seed=2):
 
 def norm(t):
     t = t.lower().replace("v", "u").replace("j", "i")
-    return re.sub(r"[^a-z]", "", t)
+    return NOT_LOWER.sub("", t)
 
 def encode(text, H, mode="letter", seed=3, word_len=(1, 2)):
     rnd = random.Random(seed)
@@ -72,10 +72,10 @@ def encode(text, H, mode="letter", seed=3, word_len=(1, 2)):
 
 # ---------------------------------------------------------------- метрики
 def clean(tok):
-    t = re.sub(r"<[^>]*>", "", tok)
-    t = re.sub(r"\[[^\]]*\]", "", t)
+    t = TAGS.sub("", tok)
+    t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
-    return [w.lower() for w in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if w]
+    return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
 def load_voynich():
     recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]

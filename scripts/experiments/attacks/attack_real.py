@@ -1,6 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Атака на настоящую рукопись — сначала как есть, потом с улучшениями.
 
 Тут нет правильного ответа (ключа нет), поэтому мерим не точность, а
@@ -16,6 +14,7 @@ import json, re, collections, math, random
 import syllables as S
 import decode as D
 import corpus  # пути к данным
+from repo import find_file as _repo  # пути к файлам scripts/
 
 N_SYL = 60          # рабочий инвентарь слогов
 K = 21              # сколько букв ищем

@@ -1,15 +1,15 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Подбор параметров устройства (список + табличка + очередь) под 8 чисел рукописи.
 Генерация только из device/*.tsv, без обращения к тексту рукописи.
 """
 import collections, json, math, random, sys
 import metrics as C  # единая линейка
+import device as _DEV  # имена файлов устройства
+from repo import find_file as _repo  # пути к файлам scripts/
 
 
 def load():
     lex = []
-    for line in open("device/lexicon.tsv", encoding="utf-8"):
+    for line in open(_DEV.path(_DEV.LEXICON), encoding="utf-8"):
         p = line.rstrip("\n").split("\t")
         if len(p) < 3 or p[0] == "word":
             continue
@@ -19,7 +19,7 @@ def load():
             continue
     lex.sort(key=lambda x: -x[1])
     tr = collections.defaultdict(dict)
-    for line in open("device/transitions.tsv", encoding="utf-8"):
+    for line in open(_DEV.path(_DEV.TRANSITIONS), encoding="utf-8"):
         p = line.rstrip("\n").split("\t")
         if len(p) < 4 or p[0] == "last_glyph":
             continue
@@ -28,7 +28,7 @@ def load():
         except ValueError:
             pass
     lens = []
-    for line in open("device/lengths.tsv", encoding="utf-8"):
+    for line in open(_DEV.path(_DEV.LENGTHS), encoding="utf-8"):
         p = line.rstrip("\n").split("\t")
         if len(p) < 2 or p[0] == "length":
             continue

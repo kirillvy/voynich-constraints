@@ -1,5 +1,3 @@
-import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Решающий тест: несёт ли порядок слов информацию о следующем слове.
 
@@ -13,6 +11,8 @@ import corpus
 против перемешанного внутри строки.
 """
 import json, re, math, random, collections, importlib.util, sys
+from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import NOT_LOWER  # именованные регулярки
 
 def voy_lines():
     out=[]
@@ -27,7 +27,7 @@ def voy_lines():
 def txt_units(path, chunk=10, minlen=4):
     ls=[]
     for line in open(path,encoding="utf-8"):
-        ws=[re.sub(r"[^a-z]","",w) for w in line.lower().split()]
+        ws=[NOT_LOWER.sub("",w) for w in line.lower().split()]
         ws=[w for w in ws if len(w)>1]
         if len(ws)>=minlen: ls.append(ws)
     if len(ls)<200:
