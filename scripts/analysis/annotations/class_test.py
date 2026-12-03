@@ -8,6 +8,7 @@ import corpus
 """
 import random, statistics, collections
 from repo import find_file as _repo  # пути к файлам scripts/
+import record as rec  # типизированная запись
 
 def load():
     rows = [l.rstrip("\n").split("\t") for l in open(corpus.path(corpus.LABELS), encoding="utf-8")][1:]
@@ -17,13 +18,13 @@ def load():
 
 def main():
     jar, obj = load()
+
     def stats(xs):
         L = [len(x.replace("/", "")) for x in xs]
         ini = collections.Counter(x[0] for x in xs)
         return statistics.mean(L), ini.most_common(1)[0][1] / len(xs), len(set(xs)) / len(xs)
+
     mj, sj, dj = stats(jar); mo, so, do = stats(obj)
-    print("банки:   длина %.2f, доля топ-начала %.2f, разнообразие %.2f (%d штук)" % (mj, sj, dj, len(jar)))
-    print("объекты: длина %.2f, доля топ-начала %.2f, разнообразие %.2f (%d штук)" % (mo, so, do, len(obj)))
     allr = jar + obj; rnd = random.Random(1); obs = abs(mj - mo); cnt = 0; N = 20000
     for _ in range(N):
         rnd.shuffle(allr)
@@ -31,8 +32,24 @@ def main():
         b = statistics.mean(len(x.replace("/", "")) for x in allr[len(jar):])
         if abs(a - b) >= obs:
             cnt += 1
-    print("перестановочный тест по длине: p = %.3f (разница %.2f)" % (cnt / N, obs))
-    print("пересечение словаря банок и объектов: %d из %d" % (len(set(jar) & set(obj)), len(set(jar))))
+    p_value = cnt / N
+    overlap = len(set(jar) & set(obj))
+
+    r = rec.make(
+        "labels_classes",
+        columns=[("class", "класс", "%s"), ("n", "штук", "%d"),
+                 ("length", "длина", "%.2f"), ("top_onset", "топ-начало", "%.2f"),
+                 ("diversity", "разнообразие", "%.2f")],
+        rows=[dict(**{"class": "банки"}, n=len(jar), length=mj, top_onset=sj, diversity=dj),
+              dict(**{"class": "объекты"}, n=len(obj), length=mo, top_onset=so, diversity=do)],
+        params={"подписей": len(jar) + len(obj)},
+        notes=["перестановочный тест по длине: p = %.3f (разница %.2f)" % (p_value, obs),
+               "пересечение словаря банок и объектов: %d из %d" % (overlap, len(set(jar)))],
+        source="scripts/analysis/annotations/class_test.py")
+    rec.save(r)
+    rec.write_md(r)
+    print(rec.render(r, md=False))
+
 
 if __name__ == "__main__":
     main()

@@ -23,8 +23,9 @@ STRUCTURE = "structure"    # структура текста: margins, within_pr
 MECHANISMS = "mechanisms"  # механизмы записи: shorthand, wheels, ciphers
 ARCHIVE = "archive"        # старое, не ссылаться без пометки
 RAW = "raw"                # сырые выгрузки json/txt/tsv
+DATA = "data"              # типизированные записи результатов (json), из них строятся таблицы
 
-SECTIONS = (NUMBERS, DEVICE, STRUCTURE, MECHANISMS, ARCHIVE, RAW)
+SECTIONS = (NUMBERS, DEVICE, STRUCTURE, MECHANISMS, ARCHIVE, RAW, DATA)
 
 # --- известные записи: понятное имя -> файл --------------------------------
 BASELINE = "unified_baseline.md"

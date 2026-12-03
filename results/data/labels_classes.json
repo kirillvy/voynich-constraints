@@ -1,0 +1,55 @@
+{
+ "columns": [
+  {
+   "fmt": "%s",
+   "key": "class",
+   "title": "класс"
+  },
+  {
+   "fmt": "%d",
+   "key": "n",
+   "title": "штук"
+  },
+  {
+   "fmt": "%.2f",
+   "key": "length",
+   "title": "длина"
+  },
+  {
+   "fmt": "%.2f",
+   "key": "top_onset",
+   "title": "топ-начало"
+  },
+  {
+   "fmt": "%.2f",
+   "key": "diversity",
+   "title": "разнообразие"
+  }
+ ],
+ "generated_by": "scripts/analysis/annotations/class_test.py",
+ "name": "labels_classes",
+ "notes": [
+  "перестановочный тест по длине: p = 0.001 (разница 1.04)",
+  "пересечение словаря банок и объектов: 2 из 42"
+ ],
+ "params": {
+  "подписей": 234
+ },
+ "rows": [
+  {
+   "class": "банки",
+   "diversity": 1.0,
+   "length": 7.071428571428571,
+   "n": 42,
+   "top_onset": 0.5
+  },
+  {
+   "class": "объекты",
+   "diversity": 0.9583333333333334,
+   "length": 6.03125,
+   "n": 192,
+   "top_onset": 0.53125
+  }
+ ],
+ "schema": 1
+}

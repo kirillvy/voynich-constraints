@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Типизированная запись результата: сначала json, потом человекочитаемая таблица.
+
+Зачем: диффы. Скрипт пишет `results/data/<имя>.json` с фиксированной схемой,
+а печать и markdown собираются из него. Тогда изменение числа видно в git
+как изменение одного поля, а не как переформатированная таблица.
+
+    import record as rec
+    r = rec.make("tune_cucina",
+                 columns=rec.METRIC_COLUMNS + [("C", "C", "%d")],
+                 rows=[{"C": 200, "types": 5292, ...}],
+                 params={"источник": "cucina.txt"},
+                 notes=["лучшие 5 точек"])
+    rec.save(r)          # results/data/tune_cucina.json
+    print(rec.render(r)) # таблица в консоль
+
+Схема (schema=1):
+    name, schema, generated_by, params, notes, columns[{key,title,fmt}], rows[{...}]
+"""
+import json
+import os
+import sys
+
+import results as R
+import tables as _T
+
+SCHEMA = 1
+
+# Колонки чисел — те же, что в таблицах (порядок и подписи из tables.py).
+METRIC_COLUMNS = [(k, _T.HEAD[k], _T.FMT[k]) for k in _T.METRICS]
+
+
+def make(name, columns, rows, params=None, notes=None, source=None):
+    """Собрать запись. rows — список словарей; ключи обязаны быть в columns."""
+    cols = [dict(key=k, title=t, fmt=f) for k, t, f in columns]
+    keys = {c["key"] for c in cols}
+    for i, row in enumerate(rows):
+        extra = set(row) - keys
+        if extra:
+            raise ValueError("%s: строка %d содержит колонки вне схемы: %s"
+                             % (name, i, ", ".join(sorted(extra))))
+    return dict(schema=SCHEMA, name=name,
+                generated_by=source or _caller(),
+                params=params or {}, notes=list(notes or []),
+                columns=cols, rows=rows)
+
+
+def _caller():
+    try:
+        return os.path.relpath(sys.argv[0], os.getcwd())
+    except Exception:
+        return "?"
+
+
+def save(rec, section=None):
+    """Записать в results/data/<имя>.json (отсортированные ключи, стабильный float)."""
+    p = R.path(section or R.DATA, rec["name"] + ".json")
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(rec, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+    return p
+
+
+def load(name):
+    with open(R.path(R.DATA, name + ".json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _fmt(col, v):
+    try:
+        return col["fmt"] % v
+    except (TypeError, ValueError):
+        return str(v)
+
+
+def render(rec, md=True):
+    """Таблица из записи: markdown (для файла) или выровненный текст."""
+    cols = rec["columns"]
+    head = [c["title"] for c in cols]
+    body = [[_fmt(c, row.get(c["key"])) for c in cols] for row in rec["rows"]]
+    if md:
+        out = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+        out += ["| " + " | ".join(r) + " |" for r in body]
+    else:
+        widths = [max(len(h), *(len(r[i]) for r in body)) if body else len(h)
+                  for i, h in enumerate(head)]
+        out = ["  ".join(h.ljust(w) for h, w in zip(head, widths))]
+        out += ["  ".join(c.ljust(w) for c, w in zip(r, widths)) for r in body]
+    if rec.get("notes"):
+        out += ["", *("  " + n for n in rec["notes"])]
+    return "\n".join(out)
+
+
+def write_md(rec, section=None):
+    """Записать markdown-версию рядом с json — она и идёт в results/<раздел>/."""
+    name = rec["name"]
+    head = "# %s\n\n" % name
+    if rec.get("params"):
+        head += ", ".join("%s: %s" % kv for kv in rec["params"].items()) + "\n\n"
+    return R.write(section or R.DATA, name + ".md", head + render(rec) + "\n")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        print("использование: python3 -m scripts.lib.record <имя> [--md]")
+        raise SystemExit(2)
+    rec = load(sys.argv[1])
+    print(render(rec, md="--md" in sys.argv))

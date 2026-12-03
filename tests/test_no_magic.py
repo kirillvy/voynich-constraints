@@ -274,3 +274,21 @@ class TestRawNames(unittest.TestCase):
                     if self.PAT.search(re.sub(r"#.*$", "", ln)):
                         bad.append("%s:%d" % (rel, i))
         self.assertEqual(bad, [], "имена выгрузок — results.RAW_*: " + ", ".join(bad[:8]))
+
+
+class TestRecords(unittest.TestCase):
+    """L5: записи в results/data — валидные и одного формата."""
+
+    def test_records_schema(self):
+        import glob, json
+        files = glob.glob(os.path.join(ROOT, "results", "data", "*.json"))
+        for p in files:
+            with open(p, encoding="utf-8") as f:
+                rec = json.load(f)
+            name = os.path.basename(p)
+            self.assertEqual(rec.get("schema"), 1, name + ": schema")
+            self.assertIn("columns", rec, name)
+            self.assertIn("rows", rec, name)
+            keys = {c["key"] for c in rec["columns"]}
+            for row in rec["rows"]:
+                self.assertTrue(set(row) <= keys, name + ": колонка вне схемы")
