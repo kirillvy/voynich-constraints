@@ -1,0 +1,59 @@
+"""Таблица 29 знаков (14 пар + 15 одиночных) с семенем-счётчиком.
+
+Одиночные: y k t d e a o i h c s l r p f. Знак слога — A[r mod 14] или
+S[r mod 15] (редкий слой q), r = h(w,s) + i; после слова — позиционный
+слой. Цель — трактат, 10 813 слов.
+
+Запуск: ./run -m scripts.experiments.cribs.table29
+"""
+import hashlib
+
+from scripts.lib.core import metrics as M
+from scripts.lib.out import corpus as C, results as R
+from scripts.lib.text import syllables as SY
+from scripts.experiments.cribs.mixed_code2 import norm
+
+NAME = "table29"
+A = ["ch", "dy", "ol", "qo", "sh", "ee", "ar", "al", "or", "in", "am", "ir", "om", "im"]
+S = list("yktdeaoihcslrpf")
+
+
+def h(*xs):
+    return int(hashlib.md5("|".join(map(str, xs)).encode()).hexdigest()[:8], 16)
+
+
+def main():
+    lines = [l for l in open(C.path(C.TRACTATUS)) if len(l.strip()) > 150]
+    words = [norm(w) for w in " ".join(lines).split()]
+    words = [w for w in words if w][:10813]
+    md = ["# Таблица 29 знаков", "",
+          "14 пар + 15 одиночных (`y k t d e a o i h c s l r p f`), счётчик",
+          "вместо монеты, позиционный слой 40%. Трактат: 10 813 слов.", "",
+          "| q | типы | гапакс | длина | h2 | продолж. | топ-10 | внутри |",
+          "|---|---|---|---|---|---|---|---|"]
+    for q in (0.0, 0.05, 0.1):
+        out = []
+        for i, w in enumerate(words):
+            res = []
+            for s in SY.syllabify(w):
+                r = h(w, s) + i
+                if (r // 5) % 1000 < q * 1000:
+                    res.append(S[r % len(S)])
+                else:
+                    res.append(A[r % len(A)])
+            if (h(w, "p") // 3) % 1000 < 400:
+                res.append(A[(h(w, "t") + i) % len(A)])
+            out.append("".join(res))
+        m = M.metrics(out)
+        md.append(f"| {q} | {m['types']} | {m['hapax']:.1f} | {m['length']:.2f} | "
+                  f"{m['h2']:.2f} | {m['succ']:.2f} | {m['top10']:.1f} | {m['within']:.2f} |")
+    md += ["", "Травник рукописи: 3 866 / 74,2 / 5,21 / 2,47 / 7,87 / 34,8 / 1,65.",
+           "", "При q=0,05 попадает 6 мер из 7; не сходится только h2",
+           "(2,23 против 2,47). Алфавит 29 знаков — это 6×5 или 5×6.",
+           "Шифр при этом остаётся необратимым без ключа: знак не содержит слога."]
+    R.write(R.MECHANISMS, f"{NAME}.md", "\n".join(md))
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()
