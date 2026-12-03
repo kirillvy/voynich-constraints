@@ -93,6 +93,7 @@ def wheel_lines(n_lines, ons, skew, two_syll, seed):
 from canon import EVA as _C  # единственный источник (scripts/lib/canon.py)
 import metrics as C  # единая линейка
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+import report as rep  # вывод
 TARGET = dict(types=_C["types"], hapax=_C["hapax"], length=_C["length"],
               succ=_C["succ"], top10=_C["top10"], bnd=_C["boundary"], inn=_C["within"])
 
@@ -160,10 +161,10 @@ if __name__ == "__main__":
     random.seed(1)
     show("РУКОПИСЬ", metrics_of_lines(load_voynich()))
     res = search()
-    print("\nлучшие 5 конфигураций колеса:")
+    rep.note("\nлучшие 5 конфигураций колеса:")
     for d, n_on, skew, ts, m in res[:5]:
         show("колесо %d/%.1f/%.1f" % (n_on, skew, ts), m)
-    print("\nлучшее колесо + таблица (подбираем силу таблицы):")
+    rep.note("\nлучшее колесо + таблица (подбираем силу таблицы):")
     _, n_on, skew, ts, _ = res[0]
     ons = ONS_FULL[:n_on]
     for eps in (0.03, 0.06, 0.10, 0.15, 0.25):
@@ -171,7 +172,7 @@ if __name__ == "__main__":
         show("+таблица eps=%.2f" % eps, m)
 
     # тонкий подбор: ищем, где сходится максимум чисел сразу
-    print("\nтонкий подбор (типы/гапакс/длина/продолж/топ10/стык):")
+    rep.note("\nтонкий подбор (типы/гапакс/длина/продолж/топ10/стык):")
     best = []
     for n_on in (24, 28):
         for skew in (1.2, 1.3, 1.4, 1.5):

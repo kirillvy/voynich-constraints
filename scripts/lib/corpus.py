@@ -13,6 +13,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in os.sys.path:
     os.sys.path.insert(0, _HERE)
 import metrics as C
+import report as rep  # вывод
 
 START = ("*** START OF", "INCOMINCIASI IL LIBRO DE LA COCINA")
 END = ("*** END OF", "End of Project Gutenberg")
@@ -109,7 +110,7 @@ def sample(toks, n):
 
 if __name__ == "__main__":
     man = manuscript()
-    print("рукопись:", len(man), "токенов,", len(set(man)), "типов,", len(manuscript(True)), "строк")
+    rep.note("рукопись:", len(man), "токенов,", len(set(man)), "типов,", len(manuscript(True)), "строк")
     for f in ("data/pliny.txt", "data/dante.txt"):
         t = file(f)
         print(f, len(t), "токенов,", len(set(t)), "типов")

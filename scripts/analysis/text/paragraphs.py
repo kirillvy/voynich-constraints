@@ -4,6 +4,7 @@ import corpus
 import json, re, math, collections, statistics as st
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+import report as rep  # вывод
 
 def clean(t):
     t = TAGS.sub("", t); t = BRACKETS.sub("", t)
@@ -42,7 +43,7 @@ def distinct_exp(p):
 
 obs = [distinct_obs(p) for p in paras]
 exp = [distinct_exp(p) for p in paras]
-print("\nразных слов в абзаце (наблюдаемое против ожидаемого при случайном выборе из словаря):")
+rep.note("\nразных слов в абзаце (наблюдаемое против ожидаемого при случайном выборе из словаря):")
 print("  наблюдаемое: %.2f" % st.mean(obs))
 print("  ожидаемое:   %.2f" % st.mean(exp))
 print("  отношение:   %.3f" % (st.mean(obs)/st.mean(exp)))
@@ -50,7 +51,7 @@ print("  доля повторов: наблюдаемая %.1f%%, ожидае�
     100*(1 - sum(obs)/sum(len(p['words']) for p in paras)),
     100*(1 - sum(exp)/sum(len(p['words']) for p in paras))))
 
-print("\nпо разделам (наблюд./ожид. разных слов на абзац):")
+rep.note("\nпо разделам (наблюд./ожид. разных слов на абзац):")
 by = collections.defaultdict(list)
 for p in paras: by[p["section"]].append(p)
 for s, ps in sorted(by.items(), key=lambda x: -len(x[1])):
@@ -64,4 +65,4 @@ for i in range(1, len(paras)):
     if paras[i]["page"] == paras[i-1]["page"]:
         a, b = set(paras[i-1]["words"]), set(paras[i]["words"])
         if a and b: ov.append(len(a & b)/len(a | b))
-print("\nперекрытие словаря соседних абзацев одной страницы (Jaccard): %.3f" % st.mean(ov) if ov else "")
+rep.note("\nперекрытие словаря соседних абзацев одной страницы (Jaccard): %.3f" % st.mean(ov) if ov else "")

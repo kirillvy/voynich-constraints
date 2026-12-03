@@ -50,6 +50,7 @@ import inventory as _inv  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, LOWER_RUN, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки# именованные регулярки
 import tables as T  # эталон и таблицы
+import report as rep  # вывод
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE
@@ -245,13 +246,13 @@ def run(name, T, steps=700, d=128, h=4, L=2, bs=32, lr=3e-4, seed=0):
     return best
 
 
-print("\n=== обучение ===")
+rep.note("\n=== обучение ===")
 res = {}
 for name in CORP:
     for T in (32, 128):
         res[(name, T)] = run(name, T, steps=int(os.environ.get('STEPS','700')), seed=hash((name, T)) % 1000)
 
-print("\n=== сводка: бит на символ на валидации ===")
+rep.note("\n=== сводка: бит на символ на валидации ===")
 print("%-10s %10s %10s %10s" % ("", "T=32", "T=128", "выигрыш"))
 for name in CORP:
     a = res[(name, 32)]

@@ -41,6 +41,7 @@ lens = [len(ws) for ws in voy]
 import inventory as _inv  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, LOWER_RUN, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки# именованные регулярки
+import report as rep  # вывод
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE
@@ -183,7 +184,7 @@ S = {"ВОЙНИЧ": (stream(tr_v), stream(te_v)),
 print("строк обучение/тест: рукопись %d/%d, имитация %d/%d, латынь %d/%d" % (
     len(tr_v), len(te_v), len(tr_i), len(te_i), len(tr_l), len(te_l)))
 
-print("\n=== бит на символ: сколько объясняет модель порядка k ===")
+rep.note("\n=== бит на символ: сколько объясняет модель порядка k ===")
 print("%-10s" % "" + "".join("%7s" % ("k=%d" % k) for k in range(1, 7)))
 M = {}
 for name, (trn, tst) in S.items():
@@ -192,7 +193,7 @@ for name, (trn, tst) in S.items():
     M[name] = m
     print("%-10s" % name + "".join("%7.2f" % m.bits(tst, k) for k in range(1, 7)))
 
-print("\n=== почему кривая ломается: доля n-грамм теста, не виденных в обучении ===")
+rep.note("\n=== почему кривая ломается: доля n-грамм теста, не виденных в обучении ===")
 print("%-10s" % "" + "".join("%7s" % ("k=%d" % k) for k in range(1, 7)))
 for name, (trn, tst) in S.items():
     m = M[name]

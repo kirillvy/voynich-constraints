@@ -15,6 +15,7 @@ import corpus  # пути к данным
 from repo import find_file as _repo  # пути к файлам scripts/
 import syllables as S
 import decode as D
+import report as rep  # вывод
 
 N_SYL = 60          # рабочий инвентарь слогов
 K = 21              # сколько букв ищем
@@ -131,7 +132,7 @@ def main():
     clusters = sorted(set(lab.tolist()))
     for j, ch in zip(clusters, letters):
         base[j] = ch
-    print("\n1) КАК ЕСТЬ: привязка по частоте кластеров")
+    rep.note("\n1) КАК ЕСТЬ: привязка по частоте кластеров")
     print("   FIT = %.3f бита/буква" % fit(flat, {s: base[lab[idx[s]]] for s in inv if s in idx}, ctx))
     perm = dict(base)
     vals = list(perm.values())
@@ -139,7 +140,7 @@ def main():
     perm = {k: v for k, v in zip(perm.keys(), vals)}
     print("   случайная привязка: FIT = %.3f" % fit(flat, {s: perm[lab[idx[s]]] for s in inv if s in idx}, ctx))
 
-    print("\n2) УЛУЧШЕНИЕ: подбор привязки под языковую модель (перебор перестановок)")
+    rep.note("\n2) УЛУЧШЕНИЕ: подбор привязки под языковую модель (перебор перестановок)")
     def sylmap(cl):
         return {s: cl[lab[idx[s]]] for s in inv if s in idx}
     cl_letters = dict(base)
@@ -158,9 +159,9 @@ def main():
     cur = sylmap(cl_letters)
 
     text = "".join(cur.get(s, "?") for s in flat)
-    print("\n3) ЧТО ПОЛУЧИЛОСЬ (300 букв):")
+    rep.note("\n3) ЧТО ПОЛУЧИЛОСЬ (300 букв):")
     print("  ", text[:300])
-    print("\n4) СТАБИЛЬНОСТЬ: кластеры на двух половинах страниц")
+    rep.note("\n4) СТАБИЛЬНОСТЬ: кластеры на двух половинах страниц")
     half = len(seqs) // 2
     l1 = kmeans_np(contexts(seqs[:half], inv, 2)[0], K, seed=2)
     l2 = kmeans_np(contexts(seqs[half:], inv, 2)[0], K, seed=2)

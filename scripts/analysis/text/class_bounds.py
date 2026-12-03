@@ -3,6 +3,7 @@ import corpus
 import json, collections
 import inventory as _inv  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
+import report as rep  # вывод
 V = _inv.VOWELS_AEIOU | {"y"}
 def syl(w): return max(1,sum(1 for ch in w if ch in V))
 def load_ms():
@@ -21,7 +22,7 @@ def it(p):
     return out
 ms,lines=load_ms()
 cnt=collections.Counter(ms)
-print("=== СЛОВА В НАЧАЛЕ СТРОК ===")
+rep.note("=== СЛОВА В НАЧАЛЕ СТРОК ===")
 first=[l[0] for l in lines]
 fc=collections.Counter(first)
 print("строк %d, разных первых слов %d (в корпусе %d)"%(len(first),len(fc),len(cnt)))
@@ -29,11 +30,11 @@ print("топ-10 доля: %.1f%%; топ-3: %s"%(100*sum(v for _,v in fc.most_c
 print("длина первых слов %.2f, слогов %.2f (в корпусе %.2f/%.2f)"%(
     sum(len(w) for w in first)/len(first), sum(syl(w) for w in first)/len(first),
     sum(len(w)*c for w,c in cnt.items())/len(ms), sum(syl(w)*c for w,c in cnt.items())/len(ms)))
-print("\n=== ГРАНИЦА БУКВЕННОГО ШИФРА: типы по длине ===")
+rep.note("\n=== ГРАНИЦА БУКВЕННОГО ШИФРА: типы по длине ===")
 for name,words in [("рукопись",ms),("Данте",it(corpus.path(corpus.DANTE))),("Cucina",it(corpus.path(corpus.CUCINA))),("medlat",it(corpus.path(corpus.MEDLAT)))]:
     c=collections.Counter(set(words)); by=collections.Counter(len(w) for w in c)
     print("%-10s типов %6d | %s"%(name,len(c)," ".join("%d:%d"%(k,by.get(k,0)) for k in range(1,9))))
-print("\n=== ГРАНИЦА СЛОВЕСНОГО ШИФРА ===")
+rep.note("\n=== ГРАНИЦА СЛОВЕСНОГО ШИФРА ===")
 for name,words in [("рукопись",ms),("Данте",it(corpus.path(corpus.DANTE))),("medlat",it(corpus.path(corpus.MEDLAT)))]:
     c=collections.Counter(words); n=len(words)
     print("%-10s токенов %6d типов %6d; топ-10 слов %.1f%%; топ-50 %.1f%%"%(name,n,len(c),

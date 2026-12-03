@@ -23,6 +23,7 @@ import morpheme as M
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
 from tables import HEAD as NAMES  # единые подписи
+import report as rep  # вывод
 
 
 
@@ -71,7 +72,7 @@ if __name__ == "__main__":
             NAMES[k], best[3][k], tgt[k], 100 * rel(best[3][k], tgt[k]), mark))
 
     # связь обучающей и тестовой ошибки
-    print("\n=== СВЯЗЬ ОБУЧАЮЩЕЙ И ТЕСТОВОЙ ===")
+    rep.note("\n=== СВЯЗЬ ОБУЧАЮЩЕЙ И ТЕСТОВОЙ ===")
     for lo, hi in ((0, 0.05), (0.05, 0.10), (0.10, 0.20), (0.20, 9)):
         grp = [r for r in res if lo <= r[0] < hi]
         if grp:
@@ -81,7 +82,7 @@ if __name__ == "__main__":
 
     # перенос на чужие корпуса
     P, Sz, Mz, onset = best[2]
-    print("\n=== ПЕРЕНОС ЛУЧШЕЙ КОНФИГУРАЦИИ ===")
+    rep.note("\n=== ПЕРЕНОС ЛУЧШЕЙ КОНФИГУРАЦИИ ===")
     for name, path in (("Cucina", corpus.path(corpus.CUCINA)), ("Martino", corpus.path(corpus.MARTINO)),
                        ("Сумма", corpus.path(corpus.SUMMA)), ("Плиний", corpus.path(corpus.PLINY))):
         m, n = run(load(path), P, Sz, Mz, onset)

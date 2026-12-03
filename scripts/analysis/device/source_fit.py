@@ -4,6 +4,7 @@ import sys, os, random, collections, re
 import corpus
 from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C
+import report as rep  # вывод
 
 REF = C.REF
 TARGET_TOKENS = 35000
@@ -53,8 +54,8 @@ def show(name, toks):
         m["within"], m["boundary"], " ".join(far[:2]) + " / " + " ".join(far[6:])))
 
 if __name__ == "__main__":
-    print("| источник | типы | гапакс | длина | h2 | продолж | топ-10 | внутри | стык | расхождения |")
-    print("|---|---|---|---|---|---|---|---|---|---|")
+    rep.note("| источник | типы | гапакс | длина | h2 | продолж | топ-10 | внутри | стык | расхождения |")
+    rep.note("|---|---|---|---|---|---|---|---|---|---|")
     print("| РУКОПИСЬ | %d | %.1f%% | %.2f | %.2f | %.2f | %.1f%% | %.2f | %.3f | — |" % (
         REF["types"], REF["hapax"], REF["length"], REF["h2"], REF["succ"],
         REF["top10"], REF["within"], REF["boundary"]))

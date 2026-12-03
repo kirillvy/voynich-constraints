@@ -19,6 +19,7 @@ from target import to_glyphs  # noqa: F401
 import corpora  # единый реестр корпусов
 import tables  # единое оформление таблиц
 import results as R  # куда писать
+import report as rep  # вывод
 
 
 def file_tokens(path):
@@ -52,4 +53,4 @@ if __name__ == "__main__":
            + head + "\n" + table + "\n")
     _os.makedirs("results", exist_ok=True)
     R.write(R.NUMBERS, R.GLYPH, out)
-    print("\nзаписано results/numbers/glyph_rebase.md")
+    rep.note("\nзаписано results/numbers/glyph_rebase.md")

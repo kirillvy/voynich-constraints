@@ -6,6 +6,7 @@ import device as _DEV  # имена файлов устройства
 from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C  # единая линейка
 import results as R  # куда писать
+import report as rep  # вывод
 
 
 def load():
@@ -105,7 +106,7 @@ def main():
         print("C=%-4d r=%.2f eps=%.2f | мср %.3f макс %.3f | типы %d гап %.0f%% дл %.2f h2 %.2f прод %.2f топ %.1f вн %.2f ст %.3f" % (
             C, r, eps, s, mx, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
     best.sort()
-    print("\nлучшее:")
+    rep.note("\nлучшее:")
     for b in best[:3]:
         print("  мср %.3f макс %.3f при C=%d r=%.2f eps=%.2f" % (b[0], b[1], b[2], b[3], b[4]))
         print("   ", {k: round(v, 3) for k, v in b[5].items()})

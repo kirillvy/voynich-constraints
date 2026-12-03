@@ -79,6 +79,26 @@ def reset():
     _HEADER_PRINTED["on"] = False
 
 
+def params(**cfg):
+    """Параметры прогона одной строкой: `C=200 r=0.30 eps=0.10`.
+
+    Числа выводятся без хвостовых нулей, целые — без точки.
+    """
+    out = []
+    for k, v in cfg.items():
+        if isinstance(v, float):
+            out.append("%s=%.2f" % (k, v))
+        else:
+            out.append("%s=%s" % (k, v))
+    return " ".join(out)
+
+
+def scored(name, m, mean, worst, pre=(), extra=()):
+    """Строка с оценкой: имя, средняя и худшая ошибка, затем числа метрик."""
+    line(name, m, pre=("ср %.3f" % mean, "макс %.3f" % worst) + tuple(pre),
+         extra=extra)
+
+
 def audit(root=None):
     """Сколько строк таблиц ещё собирается руками (%‑форматом).
 

@@ -14,6 +14,7 @@ C = load("C", _repo("metrics.py"))
 
 from canon import EVA as MS  # единственный источник
 import results as R  # куда писать
+import report as rep  # вывод
 def metrics_of_lines(lines):
     return C.metrics([w for l in lines for w in l])
 
@@ -40,7 +41,7 @@ def main():
             Cc, r, eps, share, s, mx, m["types"], m["hapax"], m["length"], m["h2"],
             m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
     rows.sort()
-    print("\nЛУЧШИЕ:")
+    rep.note("\nЛУЧШИЕ:")
     for s, mx, Cc, r, eps, share, m in rows[:5]:
         print("мср %.3f макс %.3f  C=%d r=%.2f eps=%.2f share=%.2f" % (s, mx, Cc, r, eps, share))
         print("   ", {k: round(v, 3) for k, v in m.items()})
@@ -50,7 +51,7 @@ def main():
               open(R.raw_path(R.RAW_TUNE), "w"), ensure_ascii=False, indent=1)
     # отдельно: какие метрики остаются плохими у лучшего
     s, mx, Cc, r, eps, share, m = rows[0]
-    print("\nошибки лучшей точки:")
+    rep.note("\nошибки лучшей точки:")
     for k, v in MS.items():
         print("  %-9s %8.3f против %8.3f  (%+.1f%%)" % (k, m[k], v, 100 * (m[k] - v) / v))
 

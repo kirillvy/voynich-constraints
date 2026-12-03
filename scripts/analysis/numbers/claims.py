@@ -6,6 +6,7 @@ A adjMI  B внутрисловная/стыковая MI  C новизна сл
 import json, re, math, collections
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
+import report as rep  # вывод
 
 
 def clean_v(t):
@@ -114,8 +115,8 @@ def main():
         except FileNotFoundError:
             pass
 
-    print("| корпус | токенов | типов | внутри, бит | стык, бит | новизна ср | новизна конец | рим.‰ |")
-    print("|---|---|---|---|---|---|---|---|")
+    rep.note("| корпус | токенов | типов | внутри, бит | стык, бит | новизна ср | новизна конец | рим.‰ |")
+    rep.note("|---|---|---|---|---|---|---|---|")
     for name, lines in corpora:
         r = compute(name, lines)
         print("| %s | %d | %d | %.3f | %.3f | %.1f%% | %.1f%% | %.1f |" % (
@@ -123,8 +124,8 @@ def main():
             r["nov_avg"], r["nov_end"], r["roman"]))
 
     print()
-    print("| корпус | биграмма, бит/слово | униграмма | выигрыш, бит | выигрыш, % |")
-    print("|---|---|---|---|---|")
+    rep.note("| корпус | биграмма, бит/слово | униграмма | выигрыш, бит | выигрыш, % |")
+    rep.note("|---|---|---|---|---|")
     for name, lines in corpora:
         b, u, g = predictive(lines)
         print("| %s | %.3f | %.3f | %+.3f | %+.1f%% |" % (name, b, u, u - b, 100 * g))

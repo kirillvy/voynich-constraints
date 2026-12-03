@@ -3,6 +3,7 @@
 import random, collections, math, statistics as st, importlib.util
 import inventory as _inv  # единый инвентарь слогов
 from repo import find_file as _repo  # пути к файлам scripts/
+import report as rep  # вывод
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 
@@ -47,7 +48,7 @@ def gen(nl=4100,seed=1):
     return lines
 
 def show_table():
-    print("   ТАБЛИЦА ПУТЕЙ  (строка = последняя буква предыдущего слога, столбец = позиция; стрелка = куда идти)")
+    rep.note("   ТАБЛИЦА ПУТЕЙ  (строка = последняя буква предыдущего слога, столбец = позиция; стрелка = куда идти)")
     hdr="        "+"".join("%-6d"%c for c in range(COLS))
     print(hdr)
     for r in range(ROWS):

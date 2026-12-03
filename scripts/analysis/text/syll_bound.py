@@ -3,6 +3,7 @@ import corpus
 import json, collections, importlib.util
 import inventory as _inv  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
+import report as rep  # вывод
 V = _inv.VOWELS_AEIOU | {"y"}
 def syl(w):
     n=0
@@ -30,7 +31,7 @@ for name,words in [("рукопись",ms()),("Cucina",it(corpus.path(corpus.CUC
 # необходимое условие биекции: для каждого k типов рукописи <= типов итальянского
 cms=collections.Counter(syl(w) for w in collections.Counter(ms()))
 cit=collections.Counter(syl(w) for w in collections.Counter(it(corpus.path(corpus.CUCINA))))
-print("\nнеобходимое условие слоговой биекции (рукопись <= итал):")
+rep.note("\nнеобходимое условие слоговой биекции (рукопись <= итал):")
 ok=True
 for k in sorted(set(cms)|set(cit)):
     if k>6: continue

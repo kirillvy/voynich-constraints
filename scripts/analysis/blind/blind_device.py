@@ -25,6 +25,7 @@ import device as D
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
 from tables import HEAD as NAMES  # единые подписи
+import report as rep  # вывод
 
 
 
@@ -92,7 +93,7 @@ if __name__ == "__main__":
         print("  %-10s %8.3f   рукопись %8.3f   ошибка %5.1f%%  [%s]" % (
             NAMES[k], best[3][k], tgt[k], 100 * rel(best[3][k], tgt[k]),
             "обуч" if k in TRAIN else "ТЕСТ"))
-    print("\n=== СВЯЗЬ ОБУЧАЮЩЕЙ И ТЕСТОВОЙ ===")
+    rep.note("\n=== СВЯЗЬ ОБУЧАЮЩЕЙ И ТЕСТОВОЙ ===")
     for lo, hi in ((0, 0.05), (0.05, 0.10), (0.10, 0.20), (0.20, 9)):
         grp = [x for x in res if lo <= x[0] < hi]
         if grp:

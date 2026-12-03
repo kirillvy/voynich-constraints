@@ -13,6 +13,7 @@
 import math, collections, re
 import corpus  # пути к данным
 import decode as D
+import report as rep  # вывод
 
 N_LETTERS = 800
 
@@ -123,7 +124,7 @@ def main():
     ctx = train_letter_lm(corpus.path(corpus.PLINY))
     dec, multi = decode_with_lm(enc, inv, ctx)
     hit = sum(1 for a, b in zip(dec, plain) if a == b)
-    print("1) БУКВЫ")
+    rep.note("1) БУКВЫ")
     print("   исходник %d, декод %d, совпало %d (%.1f%%)" % (len(plain), len(dec), hit, 100 * hit / len(plain)))
     print("   неоднозначных токенов: %d из %d" % (multi, len(enc.split())))
 
@@ -134,7 +135,7 @@ def main():
     prec = len(inter) / len(db) if db else 0
     rec = len(inter) / len(real) if real else 0
     f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0
-    print("\n2) ГРАНИЦЫ СЛОВ (словарь из Плиния, тест на Катоне)")
+    rep.note("\n2) ГРАНИЦЫ СЛОВ (словарь из Плиния, тест на Катоне)")
     print("   границ в оригинале %d, у декода %d" % (len(real), len(db)))
     print("   точность %.1f%%, полнота %.1f%%, F1 %.1f%%" % (100 * prec, 100 * rec, 100 * f1))
     same, tot = 0, 0
@@ -150,7 +151,7 @@ def main():
     ff = 2 * fp * fr / (fp + fr) if fp + fr else 0
     print("   чужой словарь (Плиний): F1 %.1f%%" % (100 * ff))
 
-    print("\n3) ФРАГМЕНТ")
+    rep.note("\n3) ФРАГМЕНТ")
     print("   оригинал:", " ".join(orig)[:180])
     print("   декод:   ", " ".join(got)[:180])
 

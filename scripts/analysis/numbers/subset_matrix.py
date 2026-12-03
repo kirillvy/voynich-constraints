@@ -26,6 +26,7 @@ import syllables as S
 from tables import METRICS, HEAD, FMT, MIN_TOK  # единое оформление (scripts/lib/tables.py)
 from regexes import PUNCT, TAGS  # именованные регулярки# именованные регулярки
 import results as R  # куда писать
+import report as rep  # вывод
 
 
 
@@ -125,8 +126,8 @@ def score(path):
     rows = matrix()
     env = envelope(rows)
     print("файл:", path, "токенов:", len(toks))
-    print("| мерка | текст | рукопись | z | коридор |")
-    print("|---|---|---|---|---|")
+    rep.note("| мерка | текст | рукопись | z | коридор |")
+    rep.note("|---|---|---|---|---|")
     for k in METRICS:
         z = (m[k] - env[k]["mean"]) / env[k]["sd"] if env[k]["sd"] else 0.0
         print("| %s | %s | %s | %+.1f | %s–%s |" % (
@@ -138,7 +139,7 @@ def score(path):
         d = sum(((m[k] - mm[k]) / env[k]["sd"]) ** 2 for k in METRICS if env[k]["sd"]) ** 0.5
         best.append((d, f"{title}: {key}"))
     best.sort()
-    print("\nближайшие группы (нормированное расстояние по 8 меркам):")
+    rep.note("\nближайшие группы (нормированное расстояние по 8 меркам):")
     for d, name in best[:5]:
         print("  %-28s %.2f" % (name, d))
 
@@ -166,13 +167,13 @@ def robust(rows):
     core = [s for s in scored if s[1] <= 2.5]
     dropped = [s for s in scored if s[1] > 2.5]
     print("групп всего:", len(scored), "в ядре:", len(core), "выброшено:", len(dropped))
-    print("| группа | расстояние | макс z |")
-    print("|---|---|---|")
+    rep.note("| группа | расстояние | макс z |")
+    rep.note("|---|---|---|")
     for d, mz, t, key, _ in scored:
         print("| %s: %s | %.1f | %.1f |" % (t, key, d, mz))
-    print("\nвыброшено:", ", ".join("%s: %s" % (t, key) for _, _, t, key, _ in dropped) or "—")
-    print("\n| мерка | полный коридор | коридор ядра | сжатие |")
-    print("|---|---|---|---|")
+    rep.note("\nвыброшено:", ", ".join("%s: %s" % (t, key) for _, _, t, key, _ in dropped) or "—")
+    rep.note("\n| мерка | полный коридор | коридор ядра | сжатие |")
+    rep.note("|---|---|---|---|")
     full, coreenv = {}, {}
     for k in RATIO:
         vals = [m[k] for _, _, m in grp]

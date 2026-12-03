@@ -14,6 +14,7 @@ import random
 import collections
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+import report as rep  # вывод
 
 random.seed(3)
 
@@ -38,7 +39,7 @@ for page, cur, sec, ws in rows:
     if cur in ("A", "B"):
         groups[(cur, sec)][page].append(ws)
 
-print("доступные группы (язык, раздел): строки / страницы")
+rep.note("доступные группы (язык, раздел): строки / страницы")
 for k in sorted(groups, key=lambda x: -sum(len(v) for v in groups[x].values())):
     n = sum(len(v) for v in groups[k].values())
     print("  %-1s %-14s %5d строк  %3d стр." % (k[0], k[1], n, len(groups[k])))
@@ -112,7 +113,7 @@ show(("B", "herbal"), [("B", "herbal"), ("A", "herbal"), ("B", "biological")])
 show(("A", "herbal"), [("A", "herbal"), ("B", "herbal"), ("A", "stars")])
 show(("B", "biological"), [("B", "biological"), ("B", "stars"), ("A", "herbal")])
 
-print("\n=== глобально: кривые A и B ===")
+rep.note("\n=== глобально: кривые A и B ===")
 
 
 def all_text(pages):

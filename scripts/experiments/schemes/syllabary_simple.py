@@ -20,6 +20,7 @@ codes = [s for s, _ in inv.most_common()]
 import re
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import LETTER_RUN  # именованные регулярки
+import report as rep  # вывод
 raw = open(corpus.path(corpus.CUCINA), encoding="utf-8").read()
 words = [w.lower() for w in LETTER_RUN.findall(raw)]
 
@@ -28,8 +29,8 @@ for w in words:
     it_inv.update(S.syllabify(w))
 it_syll = [s for s, _ in it_inv.most_common()]
 
-print("| N кодов | итальянских слогов покрыто | токенов | типов | гапакс | длина | h2 | внутри | топ-10 | стык |")
-print("|---|---|---|---|---|---|---|---|---|---|")
+rep.note("| N кодов | итальянских слогов покрыто | токенов | типов | гапакс | длина | h2 | внутри | топ-10 | стык |")
+rep.note("|---|---|---|---|---|---|---|---|---|---|")
 for N in (50, 150, 400, len(codes)):
     tab = {}
     for i, s in enumerate(it_syll):

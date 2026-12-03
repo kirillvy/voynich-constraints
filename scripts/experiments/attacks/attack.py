@@ -18,6 +18,7 @@ from repo import find_file as _repo  # пути к файлам scripts/
 import numpy as np
 import decode as D
 import roundtrip as R
+import report as rep  # вывод
 
 
 def metrics(plain, orig, n):
@@ -36,7 +37,7 @@ def metrics(plain, orig, n):
 
 
 def part_a():
-    print("A) С КЛЮЧОМ — растёт ли точность с длиной")
+    rep.note("A) С КЛЮЧОМ — растёт ли точность с длиной")
     print("   %6s %8s %8s %8s %10s" % ("букв", "буквы%", "слова%", "токенов", "неоднозн."))
     for n in (800, 4000, 15000, 40000):
         orig = R.take(R.norm_words(corpus.path(corpus.CATO)), n)
@@ -112,7 +113,7 @@ def kmeans(X, k, seed=0, iters=100, restarts=15):
 
 
 def part_b():
-    print("\nB) БЕЗ КЛЮЧА — восстановление таблицы по контексту")
+    rep.note("\nB) БЕЗ КЛЮЧА — восстановление таблицы по контексту")
     plain = "".join(R.norm_words(corpus.path(corpus.CATO)))
     print("   %6s %12s %12s %10s" % ("букв", "сегментация%", "чистота%", "декод%"))
     for n in (4000, 10000, 25000, 50000):

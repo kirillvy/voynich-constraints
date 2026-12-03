@@ -18,6 +18,7 @@ import syllables as S
 AL = _inv.LATIN_ALPHABET
 from regexes import NOT_LOWER  # именованные регулярки
 import results as R  # куда писать
+import report as rep  # вывод
 
 
 def load_words(path):
@@ -125,7 +126,7 @@ def main():
     rdec = [("".join(rm.get(syl, "") for syl in syllabify(w))) for w in toks]
     rh = sum(1 for w in rdec if w in dict_)
     print(f"контроль (случайное отображение): {100*rh/len(rdec):.1f}%")
-    print("\nчто получилось (первые 300 знаков):")
+    rep.note("\nчто получилось (первые 300 знаков):")
     print(" ".join(dec)[:300])
     with open(R.raw_path(R.RAW_ANNEAL), "w", encoding="utf-8") as f:
         f.write(f"слогов {len(cnt)}, топ-300 покрывают {cover:.1%}\n")

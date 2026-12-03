@@ -150,6 +150,7 @@ CODES = make_codes()
 import inventory as _inv  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER_SPACE, SPACES, TAGS  # именованные регулярки
+import report as rep  # вывод
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE
@@ -248,7 +249,7 @@ words = [w for w in latin.split(" ") if w]
 TARGET = len([t for ws in corpus for t in ws])
 lens = [len(ws) for ws in corpus]
 
-print("\n--- цели по рукописи и контролю ---")
+rep.note("\n--- цели по рукописи и контролю ---")
 show(battery(corpus, "VOYNICH"))
 
 for name, gen in (("V1 внутри", gen_inside), ("V2 по буквам", gen_byletters),
@@ -291,7 +292,7 @@ def gen_mixed(words, q, target_tokens, mean_len=4.95):
     return out[:target_tokens]
 
 
-print("\n--- смешанная модель: q = доля пробелов, притянутых к границе кода ---")
+rep.note("\n--- смешанная модель: q = доля пробелов, притянутых к границе кода ---")
 print("%-6s %7s %8s %8s %7s %8s %8s" % ("q", "типов", "гапак%", "дл.", "h2", "adjMI", "edgeMI"))
 for q in (1.0, 0.98, 0.95, 0.90, 0.80, 0.60, 0.40, 0.20, 0.0):
     t = gen_mixed(words, q, TARGET)

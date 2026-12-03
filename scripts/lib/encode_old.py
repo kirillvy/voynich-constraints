@@ -20,6 +20,7 @@ import json, math, random, re, collections, statistics as st
 import inventory as _inv  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER, TAGS  # именованные регулярки
+import report as rep  # вывод
 
 # ---------------------------------------------------------------- шифр
 SILL = ["a", "ai", "aiin", "ar", "al", "am", "ar", "chal", "chel", "char",
@@ -142,14 +143,14 @@ if __name__ == "__main__":
     random.seed(1)
     H = build_table()
     show = encode(PATER, H, mode="letter")
-    print("Отче наш, закодированный диском (вариант «по букве»):\n")
+    rep.note("Отче наш, закодированный диском (вариант «по букве»):\n")
     for i, w in enumerate(show.split()):
         if i % 9 == 0:
-            print("\nP.%d   " % (i // 9 + 1), end="")
+            rep.note("\nP.%d   " % (i // 9 + 1), end="")
         print(w + " ", end="")
-    print("\n")
+    rep.note("\n")
 
-    print("Сравнение статистики (латынь Плиния, ~6000 букв):\n")
+    rep.note("Сравнение статистики (латынь Плиния, ~6000 букв):\n")
     report("РУКОПИСЬ", load_voynich())
     lp = [l.strip() for l in open(corpus.path(corpus.PLINY), errors="ignore")
           if l.strip()]

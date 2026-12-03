@@ -1,5 +1,6 @@
 import json,re,random,math,collections
 from repo import find_file as _repo  # пути к файлам scripts/
+import report as rep  # вывод
 exec(open(_repo("section_gen.py")).read().split('SECT=')[0])
 def train(lines,k=2):
     c=collections.Counter(); ctx=collections.Counter()
@@ -19,7 +20,7 @@ def xent(model,lines,k=2):
     return tot/n
 G={s:gen(BY[s],1) for s in ("herbal","pharmaceutical","stars","biological")}
 M={s:BY[s] for s in ("herbal","pharmaceutical","stars","biological")}
-print("перекрёстная энтропия, бит/символ, модель обучена на ботанике (k=2):")
+rep.note("перекрёстная энтропия, бит/символ, модель обучена на ботанике (k=2):")
 for name,D in (("РУКОПИСЬ",M),("ГЕНЕРАТОР",G)):
     mtr=train(D["herbal"])
     row=" ".join("%s %.2f"%(s[:6],xent(mtr,D[s])) for s in ("herbal","pharmaceutical","stars","biological"))

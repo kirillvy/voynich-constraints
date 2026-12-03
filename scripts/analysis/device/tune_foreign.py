@@ -17,6 +17,7 @@ C = load("C", _repo("metrics.py"))
 from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
 from regexes import LETTER_RUN  # именованные регулярки
 import results as R  # куда писать
+import report as rep  # вывод
 
 
 def corpus_words(path):
@@ -120,10 +121,8 @@ def main():
                             best = (s, mx, Cc, r, eps, share, m)
         s, mx, Cc, r, eps, share, m = best
         rows.append((name, len(lex), s, mx, m))
-        print("%-22s типов в источнике %5d | мср %.3f макс %.3f | %d %.0f%% %.2f %.2f %.2f %.1f%% %.2f %.3f" % (
-            name, len(lex), s, mx, m["types"], m["hapax"], m["length"], m["h2"],
-            m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
-    print(T.ref_line())
+        rep.line(name, m, pre=("ср %.3f" % s, "макс %.3f" % mx))
+    rep.line("рукопись", T.reference())
     json.dump([dict(source=n, types=l, score=s, max=mx, m=m) for n, l, s, mx, m in rows],
               open(R.raw_path(R.RAW_TUNE_SOURCES), "w"), ensure_ascii=False, indent=1)
 

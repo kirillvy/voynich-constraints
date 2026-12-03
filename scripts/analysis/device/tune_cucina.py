@@ -17,6 +17,7 @@ from canon import EVA as MS  # единственный источник (script
 from regexes import LETTER_RUN  # именованные регулярки
 import results as R  # куда писать
 import corpus as _corpus  # пути к данным
+import report as rep  # вывод
 
 
 def corpus(path):
@@ -57,12 +58,11 @@ def main():
                     s, mx = score(m)
                     best.append((s, mx, Cc, r, eps, share, m))
     best.sort(key=lambda x: x[0])
-    print("источник:", src, "| типов:", len(lex))
-    print("лучшие 5 точек:")
+    rep.note("источник: %s | типов: %d" % (src, len(lex)))
+    rep.title("лучшие 5 точек")
     for s, mx, Cc, r, eps, sh, m in best[:5]:
-        print("  C=%3d r=%.2f eps=%.2f share=%.2f | мср %.3f макс %.3f | типы %d гап %.1f длина %.2f h2 %.2f прод %.1f топ %.1f внутр %.2f стык %.3f" % (
-            Cc, r, eps, sh, s, mx, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]))
-    print(T.ref_line())
+        rep.line(rep.params(C=Cc, r=r, eps=eps, share=share), m, pre=("ср %.3f" % s, "макс %.3f" % mx))
+    rep.line("рукопись", T.reference())
     json.dump([dict(Cc=Cc, r=r, eps=e, share=sh, score=s, max=mx, m=m) for s, mx, Cc, r, e, sh, m in best[:10]],
               open(R.raw_path(R.RAW_TUNE_CUCINA), "w"), ensure_ascii=False, indent=1)
 

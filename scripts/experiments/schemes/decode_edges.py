@@ -2,6 +2,7 @@ import corpus
 """Попытка расшифровки краёв: первый/последний знак = позиции колёс (23/24)."""
 import json, collections
 from repo import find_file as _repo  # пути к файлам scripts/
+import report as rep  # вывод
 def it_words(p):
     out=[]
     for w in open(p,encoding="utf-8").read().lower().split():
@@ -38,7 +39,7 @@ def order_match(a,b):
 def spearman(a,b,m):
     xs=[a[k] for k in m if k in a]; ys=[b[m[k]] for k in m if k in b.values()]
     return
-print("\nподстановка по рангу (первые 8):")
+rep.note("\nподстановка по рангу (первые 8):")
 print("  начало:", [(k,v) for k,v in sorted(OI.items(),key=lambda x:-mi[x[0]])[:8]])
 print("  конец: ", [(k,v) for k,v in sorted(EQ.items(),key=lambda x:-me[x[0]])[:8]])
 # качество: доля массы, приходящая на правильно упорядоченные пары
@@ -47,7 +48,7 @@ def concord(src,dst,m):
     b=[m[k] for k in a]
     inv=sum(1 for i in range(len(b)) for j in range(i+1,len(b)) if dst.get(b[i],0)<dst.get(b[j],0))
     return 1-inv/(len(b)*(len(b)-1)/2)
-print("\nсогласованность рангов (1.0 = идеально):")
+rep.note("\nсогласованность рангов (1.0 = идеально):")
 print("  начало %.3f, конец %.3f"%(concord(mi,ii,OI),concord(me,ie,EQ)))
 # совместное: пары (начало, конец) в итальянском против рукописи после подстановки
 pairs_ms=collections.Counter((w[0],w[-1]) for w in ms)
