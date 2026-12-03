@@ -2,6 +2,9 @@
 
 *Русская версия. English: [README.md](README.md).*
 
+Интерактивная карта словаря: **https://kirillvy.github.io/voynich-constraints/ru.html** —
+9 236 уникальных слов, приватные слова, мостики и облака (английская: [index.html](https://kirillvy.github.io/voynich-constraints/)).
+
 Репозиторий со статистическим анализом текста рукописи Войнича (Beinecke MS 408)
 и попыткой воспроизвести его статистику генератором, доступным в XV веке.
 
