@@ -34,7 +34,7 @@ D = load("D", _repo("device.py"))
 C = load("C", _repo("metrics.py"))
 
 from canon import EVA as MS  # единственный источник
-def metrics(lines):
+def metrics_of_lines(lines):
     return C.metrics([w for l in lines for w in l])
 
 def score(m):
@@ -53,7 +53,7 @@ def main():
         D.C_CLOSED = Cc
         D.RETURN = r
         L = D.gen(1, eps=eps, share=share)
-        m = metrics(L)
+        m = metrics_of_lines(L)
         s, mx, d = score(m)
         rows.append((s, mx, Cc, r, eps, share, m))
         print("C=%-4d r=%.2f eps=%.2f sh=%.2f | мср %.3f макс %.3f | %d %.0f%% %.2f %.2f %.1f %.1f %.2f %.3f" % (

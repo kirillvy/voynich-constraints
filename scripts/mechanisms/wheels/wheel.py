@@ -52,10 +52,8 @@ def load_voynich():
     return [l for l in lines if len(l) >= 2]
 
 # ---------------------------------------------------------------- устройство
-ONS = ["ch", "sh", "qo", "d", "o", "s", "y", "ot", "ok", "ol", "ai", "q",
-       "t", "p", "k", "l", "r", "m"]
-VOW = ["e", "o", "a", "i"]
-COD = ["l", "n", "r", "y", "m", "s", ""]
+import inventory as _inv  # единый инвентарь слогов
+ONS, VOW, COD = _inv.ONS_FULL[:18], _inv.VOW, _inv.COD
 
 def wheel(n_lines=4100, on=ONS, vow=VOW, cod=COD, skew=1.5, two_syll=0.5,
           seed=SEED):

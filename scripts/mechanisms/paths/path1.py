@@ -23,12 +23,11 @@ def _repo(name):
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 """Колесо с таблицей путей: ячейки с жёсткими стрелками, слово = путь по таблице."""
 import random, collections, math, statistics as st, importlib.util
+import inventory as _inv  # единый инвентарь слогов
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 
-ONS=["","qo","o","y","ai","ot","ok","ol","ch","sh","d","s","t"]
-VOW=["e","o","a","i"]
-COD=["","l","n","r","y","dy","s","m"]
+ONS, VOW, COD = _inv.ONS_PATH, _inv.VOW, _inv.COD_PATH
 R=random.Random(13)
 POOL=set()
 while len(POOL)<156: POOL.add(R.choice(ONS)+R.choice(VOW)+R.choice(COD))

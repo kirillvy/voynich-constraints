@@ -32,8 +32,9 @@ dy, ly, ry — это C+V).
 """
 import json, re, collections, statistics, random, math
 
-MULTI = ["cth", "ckh", "cfh", "cph", "ch", "sh"]
-VOW = set("aeioy")
+import inventory as _inv  # единый инвентарь
+import corpus  # пути к данным (data/third_party и т.д.)
+MULTI, VOW = _inv.MULTI, _inv.VOWELS
 
 
 def glyphs(w):
@@ -85,7 +86,8 @@ def load_manuscript():
     return pages
 
 
-def load_latin(path="data/pliny.txt"):
+def load_latin(path=None):
+    path = path or corpus.path("pliny.txt")
     txt = open(path, encoding="utf-8", errors="ignore").read().lower()
     txt = txt.replace("æ", "e").replace("œ", "oe").replace("j", "i").replace("u", "v")
     ws = [w for w in re.split(r"[^a-z]+", txt) if w]

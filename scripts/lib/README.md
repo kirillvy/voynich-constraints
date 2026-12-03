@@ -4,6 +4,7 @@
 
 | файл | что делает |
 |---|---|
+| `inventory.py` | инвентари слогов: `MULTI`, `VOWELS`, `ONS_FULL/VOW/COD`, `ONS/COD_BASE`, `ONS_PATH`, `ONS_CIPHER`, `ONS_MORPH`, `ONS_DECODE` |
 | `tables.py` | единое оформление таблиц: `METRICS`, `HEAD`, `FMT`, `show` |
 | `corpora.py` | реестр корпусов: `CORPORA`, `load`, `sample`, `table`, `pairs` |
 | `canon.py` | **единственный источник** целевых чисел: `EVA`, `GLYPH`, `CORRIDOR` |

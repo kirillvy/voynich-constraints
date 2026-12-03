@@ -60,9 +60,10 @@ N_TOK = sum(len(ws) for ws in voy)
 lens = [len(ws) for ws in voy]
 
 # ---------------------------------------------------------------- имитация
-ONSETS = ["ch", "sh", "qo", "ok", "ot", "d", "s", "y", "p", "t"]
+import inventory as _inv  # единый инвентарь
+ONSETS = _inv.ONS_BASE
 NUCLEI = ["o", "e", "a", "i"]
-CODAS = ["l", "r", "n", "dy", "ol", "ar", "al", "ey"]
+CODAS = _inv.COD_BASE
 
 lat_txt = open(corpus.path("antidot.txt"), encoding="utf-8", errors="ignore").read().lower()
 lat_txt = re.sub(r"[^a-z ]", " ", lat_txt)

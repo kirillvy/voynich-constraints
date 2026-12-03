@@ -29,6 +29,7 @@ import corpus
 Запуск: python3 build_device.py
 """
 import json, re, collections, os
+import inventory as _inv  # единый инвентарь слогов
 
 def clean(t):
     t = re.sub(r"<[^>]*>", "", t); t = re.sub(r"\[[^\]]*\]", "", t)
@@ -73,7 +74,7 @@ with open("device/lengths.tsv", "w", encoding="utf-8") as f:
 
 PRE  = ["", "qo", "o", "y", "ai", "a", "ot", "ok", "ol", "ch", "sh", "d", "s"]
 CORE = ["k", "t", "p", "l", "r", "m", "d", "s", "ch", "sh", "n", "q", "c"]
-VOW  = ["e", "o", "a", "i"]
+VOW = _inv.VOW
 SUF  = ["", "dy", "edy", "aiin", "iin", "ol", "or", "ar", "al", "y", "am",
         "ey", "l", "n", "s"]
 # ширина абзаца и число строк в абзаце (нужно для раскладки по рисунку)

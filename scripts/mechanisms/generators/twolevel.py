@@ -24,12 +24,13 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 import corpus
 """Двухуровневое устройство: список слов (номенклатура) + табличка переходов на колене."""
 import random, collections, math, statistics as st, importlib.util
+import inventory as _inv  # единый инвентарь слогов
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 
 PRE=["","qo","o","y","ai","ot","ok","ol","ch","sh","d","s","a"]
 CORE=["k","t","l","r","m","d","s","ch","sh","n","p"]
-VOW=["e","o","a","i"]
+VOW = _inv.VOW
 SUF=["","y","l","n","r","dy"]
 def build_lexicon(n_lex=8000, seed=3):
     R=random.Random(seed); seen=set()

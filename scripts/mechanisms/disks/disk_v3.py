@@ -24,12 +24,13 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 import corpus
 """Диск с неравномерной раздачей омофонов: подбор таблицы под словарь рукописи."""
 import random, sys, collections, importlib.util
+import inventory as _inv  # единый инвентарь слогов
 spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 
 PRE=["","qo","o","y","ai","a","ot","ok","ol","ch","sh","d","s"]
 CORE=["k","t","p","l","r","m","d","s","ch","sh","n","q","c"]
-VOW=["e","o","a","i"]
+VOW = _inv.VOW
 SUF=["","dy","edy","aiin","iin","ol","or","ar","al","y","am","ey","l","n","s"]
 rnd = random.Random(5)
 pool = set()

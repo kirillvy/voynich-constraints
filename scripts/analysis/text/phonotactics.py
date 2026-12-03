@@ -35,8 +35,8 @@ import corpus
 """
 import json, re, collections, math, statistics, random
 
-MULTI = ["cth", "ckh", "cfh", "cph", "ch", "sh"]
-VOW = set("aeioy")
+import inventory as _inv  # единый инвентарь
+MULTI, VOW = _inv.MULTI, _inv.VOWELS
 SON = {"p": 1, "t": 1, "k": 1, "q": 1, "c": 1, "cth": 1, "ckh": 1, "cph": 1, "cfh": 1,
        "f": 2, "s": 2, "sh": 2, "ch": 2, "h": 2,
        "m": 3, "n": 3, "l": 4, "r": 4, "y": 5}

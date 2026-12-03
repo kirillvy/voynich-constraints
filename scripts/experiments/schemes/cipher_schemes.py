@@ -169,9 +169,10 @@ def make_codes(n_homophones=3, minlen=2, maxlen=3):
 CODES = make_codes()
 
 # структурные коды: onset + гласная + coda из маленьких инвентарей
-ONSETS = ["ch", "sh", "qo", "ok", "ot", "d", "s", "y", "p", "t"]
+import inventory as _inv  # единый инвентарь
+ONSETS = _inv.ONS_BASE
 NUCLEI = ["o", "e", "a", "i"]
-CODAS = ["l", "r", "n", "dy", "ol", "ar", "al", "ey"]
+CODAS = _inv.COD_BASE
 
 
 def make_structured(n_homophones=3):

@@ -26,12 +26,12 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 сдвиг выбора варианта зависит от последних двух знаков предыдущего слова (ротор).
 """
 import re, collections, importlib.util
+import inventory as _inv  # единый инвентарь слогов
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("C","metrics.py")
 V="aeiou"
-ONS=["","k","t","d","q","ch","sh","l","r","s","m","n","p","ct"]
-COD=["","y","n","l","r","m","s","d","dy","in","ol","ar","or"]
+ONS, COD = _inv.ONS_CIPHER, _inv.COD_CIPHER
 GL_O={"":["",""],"k":["k","t"],"t":["t","p"],"d":["d","s"],"q":["q","d"],"ch":["ch","c"],"sh":["sh","s"],
       "l":["l","r"],"r":["r","l"],"s":["s","sh"],"m":["m","n"],"n":["n","m"],"p":["p","b"],"ct":["ct","c"]}
 GL_C={"":["",""],"y":["y","n"],"n":["n","y"],"l":["l","r"],"r":["r","l"],"m":["m","n"],"s":["s","y"],

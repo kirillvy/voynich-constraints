@@ -38,7 +38,8 @@ import json, corpus, math, random, re, collections, statistics as st
 EVA = "data/eva_lines.jsonl"
 PRE = ["", "qo", "o", "y", "ai", "a", "ot", "ok", "ol", "ch", "sh", "d", "s"]
 CORE = ["k", "t", "p", "l", "r", "m", "d", "s", "ch", "sh", "n", "q", "c"]
-VOW = ["e", "o", "a", "i"]
+import inventory as _inv  # единый инвентарь слогов
+VOW = _inv.VOW
 SUF = ["", "dy", "edy", "aiin", "iin", "ol", "or", "ar", "al", "y", "am",
        "ey", "l", "n", "s"]
 TABLE = {"r": "a", "s": "a", "o": "l", "l": "k", "d": "y", "t": "o"}

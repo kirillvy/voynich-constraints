@@ -80,3 +80,43 @@ class TestNoLocalTableCode(unittest.TestCase):
                     bad.append(rel)
         self.assertEqual(bad, [], "своё оформление таблиц (импортируйте tables): %s"
                          % ", ".join(sorted(bad)))
+
+
+class TestNoLocalInventories(unittest.TestCase):
+    """L4e/L4f: инвентари слогов и формула метрик — только в lib/."""
+
+    def test_inventories(self):
+        pat = re.compile(r"^(ONS_FULL|ONS|COD|CODAS|ONSETS|MULTI|VOW)\s*=\s*[\[\{]")
+        allowed = {os.path.join("scripts", "lib", "inventory.py"),
+                   os.path.join("scripts", "lib", "syllables.py")}
+        bad = []
+        for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
+            for f in files:
+                if not f.endswith(".py"):
+                    continue
+                p = os.path.join(base, f)
+                rel = os.path.relpath(p, ROOT)
+                if rel in allowed:
+                    continue
+                if any(pat.match(ln) for ln in open(p, encoding="utf-8", errors="ignore")) :
+                    bad.append(rel)
+        self.assertEqual(bad, [], "свои инвентари слогов (импортируйте inventory): %s"
+                         % ", ".join(sorted(bad)))
+
+    def test_metrics_definition(self):
+        allowed = {os.path.join("scripts", "lib", "metrics.py"),
+                   os.path.join("scripts", "experiments", "attacks", "attack.py")}
+        bad = []
+        for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
+            for f in files:
+                if not f.endswith(".py"):
+                    continue
+                rel = os.path.relpath(os.path.join(base, f), ROOT)
+                if rel in allowed:
+                    continue
+                if re.search(r"^def metrics\(", open(os.path.join(base, f),
+                                                     encoding="utf-8",
+                                                     errors="ignore").read(), re.M):
+                    bad.append(rel)
+        self.assertEqual(bad, [], "свои формулы метрик (импортируйте metrics): %s"
+                         % ", ".join(sorted(bad)))

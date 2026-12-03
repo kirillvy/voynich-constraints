@@ -42,7 +42,8 @@ import corpus
 """
 import re, random, collections
 
-ONSETS = ["", "ch", "sh", "qo", "ok", "ot", "d", "k", "t", "l", "r", "p", "s", "y"]
+import inventory as _inv  # единый инвентарь
+ONSETS = _inv.ONS_DECODE
 RHYMES = ["a", "o", "iin", "edy", "ey", "ol"]
 CODES = [o + r for o in ONSETS for r in RHYMES]          # 84 штуки
 AL = "abcdefghilmnopqrstuvx"                              # 21 буква

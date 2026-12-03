@@ -39,10 +39,8 @@ import json, corpus, math, random, re, collections, statistics as st, sys
 
 EVA = "data/eva_lines.jsonl"
 
-ONS_FULL = ["ch", "sh", "qo", "d", "o", "s", "y", "ot", "ok", "ol", "ai", "q",
-            "t", "p", "k", "l", "r", "m", "cth", "ckh", "dy", "in", "ar", "al"]
-VOW = ["e", "o", "a", "i"]
-COD = ["l", "n", "r", "y", "m", "s", ""]
+import inventory as _inv  # единый инвентарь слогов
+ONS_FULL, VOW, COD = _inv.ONS_FULL, _inv.VOW, _inv.COD
 
 # ------------------------------------------------------------- измерения
 def clean(tok):
@@ -81,34 +79,15 @@ def boundary_pairs(lines):
 def inside_pairs(lines):
     return [(x, y) for l in lines for w in l for x, y in zip(w, w[1:])]
 
-def metrics(lines):
-    toks = [w for l in lines for w in l]
-    c = collections.Counter(toks)
-    cur = collections.Counter()
-    bi = collections.Counter()
-    for s in ["".join(l) for l in lines]:
-        for a, b in zip(s, s[1:]):
-            cur[a] += 1
-            bi[(a, b)] += 1
-    hs = []
-    for g, n in cur.items():
-        if n < 200:
-            continue
-        row = [q for (a, b), q in bi.items() if a == g]
-        ss = sum(row)
-        hs.append((n, -sum(q / ss * math.log2(q / ss) for q in row)))
-    W = sum(n for n, h in hs)
-    succ = sum(n * 2 ** h for n, h in hs) / W
-    tot = sum(bi.values())
-    top10 = sum(q for _, q in bi.most_common(10)) / tot * 100
-    return dict(types=len(c),
-                hapax=100 * sum(1 for w, q in c.items() if q == 1) / len(c),
-                length=st.mean([len(w) for w in toks]),
-                succ=succ, top10=top10,
-                bnd=mi(boundary_pairs(lines)),
-                inn=mi(inside_pairs(lines)))
+def metrics_of_lines(lines_or_toks):
+    """Единая линейка: см. scripts/lib/metrics.py (своих формул не держим)."""
+    xs = lines_or_toks
+    if xs and isinstance(xs[0], list):
+        xs = [w for l in xs for w in l]
+    m = C.metrics(list(xs))
+    m["bnd"], m["inn"] = m["boundary"], m["within"]
+    return m
 
-# ------------------------------------------------------------- устройство
 def wheel_lines(n_lines, ons, skew, two_syll, seed):
     rnd = random.Random(seed)
     wo = [1.0 / (i + 1) ** skew for i in range(len(ons))]
@@ -132,6 +111,7 @@ def wheel_lines(n_lines, ons, skew, two_syll, seed):
 
 # ------------------------------------------------------------- подбор колеса
 from canon import EVA as _C  # единственный источник (scripts/lib/canon.py)
+import metrics as C  # единая линейка
 TARGET = dict(types=_C["types"], hapax=_C["hapax"], length=_C["length"],
               succ=_C["succ"], top10=_C["top10"], bnd=_C["boundary"], inn=_C["within"])
 
@@ -149,7 +129,7 @@ def search():
         for skew in (0.8, 1.0, 1.2, 1.5, 1.8):
             for ts in (0.3, 0.5, 0.7):
                 ons = ONS_FULL[:n_on]
-                m = metrics(wheel_lines(4100, ons, skew, ts, seed=7))
+                m = metrics_of_lines(wheel_lines(4100, ons, skew, ts, seed=7))
                 best.append((dist(m), n_on, skew, ts, m))
     best.sort(key=lambda x: x[0])
     return best
@@ -197,7 +177,7 @@ def wheel_with_table(n_lines, ons, skew, two_syll, eps, seed):
 
 if __name__ == "__main__":
     random.seed(1)
-    show("РУКОПИСЬ", metrics(load_voynich()))
+    show("РУКОПИСЬ", metrics_of_lines(load_voynich()))
     res = search()
     print("\nлучшие 5 конфигураций колеса:")
     for d, n_on, skew, ts, m in res[:5]:
@@ -206,7 +186,7 @@ if __name__ == "__main__":
     _, n_on, skew, ts, _ = res[0]
     ons = ONS_FULL[:n_on]
     for eps in (0.03, 0.06, 0.10, 0.15, 0.25):
-        m = metrics(wheel_with_table(4100, ons, skew, ts, eps, seed=7))
+        m = metrics_of_lines(wheel_with_table(4100, ons, skew, ts, eps, seed=7))
         show("+таблица eps=%.2f" % eps, m)
 
     # тонкий подбор: ищем, где сходится максимум чисел сразу
@@ -217,7 +197,7 @@ if __name__ == "__main__":
             for ts in (0.4, 0.5):
                 for eps in (0.18, 0.22, 0.26):
                     ons = ONS_FULL[:n_on]
-                    m = metrics(wheel_with_table(4100, ons, skew, ts, eps,
+                    m = metrics_of_lines(wheel_with_table(4100, ons, skew, ts, eps,
                                                  seed=13))
                     d = dist(m)
                     best.append((d, n_on, skew, ts, eps, m))

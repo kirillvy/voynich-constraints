@@ -34,7 +34,8 @@ import metrics as C
 ALPHA = "abcdefghilmnopqrstuvx"
 PREFIX_CODES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 SUFFIX_CODES = "0123456789"
-ONSETS = ["", "ch", "sh", "qo", "d", "s", "t", "k", "l", "r"]
+import inventory as _inv  # единый инвентарь
+ONSETS = _inv.ONS_MORPH
 ONSET_CODE = "!@#$%^&*()"
 
 

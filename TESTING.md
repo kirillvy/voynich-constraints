@@ -56,6 +56,19 @@ python3 scripts/analysis/blind/blind_device.py self   # ~40 минут
 ```
 
 
+## Инвентари слогов — из одного места
+
+Наборы знаков (начала, гласные, концы, диграфы для разбора) живут в
+`scripts/lib/inventory.py`; `MULTI` там же выводится из `canon.MAP`, а не копируется.
+
+```python
+from inventory import ONS_FULL, VOW, COD, ONS_PATH, ONS_CIPHER
+```
+
+Свой `ONS = [...]`, `VOW = [...]`, `COD = [...]`, `MULTI = [...]` в скрипте запрещены —
+тест `L4e`. Своя формула `def metrics(` запрещена — тест `L4f` (исключение только
+`experiments/attacks/attack.py`, где метрика другая — точность расшифровки).
+
 ## Таблицы — из одного места
 
 Все таблицы собирает `scripts/lib/tables.py`: один список мерок, одни подписи, одни

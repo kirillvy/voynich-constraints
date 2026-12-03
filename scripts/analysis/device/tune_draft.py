@@ -24,6 +24,7 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 Генерация только из device/*.tsv, без обращения к тексту рукописи.
 """
 import collections, json, math, random, sys
+import metrics as C  # единая линейка
 
 
 def load():
@@ -60,43 +61,14 @@ def load():
     return lex, tr, lens
 
 
-def metrics(toks):
-    flat = "".join(toks)
-    n = len(toks)
-    cnt = collections.Counter(toks)
-    hap = sum(1 for c in cnt.values() if c == 1)
-    pairs = collections.Counter(zip(flat, flat[1:]))
-    single = collections.Counter(flat)
-    tot = sum(pairs.values())
-    h2 = 0.0
-    for (a, b), c in pairs.items():
-        h2 -= (c / tot) * math.log2(c / single[a])
-    b = collections.Counter((w1[-1], w2[0]) for w1, w2 in zip(toks, toks[1:]))
-    hb = 0.0
-    tb = sum(b.values())
-    for (x, y), c in b.items():
-        hb -= (c / tb) * math.log2(c / single[x])
-    def mi(counter, left, right, N):
-        s = 0.0
-        for (a, bb), c in counter.items():
-            s += (c / N) * math.log2((c / N) / ((left[a] / N) * (right[bb] / N)))
-        return s
-    wi, wl, wr = collections.Counter(), collections.Counter(), collections.Counter()
-    for w in toks:
-        for a, b2 in zip(w, w[1:]):
-            wi[(a, b2)] += 1; wl[a] += 1; wr[b2] += 1
-    within = mi(wi, wl, wr, max(1, sum(wi.values())))
-    bi, bl, br = collections.Counter(), collections.Counter(), collections.Counter()
-    for w1, w2 in zip(toks, toks[1:]):
-        bi[(w1[-1], w2[0])] += 1; bl[w1[-1]] += 1; br[w2[0]] += 1
-    bound = mi(bi, bl, br, max(1, sum(bi.values())))
-    top = sum(c for _, c in pairs.most_common(10)) / tot * 100
-    return dict(types=len(cnt), hapax=100 * hap / len(cnt), length=len(flat) / n,
-                h2=h2, succ=2 ** hb, top10=top, within=within, boundary=bound)
-
-
-from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
-
+def metrics_of_lines(lines_or_toks):
+    """Единая линейка: см. scripts/lib/metrics.py (своих формул не держим)."""
+    xs = lines_or_toks
+    if xs and isinstance(xs[0], list):
+        xs = [w for l in xs for w in l]
+    m = C.metrics(list(xs))
+    m["bnd"], m["inn"] = m["boundary"], m["within"]
+    return m
 
 def gen(lex, tr, lens, C=100, r=0.30, eps=0.0, ntok=35200, seed=1, maxlen=9):
     rnd = random.Random(seed)
@@ -128,6 +100,7 @@ def gen(lex, tr, lens, C=100, r=0.30, eps=0.0, ntok=35200, seed=1, maxlen=9):
 
 
 def score(m):
+    from canon import EVA as MS  # единственный источник
     d = []
     for k, v in MS.items():
         dv = m[k]
@@ -145,7 +118,7 @@ def main():
                 grid.append((C, r, eps))
     for C, r, eps in grid:
         toks = gen(lex, tr, lens, C=C, r=r, eps=eps)
-        m = metrics(toks)
+        m = metrics_of_lines(toks)
         s, mx = score(m)
         best.append((s, mx, C, r, eps, m))
         print("C=%-4d r=%.2f eps=%.2f | мср %.3f макс %.3f | типы %d гап %.0f%% дл %.2f h2 %.2f прод %.2f топ %.1f вн %.2f ст %.3f" % (
@@ -155,7 +128,8 @@ def main():
     for b in best[:3]:
         print("  мср %.3f макс %.3f при C=%d r=%.2f eps=%.2f" % (b[0], b[1], b[2], b[3], b[4]))
         print("   ", {k: round(v, 3) for k, v in b[5].items()})
-    print(" рукопись:", MS)
+    from canon import EVA as _EVA
+    print(" рукопись:", _EVA)
     json.dump([{k: (v if not isinstance(v, dict) else v) for k, v in zip(("score", "max", "C", "r", "eps", "m"), b)} for b in best[:5]],
               open("results/raw/tune.json", "w"), ensure_ascii=False, indent=1)
 
