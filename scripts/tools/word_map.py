@@ -117,7 +117,7 @@ const SECTIONS = __SECTIONS__, L = __T__;
 const DATA = __DATA__;
 const c = document.getElementById('cv'), ctx = c.getContext('2d');
 let W = 1400, H = 900, pts = [], hover = null, query = '';
-let view = {a:0, p:0.62, s:1, x:0, y:0};
+let view = {a:0, p:0.30, s:1, x:0, y:0};
 const COL = {};
 SECTIONS.forEach((s,i)=>{ COL[s] = 'hsl('+(i*45%360)+',55%,42%)'; });
 const cloudCol = n=>'hsl('+(n*40%360)+',40%,55%)';
@@ -186,7 +186,7 @@ function layout(){
     const list = cloudBySec[s];
     if (!list.length) return;
     const a = nodes[s].a, half = Math.PI/SECTIONS.length*0.9;
-    const rr0 = Math.min(W,H)*0.32 + 18;
+    const rr0 = Math.min(W,H)*0.32 - 88;
     list.forEach((c, j)=>{
       const t = list.length === 1 ? 0.5 : 0.06 + 0.88*j/(list.length-1);
       const rr = rr0 + 26*(j%3);
@@ -207,8 +207,8 @@ function project(p){
   const x1 = dx*ca - dy*sa, y1 = dx*sa + dy*ca;
   const cp = Math.cos(view.p), sp = Math.sin(view.p);
   const y2 = y1*cp - p.z*sp;
-  const d  = y1*sp + p.z*cp;
-  const k = 1/(1 + d*0.00035);
+  const d  = -(y1*sp + p.z*cp);
+  const k = 1;
   return {sx: cx + view.x + x1*k*view.s, sy: cy + view.y + y2*k*view.s, d};
 }
 
@@ -276,7 +276,7 @@ c.addEventListener('mousemove', e=>{
       if (e.shiftKey){ view.x = drag.vx+dx; view.y = drag.vy+dy; }
       else {
         view.a = drag.a + dx*0.006;
-        view.p = Math.max(0.02, Math.min(1.30, drag.p + dy*0.006));
+        view.p = Math.max(0.05, Math.min(1.20, drag.p + dy*0.006));
       }
       draw();
     }
@@ -292,7 +292,7 @@ c.addEventListener('wheel', e=>{
   view.s = Math.min(8, Math.max(0.5, view.s*k));
   draw();
 }, {passive:false});
-c.addEventListener('dblclick', ()=>{ view = {a:0, p:0.62, s:1, x:0, y:0}; draw(); });
+c.addEventListener('dblclick', ()=>{ view = {a:0, p:0.30, s:1, x:0, y:0}; draw(); });
 c.addEventListener('click', e=>{
   if (moved) return;
   const r = c.getBoundingClientRect();
