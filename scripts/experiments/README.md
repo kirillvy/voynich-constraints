@@ -30,6 +30,7 @@ Bootstrap встроен в скрипты: он поднимается до `sc
 |---|---|
 | `crib_simon_letters.py` | криб по именам Simon of Genoa, буквенный отжиг |
 | `crib_simon_syllables.py` | то же, слоговой отжиг |
+| `crib_control.py` | контроль криба: что даёт K известных пар при неизвестном механизме |
 
 ## `experiments/schemes/` — схемы кодирования
 
