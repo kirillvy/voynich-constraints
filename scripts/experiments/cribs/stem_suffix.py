@@ -35,7 +35,7 @@ def main():
                 stems[(choice.get(t, cs[0]) if it else cs[0])[0]] += 1
         for t, cs in cand.items():
             if cs:
-                choice[t] = max(cs, key=lambda x: (stems[x[0]], -len(x[1])))
+                choice[t] = max(cs, key=lambda x: (stems[x[0]], len(x[1])))
     stems, sufs = collections.Counter(), collections.Counter()
     for t, (st, su) in choice.items():
         stems[st] += 1
