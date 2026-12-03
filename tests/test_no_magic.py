@@ -299,3 +299,37 @@ class TestOutputs(unittest.TestCase):
         from scripts.lib.out import outputs
         self.assertEqual(outputs.audit(), [],
                          "файлы вне инвентаря outputs.KNOWN")
+
+
+class TestCanonDoc(unittest.TestCase):
+    """L4l: числа в документации — проекция canon.py; приёмка — по коридору ядра."""
+
+    def test_index_matches_canon(self):
+        from scripts.tools import canon_doc
+        self.assertEqual(canon_doc.current_block(canon_doc.read_doc()),
+                         canon_doc.render(),
+                         "docs/INDEX.md разошёлся с canon.py; прогоните canon_doc --write")
+
+    def test_acceptance_uses_core_band(self):
+        from unittest import mock
+        from scripts.lib.core import canon, metrics, target
+        m = dict(canon.GLYPH)
+        m["hapax"] = 81.7   # внутри полного разброса (66,4–83,4), вне ядра (67,4–72,4)
+        with mock.patch.object(metrics, "metrics", return_value=m):
+            r = target.check(["a"], glyphs=False)
+        self.assertEqual(r["failed"], ["hapax"],
+                         "check() обязан принимать по CORE_BAND, а не по SPREAD")
+
+    def test_no_stale_corridor(self):
+        import glob
+        import os
+        from scripts import REPO
+        names = ["README.md", "SUMMARY.md", "RESULTS.md", "MECHANISM.md",
+                 "TESTING.md", "AGENTS.md", "AUDIT.md", "TODO.md"]
+        paths = [os.path.join(REPO, n) for n in names]
+        paths += glob.glob(os.path.join(REPO, "docs", "*.md"))
+        paths += glob.glob(os.path.join(REPO, "docs", "adr", "*.md"))
+        bad = [os.path.relpath(p, REPO) for p in paths
+               if os.path.isfile(p) and "11,77" in open(p, encoding="utf-8").read()]
+        self.assertEqual(bad, [], "устаревший коридор продолжений 11,77–16,09: "
+                                  + ", ".join(bad))

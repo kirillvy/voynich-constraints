@@ -65,6 +65,7 @@ REC_BASELINE = "baseline"                  # все корпуса на одно
 REC_COMPARE = "compare_corpora"            # равные объёмы, 30 000 токенов
 REC_BLIND_DEVICE = "blind_device"          # слепой тест устройства
 REC_LABELS_CLASSES = "labels_classes"      # банки против объектов
+REC_ACCEPTANCE = "acceptance"              # устройство против коридора ядра
 
 # все известные записи; record.save() не пускает незарегистрированное имя
 RECORDS = {
@@ -72,6 +73,7 @@ RECORDS = {
     REC_COMPARE: "сравнение при равном объёме 30 000 токенов (compare.py)",
     REC_BLIND_DEVICE: "слепой тест устройства (blind_device.py)",
     REC_LABELS_CLASSES: "разметка: банки против объектов (class_test.py)",
+    REC_ACCEPTANCE: "приёмка устройства по коридору ядра (core_acceptance.py)",
 }
 
 def records():

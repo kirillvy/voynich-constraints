@@ -7,10 +7,10 @@
 import os
 import sys
 
-from scripts.lib.core.target import CORRIDOR, check, dev, show, to_glyphs
+from scripts.lib.core.target import CORE_BAND, SPREAD, check, dev, show, to_glyphs
 from scripts.lib.out import corpus  # пути к данным
 
-__all__ = ["CORRIDOR", "check", "dev", "show", "to_glyphs"]
+__all__ = ["CORE_BAND", "SPREAD", "check", "dev", "show", "to_glyphs"]
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:

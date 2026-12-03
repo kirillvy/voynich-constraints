@@ -79,14 +79,16 @@ hapax legomena, word length, second-order entropy, number of possible continuati
 share of the ten commonest letter pairs, letter coupling inside words, and coupling
 across word boundaries.
 
-**Five facts that survive.** (1) The vocabulary is twice as dense as any natural
-language: 7,109 types over 35,201 tokens at mean length 4.98, against 4,222 types and
-length 5.79 for Latin of comparable size. (2) Coupling inside words is 2–3× higher
-(1.67 vs 0.52–0.91), while words do not predict their neighbours. (3) Boundary coupling
-exists but is weak and flat (0.164 vs 0.024–0.106). (4) There is no numeral layer at
-all — 0.9 per mille against 4.8–52.4 in real recipe books and alchemy. (5) Labels are
-never echoed in the running text (1.8%), whereas a Latin herbal repeats a plant's name
-in its own entry 85% of the time.
+**Vocabulary density is not anomalous.** At equal 30,000-token samples the manuscript
+yields 6,298 types, in line with the comparison corpora; an earlier claim that the
+vocabulary was "twice as dense" compared samples of different size.
+
+**Four facts that survive.** (1) Coupling inside words is 2–3× higher (1.67 vs
+0.52–0.91), while words do not predict their neighbours. (2) Boundary coupling exists
+but is weak and flat (0.164 vs 0.024–0.106). (3) There is no numeral layer at all —
+0.9 per mille against 4.8–52.4 in real recipe books and alchemy. (4) Labels are never
+echoed in the running text (1.8%), whereas a Latin herbal repeats a plant's name in its
+own entry 85% of the time.
 
 **Rejected.** Simple substitution and homophonic ciphers do not reproduce the
 intra-word coupling; abbreviation and ligatures need ~100 signs, four times the

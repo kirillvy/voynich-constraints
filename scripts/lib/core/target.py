@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Единственный источник целевых чисел рукописи.
 
-Здесь и только здесь живут: среднее, коридор и расчёт отклонения.
+Здесь и только здесь живут: среднее, коридоры и расчёт отклонения.
 Любой скрипт, которому нужен «эталон рукописи», импортирует отсюда —
 своих копий чисел в коде быть не должно (правило 1 из AGENTS.md).
 
-    from scripts.lib.core.target import EVA, GLYPH, CORRIDOR, dev, report, check
+Приёмка идёт по коридору **ядра** (`CORE_BAND`, PROTOCOL.md шаг 2а), а не по
+полному разбросу (`SPREAD`): разброс описывает неоднородность рукописи,
+ядро — норму, в которую обязан попадать механизм.
+
+    from scripts.lib.core.target import EVA, GLYPH, CORE_BAND, SPREAD, dev, report, check
 
     EVA["succ"]                     # 8.23 — среднее по полной рукописи в единицах EVA
     GLYPH["length"]                 # 4.456 — то же на глифах
     report(m, unit="eva")           # строки: значение, среднее, отклонение
-    check(tokens)                   # приёмка по коридору (токены в EVA)
+    check(tokens)                   # приёмка по коридору ядра (токены в EVA)
 
 Запуск из корня репозитория:
     python3 scripts/lib/target.py путь/к/файлу.txt
@@ -20,13 +24,14 @@ import sys
 
 from scripts.lib.core import metrics as C
 from scripts.lib.core.canon import (  # noqa: F401
-    CORRIDOR,
+    CORE_BAND,
     EVA,
     FOR_CALIBRATION,
     GLYPH,
     HELD_OUT,
     MAP,
     NOT_IN_ACCEPTANCE,
+    SPREAD,
 )
 from scripts.lib.out import corpus  # пути к данным
 
@@ -56,25 +61,25 @@ def mean_dev(m, unit="eva", keys=None):
         return 0.0
     return sum(abs(dev(m[k], k, unit)) for k in keys) / len(keys)
 
-def report(m, unit="eva", corridor=False):
-    """Строки отчёта: мерка, значение, среднее, отклонение, [коридор, вердикт]."""
+def report(m, unit="eva", core=False):
+    """Строки отчёта: мерка, значение, среднее, отклонение, [ядро, вердикт]."""
     rows = []
     for k, t in target(unit).items():
         if k not in m:
             continue
         row = {"key": k, "value": m[k], "target": t, "dev": dev(m[k], k, unit)}
-        if corridor and k in CORRIDOR:
-            lo, hi = CORRIDOR[k]
+        if core and k in CORE_BAND:
+            lo, hi = CORE_BAND[k]
             row.update(lo=lo, hi=hi, ok=(lo <= m[k] <= hi))
         rows.append(row)
     return rows
 
 def check(toks, glyphs=True):
-    """Приёмка механизма по коридору. toks — токены в EVA."""
+    """Приёмка механизма по коридору ядра. toks — токены в EVA."""
     data = [to_glyphs(w) for w in toks] if glyphs else list(toks)
     m = C.metrics(data)
     rows, failed = [], []
-    for k, (lo, hi) in CORRIDOR.items():
+    for k, (lo, hi) in CORE_BAND.items():
         ok = lo <= m[k] <= hi
         rows.append({"key": k, "value": m[k], "lo": lo, "hi": hi, "ok": ok})
         if not ok:
@@ -83,9 +88,9 @@ def check(toks, glyphs=True):
 
 def show(name, toks, glyphs=True):
     r = check(toks, glyphs)
-    print("=== {}: {} ===".format(name, "В КОРИДОРЕ" if r["ok"] else "ВНЕ КОРИДОРА"))
+    print("=== {}: {} ===".format(name, "В ЯДРЕ" if r["ok"] else "ВНЕ ЯДРА"))
     for row in r["rows"]:
-        print("  %-9s %7.3f   коридор %6.2f–%6.2f   %s"
+        print("  %-9s %7.3f   ядро %6.2f–%6.2f   %s"
               % (row["key"], row["value"], row["lo"], row["hi"], "ок" if row["ok"] else "НЕТ"))
     return r
 
