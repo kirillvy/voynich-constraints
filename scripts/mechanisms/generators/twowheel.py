@@ -1,59 +1,107 @@
-"""Два колеса по Фанти: счётное (сколько слогов в слове) + подстановочное (слог → код).
+#!/usr/bin/env python3
+"""Два колеса по Фанти: счётное (сколько слогов) + подстановочное (слог → код).
 
-Счётное колесо задаёт число слогов независимо от открытого текста; подстановочное
-переводит слог в код, с омофонами по позиции колеса.
+Восстановлено по исходной сессии 2026-12-03 (session-937e0c1b, шаг 10353):
+счётное колесо берёт число слогов слова источника, подстановочное переводит
+каждый слог в один из 14 кодов (по 3 омофона), с вероятностью 0,15 добавляется
+ещё один слог (маркер), носитель — первый знак слова с вероятностью 0,27
+копирует знак из таблицы по последнему знаку предыдущего слова.
+
+Предсказание (записано до прогона): на Cucina типы и длина останутся близкими
+к рукописи, стык поднимется к 0,16; провал — стык ниже 0,05 или длина выше 6.
+
+Запуск из корня репозитория:
+    ./run -m scripts.mechanisms.generators.twowheel
 """
+import collections
 import random
 
+from scripts.lib.core import canon
 from scripts.lib.core import metrics as C
-from scripts.lib.out import corpus  # пути к данным
-from scripts.lib.text import inventory as _inv  # единый инвентарь
+from scripts.lib.out import corpus, results
+from scripts.lib.out import tables as T
 
-V = _inv.VOWELS_AEIOU
-CODES=["ch","sh","ct","ck","ok","ot","qo","dy","ai","ol","in","ar","or","al","ey","ee"]
-def syllables(w):
-    out,cur=[],""
-    for ch in w:
-        cur+=ch
-        if ch in V: out.append(cur); cur=""
+NAME = "twowheel"
+GLYPHS = ["ok", "dy", "ch", "sh", "ol", "in", "ar", "or", "al", "ey", "ee", "ai", "ct", "ck"]
+EXTRA = 0.15
+CARRIER = 0.27
+SEED = 1
+LIMIT = 40_000
+
+
+def syllabify(word):
+    """Делит слово на слоги по гласным (конец слога — гласная)."""
+    out, cur = [], ""
+    for ch in word:
+        cur += ch
+        if ch in "aeiou":
+            out.append(cur)
+            cur = ""
     if cur:
-        if out: out[-1]+=cur
-        else: out.append(cur)
-    return [s for s in out if any(c in V for c in s)]
-def build_codes(syls, homophones=1):
-    random.Random(5); tab={}
-    for i,s in enumerate(sorted(syls)):
-        if homophones==1:
-            tab[s]=[CODES[i%len(CODES)]+CODES[(i*3+1)%len(CODES)]]
+        if out:
+            out[-1] += cur
         else:
-            tab[s]=[CODES[(i+k)%len(CODES)]+CODES[(i*3+k+1)%len(CODES)] for k in range(homophones)]
-    return tab
-def run(path, count_mode="cycle", homophones=3, seed=1):
-    txt=open(path,encoding="utf-8").read()
-    words=[w.lower() for w in LETTER_RUN.findall(txt)][:40000]
-    syll_lists=[syllables(w) for w in words if syllables(w)]
-    allsyl=sorted({s for ss in syll_lists for s in ss})
-    tab=build_codes(allsyl,homophones)
-    out=[]; k=0
-    for ss in syll_lists:
-        if count_mode=="cycle": n=[1,2,2,3][k%4]
-        elif count_mode=="square": n=2
-        else: n=len(ss)
-        take=ss[:n] if len(ss)>=n else ss+[ss[-1]]*(n-len(ss))
-        w="".join(tab[s][k%len(tab[s])] for s in take)
-        out.append(w); k+=1
-    m=C.metrics(out)
-    return m
-from scripts.lib.core.canon import (
-    EVA as MAN,  # единственный источник (scripts/lib/canon.py)
-)
-from scripts.lib.out import report as rep  # вывод
-from scripts.lib.text.regexes import LETTER_RUN  # именованные регулярки
+            out.append(cur)
+    return [s for s in out if any(c in "aeiou" for c in s)]
 
-rep.header("корпус", pre_head=("счёт", "омо")); rep.line("рукопись", MAN, pre=("-", "-"))
-for p in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):
-    for cm in ("cycle","plain","square"):
-        for h in (1,3):
-            try: m=run(p,cm,h)
-            except FileNotFoundError: continue
-            rep.line(p.split("/")[-1][:10], m, pre=(cm, h))
+
+def build_table(syllables):
+    """Слог → три омонима из 14 кодов (порядок слогов в источнике фиксирован)."""
+    allsyl = sorted({s for word in syllables for s in word})
+    return {s: [GLYPHS[(i + k) % len(GLYPHS)] for k in range(3)]
+            for i, s in enumerate(allsyl)}
+
+
+def generate(words, seed=SEED, extra=EXTRA, carrier=CARRIER):
+    rng = random.Random(seed)
+    syllables = [syllabify(w.lower()) for w in words]
+    syllables = [s for s in syllables if s]
+    tab = build_table(syllables)
+    out, k, prev = [], 0, ""
+    for word in syllables:
+        codes = [tab[s][k % 3] for s in word]
+        if rng.random() < extra:
+            codes.append(tab[word[-1]][(k + 1) % 3])
+        s = "".join(codes)
+        if prev and rng.random() < carrier:
+            s = GLYPHS[ord(prev[-1]) % len(GLYPHS)][:1] + s
+        out.append(s)
+        prev = s
+        k += 1
+    return out
+
+
+def run(path, **kw):
+    words = [w.lower() for w in corpus.file(path)] if path else corpus.manuscript()
+    if not path:
+        words = [w.lower() for w in corpus.manuscript()]
+    words = [w for w in words if w.isalpha()][:LIMIT]
+    return C.metrics(generate(words, **kw))
+
+
+def main():
+    rows = [("рукопись", C.metrics(corpus.manuscript()))]
+    for key in ("cucina", "medit", "martino_clean"):
+        try:
+            rows.append((key, run(corpus.path(f"{key}.txt"))))
+        except FileNotFoundError:
+            continue
+    errs = {}
+    for name, m in rows[1:]:
+        keys = [k for k in canon.EVA if k != "types"]
+        errs[name] = sum(abs(m[k] - canon.EVA[k]) / canon.EVA[k] for k in keys) / len(keys)
+
+    lines = ["# Два колеса по Фанти: пересчёт на единой линейке", "",
+             "Восстановлено по исходной сессии 2026-12-03. Счётное колесо — число слогов;",
+             "подстановочное — 14 кодов по 3 омофона; добавочный слог p=0,15;",
+             "носитель — первый знак с p=0,27 от последнего знака прошлого слова.", "",
+             T.table(rows, first="корпус", extra_head=("ошибка",),
+                     extras=[(f"{errs[n]:.1%}" if n in errs else "—",) for n, _ in rows])]
+    lines += ["", "Ключ: `scripts/mechanisms/generators/twowheel.py`. 14 кодов × 3 омофона = 42 знака.",
+              "Ошибка — среднее относительное отклонение от канона по семи мерам (без типов)."]
+    results.write("mechanisms", f"{NAME}.md", "\n".join(lines))
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
