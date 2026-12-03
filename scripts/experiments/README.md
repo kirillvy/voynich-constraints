@@ -61,4 +61,5 @@ Bootstrap встроен в скрипты: он поднимается до `sc
 | `timm_selfcitation.py` | официальный генератор Timm (Java, MIT) |
 | `timm_ablation.py` | абляции порта Timm: морфер, canFollow |
 | `timm_stitch.py` | Timm + перенос последнего глифа (сетка p) |
+| `timm_seeds.py` | Timm: устойчивость к seed |
 | `generator_battery.py` | общая батарея для любого генератора |
