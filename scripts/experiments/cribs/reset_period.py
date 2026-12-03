@@ -49,7 +49,9 @@ def main():
             ws_ = [norm(x) for x in re.split(r"[.\s]+", r.get("text_clean") or "")]
             if ws_:
                 lens.append(len(ws_))
-    md += ["", "## Семя по строкам", "",
+    ws = [norm(w) for w in open(C.path(C.MARTINO)).read().split()]
+    ws = ([w for w in ws if w] * 4)[:11645]
+    md += ["", "## Семя по строкам (травяная латынь, 11 645 слов)", "",
            "| сдвиг за строку | типы | гапакс | длина | h2 | продолж. | топ-10 | внутри |",
            "|---|---|---|---|---|---|---|---|"]
     for k in (1, 2, 5):
