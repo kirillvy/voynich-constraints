@@ -96,13 +96,13 @@ def main():
         for r in (0.15, 0.30, 0.45):
             for eps in (0.0, 0.10, 0.25):
                 grid.append((nc, r, eps))
-    for C, r, eps in grid:
-        toks = gen(lex, tr, lens, C=C, r=r, eps=eps)
+    for nc, r, eps in grid:
+        toks = gen(lex, tr, lens, C=nc, r=r, eps=eps)
         m = metrics_of_lines(toks)
         s, mx = score(m)
-        best.append((s, mx, C, r, eps, m))
+        best.append((s, mx, nc, r, eps, m))
         print("C=%-4d r=%.2f eps=%.2f | мср %.3f макс %.3f | типы %d гап %.0f%% дл %.2f h2 %.2f прод %.2f топ %.1f вн %.2f ст %.3f" % (
-            C, r, eps, s, mx, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
+            nc, r, eps, s, mx, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
     best.sort()
     rep.note("\nлучшее:")
     for b in best[:3]:

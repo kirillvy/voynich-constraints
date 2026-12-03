@@ -2,8 +2,8 @@
 
     ./run -m scripts.tools.doctor
 """
-import os
 import importlib
+import os
 import sys
 
 from scripts import REPO
@@ -26,7 +26,6 @@ def main():
         except Exception as e:
             problems.append(f"{m} не установлен ({e})")
     try:
-        import mlx.core
         print("mlx         {}".format(getattr(importlib.import_module("mlx.core"), "__version__", "есть")))
     except Exception:
         print("mlx         нет (необязательно: нейросетевые зонды)")
