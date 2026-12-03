@@ -267,6 +267,12 @@ Cucina, Martino, Плиния — она выдаёт обычную прозу:
                                      # поставит requirements.txt и проверит данные
 ```
 
+**Данные рукописи.** Транслитерация ZL (`data/third_party/eva_lines.jsonl`, 43 МБ)
+в git не входит: скачайте `ZL3b-n.txt` с voynich.nu и разберите
+`./run -m scripts.corpora.build_zl` (подробно — `data/SOURCES.md`). Без файла
+`./run -m scripts.tools.doctor` скажет, чего не хватает; чужие корпуса качает
+`./run -m scripts.corpora.fetch_all`.
+
 Дальше всё запускается через `./run` из корня репозитория:
 
 ```bash

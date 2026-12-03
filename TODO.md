@@ -19,20 +19,21 @@
 
 ## Свободные хвосты
 
-- `fetch_all.py` не скачивает рукопись: ZL-транслитерацию надо класть руками
-  (см. `results/transfer/cleanroom.md`). Хвост: автоматизировать или явно
-  требовать в README на первом экране. (не привязаны к линии)
+- [x] `fetch_all.py` не скачивает рукопись: требование вынесено в README
+  («Данные рукописи» в разделе «Запуск»); см. `results/transfer/cleanroom.md`.
 
-- [ ] Проверить, что числа в свежих записях (`reading_order`, `geometry_key`,
-      `zodiac_prefix_sets`, `zodiac_structure`, `section_corridor*`) воспроизводятся
-      скриптами, а не вписаны в текст руками.
-- [ ] Решить, делается ли пер-раздельная приёмка: числа разделов на равном объёме
-      есть (`section_corridor_volume.md`), но порог для разделов не выбран.
+- [x] Числа в свежих записях проверены 2026-12-03: `reading_order`, `geometry_key`,
+      `zodiac_prefix_sets`, `zodiac_structure`, `section_corridor`,
+      `section_corridor_volume`, `section_acceptance` перезапущены — записи
+      воспроизводятся байт в байт (git не показал диффа).
+- [x] Пер-раздельная приёмка делается: порог — 5–95% окна раздела на 800 токенов,
+      решение записано в `results/numbers/section_acceptance.md`; устройство даёт
+      0–5 из 7 по разделам.
 - [x] Свести `wheel_final.load_voynich` к `corpus.manuscript(lines=True)` — сделано
       2026-12-03; но `twowheel`/`twolevel` всё равно не воспроизводят записанные
       числа (1 460–7 190 типов против 7 091) — нужен разбор их алгоритма.
-- [ ] Восстановить или списать `hybrid`, `wordcipher`, `encode_summa`,
-      `medit_full_battery`: скриптов либо нет, либо они не дают чисел записи.
+- [x] `wordcipher`/`hybrid` восстановлены и пересчитаны (`results/review.md`);
+      `encode_summa`/`medit_full_battery` — варианты ротора, помечены архивом.
 
 - [x] `report.audit()` — 14 рукописных строк таблиц в 12 файлах; три колеса
       и `section_gen` переведены на `metrics()`, остальные — на `rep.note`/`rep.line`.
