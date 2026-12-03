@@ -94,6 +94,9 @@
 **Рабочая гипотеза (не установлено).** Текст мог быть каталогом с минимальной базой:
 200 самых частых слов покрывают 56% токенов — как у реального травника (52%);
 новые слова добавляются до конца (1 040 новых типов в последней пятой части).
+Плотность каталога совпадает с сокращённым: статья травника — 97 слов против 192
+у Трактата (27% статей и 14% текста), а рецепты не перенесены в фармацевтику
+(2,6 тыс. слов на 234 подписи), а отброшены — `results/structure/catalog_density.md`.
 Записи начинаются с отдельного регистра имён: первое слово абзаца новее и длиннее
 (длина 6,07 против 4,96, гапакс 94% против 68%, на `o` 6,9% против 20,6%).
 Общей словообразовательной основы у имён нет: общие начала — свойство всего словаря EVA.
@@ -172,7 +175,11 @@ the summary is `results/review.md`.
 
 **Working hypothesis (not established).** The text may be a catalogue with a minimal
 base: the 200 most frequent words cover 56% of tokens, as in a real herbal (52%), and
-new words keep appearing to the end (1,040 new types in the last fifth). Entries open
+new words keep appearing to the end (1,040 new types in the last fifth). The catalogue
+density matches an abridged copy: a herbal entry is 97 words against 192 in the
+Tractatus (27% of articles, 14% of the text), and the recipes were dropped rather
+than moved to the pharmaceutical section (2.6k words over 234 labels) —
+`results/structure/catalog_density.md`. Entries open
 with a separate name register: the first word of a paragraph is newer and longer
 (length 6.07 vs 4.96, hapax 94% vs 68%, initial `o` 6.9% vs 20.6%). The names share no
 word-forming root: shared onsets are a property of the whole EVA lexicon. This describes
