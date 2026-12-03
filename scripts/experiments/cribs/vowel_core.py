@@ -34,8 +34,7 @@ def main():
                 break
         if hit:
             cov += 1
-            if t in types:
-                cov_t += 1
+    cov_t = sum(1 for t in types if any(ch in VOW for ch in t[1:-1]))
     md = ["# Канон: префикс + [гласное ядро] + суффикс", "",
           f"Покрытие: токенов {cov} из {len(toks)} ({100*cov/len(toks):.0f}%),",
           f"типов с ядром — {cov_t} из {len(types)}.", "",
