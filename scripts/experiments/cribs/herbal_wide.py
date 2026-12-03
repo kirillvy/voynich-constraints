@@ -44,7 +44,16 @@ def main():
     for k in ("hapax", "length", "h2", "succ", "top10", "within", "boundary"):
         out_md.append(f"| {names[k]} | {m[k]:.2f} | {man[k]:.2f} |")
     bad = [k for k, (lo, hi) in T.CORE_BAND.items() if not lo <= m[k] <= hi]
-    out_md += ["", f"Вне коридора канона: {len(bad)} из 7 ({', '.join(bad)})."]
+    n = len(mtoks) // 4
+    chunks = [M.metrics(mtoks[i * n:(i + 1) * n]) for i in range(4)]
+    rng_s = (min(c["succ"] for c in chunks), max(c["succ"] for c in chunks))
+    rng_h = (min(c["hapax"] for c in chunks), max(c["hapax"] for c in chunks))
+    out_md += ["", f"Вне коридора канона: {len(bad)} из 7 ({', '.join(bad)}).",
+               "",
+               "Коридор канона построен на сравнении 30-тысячных объёмов, а травник — "
+               f"подмножество {len(mtoks)} слов. Его собственный разброс по четвертям: "
+               f"продолжения {rng_s[0]:.2f}–{rng_s[1]:.2f}, гапакс {rng_h[0]:.1f}–{rng_h[1]:.1f}%. "
+               "Поэтому сравнивать с травником надо его числа (7,88 и 68,6), а не с полосой."]
     R.write(R.NUMBERS, f"{NAME}.md", "\n".join(out_md))
     cols = [("metric", "мера", "{}"), ("variant", "вариант", "{:.2f}"),
             ("manuscript", "рукопись", "{:.2f}")]
