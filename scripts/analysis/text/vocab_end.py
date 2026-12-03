@@ -28,7 +28,7 @@ def clean(t: str) -> list[str]:
 
 
 def load_tokens() -> list[str]:
-    recs = [json.loads(line) for line in open(corpus.path("eva_lines.jsonl"))]
+    recs = [json.loads(line) for line in open(corpus.path(corpus.EVA_LINES))]
     lines = [clean(r.get("text_clean") or "") for r in recs
              if r.get("line_type") == "paragraph"]
     return [w for line in lines if len(line) >= 2 for w in line]
