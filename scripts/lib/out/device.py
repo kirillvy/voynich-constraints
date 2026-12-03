@@ -77,9 +77,10 @@ def _rotate(wd, shift, kind):
 
 
 def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False, tau=None,
-        rot=0, rot_kind="word", rot_step=1, c=C_CLOSED, qcap=0, lex=None):
+        rot=0, rot_kind="word", rot_step=1, c=C_CLOSED, qcap=0, lex=None, tr=None):
     R = random.Random(seed)
     lex = lex if lex is not None else LEX
+    tr = tr if tr is not None else TR
     byfirst = collections.defaultdict(list)
     for wd, q in lex: byfirst[wd[0]].append(wd)
     lex_sorted = sorted(lex, key=lambda x: -x[1])
@@ -98,7 +99,7 @@ def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False, tau=None
             use = 1.0
             if tau is not None and pos >= 1:
                 use = __import__("math").exp(-(pos - 1) / float(tau))
-            d = TR.get(prev) if (prev is not None and R.random() < use) else None; ch = None
+            d = tr.get(prev) if (prev is not None and R.random() < use) else None; ch = None
             if d and R.random() >= eps:
                 r = R.random(); acc = 0.0
                 for y, p in d.items():
