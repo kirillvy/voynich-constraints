@@ -115,6 +115,14 @@
 Опровергло бы: приватные слова, начинающие абзац, не отличаются от прочих
 на отложенных страницах.
 
+
+**Предел без ключа.** Если рукопись — Decknamen (условные имена вместо названий),
+связь «слово ↔ значение» произвольна и статистикой не восстанавливается. Наши данные
+это допускают: подписи не повторяются в тексте (совпадений меток с зачинами ~10%,
+`results/structure/internal_pairs.md`), имена переиспользуются между разделами, и ни
+одной пары с известным значением нет. Отличить Decknamen от шифра без внешнего ключа
+статистика не может; вывод «описание, а не объяснение» верен в обоих случаях.
+
 ---
 
 ## English
@@ -208,3 +216,12 @@ role changes gradually; separate section dictionaries as discrete sets are not
 supported. See `results/structure/section_vocab_overlap.md` and `core_vs_private.md`.
 It would be refuted if paragraph-initial private words stop differing from the rest
 on held-out pages.
+
+**The limit without a key.** If the manuscript is Decknamen (cover names instead of
+plant names), the word–meaning link is arbitrary and cannot be recovered statistically.
+Our data are consistent with this: labels do not recur in the text (label–headword
+overlap about 10%, `results/structure/internal_pairs.md`), names are reused across
+sections, and there is no pair with a known meaning. Statistics cannot distinguish
+Decknamen from a cipher without an external key; the conclusion "a description, not an
+explanation" holds in both cases.
+
