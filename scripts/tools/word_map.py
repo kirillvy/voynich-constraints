@@ -27,6 +27,7 @@ TEXTS = {
         "private": "приватных (1 раздел)",
         "bridges": "мостиков (2)",
         "clouds": "облаков (3+)",
+        "uniq": "своих", "shared": "общих",
         "sections": "разделов:",
         "names": {"herbal": "травник", "pharmaceutical": "фармацевтика",
                   "astronomical": "астрономия", "zodiac": "зодиак",
@@ -43,6 +44,7 @@ TEXTS = {
         "private": "private (1 section)",
         "bridges": "bridges (2)",
         "clouds": "clouds (3+)",
+        "uniq": "own", "shared": "shared",
         "sections": "sections:",
         "names": {"herbal": "herbal", "pharmaceutical": "pharmaceutical",
                   "astronomical": "astronomy", "zodiac": "zodiac",
@@ -100,6 +102,7 @@ h1{font-size:15px;margin:6px 0}
 small{color:#6b5433}
 input{width:100%;padding:4px;margin:4px 0;font:12px monospace}
 a.lang{float:right;font-size:11px;color:#8a6a3a}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 </style>
 <div id="wrap">
  <div id="c"><canvas id="cv"></canvas></div>
@@ -308,9 +311,21 @@ document.getElementById('q').addEventListener('input', e=>{
 const n1=DATA.filter(d=>d[1].length===1).length,
       n2=DATA.filter(d=>d[1].length===2).length,
       n3=DATA.filter(d=>d[1].length>=3).length;
+let rows = '';
+for (const s of SECTIONS){
+  let u = 0, sh = 0;
+  for (const d of DATA) for (const a of d[1]) if (a[0] === s){
+    if (d[1].length === 1) u++; else sh++;
+  }
+  rows += `<tr><td><span class="dot" style="background:${COL[s]}"></span>${L.names[s]}</td>`+
+          `<td align="right">${u}</td><td align="right">${sh}</td></tr>`;
+}
 document.getElementById('legend').innerHTML =
   `<hr><b>${L.total}: ${DATA.length}</b><br>${L.private}: ${n1}<br>`+
-  `${L.bridges}: ${n2}<br>${L.clouds}: ${n3}`;
+  `${L.bridges}: ${n2}<br>${L.clouds}: ${n3}`+
+  `<hr><table style="width:100%;border-collapse:collapse;font-size:12px">`+
+  `<tr><th align="left"></th><th align="right">${L.uniq}</th><th align="right">${L.shared}</th></tr>`+
+  rows + `</table>`;
 resize();
 </script></html>
 """
