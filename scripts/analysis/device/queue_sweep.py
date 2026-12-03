@@ -20,10 +20,11 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Свип правила расходования списка: закрытый класс + очередь, параметр возврата."""
 import json,re,collections,random,importlib.util,sys
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py")); w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
-recs=[json.loads(l) for l in open('data/eva_lines.jsonl')]
+recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
     t=re.sub(r"<[^>]*>","",t); t=re.sub(r"\[[^\]]*\]","",t)
     t=t.replace(",",".").replace(";",".").replace("?",".")

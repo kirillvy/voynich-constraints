@@ -21,6 +21,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Поиск таблицы омофонов, при которой диск воспроизводит словарь рукописи."""
 import random, collections, math, statistics as st, importlib.util, itertools
 spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
@@ -31,7 +32,7 @@ CORE=["k","t","p","l","r","m","d","s","ch","sh","n","q","c"]
 VOW=["e","o","a","i"]
 SUF=["","y","l","n","r","dy","in"]
 AL="abcdefghilmnopqrstuvx"
-src=" ".join(l.strip() for l in open('data/pliny.txt',errors='ignore') if l.strip())[:70000].lower()
+src=" ".join(l.strip() for l in open(corpus.path('pliny.txt'), errors='ignore') if l.strip())[:70000].lower()
 FR=collections.Counter(c for c in src if c in AL); tot=sum(FR.values())
 
 def make_pool(n, seed):

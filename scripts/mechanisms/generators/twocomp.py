@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Два компонента: маргинал начал из корпуса + слабый указатель (матрица стыка).
 
 Матрица J(последний, первый) строится так, чтобы
@@ -34,7 +35,7 @@ import numpy as np
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("c","metrics.py"); D=load("d","device.py")
-recs=[json.loads(l) for l in open('data/eva_lines.jsonl')]
+recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
     t=re.sub(r"<[^>]*>","",t); t=re.sub(r"\[[^\]]*\]","",t)
     t=t.replace(",",".").replace(";",".").replace("?",".")

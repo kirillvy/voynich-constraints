@@ -1,0 +1,90 @@
+устройство из Cucina+Martino: словарь 3810 слов, строк 2772
+цель (рукопись, глифы): types=7045.000 length=4.456 within=1.503 top10=34.230 h2=2.503 succ=14.545 hapax=68.020 boundary=0.174
+  [1/72] C=60 r=0.15 eps=0.00 share=0.35 reset=False
+  [2/72] C=60 r=0.15 eps=0.00 share=0.35 reset=True
+  [3/72] C=60 r=0.15 eps=0.00 share=0.55 reset=False
+  [4/72] C=60 r=0.15 eps=0.00 share=0.55 reset=True
+  [5/72] C=60 r=0.15 eps=0.10 share=0.35 reset=False
+  [6/72] C=60 r=0.15 eps=0.10 share=0.35 reset=True
+  [7/72] C=60 r=0.15 eps=0.10 share=0.55 reset=False
+  [8/72] C=60 r=0.15 eps=0.10 share=0.55 reset=True
+  [9/72] C=60 r=0.30 eps=0.00 share=0.35 reset=False
+  [10/72] C=60 r=0.30 eps=0.00 share=0.35 reset=True
+  [11/72] C=60 r=0.30 eps=0.00 share=0.55 reset=False
+  [12/72] C=60 r=0.30 eps=0.00 share=0.55 reset=True
+  [13/72] C=60 r=0.30 eps=0.10 share=0.35 reset=False
+  [14/72] C=60 r=0.30 eps=0.10 share=0.35 reset=True
+  [15/72] C=60 r=0.30 eps=0.10 share=0.55 reset=False
+  [16/72] C=60 r=0.30 eps=0.10 share=0.55 reset=True
+  [17/72] C=60 r=0.45 eps=0.00 share=0.35 reset=False
+  [18/72] C=60 r=0.45 eps=0.00 share=0.35 reset=True
+  [19/72] C=60 r=0.45 eps=0.00 share=0.55 reset=False
+  [20/72] C=60 r=0.45 eps=0.00 share=0.55 reset=True
+  [21/72] C=60 r=0.45 eps=0.10 share=0.35 reset=False
+  [22/72] C=60 r=0.45 eps=0.10 share=0.35 reset=True
+  [23/72] C=60 r=0.45 eps=0.10 share=0.55 reset=False
+  [24/72] C=60 r=0.45 eps=0.10 share=0.55 reset=True
+  [25/72] C=100 r=0.15 eps=0.00 share=0.35 reset=False
+  [26/72] C=100 r=0.15 eps=0.00 share=0.35 reset=True
+  [27/72] C=100 r=0.15 eps=0.00 share=0.55 reset=False
+  [28/72] C=100 r=0.15 eps=0.00 share=0.55 reset=True
+  [29/72] C=100 r=0.15 eps=0.10 share=0.35 reset=False
+  [30/72] C=100 r=0.15 eps=0.10 share=0.35 reset=True
+  [31/72] C=100 r=0.15 eps=0.10 share=0.55 reset=False
+  [32/72] C=100 r=0.15 eps=0.10 share=0.55 reset=True
+  [33/72] C=100 r=0.30 eps=0.00 share=0.35 reset=False
+  [34/72] C=100 r=0.30 eps=0.00 share=0.35 reset=True
+  [35/72] C=100 r=0.30 eps=0.00 share=0.55 reset=False
+  [36/72] C=100 r=0.30 eps=0.00 share=0.55 reset=True
+  [37/72] C=100 r=0.30 eps=0.10 share=0.35 reset=False
+  [38/72] C=100 r=0.30 eps=0.10 share=0.35 reset=True
+  [39/72] C=100 r=0.30 eps=0.10 share=0.55 reset=False
+  [40/72] C=100 r=0.30 eps=0.10 share=0.55 reset=True
+  [41/72] C=100 r=0.45 eps=0.00 share=0.35 reset=False
+  [42/72] C=100 r=0.45 eps=0.00 share=0.35 reset=True
+  [43/72] C=100 r=0.45 eps=0.00 share=0.55 reset=False
+  [44/72] C=100 r=0.45 eps=0.00 share=0.55 reset=True
+  [45/72] C=100 r=0.45 eps=0.10 share=0.35 reset=False
+  [46/72] C=100 r=0.45 eps=0.10 share=0.35 reset=True
+  [47/72] C=100 r=0.45 eps=0.10 share=0.55 reset=False
+  [48/72] C=100 r=0.45 eps=0.10 share=0.55 reset=True
+  [49/72] C=200 r=0.15 eps=0.00 share=0.35 reset=False
+  [50/72] C=200 r=0.15 eps=0.00 share=0.35 reset=True
+  [51/72] C=200 r=0.15 eps=0.00 share=0.55 reset=False
+  [52/72] C=200 r=0.15 eps=0.00 share=0.55 reset=True
+  [53/72] C=200 r=0.15 eps=0.10 share=0.35 reset=False
+  [54/72] C=200 r=0.15 eps=0.10 share=0.35 reset=True
+  [55/72] C=200 r=0.15 eps=0.10 share=0.55 reset=False
+  [56/72] C=200 r=0.15 eps=0.10 share=0.55 reset=True
+  [57/72] C=200 r=0.30 eps=0.00 share=0.35 reset=False
+  [58/72] C=200 r=0.30 eps=0.00 share=0.35 reset=True
+  [59/72] C=200 r=0.30 eps=0.00 share=0.55 reset=False
+  [60/72] C=200 r=0.30 eps=0.00 share=0.55 reset=True
+  [61/72] C=200 r=0.30 eps=0.10 share=0.35 reset=False
+  [62/72] C=200 r=0.30 eps=0.10 share=0.35 reset=True
+  [63/72] C=200 r=0.30 eps=0.10 share=0.55 reset=False
+  [64/72] C=200 r=0.30 eps=0.10 share=0.55 reset=True
+  [65/72] C=200 r=0.45 eps=0.00 share=0.35 reset=False
+  [66/72] C=200 r=0.45 eps=0.00 share=0.35 reset=True
+  [67/72] C=200 r=0.45 eps=0.00 share=0.55 reset=False
+  [68/72] C=200 r=0.45 eps=0.00 share=0.55 reset=True
+  [69/72] C=200 r=0.45 eps=0.10 share=0.35 reset=False
+  [70/72] C=200 r=0.45 eps=0.10 share=0.35 reset=True
+  [71/72] C=200 r=0.45 eps=0.10 share=0.55 reset=False
+  [72/72] C=200 r=0.45 eps=0.10 share=0.55 reset=True
+
+конфигураций: 72
+=== ЛУЧШАЯ ПО ОБУЧАЮЩИМ: C=60 r=0.15 eps=0.00 share=0.35 reset=True ===
+обучающая ошибка 36.0%, тестовая 63.6%
+  типы       3810.000   рукопись 7045.000   ошибка  45.9%  [обуч]
+  длина         3.702   рукопись    4.456   ошибка  16.9%  [обуч]
+  внутри        0.997   рукопись    1.503   ошибка  33.7%  [обуч]
+  топ-10       17.967   рукопись   34.230   ошибка  47.5%  [обуч]
+  h2            3.255   рукопись    2.503   ошибка  30.0%  [ТЕСТ]
+  продолж      38.545   рукопись   14.545   ошибка 165.0%  [ТЕСТ]
+  гапакс       81.706   рукопись   68.020   ошибка  20.1%  [ТЕСТ]
+  стык          0.106   рукопись    0.174   ошибка  39.1%  [ТЕСТ]
+
+=== СВЯЗЬ ОБУЧАЮЩЕЙ И ТЕСТОВОЙ ===
+  обуч.  20–900%: конфигураций 72, тестовая 71.7% (лучшая 55.6%)
+EXIT=0

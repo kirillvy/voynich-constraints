@@ -21,6 +21,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Диск с цепным выбором омофона: индекс сдвигается от буквы к букве (ротор с трещоткой)."""
 import random, collections, math, statistics as st, importlib.util
 spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
@@ -30,7 +31,7 @@ CORE=["k","t","l","r","m","d","s","ch","sh","n","p"]
 VOW=["e","o","a","i"]
 SUF=["","y","l","n","r","dy"]
 AL="abcdefghilmnopqrstuvx"
-src=" ".join(l.strip() for l in open('data/pliny.txt',errors='ignore') if l.strip())[:70000].lower()
+src=" ".join(l.strip() for l in open(corpus.path('pliny.txt'), errors='ignore') if l.strip())[:70000].lower()
 FR=collections.Counter(c for c in src if c in AL); tot=sum(FR.values())
 def pool(n,seed):
     R=random.Random(seed); s=set()

@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Генератор по разделам: у каждого раздела свои список слов и табличка переходов.
 Проверяем, воспроизводится ли привязка лексики к разделу (U(section|stem)=0.276)."""
 import json, re, random, math, collections, statistics as st
@@ -29,7 +30,7 @@ def clean(t):
     t=t.replace(",",".").replace(";",".").replace("?",".")
     return [x.lower() for x in re.sub(r"[^a-zA-Z.]",".",t).split(".") if x]
 
-recs=[json.loads(l) for l in open('data/eva_lines.jsonl')]
+recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 recs=[r for r in recs if r.get('line_type')=='paragraph']
 BY=collections.defaultdict(list)
 for r in recs:

@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Темперированная таблица переходов: маргинал держим, силу связи крутим.
 w(ch|prev) ∝ marg(ch) * (p(ch|prev)/marg(ch))**beta
 beta=1 -> исходная таблица, beta=0 -> независимые начала (MI=0)."""
@@ -27,7 +28,7 @@ import json,re,collections,random,importlib.util,math
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 w=load("w","wheel_final.py"); C=load("c","metrics.py"); D=load("d","device.py")
-recs=[json.loads(l) for l in open('data/eva_lines.jsonl')]
+recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
     t=re.sub(r"<[^>]*>","",t); t=re.sub(r"\[[^\]]*\]","",t)
     t=t.replace(",",".").replace(";",".").replace("?",".")

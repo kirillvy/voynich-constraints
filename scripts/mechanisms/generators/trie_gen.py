@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Генератор-дерево: слово — путь по префиксному дереву рукописи (глифы ZL).
 Корень берётся таблицей стыка (шум eps), дальше ветви выбираются по весам,
 остановка — по доле токенов, кончающихся в узле."""
@@ -35,7 +36,7 @@ def glyphs(t):
             if t.startswith(a,i): out.append(b); i+=len(a); break
         else: out.append(t[i]); i+=1
     return out
-recs=[json.loads(l) for l in open('data/eva_lines.jsonl')]
+recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
     t=re.sub(r"<[^>]*>","",t); t=re.sub(r"\[[^\]]*\]","",t)
     t=t.replace(",",".").replace(";",".").replace("?",".")

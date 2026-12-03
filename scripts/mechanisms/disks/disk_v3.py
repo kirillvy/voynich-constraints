@@ -21,6 +21,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Диск с неравномерной раздачей омофонов: подбор таблицы под словарь рукописи."""
 import random, sys, collections, importlib.util
 spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
@@ -39,7 +40,7 @@ rnd.shuffle(pool)
 AL = "abcdefghilmnopqrstuvx"
 
 FR={c:0 for c in AL}
-txt = " ".join(l.strip() for l in open('data/pliny.txt', errors='ignore') if l.strip())[:80000].lower()
+txt = " ".join(l.strip() for l in open(corpus.path('pliny.txt'), errors='ignore') if l.strip())[:80000].lower()
 for c in txt:
     if c in FR: FR[c]+=1
 tot=sum(FR.values())

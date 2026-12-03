@@ -32,7 +32,7 @@ _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
 
 Запуск:  python3 wheel.py
 """
-import json, math, random, re, collections, statistics as st
+import json, corpus, math, random, re, collections, statistics as st
 
 EVA = "data/eva_lines.jsonl"
 ORDER = 5          # берём порядок 5 как сжатый компромисс
@@ -46,7 +46,7 @@ def clean(tok):
     return [w.lower() for w in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if w]
 
 def load_voynich():
-    recs = [json.loads(l) for l in open(EVA)]
+    recs = [json.loads(l) for l in open(corpus.path(EVA))]
     recs = [r for r in recs if r.get("line_type") == "paragraph"]
     lines = [[w for w in clean(r.get("text_clean") or "") if w] for r in recs]
     return [l for l in lines if len(l) >= 2]

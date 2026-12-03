@@ -20,6 +20,7 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import corpus
 """Сегментация сплошного потока глифов по дереву-словарю (DP по лог-частотам).
 Контроль — та же процедура на латыни."""
 import json,re,collections,math,importlib.util
@@ -83,7 +84,7 @@ def run(name, lines, seed=0):
     print("%-12s токенов %6d  сегментов %6d  слов верно %.1f%%  границы P %.1f%% R %.1f%% F1 %.1f%%"%(
         name,len(gold),len(seg),100*ok/len(gold),100*prec,100*rec,100*f1))
 if __name__=="__main__":
-    recs=[json.loads(l) for l in open('data/eva_lines.jsonl')]
+    recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
     lines=[]
     for r in recs:
         if r.get('line_type')!='paragraph': continue
@@ -91,7 +92,7 @@ if __name__=="__main__":
         if len(toks)>=2:
             lines.append([ "".join(glyphs(w)) for w in toks])
     run("рукопись", lines)
-    raw=open('data/pliny.txt',encoding='utf-8').read()
+    raw=open(corpus.path('pliny.txt'),encoding='utf-8').read()
     wl=[w.lower() for w in re.findall(r"[A-Za-z]+",raw)]
     latin=[]
     for i in range(0,len(wl)-12,12):
