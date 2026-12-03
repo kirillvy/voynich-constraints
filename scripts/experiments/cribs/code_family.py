@@ -19,7 +19,7 @@ from scripts.lib.core import metrics as M
 from scripts.lib.core.canon import EVA
 from scripts.lib.text import syllables as SY
 
-AL = "abcdefghilmnopqrstuvx"
+from scripts.lib.text.inventory import EVA_ALPHABET as AL
 VOW = "aeiouy"
 KEYS = ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary")
 TITLES = ("типы", "гапакс %", "длина", "h2", "продолж.", "топ-10 %", "внутри", "стык")
