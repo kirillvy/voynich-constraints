@@ -1,168 +1,175 @@
-# Войнич: что установлено
+# Voynich: what is established
 
-Состояние на 2026-12-03. Все числа посчитаны одной линейкой — `scripts/lib/core/metrics.py`
-через `scripts/lib/out/corpus.py`; канон — `docs/INDEX.md`. Предыдущая версия отчёта
-(в другой структуре, с устаревшими разделами) лежит в
-`results/archive/RESULTS_v1_2026-12-02.md` и не является источником чисел.
+*Russian version: [RESULTS.ru.md](RESULTS.ru.md).*
 
-## 1. Вопрос и метод
+State as of 2026-12-03. All numbers are computed with a single ruler —
+`scripts/lib/core/metrics.py` via `scripts/lib/out/corpus.py`; the canon is in
+`docs/INDEX.md`. The previous version of the report (different structure, outdated
+sections) is in `results/archive/RESULTS_v1_2026-12-02.md` and is not a source of
+numbers.
 
-Может ли рукопись Войнича (Бейнеке MS 408, 227 страниц, XV век) быть обычным текстом
-на неизвестном языке, шифром или имитацией? Ответ ищется не расшифровкой, а
-сравнением статистики.
+## 1. Question and method
 
-Метод: восемь чисел считаются одинаково для рукописи и для любого текста; рукопись
-сравнивается с двенадцатью реальными корпусами и с устройствами, которые пытаются
-эти числа воспроизвести. Порядок проверки — `docs/PROTOCOL.md`.
+Can the Voynich Manuscript (Beinecke MS 408, 227 pages, 15th century) be an ordinary
+text in an unknown language, a cipher, or an imitation? The answer is sought not by
+decipherment but by comparing statistics.
 
-## 2. Канон: три базы, на которых смотрим
+Method: eight numbers are computed identically for the manuscript and for any text;
+the manuscript is compared with twelve real corpora and with devices that try to
+reproduce these numbers. The order of checking is in `docs/PROTOCOL.md`.
 
-**Полная рукопись** — 34 960 токенов, 7 045 типов (`baseline.py`):
+## 2. Canon: three baselines we look at
 
-| мерка | значение |
+**The full manuscript** — 34,960 tokens, 7,045 types (`baseline.py`):
+
+| measure | value |
 |---|---|
-| типы | 7 045 |
-| гапакс | 68,0% |
-| длина | 4,98 |
-| h2 | 2,32 |
-| продолжений (2^H) | 8,23 |
-| топ-10 | 35,6% |
-| внутри слова | 1,67 |
-| стык | 0,164 |
+| types | 7,045 |
+| hapax | 68.0% |
+| length | 4.98 |
+| h2 | 2.32 |
+| continuations (2^H) | 8.23 |
+| top-10 | 35.6% |
+| within a word | 1.67 |
+| boundary | 0.164 |
 
-**То же на глифах** (`ch/sh/cth/ckh/cfh/cph` = один знак; `glyph_rebase.py`) —
-это контрольная линейка, все утверждения о структуре проверяются на ней:
+**The same on glyphs** (`ch/sh/cth/ckh/cfh/cph` = one symbol; `glyph_rebase.py`) —
+this is the control ruler, all structural claims are checked on it:
 
-| мерка | значение |
+| measure | value |
 |---|---|
-| длина | 4,46 |
-| h2 | 2,50 |
-| продолжений (2^H) | 9,70 |
-| топ-10 | 34,2% |
-| внутри слова | 1,50 |
-| стык | 0,174 |
+| length | 4.46 |
+| h2 | 2.50 |
+| continuations (2^H) | 9.70 |
+| top-10 | 34.2% |
+| within a word | 1.50 |
+| boundary | 0.174 |
 
-Дальше в отчёте числа даны в EVA (чтобы совпадали с прежними записями), но
-проверка идёт на глифах: вывод от замены линейки не меняется — разрыв с прозой
-остаётся (внутри 1,50 против 0,52–0,91; топ-10 34,2% против 13–18%).
+Below in this report numbers are given in EVA (to match earlier records), but the check
+is run on glyphs: the conclusion does not change when the ruler is swapped — the gap
+with prose remains (within 1.50 vs 0.52–0.91; top-10 34.2% vs 13–18%).
 
-**Сравнение с корпусами** — строго 30 000 токенов, здесь у рукописи 6 298 типов
-(`compare.py`, `results/numbers/compare.md`):
+**Comparison with corpora** — strictly 30,000 tokens; here the manuscript has 6,298
+types (`compare.py`, `results/numbers/compare.md`):
 
-| мерка | рукопись | двенадцать корпусов |
+| measure | manuscript | twelve corpora |
 |---|---|---|
-| типы | 6 298 | 1 459–9 995 |
-| гапакс | 68,0% | 7,7–70,8% |
-| длина | 4,95 | 3,88–6,01 |
-| h2 | 2,34 | 3,33–3,63 |
-| продолжений | 8,18 | 14,22–16,31 |
-| топ-10 | 35,1% | 14,4–18,6% |
-| внутри | 1,66 | 0,52–0,80 |
-| стык | 0,156 | 0,021–0,106 |
+| types | 6,298 | 1,459–9,995 |
+| hapax | 68.0% | 7.7–70.8% |
+| length | 4.95 | 3.88–6.01 |
+| h2 | 2.34 | 3.33–3.63 |
+| continuations | 8.18 | 14.22–16.31 |
+| top-10 | 35.1% | 14.4–18.6% |
+| within | 1.66 | 0.52–0.80 |
+| boundary | 0.156 | 0.021–0.106 |
 
-**Коридор внутри самой рукописи** — разделы, руки, A/B (`subset_matrix.py`).
-Числа ядра и полного разброса — `CORE_BAND`/`SPREAD` в `scripts/lib/core/canon.py`;
-здесь они не дублируются. Сравнивать с «одним числом рукописи» нельзя: половина
-коридора — разница между её собственными частями.
+**The corridor inside the manuscript itself** — sections, hands, A/B
+(`subset_matrix.py`). The core and full-spread numbers are in `CORE_BAND`/`SPREAD` in
+`scripts/lib/core/canon.py`; they are not duplicated here. One cannot compare against
+“a single number of the manuscript”: half of the corridor is the difference between its
+own parts.
 
-**Разделы — разные режимы, а не разброс.** Абзацные строки пяти разделов дают:
-топ-10 41–51% против 32–40% у ядра, продолжения 5,7–7,5 против 8,3–10,3, стык
-0,07–0,13. На равном объёме (окна по 800 токенов, по строкам) различия сохраняются,
-а по продолжениям разброс даже сужается (1,84 → 1,41): размер их не объясняет.
-Значит, у разделов разные инвентарь и таблица переходов, и общий коридор описывает
-среднее по рукописи, а не её части. Записи: `results/numbers/section_corridor.md`,
-`results/numbers/section_corridor_volume.md`, `results/structure/section_transitions.md`.
+**Sections are different regimes, not scatter.** Paragraph lines of five sections give:
+top-10 41–51% against 32–40% for the core, continuations 5.7–7.5 against 8.3–10.3,
+boundary 0.07–0.13. At equal volume (windows of 800 tokens, by lines) the differences
+remain, and for continuations the spread even narrows (1.84 → 1.41): size does not
+explain them. Hence the sections have different inventories and transition tables, and
+the common corridor describes the manuscript's average, not its parts. Records:
+`results/numbers/section_corridor.md`, `results/numbers/section_corridor_volume.md`,
+`results/structure/section_transitions.md`.
 
-## 3. Чем рукопись отличается от всех корпусов
+## 3. How the manuscript differs from all corpora
 
-Четыре факта, которые не объясняются обычными механизмами:
+Four facts that ordinary mechanisms do not explain:
 
-1. **Связь внутри слова в 2–3 раза выше любой прозы.** 1,66 против 0,52–0,80.
-   Слово предсказуемо изнутри, но не предсказывает соседнее.
-2. **Связь на стыке слов слабая и плоская.** 0,156 против 0,021–0,106; у языка
-   она обрывается сразу после пробела, у рукописи затухает медленно.
-3. **Энтропия ниже.** h2 2,34 против 3,33–3,63: алфавит ведёт себя как более
-   закрытая система.
-4. **Шаблонность выше.** Топ-10 биграмм 35,1% против 14,4–18,6%.
+1. **Within-word association is 2–3 times higher than any prose.** 1.66 vs 0.52–0.80.
+   The word is predictable from the inside, but does not predict its neighbour.
+2. **Word-boundary association is weak and flat.** 0.156 vs 0.021–0.106; in a language
+   it breaks off right after the space, in the manuscript it fades slowly.
+3. **Entropy is lower.** h2 2.34 vs 3.33–3.63: the alphabet behaves as a more closed
+   system.
+4. **Template-likeness is higher.** Top-10 bigrams 35.1% vs 14.4–18.6%.
 
-Пятый пункт — **отсутствие цифрового слоя**: 0,9‰ токенов, тогда как в настоящих
-рецептариях и алхимии 4,8–52,4‰. Шестой — **подписи не отражаются в тексте**:
-1,8% против 85% у латинского травника, где имя растения повторяется в его описании.
+The fifth point — **the absence of a numeric layer**: 0.9‰ of tokens, whereas real
+recipe books and alchemy have 4.8–52.4‰. The sixth — **captions are not reflected in the
+text**: 1.8% vs 85% in a Latin herbal, where a plant's name is repeated in its
+description.
 
-Что **не** является аномалией: плотность словаря. При равном объёме у рукописи
-0,210 типов на токен, у Данте 0,214, у medit 0,239. Раньше здесь стояло «вдвое
-плотнее» — это была ошибка сравнения разных объёмов.
+What is **not** anomalous: vocabulary density. At equal volume the manuscript has 0.210
+types per token, Dante 0.214, medit 0.239. Earlier this said “twice as dense” — that
+was an error of comparing different volumes.
 
-## 4. Что проверено и отвергнуто
+## 4. What has been tested and rejected
 
-| механизм | что вышло | нужные числа |
+| mechanism | what came out | required numbers |
 |---|---|---|
-| простая подстановка | внутри 0,27–0,55 | 1,67 |
-| омофоническая замена | внутри 0,74, топ-10 17,5% | 1,67 / 35,6% |
-| силлабарий | стык 0,000, длина 4–8 | 0,164 / 4,98 |
-| ротор/сдвиг | длина 12,4 при 4,98, либо стык 0 | — |
-| сокращения и лигатуры | потолок внутри 0,94 | 1,67 |
-| морфемный код | слепой тест 88% при обучении 32% | — |
-| кодовая книга на 84 кода | воспроизводит только из самой рукописи | — |
-| отжиг по итальянскому | 37,8% слов в словаре при 100% у оригинала | — |
-| криб по именам Simon of Genoa | 2,4% совпадений, все вырожденные | — |
-| картинки Egerton 747 | в оригинале текст пишут поверх рисунков; у Войнича 99% разрывов строк идут буква-разрыв-буква | — |
-| подписи как индекс | первое слово строки не задаёт остальных (KL 0,03) | — |
-| криб по градусам (внешние списки) | ни один класс не проходит профиль; замкнутого списка 20–25 имён нет (`crib_degrees.md`) | — |
-| префиксы подписей как имена знаков | Jaccard 0,24 внутри знака против 0,24 между (`zodiac_prefix_sets.md`) | — |
-| порядок чтения (перестановка) | длина и внутри — инварианты; лучший h2 3,31 при нужных < 2,5 (`reading_order.md`) | — |
-| геометрия как ключ | R² ширины от длины слова 0,04, от частоты 0,005 (`geometry_key.md`) | — |
+| simple substitution | within 0.27–0.55 | 1.67 |
+| homophonic substitution | within 0.74, top-10 17.5% | 1.67 / 35.6% |
+| syllabary | boundary 0.000, length 4–8 | 0.164 / 4.98 |
+| rotor/shift | length 12.4 vs 4.98, or boundary 0 | — |
+| abbreviations and ligatures | ceiling within 0.94 | 1.67 |
+| morphemic code | blind test 88% with 32% training | — |
+| codebook of 84 codes | reproduces only from the manuscript itself | — |
+| annealing on Italian | 37.8% of words in the dictionary vs 100% for the original | — |
+| crib from the names of Simon of Genoa | 2.4% matches, all degenerate | — |
+| images of Egerton 747 | in the original, text is written over drawings; in Voynich 99% of line breaks go symbol–break–symbol | — |
+| captions as an index | the first word of a line does not set the rest (KL 0.03) | — |
+| crib from degrees (external lists) | no class passes the profile; there is no closed list of 20–25 names (`crib_degrees.md`) | — |
+| caption prefixes as sign names | Jaccard 0.24 within a sign vs 0.24 between (`zodiac_prefix_sets.md`) | — |
+| reading order (permutation) | length and within are invariants; best h2 3.31 with < 2.5 required (`reading_order.md`) | — |
+| geometry as a key | R² of width from word length 0.04, from frequency 0.005 (`geometry_key.md`) | — |
 
-Ни один механизм не даёт одновременно топ-10 около 35% и внутрисловную связь 1,67
-(на глифах — 34,2% и 1,50; соотношение то же).
-Эта пара — главный водораздел.
+No mechanism gives simultaneously top-10 near 35% and within-word association 1.67 (on
+glyphs — 34.2% and 1.50; the ratio is the same). This pair is the main divide.
 
-## 5. Устройство
+## 5. The device
 
-Собрано устройство «список слов + таблица переходов + очередь + ширины строк»
-(`device/`, `scripts/analysis/device/`). Оно воспроизводит восемь чисел с ошибкой
-около 1,2%, — но только если список и таблица взяты из самой рукописи. Из чужого
-текста та же машина даёт обычную прозу: средняя ошибка 37–44%, по отдельным мерам
-до 96% (`results/device/tune.md`).
+A device “word list + transition table + queue + line widths” was built (`device/`,
+`scripts/analysis/device/`). It reproduces the eight numbers with an error of about
+1.2% — but only if the list and the table are taken from the manuscript itself. Given a
+foreign text, the same machine produces ordinary prose: mean error 37–44%, up to 96% on
+individual measures (`results/device/tune.md`).
 
-То же с шифровальщиком: он существует и обратим (99,4% букв, 95% слов), но его
-выход на рукопись не похож — внутри 0,74 против 1,67, длина 12,4 против 4,98
-(на глифах: 0,74 против 1,50 и 11,9 против 4,46).
+The same holds for the encoder: it exists and is reversible (99.4% of letters, 95% of
+words), but its output does not look like the manuscript — within 0.74 vs 1.67, length
+12.4 vs 4.98 (on glyphs: 0.74 vs 1.50 and 11.9 vs 4.46).
 
-Вывод: **у нас точное описание, а не объяснение.** Устройство описывает текст,
-который перед ним положили, и не порождает его из независимых принципов.
+Conclusion: **we have a precise description, not an explanation.** The device describes
+the text that was put in front of it and does not generate it from independent
+principles.
 
-## 6. Что это значит
+## 6. What this means
 
-Рукопись ведёт себя как компактная знаковая система с урезанным инвентарём:
-маленький набор различимых единиц, плотная связь внутри единицы и почти полная
-свобода между единицами. Такой профиль одинаково совместим с алхимическим
-каталогом, с шифром и с имитацией — статистика их не различает.
+The manuscript behaves like a compact sign system with a truncated inventory: a small
+set of distinguishable units, dense association inside a unit, and almost complete
+freedom between units. Such a profile is equally compatible with an alchemical
+catalogue, a cipher and an imitation — statistics do not distinguish them.
 
-## 7. Чего это не значит
+## 7. What this does not mean
 
-- Это не расшифровка: ни одно слово не прочитано.
-- Это не доказательство шифра: шифр не отвергнут, но и не подтверждён.
-- Это не доказательство подлинности или подделки.
-- Это не «рукопись — бессмыслица»: осмысленный каталог даёт те же числа.
+- This is not a decipherment: not a single word has been read.
+- This is not proof of a cipher: the cipher is neither refuted nor confirmed.
+- This is not proof of authenticity or forgery.
+- This is not “the manuscript is nonsense”: a meaningful catalogue gives the same
+  numbers.
 
-## 8. Что открыто
+## 8. What is open
 
-- Внешний якорь: привязка подписи к изображению с координатами строк.
-- Публикация: описание четырёх фактов и коридора как проверяемого результата.
+- An external anchor: tying a caption to a drawing with line coordinates.
+- Publication: a description of the four facts and the corridor as a testable result.
 
-Полный список — [`docs/adr/`](docs/adr/README.md).
+The full list is in [`docs/adr/`](docs/adr/README.md).
 
-## 9. Воспроизведение
+## 9. Reproduction
 
 ```bash
-./run -m scripts.analysis.numbers.baseline       # восемь чисел, полная рукопись
-./run -m scripts.analysis.numbers.compare        # сравнение при 30 000 токенов
-./run -m scripts.analysis.numbers.glyph_rebase   # контрольная линейка на глифах
-./run -m scripts.analysis.numbers.subset_matrix  # коридор по частям рукописи
-./run -m scripts.analysis.numbers.claims         # проверка заявленных чисел
-./run -m scripts.analysis.device.tune_foreign    # устройство из чужого текста
+./run -m scripts.analysis.numbers.baseline       # eight numbers, full manuscript
+./run -m scripts.analysis.numbers.compare        # comparison at 30,000 tokens
+./run -m scripts.analysis.numbers.glyph_rebase   # control ruler on glyphs
+./run -m scripts.analysis.numbers.subset_matrix  # corridor over parts of the manuscript
+./run -m scripts.analysis.numbers.claims         # check of claimed numbers
+./run -m scripts.analysis.device.tune_foreign    # device from a foreign text
 ```
 
-Данные: `data/README.md` и `data/SOURCES.md`. Чужие тексты в репозиторий не входят
-(их нет и в истории — она очищена).
+Data: `data/README.md` and `data/SOURCES.md`. Foreign texts are not part of the
+repository (nor are they in its history — it has been cleaned).
