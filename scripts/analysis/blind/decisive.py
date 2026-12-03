@@ -13,6 +13,7 @@ import corpus
 import json, re, math, random, collections, importlib.util, sys
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import NOT_LOWER  # именованные регулярки
+import results as R  # куда писать
 
 def voy_lines():
     out=[]
@@ -76,7 +77,7 @@ def main():
     print("%-26s %10s %8s"%("корпус","выигрыш","слов"))
     for name,g,n in rows:
         print("%-26s %8.2f бит %8d"%(name,g,n))
-    with open("results/raw/decisive_test.txt","w") as fh:
+    with open(R.raw_path("decisive_test.txt"),"w") as fh:
         fh.write("# выигрыш порядка слов (бит/слово): реальный порядок против перемешанного\n")
         for name,g,n in rows:
             fh.write("%s\t%.3f\t%d\n"%(name,g,n))

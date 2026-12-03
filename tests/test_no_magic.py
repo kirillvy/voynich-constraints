@@ -229,3 +229,26 @@ class TestNoHardcodedReference(unittest.TestCase):
                     if self.NUM.search(code):
                         bad.append("%s:%d" % (rel, i))
         self.assertEqual(bad, [], "эталон — из canon.py: " + ", ".join(bad[:8]))
+
+
+class TestResultsRegistry(unittest.TestCase):
+    """L4k: записи результатов — через results.py, а не строкой `results/...`."""
+
+    PAT = re.compile(r'["\']results/')
+
+    def test_no_results_literals(self):
+        bad = []
+        for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
+            if "__pycache__" in base:
+                continue
+            for f in files:
+                if not f.endswith(".py"):
+                    continue
+                rel = os.path.relpath(os.path.join(base, f), os.path.join(ROOT, "scripts"))
+                if rel in ("lib/results.py",):
+                    continue
+                for i, ln in enumerate(open(os.path.join(base, f), encoding="utf-8", errors="ignore"), 1):
+                    code = re.sub(r"#.*$", "", ln)
+                    if self.PAT.search(code):
+                        bad.append("%s:%d" % (rel, i))
+        self.assertEqual(bad, [], "записи — через results.py: " + ", ".join(bad[:8]))

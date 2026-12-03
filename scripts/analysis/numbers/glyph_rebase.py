@@ -18,6 +18,7 @@ from canon import MAP  # noqa: F401  (единственный источник)
 from target import to_glyphs  # noqa: F401
 import corpora  # единый реестр корпусов
 import tables  # единое оформление таблиц
+import results as R  # куда писать
 
 
 def file_tokens(path):
@@ -50,5 +51,5 @@ if __name__ == "__main__":
            "«Концентрация» — доля топ-10 пар, делённая на равномерное ожидание 10/|A|².\n\n"
            + head + "\n" + table + "\n")
     _os.makedirs("results", exist_ok=True)
-    open("results/numbers/glyph_rebase.md", "w", encoding="utf-8").write(out)
+    R.write(R.NUMBERS, R.GLYPH, out)
     print("\nзаписано results/numbers/glyph_rebase.md")

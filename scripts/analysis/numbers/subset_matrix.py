@@ -25,6 +25,7 @@ import syllables as S
 
 from tables import METRICS, HEAD, FMT, MIN_TOK  # единое оформление (scripts/lib/tables.py)
 from regexes import TAGS  # именованные регулярки
+import results as R  # куда писать
 
 
 
@@ -108,12 +109,11 @@ def write_md(rows, env):
           "## Коридор (минимум / максимум / среднее / коэффициент вариации / отношение)\n\n"
           "| мерка | мин | макс | среднее | CV | макс/мин |\n|---|---|---|---|---|---|\n%s\n" % (
               MIN_TOK, head + "\n" + "\n".join(body), "\n".join(envrows)))
-    os.makedirs("results/numbers", exist_ok=True)
-    open("results/numbers/subsets.md", "w", encoding="utf-8").write(md)
-    os.makedirs("results/raw", exist_ok=True)
+    R.write(R.NUMBERS, R.SUBSETS, md)
+    
     payload = {"groups": [{"group": t, "key": k, **{x: (m[x] if m else None) for x in METRICS + ["tokens"]}}
                           for t, k, m in rows], "_envelope": env}
-    json.dump(payload, open("results/raw/subsets.json", "w", encoding="utf-8"),
+    json.dump(payload, open(R.raw_path("subsets.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1, default=str)
     print(md)
 

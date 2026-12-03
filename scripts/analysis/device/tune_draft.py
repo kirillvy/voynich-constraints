@@ -5,6 +5,7 @@ import collections, json, math, random, sys
 import device as _DEV  # имена файлов устройства
 from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C  # единая линейка
+import results as R  # куда писать
 
 
 def load():
@@ -111,7 +112,7 @@ def main():
     from canon import EVA as _EVA
     print(" рукопись:", _EVA)
     json.dump([{k: (v if not isinstance(v, dict) else v) for k, v in zip(("score", "max", "C", "r", "eps", "m"), b)} for b in best[:5]],
-              open("results/raw/tune.json", "w"), ensure_ascii=False, indent=1)
+              open(R.raw_path("tune.json"), "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

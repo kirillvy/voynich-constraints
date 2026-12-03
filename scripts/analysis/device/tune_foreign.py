@@ -16,6 +16,7 @@ C = load("C", _repo("metrics.py"))
 
 from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
 from regexes import LETTER_RUN  # именованные регулярки
+import results as R  # куда писать
 
 
 def corpus_words(path):
@@ -124,7 +125,7 @@ def main():
             m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
     print(T.ref_line())
     json.dump([dict(source=n, types=l, score=s, max=mx, m=m) for n, l, s, mx, m in rows],
-              open("results/raw/tune_sources.json", "w"), ensure_ascii=False, indent=1)
+              open(R.raw_path("tune_sources.json"), "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

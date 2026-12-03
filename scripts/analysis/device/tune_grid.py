@@ -13,6 +13,7 @@ D = load("D", _repo("device.py"))
 C = load("C", _repo("metrics.py"))
 
 from canon import EVA as MS  # единственный источник
+import results as R  # куда писать
 def metrics_of_lines(lines):
     return C.metrics([w for l in lines for w in l])
 
@@ -46,7 +47,7 @@ def main():
     print("рукопись:", MS)
     json.dump([dict(score=s, max=mx, C=Cc, r=r, eps=eps, share=share, m=m)
                for s, mx, Cc, r, eps, share, m in rows[:10]],
-              open("results/raw/tune.json", "w"), ensure_ascii=False, indent=1)
+              open(R.raw_path("tune.json"), "w"), ensure_ascii=False, indent=1)
     # отдельно: какие метрики остаются плохими у лучшего
     s, mx, Cc, r, eps, share, m = rows[0]
     print("\nошибки лучшей точки:")

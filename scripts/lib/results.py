@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Куда пишутся результаты: одно место, где перечислены все разделы и записи.
+
+Правило: скрипт не пишет файл по строке `results/...`, а зовёт `results.write()`
+(или `results.raw()` для сырых выгрузок). Тогда видно, в какой раздел попадает
+запись, и нет «пути на память».
+
+    import results
+    results.write(results.NUMBERS, results.SUBSETS, md)   # results/numbers/subsets.md
+    results.raw("tune.json", payload)                     # results/raw/tune.json
+
+Разделы: numbers, device, structure, mechanisms, archive, raw.
+"""
+import json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DIR = os.path.join(ROOT, "results")
+
+# --- разделы ---------------------------------------------------------------
+NUMBERS = "numbers"        # числа: baseline, compare, glyph_rebase, subsets, claims
+DEVICE = "device"          # устройство: tune, tune_foreign, reset, decay, blind
+STRUCTURE = "structure"    # структура текста: margins, within_profile, sections
+MECHANISMS = "mechanisms"  # механизмы записи: shorthand, wheels, ciphers
+ARCHIVE = "archive"        # старое, не ссылаться без пометки
+RAW = "raw"                # сырые выгрузки json/txt/tsv
+
+SECTIONS = (NUMBERS, DEVICE, STRUCTURE, MECHANISMS, ARCHIVE, RAW)
+
+# --- известные записи: понятное имя -> файл --------------------------------
+BASELINE = "unified_baseline.md"
+COMPARE = "compare.md"
+GLYPH = "glyph_rebase.md"
+SUBSETS = "subsets.md"
+CLAIMS = "claims.txt"
+TUNE = "tune.md"
+TUNE_FOREIGN = "tune_foreign.md"
+TUNE_CUCINA = "tune_cucina.md"
+TUNE_NOUNS = "tune_nouns.md"
+TUNE_EMLAP = "tune_emlap.md"
+RESET = "reset.md"
+DECAY = "decay.md"
+HOLDOUT = "holdout.md"
+BLIND_MORPHEME = "blind_morpheme.md"
+BLIND_DEVICE = "blind_device.md"
+WITHIN_PROFILE = "within_profile.md"
+SECTIONS_MI = "sections_mi.md"
+SHORTHAND = "shorthand.md"
+
+
+def path(section, name):
+    """Путь к записи; каталог создаётся. Падает, если раздел не из списка."""
+    if section not in SECTIONS:
+        raise ValueError("неизвестный раздел results/%s (есть: %s)"
+                         % (section, ", ".join(SECTIONS)))
+    p = os.path.join(DIR, section, name)
+    os.makedirs(os.path.dirname(p) or DIR, exist_ok=True)
+    return p
+
+
+def write(section, name, text, note=True):
+    """Записать текстовую запись. Возвращает путь (для печати)."""
+    p = path(section, name)
+    if note and not text.lstrip().startswith("#"):
+        text = "# %s\n\n" % name.replace(".md", "") + text
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text if text.endswith("\n") else text + "\n")
+    return p
+
+
+def raw(name, payload):
+    """Записать сырую выгрузку: dict/list — json, строка — как есть."""
+    p = path(RAW, name)
+    if isinstance(payload, (dict, list)):
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=1)
+    else:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(payload if str(payload).endswith("\n") else str(payload) + "\n")
+    return p
+
+
+def raw_path(name):
+    return path(RAW, name)
+
+
+if __name__ == "__main__":
+    print("results/:", DIR)
+    for s in SECTIONS:
+        print("  %-12s %d файлов" % (s, len(os.listdir(os.path.join(DIR, s)))
+                                    if os.path.isdir(os.path.join(DIR, s)) else 0))

@@ -5,6 +5,7 @@
 """
 import sys, os
 import pandas as pd
+import results as R  # куда писать
 
 src = sys.argv[1] if len(sys.argv) > 1 else "../corpora/EMLAP_ETL"
 path = os.path.join(src, "data/emlap_corpus_public/emlap_tokens_df.parquet")
@@ -13,7 +14,7 @@ df = df[df["lemma"].notna() & (df["lemma"].str.strip() != "")]
 
 cnt = df.groupby(["lemma", "pos"]).size().reset_index(name="n").sort_values("n", ascending=False)
 os.makedirs("results", exist_ok=True)
-cnt.to_csv("results/raw/emlap_lemmas.tsv", sep="\t", index=False)
+cnt.to_csv(R.raw_path("emlap_lemmas.tsv"), sep="\t", index=False)
 
 tot = len(df)
 print("токенов", tot, "лемм", cnt["lemma"].nunique())

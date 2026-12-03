@@ -15,6 +15,8 @@ T = imp("T", "tune_foreign.py")
 
 from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
 from regexes import LETTER_RUN  # именованные регулярки
+import results as R  # куда писать
+import corpus as _corpus  # пути к данным
 
 
 def corpus(path):
@@ -43,8 +45,8 @@ def score(m):
 
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else corpus.path(corpus.CUCINA)
-    lex, tr, lens = build(corpus(src))
+    src = sys.argv[1] if len(sys.argv) > 1 else _corpus.path(_corpus.CUCINA)
+    lex, tr, lens = build(corpus(src))  # corpus() — локальный загрузчик файла
     best = []
     for Cc in (100, 200):
         for r in (0.30, 0.60):
@@ -62,7 +64,7 @@ def main():
             Cc, r, eps, sh, s, mx, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]))
     print(T.ref_line())
     json.dump([dict(Cc=Cc, r=r, eps=e, share=sh, score=s, max=mx, m=m) for s, mx, Cc, r, e, sh, m in best[:10]],
-              open("results/raw/tune_cucina.json", "w"), ensure_ascii=False, indent=1)
+              open(R.raw_path("tune_cucina.json"), "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

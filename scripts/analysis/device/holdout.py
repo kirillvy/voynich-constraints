@@ -5,6 +5,7 @@ import corpus
 import collections, importlib.util, json, random, re
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
+import results as R  # куда писать
 
 
 def load(name, path):
@@ -114,7 +115,7 @@ def main():
     while i < len(w):
         k = 6 + (i % 7); lines2.append(("p", w[i:i + k])); i += k
     b = report("Cucina против тех же", lines2, test)
-    json.dump({"ms": a, "cucina": b}, open("results/raw/holdout.json", "w"), ensure_ascii=False, indent=1)
+    json.dump({"ms": a, "cucina": b}, open(R.raw_path("holdout.json"), "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

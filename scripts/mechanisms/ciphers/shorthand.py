@@ -10,6 +10,7 @@ import corpus
 import re, glob, collections, math, random, sys
 import xml.etree.ElementTree as ET
 from repo import find_file as _repo  # пути к файлам scripts/
+import results as _res  # куда писать
 
 def load_cremma():
     dipp, expp = [], []
@@ -69,7 +70,7 @@ def main():
     dipl, exp = load_cremma()
     if not dipl:
         print("cremma не найдена — беру Плиния с синтетическими сокращениями"); dipl = exp = []
-    R = random.Random(3)
+    rnd = random.Random(3)
     out = ["# Скоропись: три эксперимента", "",
            "| вариант | токенов | типов | h2 | внутри | стык |", "|---|---|---|---|---|---|"]
     if dipl:
@@ -81,7 +82,7 @@ def main():
         out.append(row("латынь как есть", base))
     # уровни порчи
     for lvl in range(1, 5):
-        out.append(row("порча L%d" % lvl, [abbrev(w, lvl, R) for w in base if abbrev(w, lvl, R)]))
+        out.append(row("порча L%d" % lvl, [abbrev(w, lvl, rnd) for w in base]))
     # лигатуры
     tri = collections.Counter()
     for w in base:
@@ -96,9 +97,9 @@ def main():
             for t, sym in m.items(): s = s.replace(t, sym)
             conv.append(s)
         out.append(row("лигатуры, %d знаков" % k, conv))
-    out += ["", "Рукопись: 35 201 токен / 7 109 типов / h2 2,32 / внутри 1,67 / стык 0,171."]
+    out += ["", "Эталон рукописи — canon.EVA (types/h2/within/boundary), см. tabs.ref_line()."]
     txt = "\n".join(out)
-    open("results/mechanisms/shorthand.md", "w", encoding="utf-8").write(txt + "\n")
+    _res.write(_res.MECHANISMS, _res.SHORTHAND, txt)
     print(txt)
 
 if __name__ == "__main__":
