@@ -91,6 +91,16 @@
 различить их, нужен внешний ключ — привязка подписи к изображению или к известному
 названию, — а его пока нет.
 
+**Рабочая гипотеза (не установлено).** Текст мог быть каталогом с минимальной базой:
+200 самых частых слов покрывают 56% токенов — как у реального травника (52%);
+новые слова добавляются до конца (1 040 новых типов в последней пятой части).
+Записи начинаются с отдельного регистра имён: первое слово абзаца новее и длиннее
+(длина 6,07 против 4,96, гапакс 94% против 68%, на `o` 6,9% против 20,6%).
+Общей словообразовательной основы у имён нет: общие начала — свойство всего словаря EVA.
+Это описывает устройство текста, а не шифр; проверка — `results/structure/vocab_position.md`,
+`results/structure/headwords.md`. Опровергло бы: если на отложенных страницах регистр
+заголовков исчезает.
+
 ---
 
 ## English
@@ -159,3 +169,13 @@ on one ruler: `twowheel`, `twolevel`, `hybrid`, `wordcipher`, `decay`, `encode_s
 Matches on 6–7 of 8 numbers were an artifact of the formula, not of a mechanism. The
 scripts are restored (`scripts/mechanisms/generators/`, `scripts/analysis/device/decay.py`);
 the summary is `results/review.md`.
+
+**Working hypothesis (not established).** The text may be a catalogue with a minimal
+base: the 200 most frequent words cover 56% of tokens, as in a real herbal (52%), and
+new words keep appearing to the end (1,040 new types in the last fifth). Entries open
+with a separate name register: the first word of a paragraph is newer and longer
+(length 6.07 vs 4.96, hapax 94% vs 68%, initial `o` 6.9% vs 20.6%). The names share no
+word-forming root: shared onsets are a property of the whole EVA lexicon. This describes
+how the text is organised, not how it was encoded; see `results/structure/vocab_position.md`
+and `results/structure/headwords.md`. It would be refuted if the head-word register
+disappears on held-out pages.
