@@ -1,0 +1,80 @@
+{
+ "columns": [
+  {
+   "fmt": "{}",
+   "key": "mechanism",
+   "title": "схема"
+  },
+  {
+   "fmt": "{:d}",
+   "key": "tokens",
+   "title": "слов"
+  },
+  {
+   "fmt": "{:.1f}",
+   "key": "hapax",
+   "title": "hapax"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "length",
+   "title": "length"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "h2",
+   "title": "h2"
+  },
+  {
+   "fmt": "{:.1f}",
+   "key": "succ",
+   "title": "succ"
+  },
+  {
+   "fmt": "{:.1f}",
+   "key": "top10",
+   "title": "top10"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "within",
+   "title": "within"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "boundary",
+   "title": "boundary"
+  }
+ ],
+ "generated_by": "scripts/experiments/cribs/syllable_cipher.py",
+ "name": "syllable_cipher",
+ "notes": [],
+ "params": {
+  "input": "tractatus telegraph"
+ },
+ "rows": [
+  {
+   "boundary": 0.032,
+   "h2": 4.39,
+   "hapax": 49.047,
+   "length": 2.957,
+   "mechanism": "A: слог → знак",
+   "succ": 20.787,
+   "tokens": 30000,
+   "top10": 6.784,
+   "within": 0.344
+  },
+  {
+   "boundary": 0.024,
+   "h2": 3.446,
+   "hapax": 52.951,
+   "length": 6.917,
+   "mechanism": "B: буква → знак",
+   "succ": 15.736,
+   "tokens": 30000,
+   "top10": 15.595,
+   "within": 0.68
+  }
+ ],
+ "schema": 1
+}
