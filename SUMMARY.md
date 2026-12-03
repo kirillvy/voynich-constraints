@@ -38,6 +38,17 @@
    снимает такое эхо по построению — 2,3% против 1,8% у рукописи, — поэтому сам по
    себе этот факт шифр не исключает.
 
+**Рукопись — смесь режимов, а не один текст.** Абзацные строки пяти разделов дают
+разные числа: доля десяти самых частых пар 41–51% (у рукописи в среднем 35,6%),
+продолжения 5,7–7,5, стык 0,07–0,13. Это не разброс вокруг среднего: по продолжениям
+диапазон разделов вообще не пересекается с коридором ядра (8,3–10,3), по топ-10 — почти
+не пересекается (32–40%), по стыку — лишь краем. На равном объёме (окна по 800 токенов
+по строкам) различия сохраняются: продолжения 5,3–6,7, топ-10 42–51%. Значит, это
+разные режимы, а не эффект размера. Следствие: у каждого раздела свой инвентарь и своя
+таблица переходов, и проверять раздел общим коридором нельзя — общий коридор описывает
+среднее по рукописи, а не её части. Записи: `results/numbers/section_corridor.md`,
+`results/numbers/section_corridor_volume.md`, `results/structure/section_transitions.md`.
+
 **Чего не хватает.** Все классы подстановки закрыты арифметикой: слоговой — нехваткой
 односложных итальянских слов (1 003 против 429), буквенный и словесный — тем, что
 подстановка сохраняет связь внутри слова, а у рукописи она 1,67 против 0,52–0,91 у
@@ -95,6 +106,17 @@ intra-word coupling; abbreviation and ligatures need ~100 signs, four times the
 manuscript's alphabet; combinatorial notation and codebook cannot be separated
 statistically, and no external key exists; a hoax is statistically indistinguishable
 from a cipher; a pure noun catalogue behaves like ordinary prose.
+
+**The manuscript is a mixture of regimes, not one text.** Paragraph lines of its five
+sections give different numbers: top-10 letter pairs 41–51% (35.6% on average),
+continuations 5.7–7.5, boundary coupling 0.07–0.13. This is not spread around the mean:
+on continuations the section range does not overlap the core corridor (8.3–10.3) at all,
+on top-10 it barely does (32–40%), and on boundary only at its edge. Equal-volume windows
+(800 tokens, cut along lines) keep the differences, so they are regimes, not a size
+effect. Consequently each section has its own inventory and transition table, and a
+section cannot be accepted by the common corridor: that corridor describes the manuscript
+on average, not its parts. Records: `results/numbers/section_corridor.md`,
+`results/numbers/section_corridor_volume.md`, `results/structure/section_transitions.md`.
 
 **Why this is not an explanation.** The eight numbers can be reproduced by a "word list
 + transition table" device, but only when its parts are taken from the manuscript
