@@ -117,10 +117,13 @@ results/             архив опытов, по разделам; INDEX.md �
 пути к файлам.
 
 ```bash
-uv venv --python 3.15 .venv          # один раз
-uv pip install -r requirements.txt   # numpy, pandas, pyarrow (+ mlx на Apple Silicon)
-./run -m scripts.tools.doctor        # проверить, что окружение на месте
+./bootstrap.sh                       # один раз: python 3.15 рядом с репо (.uvpython), .venv,
+                                     # requirements.txt, проверка данных
+./run -m scripts.tools.doctor        # перепроверить в любой момент
 ```
+
+Интерпретатор ставится **рядом с репозиторием** (`../.uvpython`), а не в систему:
+`bootstrap.sh` ничего не трогает через sudo и не зависит от brew-питонов.
 
 `./run` — тонкая обёртка над `.venv/bin/python`; всё запускается только через неё.
 `requirements.txt` — единственный список зависимостей; добавлять пакеты мимо него

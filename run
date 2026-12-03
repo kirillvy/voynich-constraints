@@ -3,8 +3,10 @@
 #   ./run -m scripts.analysis.numbers.baseline
 #   ./run tests/run_all.py
 here=$(cd "$(dirname "$0")" && pwd)
-if [ ! -x "$here/.venv/bin/python" ]; then
-  echo "нет $here/.venv — соберите окружение: uv venv --python 3.15 .venv && uv pip install -r requirements.txt" >&2
+py="$here/.venv/bin/python"
+if [ ! -x "$py" ] || ! "$py" -c "" >/dev/null 2>&1; then
+  echo "окружение проекта не работает ($py)." >&2
+  echo "Соберите его: $here/bootstrap.sh" >&2
   exit 2
 fi
-exec "$here/.venv/bin/python" "$@"
+exec "$py" "$@"

@@ -6,7 +6,7 @@
 (иначе `repo.find_file` неоднозначен).
 
 ```bash
-uv venv --python 3.15 .venv && uv pip install -r requirements.txt
+./bootstrap.sh                    # соберёт окружение с нуля
 ./run -m scripts.tools.doctor     # печатает версию, зависимости, наличие данных
 ./run tests/run_all.py
 ```

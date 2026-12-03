@@ -260,9 +260,8 @@ Cucina, Martino, Плиния — она выдаёт обычную прозу:
 Один интерпретатор на весь проект — python 3.15 из `.venv` (системный 3.9 не годится):
 
 ```bash
-uv venv --python 3.15 .venv
-uv pip install -r requirements.txt
-./run -m scripts.tools.doctor        # проверить окружение
+./bootstrap.sh                       # поставит python 3.15 рядом с репо, соберёт .venv,
+                                     # поставит requirements.txt и проверит данные
 ```
 
 Дальше всё запускается через `./run` из корня репозитория:
