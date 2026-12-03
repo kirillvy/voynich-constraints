@@ -7,8 +7,8 @@ import collections
 import json
 import random
 
-from scripts.lib.out import results as R  # куда писать
 from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import results as R  # куда писать
 from scripts.lib.text.regexes import (  # именованные регулярки
     BRACKETS,
     LETTER_RUN,

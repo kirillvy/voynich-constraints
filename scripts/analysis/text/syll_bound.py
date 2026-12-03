@@ -29,8 +29,8 @@ def it(p):
 for name,words in [("рукопись",ms()),("Cucina",it(corpus.path(corpus.CUCINA))),("Martino",it(corpus.path(corpus.MARTINO)))]:
     cnt=collections.Counter(words)
     by=collections.Counter(syl(w) for w in cnt)
-    rep.note(("%-10s типов %5d; по слогам: %s" % (name, len(cnt),
-          " ".join("%d:%d"%(k,v) for k,v in sorted(by.items()) if k<=5))))
+    rep.note("%-10s типов %5d; по слогам: %s" % (name, len(cnt),
+          " ".join("%d:%d"%(k,v) for k,v in sorted(by.items()) if k<=5)))
 # необходимое условие биекции: для каждого k типов рукописи <= типов итальянского
 cms=collections.Counter(syl(w) for w in collections.Counter(ms()))
 cit=collections.Counter(syl(w) for w in collections.Counter(it(corpus.path(corpus.CUCINA))))

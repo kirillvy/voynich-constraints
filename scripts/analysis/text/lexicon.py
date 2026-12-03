@@ -17,8 +17,8 @@ import json
 import random
 import re
 
-from scripts.lib.text import layout as _m_layout
 from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text import layout as _m_layout
 from scripts.lib.text.regexes import (  # именованные регулярки
     NOT_LOWER_PLUS,
     PUNCT,
