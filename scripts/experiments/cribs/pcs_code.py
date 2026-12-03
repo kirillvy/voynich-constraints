@@ -111,6 +111,28 @@ def main():
            "Структура сходится (h2, продолжения, топ-10, внутри), но словарь",
            "схлопывается до 2 640 и гапакс 46%: копирование таблиц без счётчика",
            "слишком детерминировано. Энтропию даёт счётчик/семя."]
+    # куб 21 x 23 x 8 (класс = длина ядра 1..8)
+    Pc, Sc = collections.Counter(), collections.Counter()
+    cells = collections.Counter()
+    cores_per = collections.defaultdict(set)
+    for t_ in toks:
+        p_ = parts(t_)
+        if len(p_) < 2:
+            continue
+        Pc[p_[0]] += 1
+        Sc[p_[-1]] += 1
+        core = "".join(p_[1:-1])
+        cells[(p_[0], p_[-1], min(len(core), 8))] += 1
+        cores_per[(p_[0], p_[-1], min(len(core), 8))].add(core)
+    Pw2 = [x for x, _ in Pc.most_common(21)]
+    Sw2 = [x for x, _ in Sc.most_common(23)]
+    occ = {k: v for k, v in cells.items() if k[0] in Pw2 and k[1] in Sw2}
+    md += ["", "## Куб 21 x 23 x 8", "",
+           f"Клеток 3 864, занято в травнике **{len(occ)}** ({100*len(occ)/3864:.0f}%).",
+           f"На клетку в среднем {sum(occ.values())/len(occ):.1f} токена,",
+           f"ядер на клетку: медиана {int(sorted(len(v) for v in cores_per.values())[len(cores_per)//2])}.",
+           "", "Совпадение 21x23x8 = 3 864 с числом типов оказалось случайным:",
+           "клетки заполнены на пятую часть, а разные ядра в одной клетке — до 88."]
     R.write(R.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
