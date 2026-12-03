@@ -252,3 +252,25 @@ class TestResultsRegistry(unittest.TestCase):
                     if self.PAT.search(code):
                         bad.append("%s:%d" % (rel, i))
         self.assertEqual(bad, [], "записи — через results.py: " + ", ".join(bad[:8]))
+
+
+class TestRawNames(unittest.TestCase):
+    """L4l: имена сырых выгрузок — константы results.RAW_*, а не строки."""
+
+    PAT = re.compile(r'raw_path\(\s*["\']')
+
+    def test_no_raw_literals(self):
+        bad = []
+        for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
+            if "__pycache__" in base:
+                continue
+            for f in files:
+                if not f.endswith(".py"):
+                    continue
+                rel = os.path.relpath(os.path.join(base, f), os.path.join(ROOT, "scripts"))
+                if rel == "lib/results.py":
+                    continue
+                for i, ln in enumerate(open(os.path.join(base, f), encoding="utf-8", errors="ignore"), 1):
+                    if self.PAT.search(re.sub(r"#.*$", "", ln)):
+                        bad.append("%s:%d" % (rel, i))
+        self.assertEqual(bad, [], "имена выгрузок — results.RAW_*: " + ", ".join(bad[:8]))

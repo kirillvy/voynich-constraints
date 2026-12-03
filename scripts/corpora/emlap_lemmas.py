@@ -14,7 +14,7 @@ df = df[df["lemma"].notna() & (df["lemma"].str.strip() != "")]
 
 cnt = df.groupby(["lemma", "pos"]).size().reset_index(name="n").sort_values("n", ascending=False)
 os.makedirs("results", exist_ok=True)
-cnt.to_csv(R.raw_path("emlap_lemmas.tsv"), sep="\t", index=False)
+cnt.to_csv(R.raw_path(R.RAW_EMLAP_LEMMAS), sep="\t", index=False)
 
 tot = len(df)
 print("токенов", tot, "лемм", cnt["lemma"].nunique())

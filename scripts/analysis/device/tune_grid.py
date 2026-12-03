@@ -47,7 +47,7 @@ def main():
     print("рукопись:", MS)
     json.dump([dict(score=s, max=mx, C=Cc, r=r, eps=eps, share=share, m=m)
                for s, mx, Cc, r, eps, share, m in rows[:10]],
-              open(R.raw_path("tune.json"), "w"), ensure_ascii=False, indent=1)
+              open(R.raw_path(R.RAW_TUNE), "w"), ensure_ascii=False, indent=1)
     # отдельно: какие метрики остаются плохими у лучшего
     s, mx, Cc, r, eps, share, m = rows[0]
     print("\nошибки лучшей точки:")

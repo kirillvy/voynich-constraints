@@ -46,6 +46,16 @@ WITHIN_PROFILE = "within_profile.md"
 SECTIONS_MI = "sections_mi.md"
 SHORTHAND = "shorthand.md"
 
+# --- известные сырые выгрузки (results/raw/) --------------------------------
+RAW_SUBSETS = "subsets.json"
+RAW_TUNE = "tune.json"
+RAW_TUNE_SOURCES = "tune_sources.json"
+RAW_TUNE_CUCINA = "tune_cucina.json"
+RAW_HOLDOUT = "holdout.json"
+RAW_DECISIVE = "decisive_test.txt"
+RAW_ANNEAL = "anneal.txt"
+RAW_EMLAP_LEMMAS = "emlap_lemmas.tsv"
+
 
 def path(section, name):
     """Путь к записи; каталог создаётся. Падает, если раздел не из списка."""

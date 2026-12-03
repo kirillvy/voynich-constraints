@@ -112,7 +112,7 @@ def main():
     from canon import EVA as _EVA
     print(" рукопись:", _EVA)
     json.dump([{k: (v if not isinstance(v, dict) else v) for k, v in zip(("score", "max", "C", "r", "eps", "m"), b)} for b in best[:5]],
-              open(R.raw_path("tune.json"), "w"), ensure_ascii=False, indent=1)
+              open(R.raw_path(R.RAW_TUNE), "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

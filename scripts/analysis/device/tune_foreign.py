@@ -125,7 +125,7 @@ def main():
             m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
     print(T.ref_line())
     json.dump([dict(source=n, types=l, score=s, max=mx, m=m) for n, l, s, mx, m in rows],
-              open(R.raw_path("tune_sources.json"), "w"), ensure_ascii=False, indent=1)
+              open(R.raw_path(R.RAW_TUNE_SOURCES), "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

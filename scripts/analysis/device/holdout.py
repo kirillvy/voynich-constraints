@@ -115,7 +115,7 @@ def main():
     while i < len(w):
         k = 6 + (i % 7); lines2.append(("p", w[i:i + k])); i += k
     b = report("Cucina против тех же", lines2, test)
-    json.dump({"ms": a, "cucina": b}, open(R.raw_path("holdout.json"), "w"), ensure_ascii=False, indent=1)
+    json.dump({"ms": a, "cucina": b}, open(R.raw_path(R.RAW_HOLDOUT), "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

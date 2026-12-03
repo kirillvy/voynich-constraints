@@ -64,7 +64,7 @@ def main():
             Cc, r, eps, sh, s, mx, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]))
     print(T.ref_line())
     json.dump([dict(Cc=Cc, r=r, eps=e, share=sh, score=s, max=mx, m=m) for s, mx, Cc, r, e, sh, m in best[:10]],
-              open(R.raw_path("tune_cucina.json"), "w"), ensure_ascii=False, indent=1)
+              open(R.raw_path(R.RAW_TUNE_CUCINA), "w"), ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":

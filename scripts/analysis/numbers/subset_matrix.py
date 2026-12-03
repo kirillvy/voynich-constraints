@@ -113,7 +113,7 @@ def write_md(rows, env):
     
     payload = {"groups": [{"group": t, "key": k, **{x: (m[x] if m else None) for x in METRICS + ["tokens"]}}
                           for t, k, m in rows], "_envelope": env}
-    json.dump(payload, open(R.raw_path("subsets.json"), "w", encoding="utf-8"),
+    json.dump(payload, open(R.raw_path(R.RAW_SUBSETS), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1, default=str)
     print(md)
 
