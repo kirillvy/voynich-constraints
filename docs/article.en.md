@@ -489,3 +489,20 @@ already closed by negative results; repeating them without new data is pointless
 8. Timm, T., & Schinner, A. (2020). A possible generating algorithm of the
    Voynich manuscript. *Cryptologia* 44(1), 1–19.
    Zenodo: 10.5281/zenodo.2531632.
+
+### The “table of 25” cipher (experiment, 2026-12-03)
+
+One assembled scheme uses a 25-symbol table (14 pairs and 11 singles) in
+which the syllable's symbol is chosen by a counter, not a coin: `r =
+h(w,s) + i + seed`, then `A[r mod 14]` for pairs and `S[r mod 11]` for the
+5% single-symbol layer, with a positional symbol appended after a word in
+40% of cases. On the Tractatus it gives 3,885 types, 74.3% hapax, length
+5.18, h2 2.18, continuations 6.96, top-10 pair share 34.8%, within-word
+1.71 — five of seven measures.
+
+This is a **description, not a solution**: the key (table + seed) narrows a
+word to thousands of candidates, and only language picks one (81% on an
+encrypted Latin text). On the manuscript itself the attack returns nothing:
+its tokens contain symbols outside the 14 pairs. A wheel-and-ratchet device
+is buildable in the 15th century (`docs/mechanism-timm.md`, §8); the price
+is counter discipline.
