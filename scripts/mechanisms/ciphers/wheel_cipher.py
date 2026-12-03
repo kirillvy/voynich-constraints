@@ -10,7 +10,7 @@ import inventory as _inv  # единый инвентарь слогов
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("C","metrics.py")
-V="aeiou"
+V = _inv.VOWELS_AEIOU
 ONS, COD = _inv.ONS_CIPHER, _inv.COD_CIPHER
 GL_O={"":["",""],"k":["k","t"],"t":["t","p"],"d":["d","s"],"q":["q","d"],"ch":["ch","c"],"sh":["sh","s"],
       "l":["l","r"],"r":["r","l"],"s":["s","sh"],"m":["m","n"],"n":["n","m"],"p":["p","b"],"ct":["ct","c"]}

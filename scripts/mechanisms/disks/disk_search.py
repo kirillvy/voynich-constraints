@@ -14,7 +14,7 @@ PRE = _inv.PRE_WHEEL
 CORE = _inv.CORE_WHEEL
 VOW = _inv.VOW
 SUF = _inv.SUF_SEARCH
-AL="abcdefghilmnopqrstuvx"
+AL = _inv.EVA_ALPHABET
 src=" ".join(l.strip() for l in open(corpus.path('pliny.txt'), errors='ignore') if l.strip())[:70000].lower()
 FR=collections.Counter(c for c in src if c in AL); tot=sum(FR.values())
 

@@ -13,8 +13,9 @@ import math
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
+import corpus  # путь к данным  # единый инвентарь
 
-CORPUS = "data/eva_lines.jsonl"
+CORPUS = corpus.path("eva_lines.jsonl")
 OUT = "voynich_words.xlsx"
 
 # ---------- данные ----------

@@ -14,7 +14,7 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 """
 import json, corpus, math, random, re, collections, statistics as st
 
-EVA = "data/eva_lines.jsonl"
+EVA = corpus.path("eva_lines.jsonl")
 ORDER = 5          # берём порядок 5 как сжатый компромисс
 SEED = 1
 
@@ -33,6 +33,7 @@ def load_voynich():
 
 # ---------------------------------------------------------------- устройство
 import inventory as _inv  # единый инвентарь слогов
+import corpus  # путь к данным  # единый инвентарь
 ONS, VOW, COD = _inv.ONS_FULL[:18], _inv.VOW, _inv.COD
 
 def wheel(n_lines=4100, on=ONS, vow=VOW, cod=COD, skew=1.5, two_syll=0.5,

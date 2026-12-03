@@ -19,6 +19,7 @@ h2, связь внутри слова, связь через пробел, до
 Запуск: python3 encode_old.py
 """
 import json, math, random, re, collections, statistics as st
+import inventory as _inv  # единый инвентарь
 
 # ---------------------------------------------------------------- шифр
 SILL = ["a", "ai", "aiin", "ar", "al", "am", "ar", "chal", "chel", "char",
@@ -28,7 +29,7 @@ SILL = ["a", "ai", "aiin", "ar", "al", "am", "ar", "chal", "chel", "char",
         "otedy", "paiin", "qaiin", "qo", "qokaiin", "qoky", "qotedy", "r",
         "raiin", "saiin", "shaiin", "shedy", "shey", "shody", "sor", "taiin",
         "tedy", "tol", "y", "ydy", "ytedy"]
-AL = "abcdefghilmnopqrstuvx"          # 20 букв латиницы (j/w нет)
+AL = _inv.EVA_ALPHABET
 
 def build_table(seed=2):
     rnd = random.Random(seed)

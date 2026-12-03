@@ -14,6 +14,7 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 """
 import math, random, collections
 import syllables as S
+import inventory as _inv  # единый инвентарь
 
 # Пересчитано baseline.py (одна выгрузка, одна функция метрик).
 try:
@@ -27,7 +28,7 @@ POOL = ["chet", "chedy", "chol", "chor", "daiin", "dar", "dal", "dan",
         "shol", "shedy", "shaiin", "otaiin", "otedy", "otol", "ar", "or",
         "al", "dy", "ol", "aiin", "iin", "ey", "ai", "ee", "ok", "qo",
         "dai", "te", "ko", "ke", "po", "py", "lo", "lp", "ry", "ro"]
-AL = "abcdefghilmnopqrstuvx"
+AL = _inv.EVA_ALPHABET
 
 
 def norm(t):
@@ -154,10 +155,8 @@ def show(name, m):
 
 def main():
     text = collapse("") if False else None
-    import os as _o
-    _p = _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)))),
-                      "data", "corpora", "cato.txt")
-    raw = open(_p, encoding="utf-8").read()
+    import corpus as _c
+    raw = open(_c.path("cato.txt"), encoding="utf-8").read()
     words = [norm(w) for w in raw.split() if norm(w)]
     plain = " ".join(words)
     letters = plain.replace(" ", "")

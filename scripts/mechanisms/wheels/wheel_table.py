@@ -17,7 +17,7 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 """
 import json, corpus, math, random, re, collections, statistics as st, sys
 
-EVA = "data/eva_lines.jsonl"
+EVA = corpus.path("eva_lines.jsonl")
 
 import inventory as _inv  # единый инвентарь слогов
 ONS_FULL, VOW, COD = _inv.ONS_FULL, _inv.VOW, _inv.COD
@@ -92,6 +92,7 @@ def wheel_lines(n_lines, ons, skew, two_syll, seed):
 # ------------------------------------------------------------- подбор колеса
 from canon import EVA as _C  # единственный источник (scripts/lib/canon.py)
 import metrics as C  # единая линейка
+import corpus  # путь к данным  # единый инвентарь
 TARGET = dict(types=_C["types"], hapax=_C["hapax"], length=_C["length"],
               succ=_C["succ"], top10=_C["top10"], bnd=_C["boundary"], inn=_C["within"])
 

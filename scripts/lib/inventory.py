@@ -69,6 +69,12 @@ SYL_PATH = ["qo", "ok", "ol", "ot", "ai", "ch", "sh", "dy", "ke", "ko", "ka",
 TABLE_START = {"r": "a", "s": "a", "o": "l", "l": "k", "d": "y", "t": "o"}
 AVOID_START = {"y": "a"}
 
+# --- алфавит EVA и гласные --------------------------------------------------
+EVA_ALPHABET = "abcdefghilmnopqrstuvx"   # 21 знак: нет j, k? (k есть), w, z
+LATIN_ALPHABET = "abcdefghilmnopqrstuvz"  # латиница без j/w — для контрольных схем
+
+VOWELS_AEIOU = set("aeiou")               # для латинских сравнений (есть u)
+
 
 if __name__ == "__main__":
     print("MULTI     ", " ".join(MULTI))

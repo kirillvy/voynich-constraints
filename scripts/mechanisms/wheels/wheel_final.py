@@ -15,8 +15,9 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 """
 import json, corpus, math, random, re, collections, statistics as st
 
-EVA = "data/eva_lines.jsonl"
+EVA = corpus.path("eva_lines.jsonl")
 import inventory as _inv  # единый инвентарь
+import corpus  # путь к данным  # единый инвентарь
 PRE = _inv.PRE_WHEEL
 CORE = _inv.CORE_WHEEL
 VOW = _inv.VOW

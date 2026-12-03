@@ -12,8 +12,10 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 """
 import json, math, random, re, sys, collections
 import syllables as S
+import inventory as _inv  # единый инвентарь
 
-AL = "abcdefghilmnopqrstuvz"
+AL = _inv.LATIN_ALPHABET
+import corpus  # пути к данным
 
 
 def load_words(path):
@@ -73,7 +75,7 @@ def main():
     cover = sum(cnt[s] for s in top) / sum(cnt.values())
     print(f"слогов в рукописи: {len(cnt)}, топ-300 покрывают {cover:.1%}")
 
-    it = load_words("data/cucina.txt") + load_words("data/dante.txt")
+    it = load_words(corpus.path("cucina.txt")) + load_words(corpus.path("dante.txt"))
     logp, unk = build_lm(it)
     dict_ = set(it)
     # пул слогов итальянского

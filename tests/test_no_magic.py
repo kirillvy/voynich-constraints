@@ -139,3 +139,23 @@ class TestNoBootstrap(unittest.TestCase):
                     bad.append(os.path.relpath(os.path.join(base, f), ROOT))
         self.assertEqual(bad, [], "уберите _scripts_root(): запускайте через -m "
                                   "scripts.<путь>: %s" % ", ".join(sorted(bad)))
+
+
+class TestNoDataPaths(unittest.TestCase):
+    """L4g: в скриптах не должно быть строковых путей к data/ — только corpus.path()."""
+
+    PAT = re.compile(r'^[A-Z][A-Z0-9_]*\s*=\s*"data/')
+
+    def test_no_data_strings(self):
+        bad = []
+        for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
+            if "__pycache__" in base:
+                continue
+            for f in files:
+                if not f.endswith(".py"):
+                    continue
+                p = os.path.join(base, f)
+                if any(self.PAT.match(ln) for ln in open(p, encoding="utf-8", errors="ignore")):
+                    bad.append(os.path.relpath(p, ROOT))
+        self.assertEqual(bad, [], "пути к данным — через corpus.path(): %s"
+                         % ", ".join(sorted(bad)))

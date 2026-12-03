@@ -18,7 +18,7 @@ while len(pool) < 260:
     pool.add(rnd.choice(PRE)+rnd.choice(CORE)+rnd.choice(VOW)+rnd.choice(SUF))
 pool = sorted(pool)
 rnd.shuffle(pool)
-AL = "abcdefghilmnopqrstuvx"
+AL = _inv.EVA_ALPHABET
 
 FR={c:0 for c in AL}
 txt = " ".join(l.strip() for l in open(corpus.path('pliny.txt'), errors='ignore') if l.strip())[:80000].lower()

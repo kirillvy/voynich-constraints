@@ -9,7 +9,7 @@ import re, random, collections, importlib.util, sys
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("C","metrics.py")
-V="aeiou"
+V = _inv.VOWELS_AEIOU
 CODES=["ch","sh","ct","ck","ok","ot","qo","dy","ai","ol","in","ar","or","al","ey","ee"]
 def syllables(w):
     out,cur=[],""
@@ -45,6 +45,7 @@ def run(path, count_mode="cycle", homophones=3, seed=1):
     m=C.metrics(out)
     return m
 from canon import EVA as MAN  # единственный источник (scripts/lib/canon.py)
+import inventory as _inv  # единый инвентарь
 print("%-10s %-7s %-3s | %6s %5s %6s %5s %6s %6s %5s %6s"%("корпус","счёт","омо","типы","гап%","длина","h2","прод","топ10","внут","стык"))
 print("%-10s %-7s %-3s | %6d %5.0f %6.2f %5.2f %6.1f %5.1f %5.2f %6.3f"%("рукопись","-","-",7045,68.0,4.98,2.32,8.23,35.6,1.67,0.164))
 for p in ("data/cucina.txt","data/medit.txt","data/martino_clean.txt"):

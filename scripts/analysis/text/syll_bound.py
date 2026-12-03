@@ -3,7 +3,8 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 import corpus
 """Верхняя граница для слоговой подстановки: хватает ли итальянских слов по слогам."""
 import json, collections, importlib.util
-V="aeiouy"
+import inventory as _inv  # единый инвентарь
+V = _inv.VOWELS_AEIOU | {"y"}
 def syl(w):
     n=0
     for ch in w:

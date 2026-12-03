@@ -17,7 +17,7 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 import collections
 import metrics as C
 
-ALPHA = "abcdefghilmnopqrstuvx"
+ALPHA = _inv.EVA_ALPHABET
 PREFIX_CODES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 SUFFIX_CODES = "0123456789"
 import inventory as _inv  # единый инвентарь
