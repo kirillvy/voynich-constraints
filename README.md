@@ -13,7 +13,8 @@
 отчёт, все таблицы и ограничения — в [RESULTS.md](RESULTS.md).
 
 > Что дальше: [docs/adr/](docs/adr/README.md) — семь линий работы и открытые задачи по ним.
-> Отчёт для внешнего читателя (черновик 6–8 страниц): [docs/report.md](docs/report.md).
+> Отчёт для внешнего читателя (черновик 6–8 страниц): [docs/report.md](docs/report.md) (RU),
+> [docs/report.en.md](docs/report.en.md) (EN).
 > Навигатор по проекту: [docs/INDEX.md](docs/INDEX.md) — с чего начать,
 > какие числа канонические, как проверять новое.
 > Для агентов: [AGENTS.md](AGENTS.md) — правила, грабли и что считается готовым;
@@ -368,3 +369,10 @@ voynich_generated_sample.txt  образец сгенерированного т
   механической волвеллы.
 
 **Механизм и чем он отличается от прежних подходов:** MECHANISM.md.
+
+## Лицензия
+
+Код (`scripts/`, `tests/`, `run`, `bootstrap.sh`) — MIT, см. [LICENSE](LICENSE).
+Текст, данные и рисунки (`docs/`, `results/`, `data/` кроме `data/third_party/`) —
+CC BY 4.0, см. [LICENSE-CONTENT](LICENSE-CONTENT). Материалы в `data/third_party/`
+распространяются под своими лицензиями и в репозиторий не входят.
