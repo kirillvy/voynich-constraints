@@ -9,6 +9,7 @@
 
 | файл | источник | лицензия | как получить |
 |---|---|---|---|
+| `tanach_hebrew.txt` | ТаНаХ, OSHB (WLC), без огласовок, конечные формы сведены | CC BY 4.0 | `./run -m scripts.corpora.fetch_hebrew`; 306 801 слово, sha256 bc682c04… |
 | `eva_lines.jsonl` | ZL-транслитерация (R. Zandbergen, voynich.nu), разбор на строки | уточнить (для исследований) | скачать ZL3b-n.txt с voynich.nu, разобрать в jsonl (`scripts/corpora/build_zl.py`) |
 
 ## Корпуса

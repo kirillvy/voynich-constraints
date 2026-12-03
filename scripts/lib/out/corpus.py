@@ -36,6 +36,7 @@ ANTIDOT = "antidot.txt"
 SIMON_NAMES = "simon_names.tsv"
 SUMMA = "summa_perfectionis.txt"
 EMLAP = "emlap.txt"
+HEBREW = "tanach_hebrew.txt"
 
 def path(name):
     """Путь к файлу данных.
