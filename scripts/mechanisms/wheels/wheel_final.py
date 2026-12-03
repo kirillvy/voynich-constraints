@@ -13,7 +13,6 @@
 """
 import json, corpus, math, random, collections, statistics as st
 import inventory as _inv  # единый инвентарь
-import corpus  # путь к данным  # единый инвентарь
 
 EVA = corpus.path(corpus.EVA_LINES)
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки

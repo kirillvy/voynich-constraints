@@ -1,7 +1,6 @@
 import math,collections
-from scripts.mechanisms.generators import section_gen as _section_gen  # пути к файлам scripts/
 import report as rep  # вывод
-exec(open(_section_gen.__file__).read().split('SECT=')[0])
+from scripts.mechanisms.generators.section_gen import BY, entropy, gen  # переиспользуем функции
 def train(lines,k=2):
     c=collections.Counter(); ctx=collections.Counter()
     for l in lines:

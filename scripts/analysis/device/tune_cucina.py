@@ -1,8 +1,6 @@
 """Можно ли подогнать параметры так, чтобы машина из Cucina дала метрики рукописи?"""
 import collections, json, sys
 import corpus  # пути к данным
-import tables as T  # эталон и таблицы
-
 from scripts.lib.core import metrics as C
 from scripts.lib.out import tables as T
 from scripts.analysis.device import tune_foreign as TF  # оттуда gen()

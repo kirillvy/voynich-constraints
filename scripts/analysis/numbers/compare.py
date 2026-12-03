@@ -9,10 +9,9 @@
 """
 import os, sys
 import corpus
-from scripts import SCRIPTS as _SCRIPTS
 _SCRIPTS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(_SCRIPTS, "lib"))
-import metrics as C, corpus
+import metrics as C
 
 import corpora  # единый реестр: какие корпуса и в каком порядке
 import record as rec  # типизированная запись

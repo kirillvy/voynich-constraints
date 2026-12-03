@@ -15,7 +15,6 @@
 """
 import json, corpus, math, random, collections, statistics as st
 import inventory as _inv  # единый инвентарь слогов
-import corpus  # путь к данным  # единый инвентарь
 
 EVA = corpus.path(corpus.EVA_LINES)
 
