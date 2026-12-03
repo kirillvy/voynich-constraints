@@ -21,8 +21,8 @@ PRE = _inv.PRE_WHEEL
 CORE = _inv.CORE_WHEEL
 VOW = _inv.VOW
 SUF = _inv.SUF_WHEEL
-TABLE = {"r": "a", "s": "a", "o": "l", "l": "k", "d": "y", "t": "o"}
-AVOID = {"y": "a"}
+TABLE = _inv.TABLE_START
+AVOID = _inv.AVOID_START
 
 # ------------------------------------------------------------------ метрики
 def clean(tok):

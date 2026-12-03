@@ -25,8 +25,7 @@ import device as D
 
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
-NAMES = {"types": "типы", "length": "длина", "within": "внутри", "top10": "топ-10",
-         "h2": "h2", "succ": "продолж", "hapax": "гапакс", "boundary": "стык"}
+from tables import HEAD as NAMES  # единые подписи
 
 
 

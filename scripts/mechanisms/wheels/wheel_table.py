@@ -124,8 +124,8 @@ def show(tag, m):
 # «чем кончилось -> чем начинать»: 8 правил, которые писец держит в голове.
 # Взяты из перепредставленных пар рукописи (r->a 3.1x, s->a 4.9x, o->l 4.1x,
 # l->k 1.9x, d->y 2.6x, o->t 2.2x, o->r 6.3x) и из отталкивания y->a (0.16x).
-TABLE = {"r": "a", "s": "a", "o": "l", "l": "k", "d": "y", "t": "o"}
-AVOID = {"y": "a"}          # после -y начинать на a- избегают
+TABLE = _inv.TABLE_START
+AVOID = _inv.AVOID_START          # после -y начинать на a- избегают
 
 def wheel_with_table(n_lines, ons, skew, two_syll, eps, seed):
     rnd = random.Random(seed)
