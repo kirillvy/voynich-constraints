@@ -1,0 +1,206 @@
+"""Карта словаря: уникальные слова и мостики по разделам.
+
+Строит интерактивную HTML-карту: восемь разделов по кругу, приватные слова —
+точки внутри сектора, слова из двух разделов — на хорде между ними,
+слова из 3+ разделов — «облака» в центре. Любая точка кликабельна.
+
+Запуск: ./run -m scripts.tools.word_map
+"""
+import collections
+import json
+import pathlib
+
+from scripts import REPO
+from scripts.lib.out import corpus as C
+
+NAME = "word_map"
+ORDER = ["herbal", "pharmaceutical", "astronomical", "zodiac",
+         "cosmological", "biological", "stars", "text_only"]
+RU = {"herbal": "травник", "pharmaceutical": "фармацевтика",
+      "astronomical": "астрономия", "zodiac": "зодиак",
+      "cosmological": "космология", "biological": "биология",
+      "stars": "звёзды", "text_only": "текст"}
+
+
+def main():
+    freq = collections.Counter()
+    for r in map(json.loads, open(C.path(C.EVA_LINES))):
+        sec = r.get("section") or "?"
+        for s in (r.get("text_clean") or "").split("."):
+            w = "".join(c for c in s.lower() if "a" <= c <= "z")
+            if len(w) >= 2:
+                freq[(w, sec)] += 1
+    words = collections.defaultdict(dict)
+    for (w, sec), n in freq.items():
+        words[w][sec] = n
+    data = [[w, [[s, n] for s, n in sorted(d.items())]]
+            for w, d in sorted(words.items())]
+    page = TEMPLATE.replace("__DATA__", json.dumps(data, ensure_ascii=False))
+    page = page.replace("__SECTIONS__", json.dumps(ORDER))
+    page = page.replace("__RU__", json.dumps(RU, ensure_ascii=False))
+    out = pathlib.Path(REPO) / "results" / "structure" / f"{NAME}.html"
+    out.write_text(page, encoding="utf-8")
+    print(out)
+
+
+TEMPLATE = """<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<title>Карта словаря Войнича</title>
+<style>
+html,body{height:100%;margin:0;overflow:hidden}
+body{font:13px/1.35 Georgia,serif;background:#f4efe2;color:#3a2a12}
+#wrap{display:flex;height:100vh}
+#c{flex:1;overflow:auto}
+canvas{display:block}
+#side{width:320px;border-left:2px solid #8a6a3a;padding:10px;overflow:auto;background:#fbf6ea}
+h1{font-size:15px;margin:6px 0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+small{color:#6b5433}
+input{width:100%;padding:4px;margin:4px 0;font:12px monospace}
+</style>
+<div id="wrap">
+ <canvas id="c"></canvas>
+ <div id="side">
+  <h1>Карта словаря</h1>
+  <small>точка — слово; клик — подробности; ищите по слову</small>
+  <input id="q" placeholder="слово или часть слова">
+  <div id="card"></div>
+  <div id="legend"></div>
+ </div>
+</div>
+<script>
+const SECTIONS = __SECTIONS__, RU = __RU__;
+const DATA = __DATA__;
+const c = document.getElementById('c'), ctx = c.getContext('2d');
+let W = 0, H = 0, pts = [], hover = null, query = '';
+const COL = {};
+SECTIONS.forEach((s,i)=>{ COL[s] = 'hsl('+(i*45%360)+',55%,42%)'; });
+const cloudCol = n=>'hsl('+(n*40%360)+',40%,55%)';
+function resize(){
+  W = 1400; H = 900;
+  c.width = W*devicePixelRatio; c.height = H*devicePixelRatio;
+  c.style.width = W+'px'; c.style.height = H+'px';
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  layout(); draw();
+}
+let nodes = {};
+function layout(){
+  const cx = W/2, cy = H/2, R = Math.min(W,H)*0.32;
+  nodes = {};
+  SECTIONS.forEach((s,i)=>{
+    const a = -Math.PI/2 + i*2*Math.PI/SECTIONS.length;
+    nodes[s] = {x: cx+R*Math.cos(a), y: cy+R*Math.sin(a), a};
+  });
+  pts = [];
+  // private words: polar grid inside sector band
+  const bySec = {};
+  SECTIONS.forEach(s=>bySec[s]=[]);
+  const byPair = {}, clouds = {3:[],4:[],5:[],6:[],7:[],8:[]};
+  for (const [w, arr] of DATA){
+    const secs = arr.map(a=>a[0]);
+    if (secs.length === 1) bySec[secs[0]].push([w, arr]);
+    else if (secs.length === 2) {
+      const k = secs.slice().sort().join('|');
+      (byPair[k] = byPair[k] || []).push([w, arr]);
+    } else clouds[secs.length].push([w, arr]);
+  }
+  SECTIONS.forEach((s,i)=>{
+    const list = bySec[s], n0 = nodes[s];
+    const a = n0.a, half = Math.PI/SECTIONS.length*0.92;
+    const r0 = 70, r1 = Math.min(W,H)*0.40;
+    const perRing = Math.max(8, Math.floor((r1-r0)/6));
+    const rings = Math.max(1, Math.ceil(list.length/perRing));
+    const step = rings>1 ? (r1-r0)/(rings-1) : 1;
+    list.forEach((it, j)=>{
+      const ring = Math.floor(j/perRing), k = j%perRing;
+      const rr = r0 + ring*step, t = perRing<=1?0.5:k/(perRing-1);
+      const aa = a - half + 2*half*t;
+      pts.push({x: cx0()+rr*Math.cos(aa), y: cy0()+rr*Math.sin(aa), w: it[0], arr: it[1], kind:'p', sec:s, color:COL[s], r:2.1});
+    });
+  });
+  // bridges on chords
+  for (const k in byPair){
+    const [a,b] = k.split('|'), A = nodes[a], B = nodes[b], list = byPair[k];
+    const mx = (A.x+B.x)/2, my = (A.y+B.y)/2, dx = B.x-A.x, dy = B.y-A.y, len = Math.hypot(dx,dy);
+    const nx = -dy/len, ny = dx/len;
+    list.forEach((it,j)=>{
+      const t = 0.18 + 0.64*((j*0.618)%1);
+      const off = ((j%15)-7)*1.7;
+      pts.push({x: A.x+dx*t+nx*off, y: A.y+dy*t+ny*off, w: it[0], arr: it[1],
+                kind:'b', color:'#b06a20', r:1.9});
+    });
+  }
+  // clouds at centre
+  const ccx = W/2, ccy = H/2;
+  for (const n of [3,4,5,6,7,8]){
+    const list = clouds[n], rr = 150 - (n-3)*22;
+    list.forEach((it,j)=>{
+      const ang = j*2.399, rad = rr * Math.sqrt(j/Math.max(1,list.length))*1.6;
+      pts.push({x: ccx+rad*Math.cos(ang), y: ccy+rad*Math.sin(ang), w: it[0], arr: it[1],
+                kind:'c'+n, color:cloudCol(n), r: n===8?4:n===7?3.2:2.4});
+    });
+  }
+}
+function cx0(){ return W/2; } function cy0(){ return H/2; }
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  ctx.font = '13px Georgia';
+  // chord lines: thickness by number of bridge words
+  const cnt = {};
+  for (const p of pts) if (p.kind==='b'){
+    const k = p.arr.map(a=>a[0]).sort().join('|'); cnt[k]=(cnt[k]||0)+1;
+  }
+  for (const k in cnt){
+    const [a,b]=k.split('|'), A=nodes[a], B=nodes[b];
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y);
+    ctx.strokeStyle='rgba(176,106,32,0.10)';
+    ctx.lineWidth=Math.max(1, Math.min(10, cnt[k]/60)); ctx.stroke();
+  }
+  for (const p of pts){
+    if (query && !p.w.includes(query)) continue;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,7); ctx.fillStyle = p.color; ctx.fill();
+    if (hover === p){ ctx.strokeStyle='#000'; ctx.lineWidth=1.5; ctx.stroke(); }
+  }
+  SECTIONS.forEach(s=>{
+    const n = nodes[s], rl = Math.min(W,H)*0.47;
+    const tx = W/2 + rl*Math.cos(n.a), ty = H/2 + rl*Math.sin(n.a);
+    ctx.textAlign='center';
+    ctx.lineWidth=3; ctx.strokeStyle='#f4efe2';
+    ctx.strokeText(RU[s], tx, ty); ctx.fillStyle = COL[s];
+    ctx.fillText(RU[s], tx, ty);
+  });
+}
+function pick(x,y){
+  let best=null, bd=81;
+  for (const p of pts){ const d=(p.x-x)**2+(p.y-y)**2; if(d<bd){bd=d;best=p;} }
+  return best;
+}
+c.addEventListener('mousemove', e=>{
+  const r=c.getBoundingClientRect(), p=pick(e.clientX-r.left, e.clientY-r.top);
+  if (p!==hover){ hover=p; draw(); }
+  c.title = p ? p.w : '';
+});
+c.addEventListener('click', e=>{
+  const r=c.getBoundingClientRect(), p=pick(e.clientX-r.left, e.clientY-r.top);
+  if (!p) return;
+  const arr = p.arr.map(a=>`${RU[a[0]]}: ${a[1]}`).join('<br>');
+  document.getElementById('card').innerHTML = `<b>${p.w}</b><br>разделов: ${p.arr.length}<br>${arr}`;
+});
+document.getElementById('q').addEventListener('input', e=>{
+  query = e.target.value.trim().toLowerCase(); draw();
+});
+resize();
+function stat(){
+  const n1=DATA.filter(d=>d[1].length===1).length, n2=DATA.filter(d=>d[1].length===2).length,
+        n3=DATA.filter(d=>d[1].length>=3).length;
+  document.getElementById('legend').innerHTML =
+    `<hr><b>всего слов: ${DATA.length}</b><br>
+     приватных (1 раздел): ${n1}<br> мостиков (2): ${n2}<br>
+     облаков (3+): ${n3}`;
+}
+stat();
+</script></html>
+"""
+
+if __name__ == "__main__":
+    main()
