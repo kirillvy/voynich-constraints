@@ -41,6 +41,8 @@ CORPORA = {
                        "note": "de agri cultura"},
     "tractatus":  {"title": "Tractatus", "file": "tractatus.txt", "family": "латынь",
                        "note": "травник, Egerton 747"},
+    "manilius":   {"title": "Манилий", "file": "manilius.txt", "family": "латынь",
+                       "note": "астрологическая поэма, The Latin Library"},
     "summa":      {"title": "Сумма совершенства", "file": "summa_perfectionis.txt",
                        "family": "латынь", "note": "алхимия, издание Newman"},
     "emlap":      {"title": "EMLAP", "file": "emlap.txt", "family": "латынь",
