@@ -11,8 +11,55 @@ import subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-SVG = REPO / "figures" / "device.svg"
-PNG = REPO / "figures" / "device.png"
+
+TEXTS = {
+    "ru": {
+        "title": "Устройство: список → колесо → табличка → очередь",
+        "titles": ["Список", "Колесо", "Табличка", "Очередь"],
+        "body": [
+            [("7 045 названий", 30, True),
+             ("daiin · chol · qokeedy", 28, False),
+             ("частота каждого — из рукописи", 26, False)],
+            [("разбивает имя на слоги", 26, False),
+             ("qo|k|ee|dy → qokeedy", 28, True),
+             ("хвост зависит от гласной", 26, False)],
+            [("P(первый глиф | последний)", 26, True),
+             ("y → q 0,28 · y → o 0,19", 28, False),
+             ("строки — последний глиф", 26, False)],
+            [("C = 200 закрытых слов", 28, True),
+             ("возврат r = 0,30", 26, False),
+             ("мимо таблицы ε = 0,10", 26, False)],
+        ],
+        "arrows": ["разбить", "связать", "вернуть"],
+        "foot": ["Длина строки — из ширины абзаца, а не из общего распределения; share = 0,35.",
+                 "Восемь чисел рукописи воспроизводятся с ошибкой около 1,2% —",
+                 "только если список и табличка взяты из самой рукописи.",
+                 "Из чужого текста та же машина даёт обычную прозу: средняя ошибка 37–44%."],
+    },
+    "en": {
+        "title": "The device: list → wheel → table → queue",
+        "titles": ["List", "Wheel", "Table", "Queue"],
+        "body": [
+            [("7,045 names", 30, True),
+             ("daiin · chol · qokeedy", 28, False),
+             ("frequency — from the manuscript", 26, False)],
+            [("splits a name into syllables", 26, False),
+             ("qo|k|ee|dy → qokeedy", 28, True),
+             ("the tail depends on the vowel", 26, False)],
+            [("P(first glyph | last)", 26, True),
+             ("y → q 0.28 · y → o 0.19", 28, False),
+             ("rows — the last glyph", 26, False)],
+            [("C = 200 closed words", 28, True),
+             ("return r = 0.30", 26, False),
+             ("past the table ε = 0.10", 26, False)],
+        ],
+        "arrows": ["split", "link", "return"],
+        "foot": ["Line length comes from the paragraph width, not from a common distribution; share = 0.35.",
+                 "The eight manuscript numbers are reproduced with an error of about 1.2% —",
+                 "only if the list and the table are taken from the manuscript itself.",
+                 "From a foreign text the same machine produces ordinary prose: mean error 37–44%."],
+    },
+}
 
 W, H = 2400, 880
 BG = "#f7f0e3"
@@ -45,48 +92,35 @@ def arrow(x0, x1, y):
             f'<polygon points="{x1},{y} {x1 - 20},{y - 10} {x1 - 20},{y + 10}" fill="{ACCENT}"/>')
 
 
-def main() -> Path:
+def main(lang="ru") -> Path:
+    spec = TEXTS[lang]
+    suffix = "" if lang == "ru" else f".{lang}"
+    svg = REPO / "figures" / f"device{suffix}.svg"
+    png = REPO / "figures" / f"device{suffix}.png"
+
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
              f'<rect width="{W}" height="{H}" fill="{BG}"/>',
-             text(70, 100, "Устройство: список → колесо → табличка → очередь", 52, bold=True)]
+             text(70, 100, spec["title"], 52, bold=True)]
 
-    titles = ["Список", "Колесо", "Табличка", "Очередь"]
-    body = [
-        [("7 045 названий", 30, True),
-         ("daiin · chol · qokeedy", 28, False),
-         ("частота каждого — из рукописи", 26, False)],
-        [("разбивает имя на слоги", 26, False),
-         ("qo|k|ee|dy → qokeedy", 28, True),
-         ("хвост зависит от гласной", 26, False)],
-        [("P(первый глиф | последний)", 26, True),
-         ("y → q 0,28 · y → o 0,19", 28, False),
-         ("строки — последний глиф", 26, False)],
-        [("C = 200 закрытых слов", 28, True),
-         ("возврат r = 0,30", 26, False),
-         ("мимо таблицы ε = 0,10", 26, False)],
-    ]
-    for x, title, rows in zip(XS, titles, body):
+    for x, title, rows in zip(XS, spec["titles"], spec["body"]):
         parts.append(box(x, BOX_Y, BOX_W, BOX_H))
         parts.append(text(x + 28, BOX_Y + 62, title, 38, bold=True))
         for i, (s, size, bold) in enumerate(rows):
             parts.append(text(x + 28, BOX_Y + 130 + i * 58, s, size, bold=bold))
 
-    labels = ["разбить", "связать", "вернуть"]
-    for x, lab in zip(XS[:-1], labels):
+    for x, lab in zip(XS[:-1], spec["arrows"]):
         mid = x + BOX_W + 55
         parts.append(arrow(x + BOX_W + 12, mid + 40, BOX_Y + BOX_H // 2 + 20))
         parts.append(text(mid - 40, BOX_Y + BOX_H // 2 - 6, lab, 24, fill=ACCENT))
 
     parts.append(f'<line x1="70" y1="590" x2="2330" y2="590" stroke="{ACCENT}" stroke-width="2"/>')
-    parts.append(text(70, 650, "Длина строки — из ширины абзаца, а не из общего распределения; share = 0,35.", 30))
-    parts.append(text(70, 712, "Восемь чисел рукописи воспроизводятся с ошибкой около 1,2% —", 30))
-    parts.append(text(70, 756, "только если список и табличка взяты из самой рукописи.", 30))
-    parts.append(text(70, 830, "Из чужого текста та же машина даёт обычную прозу: средняя ошибка 37–44%.", 30))
+    for i, s in enumerate(spec["foot"]):
+        parts.append(text(70, 650 + i * 62, s, 30))
     parts.append("</svg>")
 
-    SVG.write_text("\n".join(parts) + "\n")
-    rasterize(SVG, PNG)
-    return PNG
+    svg.write_text("\n".join(parts) + "\n")
+    rasterize(svg, png)
+    return png
 
 
 def rasterize(svg: Path, png: Path) -> None:
@@ -111,4 +145,5 @@ def rasterize(svg: Path, png: Path) -> None:
 
 
 if __name__ == "__main__":
-    print(main())
+    import sys
+    print(main(sys.argv[1] if len(sys.argv) > 1 else "ru"))

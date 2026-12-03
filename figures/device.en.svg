@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="880" viewBox="0 0 2400 880">
+<rect width="2400" height="880" fill="#f7f0e3"/>
+<text x="70" y="100" font-family="Times New Roman, Georgia, serif" font-size="52" font-weight="bold" fill="#3c2d1e">The device: list → wheel → table → queue</text>
+<rect x="70" y="190" width="470" height="300" rx="18" fill="#eee1cb" stroke="#966e46" stroke-width="3"/>
+<text x="98" y="252" font-family="Times New Roman, Georgia, serif" font-size="38" font-weight="bold" fill="#3c2d1e">List</text>
+<text x="98" y="320" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="bold" fill="#3c2d1e">7,045 names</text>
+<text x="98" y="378" font-family="Times New Roman, Georgia, serif" font-size="28" font-weight="normal" fill="#3c2d1e">daiin · chol · qokeedy</text>
+<text x="98" y="436" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">frequency — from the manuscript</text>
+<rect x="660" y="190" width="470" height="300" rx="18" fill="#eee1cb" stroke="#966e46" stroke-width="3"/>
+<text x="688" y="252" font-family="Times New Roman, Georgia, serif" font-size="38" font-weight="bold" fill="#3c2d1e">Wheel</text>
+<text x="688" y="320" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">splits a name into syllables</text>
+<text x="688" y="378" font-family="Times New Roman, Georgia, serif" font-size="28" font-weight="bold" fill="#3c2d1e">qo|k|ee|dy → qokeedy</text>
+<text x="688" y="436" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">the tail depends on the vowel</text>
+<rect x="1250" y="190" width="470" height="300" rx="18" fill="#eee1cb" stroke="#966e46" stroke-width="3"/>
+<text x="1278" y="252" font-family="Times New Roman, Georgia, serif" font-size="38" font-weight="bold" fill="#3c2d1e">Table</text>
+<text x="1278" y="320" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="bold" fill="#3c2d1e">P(first glyph | last)</text>
+<text x="1278" y="378" font-family="Times New Roman, Georgia, serif" font-size="28" font-weight="normal" fill="#3c2d1e">y → q 0.28 · y → o 0.19</text>
+<text x="1278" y="436" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">rows — the last glyph</text>
+<rect x="1840" y="190" width="470" height="300" rx="18" fill="#eee1cb" stroke="#966e46" stroke-width="3"/>
+<text x="1868" y="252" font-family="Times New Roman, Georgia, serif" font-size="38" font-weight="bold" fill="#3c2d1e">Queue</text>
+<text x="1868" y="320" font-family="Times New Roman, Georgia, serif" font-size="28" font-weight="bold" fill="#3c2d1e">C = 200 closed words</text>
+<text x="1868" y="378" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">return r = 0.30</text>
+<text x="1868" y="436" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">past the table ε = 0.10</text>
+<line x1="552" y1="360" x2="619" y2="360" stroke="#966e46" stroke-width="4"/><polygon points="635,360 615,350 615,370" fill="#966e46"/>
+<text x="555" y="334" font-family="Times New Roman, Georgia, serif" font-size="24" font-weight="normal" fill="#966e46">split</text>
+<line x1="1142" y1="360" x2="1209" y2="360" stroke="#966e46" stroke-width="4"/><polygon points="1225,360 1205,350 1205,370" fill="#966e46"/>
+<text x="1145" y="334" font-family="Times New Roman, Georgia, serif" font-size="24" font-weight="normal" fill="#966e46">link</text>
+<line x1="1732" y1="360" x2="1799" y2="360" stroke="#966e46" stroke-width="4"/><polygon points="1815,360 1795,350 1795,370" fill="#966e46"/>
+<text x="1735" y="334" font-family="Times New Roman, Georgia, serif" font-size="24" font-weight="normal" fill="#966e46">return</text>
+<line x1="70" y1="590" x2="2330" y2="590" stroke="#966e46" stroke-width="2"/>
+<text x="70" y="650" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">Line length comes from the paragraph width, not from a common distribution; share = 0.35.</text>
+<text x="70" y="712" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">The eight manuscript numbers are reproduced with an error of about 1.2% —</text>
+<text x="70" y="774" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">only if the list and the table are taken from the manuscript itself.</text>
+<text x="70" y="836" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">From a foreign text the same machine produces ordinary prose: mean error 37–44%.</text>
+</svg>

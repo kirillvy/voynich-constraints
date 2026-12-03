@@ -30,6 +30,6 @@
 <line x1="70" y1="590" x2="2330" y2="590" stroke="#966e46" stroke-width="2"/>
 <text x="70" y="650" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">Длина строки — из ширины абзаца, а не из общего распределения; share = 0,35.</text>
 <text x="70" y="712" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">Восемь чисел рукописи воспроизводятся с ошибкой около 1,2% —</text>
-<text x="70" y="756" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">только если список и табличка взяты из самой рукописи.</text>
-<text x="70" y="830" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">Из чужого текста та же машина даёт обычную прозу: средняя ошибка 37–44%.</text>
+<text x="70" y="774" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">только если список и табличка взяты из самой рукописи.</text>
+<text x="70" y="836" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">Из чужого текста та же машина даёт обычную прозу: средняя ошибка 37–44%.</text>
 </svg>
