@@ -74,7 +74,7 @@ if __name__ == "__main__":
             out.append("".join(ws)); prev = ws[-1][-1] if ws else None
         return out
 
-    C.show("РУКОПИСЬ", dict(types=7045, hapax=68, length=4.98, h2=2.32, succ=8.23,
-                            top10=36.0, within=1.667, boundary=0.164))
+    from canon import EVA
+    C.show("РУКОПИСЬ", dict(EVA))
     for lam in (0.0, 0.25, 0.5, 0.75, 1.0):
         C.show("λ=%.2f" % lam, C.metrics(encode(lam)))

@@ -33,9 +33,7 @@ def load(name, path):
 D = load("D", _repo("device.py"))
 C = load("C", _repo("metrics.py"))
 
-MS = dict(types=7045, hapax=68.0, length=4.98, h2=2.32,
-          succ=8.23, top10=35.6, within=1.667, boundary=0.171)
-
+from canon import EVA as MS  # единственный источник
 def metrics(lines):
     return C.metrics([w for l in lines for w in l])
 

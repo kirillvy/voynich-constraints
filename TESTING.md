@@ -56,6 +56,29 @@ python3 scripts/analysis/blind/blind_device.py self   # ~40 минут
 ```
 
 
+## Где живут целевые числа
+
+Один импорт на весь проект: `scripts/lib/canon.py` (значения) и `scripts/lib/target.py`
+(среднее, коридор, отклонение, приёмка). Свои копии чисел в скриптах запрещены —
+это ловит тест `L4b` (`tests/test_no_magic.py`).
+
+```python
+from canon import EVA, GLYPH, CORRIDOR          # значения
+from target import dev, devs, mean_dev, report  # отклонения
+from target import check                        # приёмка по коридору
+```
+
+| что нужно | как получить |
+|---|---|
+| эталонные средние | `EVA["succ"]`, `GLYPH["length"]` |
+| коридор | `CORRIDOR["h2"]` → `(2.07, 2.65)` |
+| отклонение одной меры | `dev(7.91, "succ")` → `−0.039` |
+| таблица отклонений | `report(metrics_dict)` |
+| принять/отклонить механизм | `check(tokens)["ok"]` |
+
+Если меняются значения — меняется только `canon.py`, и тогда перегенерируются
+`baseline`, `compare`, `glyph_rebase`. Остальной код править не нужно.
+
 ## Как проверить свою машину (то, «на что целиться»)
 
 Второй уровень приёмки — автоматический. После того как механизм выдал текст

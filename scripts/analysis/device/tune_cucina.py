@@ -32,8 +32,7 @@ def imp(name, path):
 C = imp("C", "metrics.py")
 T = imp("T", "tune_foreign.py")
 
-MS = {"types": 7045, "hapax": 68.0, "length": 4.98, "h2": 2.32,
-      "succ": 8.23, "top10": 35.6, "within": 1.667, "boundary": 0.171}
+from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
 
 
 def corpus(path):

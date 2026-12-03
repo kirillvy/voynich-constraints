@@ -92,7 +92,9 @@ def metrics(lines):
                 length=st.mean([len(x) for x in toks]), h2=None, succ=succ, top=top,
                 boundary=mi_at(-1,0), inside=mi_at(0,0))
 
-REF=dict(types=7045,hapax=68,length=4.98,succ=8.23,top=36,boundary=0.164,inside=1.67)
+from canon import EVA as _C  # единственный источник (scripts/lib/canon.py)
+REF = dict(types=_C['types'], hapax=_C['hapax'], length=_C['length'], succ=_C['succ'],
+           top=_C['top10'], boundary=_C['boundary'], inside=_C['within'])
 def score(m):
     s=0
     s+=abs(m["types"]-REF["types"])/REF["types"]

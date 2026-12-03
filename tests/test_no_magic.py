@@ -1,0 +1,31 @@
+"""L4b: целевые числа рукописи живут только в scripts/lib/canon.py.
+
+Ловит появление в любом скрипте «своих» копий эталона — именно из-за них
+проект дважды жил на двух наборах чисел.
+"""
+import os
+import re
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ALLOWED = {os.path.join("scripts", "lib", "canon.py"),
+           os.path.join("scripts", "lib", "metrics.py")}  # metrics: резервный REF без импорта
+PAT = re.compile(r"""["']?types["']?\s*[:=]\s*7045""")
+
+
+class TestNoMagicTargets(unittest.TestCase):
+    def test_scripts(self):
+        bad = []
+        for base, _dirs, files in os.walk(os.path.join(ROOT, "scripts")):
+            for f in files:
+                if not f.endswith(".py"):
+                    continue
+                p = os.path.join(base, f)
+                rel = os.path.relpath(p, ROOT)
+                if rel in ALLOWED:
+                    continue
+                txt = open(p, encoding="utf-8", errors="ignore").read()
+                if PAT.search(txt):
+                    bad.append(rel)
+        self.assertEqual(bad, [], "свои копии эталона (импортируйте canon/target): %s"
+                         % ", ".join(sorted(bad)))

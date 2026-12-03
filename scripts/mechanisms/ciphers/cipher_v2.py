@@ -66,8 +66,8 @@ def encode(words, codes, homs=1, table=None, seed=11):
 if __name__ == "__main__":
     lat = (corpus.file("data/cato.txt") + corpus.file("data/latin.txt"))[:34960]
     it = corpus.file("data/cucina.txt")
-    C.show("РУКОПИСЬ", dict(types=7045, hapax=68, length=4.98, h2=2.32, succ=8.23,
-                            top10=36.0, within=1.667, boundary=0.164))
+    from canon import EVA
+    C.show("РУКОПИСЬ", dict(EVA))
     for name, ws in [("латынь", lat), ("рецептарий", it)]:
         print("--- %s (%d слов)" % (name, len(ws)))
         C.show("  2-значные %d кодов" % len(TWO), C.metrics(encode(ws, TWO)))

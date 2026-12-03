@@ -85,7 +85,9 @@ def metrics(lines):
     return dict(types=len(c),hapax=100*sum(1 for x,q in c.items() if q==1)/len(c),
                 length=st.mean([len(x) for x in toks]),succ=succ,top=top,
                 boundary=mi_at(-1,0),inside=mi_at(0,0))
-REF=dict(types=7045,hapax=68,length=4.98,succ=8.23,top=36,boundary=0.164,inside=1.67)
+from canon import EVA as _C  # единственный источник (scripts/lib/canon.py)
+REF = dict(types=_C['types'], hapax=_C['hapax'], length=_C['length'], succ=_C['succ'],
+           top=_C['top10'], boundary=_C['boundary'], inside=_C['within'])
 def score(m):
     return sum(abs(m[k]-REF[k])/REF[k] for k in REF)
 if __name__=="__main__":
