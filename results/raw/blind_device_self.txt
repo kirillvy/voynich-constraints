@@ -13,3 +13,7 @@
   [11/72] C=60 r=0.30 eps=0.00 share=0.55 reset=False
   [12/72] C=60 r=0.30 eps=0.00 share=0.55 reset=True
   [13/72] C=60 r=0.30 eps=0.10 share=0.35 reset=False
+  [14/72] C=60 r=0.30 eps=0.10 share=0.35 reset=True
+  [15/72] C=60 r=0.30 eps=0.10 share=0.55 reset=False
+  [16/72] C=60 r=0.30 eps=0.10 share=0.55 reset=True
+  [17/72] C=60 r=0.45 eps=0.00 share=0.35 reset=False
