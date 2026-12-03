@@ -71,6 +71,7 @@ REC_SCHEMA_CIPHER = "schema_cipher"         # телеграфная схема 
 REC_SYLLABLE_CIPHER = "syllable_cipher"     # слог->знак и буква->знак
 REC_SYLLABLE_GENERATOR = "syllable_generator"  # генератор слов из слоговых классов
 REC_HERBAL_CIPHERS = "herbal_ciphers"       # травник через шифраторы
+REC_HERBAL_ROTATOR = "herbal_rotator"       # слоги + таблица стыка
 
 # все известные записи; record.save() не пускает незарегистрированное имя
 RECORDS = {
@@ -84,6 +85,7 @@ RECORDS = {
     REC_SYLLABLE_CIPHER: "слоговой шифр с односимвольными кодами (syllable_cipher.py)",
     REC_SYLLABLE_GENERATOR: "слоговой генератор слов (syllable_generator.py)",
     REC_HERBAL_CIPHERS: "травник через шифраторы (herbal_ciphers.py)",
+    REC_HERBAL_ROTATOR: "ротатор на односимвольных кодах (herbal_rotator.py)",
 }
 
 def records():
