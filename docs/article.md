@@ -71,21 +71,27 @@ X математически не может дать профиль рукоп�
 herbis, Summa, Плиний, антидотарий, Катон. Часть корпусов короче 30 000 слов;
 это оговаривается там, где важно.
 
-Корпуса и их объёмы:
+Корпуса и их объёмы (подробности и лицензии — `data/SOURCES.md`):
 
-| корпус | слов |
-|---|---|
-| Cucina | 16 930 |
-| Martino | 5 241 |
-| Meditazioni | 34 653 |
-| Данте | 97 087 |
-| латинская алхимия (EMLAP) | 4 993 759 |
-| медицинская латынь | 109 794 |
-| Tractatus de herbis | 84 783 |
-| Summa | 30 925 |
-| Плиний | 9 992 |
-| антидотарий | 13 565 |
-| Катон | 15 662 |
+| корпус | слов | что это | источник |
+|---|---|---|---|
+| Cucina | 16 930 | «Libro della cucina del sec. XIV», венецианский рецептарий | Project Gutenberg #33954, public domain |
+| Martino | 5 241 | Maestro Martino, «Libro de arte coquinaria» | транскрипция ConstiDami (GitHub), лицензия неясна |
+| Meditazioni | 34 653 | «Meditazioni» итальянская проза | HTRomance-Project, medieval-italian (ALTO) |
+| Данте | 97 087 | «Divina Commedia» | Project Gutenberg #1000, public domain |
+| EMLAP | 4 993 759 | латинская алхимия 1515–1648 | EMLAP (Leipzig), лицензия неясна |
+| медицинская латынь | 109 794 | медицинская проза | HTRomance-Project, medieval-latin (ALTO) |
+| Tractatus de herbis | 84 783 | травник | текст с ancientlibrary.net, издание неясно |
+| Summa perfectionis | 30 925 | «Summa perfectionis» (алхимия) | изд. W. Newman, не свободно |
+| Плиний | 9 992 | «Naturalis historia» | public domain |
+| антидотарий | 13 565 | латинский антидотарий (поток букв) | ручная транскрипция, лицензия неясна |
+| Катон | 15 662 | «De agri cultura» | public domain |
+
+Нормализация одна для всех: нижний регистр, `u/v` и `i/j` сведены, знаки вне
+EVA-алфавита отброшены. Чужие тексты в репозитории не публикуются (см.
+`.gitignore` и `data/SOURCES.md`); восстанавливаются скриптами
+`scripts/corpora/fetch_all.py` и `build_emlap.py`, часть — вручную из
+непубликующихся изданий.
 
 Все сравнения — на равном объёме 30 000 слов, если не сказано иное. Корпуса
 короче предела используются целиком и это оговаривается, потому что плотность
