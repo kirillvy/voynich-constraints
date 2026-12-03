@@ -94,7 +94,7 @@ def build(words, p_table, alpha, p_vc, seed=5, n=11614):
     return out
 
 
-def main():
+def load_words():
     text = open(C.path(corpora.CORPORA["tractatus"]["file"]),
                 encoding="utf-8", errors="ignore").read()
     raw = []
@@ -104,7 +104,11 @@ def main():
             continue
         m = KEY.search(part)
         raw += wsz[:len(re.findall(r"[A-Za-z]+", part[:m.start()]))] if m else wsz
-    words = [w for w in raw if w not in STOP and len(w) > 1]
+    return [w for w in raw if w not in STOP and len(w) > 1]
+
+
+def main():
+    words = load_words()
 
     hv = __import__("importlib").import_module("scripts.analysis.text.herbal_volume")
     mtoks = []
