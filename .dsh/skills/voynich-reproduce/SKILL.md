@@ -80,7 +80,7 @@ echo "exit=${PIPESTATUS[0]}"
 `results/INDEX.md`.
 
 - Старый файл помечай `> Устарело: см. <файл>` только после подтверждения.
-- Если меняется канон — правь `docs/INDEX.md`, `SUMMARY.md`, `RESULTS.md`, `TODO.md`.
+- Если меняется канон — правь `docs/INDEX.md`, `SUMMARY.md`, `RESULTS.md` и ADR своей линии.
 - Для массовой сверки — строка в `AUDIT.md`.
 
 ## Проверка
