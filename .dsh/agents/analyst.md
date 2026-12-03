@@ -12,7 +12,7 @@
 3. Снять эталон: `python3 -m scripts.analysis.numbers.baseline`; выписать восемь чисел рукописи и трёх чужих корпусов. Числа механизма считать только `metrics()`.
 4. Настроить только на четырёх обучающих (`типы, длина, внутри, топ-10`). Тестовые (`h2, продолжения, гапакс, стык`) не печатать и не смотреть; вывод писать в `results/raw/<имя>_blind.txt` и открывать после фиксации конфига.
 5. Проверить коридор: `python3 -m scripts.analysis.numbers.subset_matrix core`; затем `python3 -m scripts.analysis.numbers.subset_matrix score <файл выхода механизма>`. Считать, сколько из семи мерок вне коридора; приёмка — 0 из 7.
-6. Перенос: `python3 -m scripts.analysis.device.source_fit Cucina=data/cucina.txt Martino=data/martino_epub.txt Summa=data/summa_perfectionis.txt` и `python3 -m scripts.analysis.device.tune_foreign`. Если из чужого текста выходит проза — механизм описывает настройку.
+6. Перенос: `python3 -m scripts.analysis.device.source_fit Cucina=cucina.txt Martino=martino_epub.txt Summa=summa_perfectionis.txt` (имена файлов ищутся в data/, путь собирать не надо) и `python3 -m scripts.analysis.device.tune_foreign`. Если из чужого текста выходит проза — механизм описывает настройку.
 7. Пересчитать на глифах: `python3 -m scripts.analysis.numbers.glyph_rebase`; для выхода механизма — та же глифовая линейка. Без глифов число не считается.
 8. Дописать в запись таблицу, итог по каждому режиму и «что это опровергнет»; добавить строку в `results/INDEX.md`; коммит с префиксом `results:` — если родитель не запретил.
 

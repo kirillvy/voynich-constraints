@@ -35,7 +35,7 @@ def pick(rnd, prev):
     return None
 
 if __name__ == "__main__":
-    raw = corpus.file("data/cato.txt") + corpus.file("data/latin.txt")
+    raw = corpus.file("cato.txt") + corpus.file("latin.txt")
     words = raw[:34960]
 
     def encode(lam, seed=5):

@@ -7,8 +7,9 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 Выдача: data/tractatus.txt — по строке на строку рукописи (слова из <span class="w">).
 """
 import re, html, urllib.request, pathlib
+import corpus  # пути к данным
 
-OUT = pathlib.Path("data/tractatus.txt")
+OUT = pathlib.Path(corpus.path("tractatus.txt"))
 
 def fetch(n):
     url = f"https://ancientlibrary.net/anonymous-tractatus-de-herbis/{n}/"

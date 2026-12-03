@@ -46,9 +46,10 @@ def run(path, count_mode="cycle", homophones=3, seed=1):
     return m
 from canon import EVA as MAN  # единственный источник (scripts/lib/canon.py)
 import inventory as _inv  # единый инвентарь
+import corpus  # пути к данным
 print("%-10s %-7s %-3s | %6s %5s %6s %5s %6s %6s %5s %6s"%("корпус","счёт","омо","типы","гап%","длина","h2","прод","топ10","внут","стык"))
 print("%-10s %-7s %-3s | %6d %5.0f %6.2f %5.2f %6.1f %5.1f %5.2f %6.3f"%("рукопись","-","-",7045,68.0,4.98,2.32,8.23,35.6,1.67,0.164))
-for p in ("data/cucina.txt","data/medit.txt","data/martino_clean.txt"):
+for p in (corpus.path("cucina.txt"),corpus.path("medit.txt"),corpus.path("martino_clean.txt")):
     for cm in ("cycle","plain","square"):
         for h in (1,3):
             try: m=run(p,cm,h)

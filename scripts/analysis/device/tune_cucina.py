@@ -13,6 +13,7 @@ C = imp("C", "metrics.py")
 T = imp("T", "tune_foreign.py")
 
 from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
+import corpus  # пути к данным
 
 
 def corpus(path):
@@ -41,7 +42,7 @@ def score(m):
 
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else "data/cucina.txt"
+    src = sys.argv[1] if len(sys.argv) > 1 else corpus.path("cucina.txt")
     lex, tr, lens = build(corpus(src))
     best = []
     for Cc in (100, 200):

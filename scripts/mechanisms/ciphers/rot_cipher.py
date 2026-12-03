@@ -8,6 +8,7 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
   (3) связь внутри слова (1.67).
 """
 import importlib.util, re
+import corpus  # пути к данным
 
 
 def imp(name, path):
@@ -66,7 +67,7 @@ def encode(seq, mode="plain", seed=0, lastv=0):
     return out, seed, lastv
 
 
-def load_entries(path="data/tractatus.txt"):
+def load_entries(path=corpus.path("tractatus.txt")):
     raw = open(path, encoding="utf-8").read()
     parts = re.split(r"\bDE\s+", raw)
     out = []

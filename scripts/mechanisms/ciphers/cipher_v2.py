@@ -44,8 +44,8 @@ def encode(words, codes, homs=1, table=None, seed=11):
     return out
 
 if __name__ == "__main__":
-    lat = (corpus.file("data/cato.txt") + corpus.file("data/latin.txt"))[:34960]
-    it = corpus.file("data/cucina.txt")
+    lat = (corpus.file("cato.txt") + corpus.file("latin.txt"))[:34960]
+    it = corpus.file("cucina.txt")
     from canon import EVA
     C.show("РУКОПИСЬ", dict(EVA))
     for name, ws in [("латынь", lat), ("рецептарий", it)]:

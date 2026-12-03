@@ -47,7 +47,7 @@ def stats(name, words):
     return V, chao
 
 
-def load_latin(path="data/pliny.txt"):
+def load_latin(path=corpus.path("pliny.txt")):
     txt = open(path, encoding="utf-8", errors="ignore").read().lower()
     txt = txt.replace("æ", "e").replace("œ", "oe").replace("j", "i").replace("u", "v")
     return [w for w in re.split(r"[^a-z]+", txt) if w]

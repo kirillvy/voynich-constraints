@@ -26,7 +26,7 @@
 ## Файлы
 
 - `labels.tsv` — `page, row, order, line_id, label, kind, conf`;
-- `build_labels.py` — сборка файла из `data/eva_lines.jsonl` (падает, если
+- `build_labels.py` — сборка файла из `corpus.manuscript()` (падает, если
   число подписей в ряду не совпадает с проверенным глазами);
 - `class_test.py` — сравнение банок и объектов.
 

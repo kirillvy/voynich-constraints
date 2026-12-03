@@ -18,17 +18,18 @@ import difflib, collections, random
 import numpy as np
 import decode as D
 import roundtrip as R
+import corpus  # пути к данным
 
 
 def metrics(plain, orig, n):
     H = D.build_table(2)
     inv = D.inverse(H)
     enc = D.encode(plain, H, mode="letter")
-    ctx = R.train_letter_lm("data/pliny.txt")
+    ctx = R.train_letter_lm(corpus.path("pliny.txt"))
     dec, multi = R.decode_with_lm(enc, inv, ctx)
     sm = difflib.SequenceMatcher(None, plain, dec, autojunk=False)
     letters = sum(b.size for b in sm.get_matching_blocks())
-    lex = R.build_lexicon("data/cato.txt", 1)
+    lex = R.build_lexicon(corpus.path("cato.txt"), 1)
     got = R.segment(dec, lex)
     sm2 = difflib.SequenceMatcher(None, orig, got, autojunk=False)
     words = sum(b.size for b in sm2.get_matching_blocks())
@@ -39,7 +40,7 @@ def part_a():
     print("A) С КЛЮЧОМ — растёт ли точность с длиной")
     print("   %6s %8s %8s %8s %10s" % ("букв", "буквы%", "слова%", "токенов", "неоднозн."))
     for n in (800, 4000, 15000, 40000):
-        orig = R.take(R.norm_words("data/cato.txt"), n)
+        orig = R.take(R.norm_words(corpus.path("cato.txt")), n)
         plain = "".join(orig)
         lp, wp, multi, ntok = metrics(plain, orig, n)
         print("   %6d %8.2f %8.1f %8d %6d (%d%%)" % (
@@ -113,7 +114,7 @@ def kmeans(X, k, seed=0, iters=100, restarts=15):
 
 def part_b():
     print("\nB) БЕЗ КЛЮЧА — восстановление таблицы по контексту")
-    plain = "".join(R.norm_words("data/cato.txt"))
+    plain = "".join(R.norm_words(corpus.path("cato.txt")))
     print("   %6s %12s %12s %10s" % ("букв", "сегментация%", "чистота%", "декод%"))
     for n in (4000, 10000, 25000, 50000):
         text = plain[:n]

@@ -16,7 +16,7 @@ def ms_words():
         if d.get("line_type")!="paragraph": continue
         t += [w for w in d["text_clean"].replace("."," ").split() if w]
     return t
-ms=ms_words(); it=it_words("data/cucina.txt")
+ms=ms_words(); it=it_words(corpus.path("cucina.txt"))
 def dist(seq):
     c=collections.Counter(seq); n=sum(c.values())
     return {k:v/n for k,v in c.items()}

@@ -107,8 +107,8 @@ def predictive(lines, lam=0.6, K=1.0):
 def main():
     ms = load_ms()
     corpora = [("рукопись", ms)]
-    for f, name in (("data/pliny.txt", "Плиний"), ("data/cucina.txt", "Cucina"),
-                    ("data/martino_epub.txt", "Martino"), ("data/latin.txt", "Цезарь")):
+    for f, name in ((corpus.path("pliny.txt"), "Плиний"), (corpus.path("cucina.txt"), "Cucina"),
+                    (corpus.path("martino_epub.txt"), "Martino"), (corpus.path("latin.txt"), "Цезарь")):
         try:
             corpora.append((name, lineify(load_plain(f))))
         except FileNotFoundError:

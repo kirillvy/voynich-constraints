@@ -15,6 +15,7 @@ FIT(text) = средний лог-шанс буквы по биграммам и
 import json, re, collections, math, random
 import syllables as S
 import decode as D
+import corpus  # пути к данным
 
 N_SYL = 60          # рабочий инвентарь слогов
 K = 21              # сколько букв ищем
@@ -117,7 +118,7 @@ def main():
     flat = [x for s in seqs for x in s]
     print("токенов %d, разобрано в слоги %d, слогов в потоке %d, инвентарь %d" % (
         len(toks), len(seqs), len(flat), len(inv)))
-    ctx = build_lm("data/cucina.txt")
+    ctx = build_lm(corpus.path("cucina.txt"))
 
     X, idx = contexts(seqs, inv, order=2)
     lab = kmeans_np(X, K, seed=1)

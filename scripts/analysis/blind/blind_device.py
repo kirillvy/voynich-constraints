@@ -60,7 +60,7 @@ if __name__ == "__main__":
         src_lines = man_lines
         label = "устройство из рукописи"
     else:
-        src_toks = load("data/cucina.txt") + load("data/martino_clean.txt")
+        src_toks = load(corpus.path("cucina.txt")) + load(corpus.path("martino_clean.txt"))
         src_lines, cur = [], []
         for w in src_toks:
             cur.append(w)
