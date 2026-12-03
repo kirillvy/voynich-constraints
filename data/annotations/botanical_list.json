@@ -1,637 +1,637 @@
 [
-{
-"folio": "1r",
-"name": "Cloves",
-"taxon": "Syzygium aromaticum"
-},
-{
-"folio": "1v",
-"name": "Belladonna",
-"taxon": "Atropa belladonna"
-},
-{
-"folio": "2r",
-"name": "Diffuse",
-"taxon": "Knapweed Centaurea diffusa"
-},
-{
-"folio": "2v",
-"name": "Nymphoides",
-"taxon": "Nymphoides aquatica"
-},
-{
-"folio": "3r",
-"name": "Feathery",
-"taxon": "Amaranth Celosia argentea"
-},
-{
-"folio": "3v",
-"name": "Monkshood",
-"taxon": "Aconitum columbianum"
-},
-{
-"folio": "4r",
-"name": "Alpine",
-"taxon": "Saxifrage Saxifraga cespitosa"
-},
-{
-"folio": "4v",
-"name": "Rampion",
-"taxon": "Campanula rapunculus"
-},
-{
-"folio": "5r",
-"name": "Arnica",
-"taxon": "Arnica montana"
-},
-{
-"folio": "5v",
-"name": "Mallow",
-"taxon": "Malva sylvestris"
-},
-{
-"folio": "6r",
-"name": "Acanthus",
-"taxon": "Acanthus mollis"
-},
-{
-"folio": "6v",
-"name": "Castor",
-"taxon": "Ricinus communis"
-},
-{
-"folio": "7r",
-"name": "Starflower",
-"taxon": "Trientalis europaea"
-},
-{
-"folio": "7v",
-"name": "Bog",
-"taxon": "Myrtle Myrica gale"
-},
-{
-"folio": "8r",
-"name": "Green",
-"taxon": "Pea Pisum sativum"
-},
-{
-"folio": "8v",
-"name": "Comfrey",
-"taxon": "Symphytum officinale"
-},
-{
-"folio": "9r",
-"name": "Curly",
-"taxon": "Dock Rumex crispus"
-},
-{
-"folio": "9v",
-"name": "Violet",
-"taxon": "Viola bertolonii"
-},
-{
-"folio": "10r",
-"name": "Chicory",
-"taxon": "Cichorium pumilum"
-},
-{
-"folio": "10v",
-"name": "Twinflower",
-"taxon": "Linnaea borealis"
-},
-{
-"folio": "11r",
-"name": "Rosemary",
-"taxon": "Rosmarinus officinalis"
-},
-{
-"folio": "11v",
-"name": "Turmeric",
-"taxon": "Curcuma longa"
-},
-{
-"folio": "13r",
-"name": "Banana",
-"taxon": "Musa acuminata"
-},
-{
-"folio": "13v",
-"name": "Honeysuckle",
-"taxon": "Lonicera periclymenum"
-},
-{
-"folio": "14r",
-"name": "Black",
-"taxon": "Salsify Scorzonera hispanica"
-},
-{
-"folio": "14v",
-"name": "Wood",
-"taxon": "Betony Stachys monnieri"
-},
-{
-"folio": "15r",
-"name": "Sow",
-"taxon": "Thistle Sonchus oleraceus"
-},
-{
-"folio": "15v",
-"name": "Herb",
-"taxon": "Paris Paris quadrifolia"
-},
-{
-"folio": "16r",
-"name": "Cannabis",
-"taxon": "Cannabis sativa"
-},
-{
-"folio": "16v",
-"name": "Safflower",
-"taxon": "Thistle Carthamus lanatus"
-},
-{
-"folio": "17r",
-"name": "Cupids",
-"taxon": "Dart Catananche caerulea"
-},
-{
-"folio": "17v",
-"name": "Wild",
-"taxon": "Buckwheat Fallopia convolvulus"
-},
-{
-"folio": "18r",
-"name": "Aster",
-"taxon": "Aster alpinus"
-},
-{
-"folio": "18v",
-"name": "Fluted",
-"taxon": "Pumpkin Telfairia pedata"
-},
-{
-"folio": "19r",
-"name": "Greek",
-"taxon": "Valerian Polemonium caeruleum"
-},
-{
-"folio": "19v",
-"name": "Nailwort",
-"taxon": "Draba nivalis"
-},
-{
-"folio": "20r",
-"name": "Milk",
-"taxon": "Vetch Astragalus hypoglottis"
-},
-{
-"folio": "20v",
-"name": "Cardoon",
-"taxon": "Cynara cardunculus"
-},
-{
-"folio": "21r",
-"name": "Pimpernel",
-"taxon": "Anagallis arvensis"
-},
-{
-"folio": "21v",
-"name": "Burning",
-"taxon": "Bush Dictamnus albus"
-},
-{
-"folio": "22r",
-"name": "Vervain",
-"taxon": "Verbena officinalis"
-},
-{
-"folio": "22v",
-"name": "Tulips",
-"taxon": "Tulipa gesneriana"
-},
-{
-"folio": "23r",
-"name": "Pasque",
-"taxon": "Flower Pulsatilla vulgaris"
-},
-{
-"folio": "23v",
-"name": "Borage",
-"taxon": "Borago officinalis"
-},
-{
-"folio": "24r",
-"name": "Cucumber",
-"taxon": "Cucumis sativus"
-},
-{
-"folio": "24v",
-"name": "Kudzu",
-"taxon": "Pueraria lobata"
-},
-{
-"folio": "25r",
-"name": "Wild",
-"taxon": "Thyme Thymus capitata"
-},
-{
-"folio": "25v",
-"name": "Woad",
-"taxon": "Isatis tinctoria"
-},
-{
-"folio": "26r",
-"name": "Selfheal",
-"taxon": "Prunella vulgaris"
-},
-{
-"folio": "26v",
-"name": "Lentil",
-"taxon": "Lens culinaris"
-},
-{
-"folio": "27r",
-"name": "Spinach",
-"taxon": "Spinacia oleracea"
-},
-{
-"folio": "27v",
-"name": "Dianthus",
-"taxon": "Dianthus superbus"
-},
-{
-"folio": "28r",
-"name": "Birthwort",
-"taxon": "Aristolochia"
-},
-{
-"folio": "28v",
-"name": "Rhododendron",
-"taxon": "Rhododendron caucasicum"
-},
-{
-"folio": "29r",
-"name": "Romaine",
-"taxon": "Lactuca sativa"
-},
-{
-"folio": "29v",
-"name": "Black",
-"taxon": "Cumin Nigella sativa"
-},
-{
-"folio": "30r",
-"name": "Healall",
-"taxon": "Prunella vulgaris"
-},
-{
-"folio": "30v",
-"name": "Dodder",
-"taxon": "Cuscuta europaea"
-},
-{
-"folio": "31r",
-"name": "Fleabane",
-"taxon": "Erigeron acris"
-},
-{
-"folio": "31v",
-"name": "Valerian",
-"taxon": "Valeriana officinalis"
-},
-{
-"folio": "32r",
-"name": "Speedwell",
-"taxon": "Veronica triphyllos"
-},
-{
-"folio": "32v",
-"name": "Harebell",
-"taxon": "Campanula rotundifolia"
-},
-{
-"folio": "33r",
-"name": "Bladder",
-"taxon": "Campion Silene vulgaris"
-},
-{
-"folio": "33v",
-"name": "Feverfew",
-"taxon": "Tanacetum parthenium"
-},
-{
-"folio": "34r",
-"name": "Canadian",
-"taxon": "Thistle Cirsium arvense"
-},
-{
-"folio": "34v",
-"name": "Honesty",
-"taxon": "Lunaria annua"
-},
-{
-"folio": "35r",
-"name": "Radicchio",
-"taxon": "Cichorium intybus"
-},
-{
-"folio": "35v",
-"name": "Black",
-"taxon": "Currant Ribes nigrum"
-},
-{
-"folio": "36r",
-"name": "Delphinium",
-"taxon": "Delphinium staphisagria"
-},
-{
-"folio": "36v",
-"name": "Henbit",
-"taxon": "Lamium amplexicaule"
-},
-{
-"folio": "37r",
-"name": "Mint",
-"taxon": "Mentha longifolia"
-},
-{
-"folio": "37v",
-"name": "Tassel",
-"taxon": "Flower Emilia fosbergii"
-},
-{
-"folio": "38r",
-"name": "Horsetail",
-"taxon": "Equisetum arvense"
-},
-{
-"folio": "38v",
-"name": "Purple",
-"taxon": "Loosestrife Lythrum salicaria"
-},
-{
-"folio": "39r",
-"name": "Saffron",
-"taxon": "Crocus Crocus sativus"
-},
-{
-"folio": "39v",
-"name": "French",
-"taxon": "Marigold Tagetes patula"
-},
-{
-"folio": "40r",
-"name": "Storks",
-"taxon": "Bill Erodium malacoides"
-},
-{
-"folio": "40v",
-"name": "Giant",
-"taxon": "Crocus Crocus vernus"
-},
-{
-"folio": "41r",
-"name": "Wild",
-"taxon": "Marjoram Origanum vulgare"
-},
-{
-"folio": "41v",
-"name": "Coriander",
-"taxon": "Coriandrum sativum"
-},
-{
-"folio": "42v",
-"name": "Columbine",
-"taxon": "Aquilegia vulgaris"
-},
-{
-"folio": "43r",
-"name": "Chickweed",
-"taxon": "Stellaria media"
-},
-{
-"folio": "43v",
-"name": "Buckwheat",
-"taxon": "Fagopyrum esculentum"
-},
-{
-"folio": "44r",
-"name": "Mandrake",
-"taxon": "Mandragora officinarum"
-},
-{
-"folio": "44v",
-"name": "Celery",
-"taxon": "Apium graveolens"
-},
-{
-"folio": "45r",
-"name": "Orach",
-"taxon": "Atriplex hortensis"
-},
-{
-"folio": "45v",
-"name": "Lavender",
-"taxon": "Lavandula angustifolia"
-},
-{
-"folio": "46r",
-"name": "Oxeye",
-"taxon": "Daisy Leucanthemum vulgare"
-},
-{
-"folio": "46v",
-"name": "Ploughmans",
-"taxon": "Spikenard Inula conyza"
-},
-{
-"folio": "47r",
-"name": "Houseleek",
-"taxon": "Sempervivum tectorum"
-},
-{
-"folio": "47v",
-"name": "Lungwort",
-"taxon": "Pulmonaria officinalis"
-},
-{
-"folio": "48r",
-"name": "Henbane",
-"taxon": "Hyoscyamus niger"
-},
-{
-"folio": "48v",
-"name": "Rue",
-"taxon": "Ruta graveolens"
-},
-{
-"folio": "49r",
-"name": "Blue",
-"taxon": "Lotus Nymphaea caerulea"
-},
-{
-"folio": "49v",
-"name": "Gotu",
-"taxon": "Kola Centella asiatica"
-},
-{
-"folio": "50r",
-"name": "Masterwort",
-"taxon": "Astrantia major"
-},
-{
-"folio": "50v",
-"name": "Stiff",
-"taxon": "Gentian Gentiana frigida"
-},
-{
-"folio": "51r",
-"name": "Searocket",
-"taxon": "Cakile maritima"
-},
-{
-"folio": "51v",
-"name": "Sage",
-"taxon": "Salvia officinalis"
-},
-{
-"folio": "52r",
-"name": "Poppy",
-"taxon": "Anemone Anemone coronaria"
-},
-{
-"folio": "52v",
-"name": "Lady",
-"taxon": "Fern Athyrium filix-femina"
-},
-{
-"folio": "53r",
-"name": "Sneezewort",
-"taxon": "Achillea ptarmica"
-},
-{
-"folio": "53v",
-"name": "Hawkweed",
-"taxon": "Hieracium aurantiacum"
-},
-{
-"folio": "54r",
-"name": "Cabbage",
-"taxon": "Thistle Cirsium oleraceum"
-},
-{
-"folio": "54v",
-"name": "Russian",
-"taxon": "Sage Perovskia atriplicifolia"
-},
-{
-"folio": "55r",
-"name": "Fumitory",
-"taxon": "Fumaria officinalis"
-},
-{
-"folio": "55v",
-"name": "Broccoli",
-"taxon": "Brassica oleracea"
-},
-{
-"folio": "56r",
-"name": "Sundew",
-"taxon": "Drosera intermedia"
-},
-{
-"folio": "56v",
-"name": "Sago",
-"taxon": "Palm Cycas revoluta"
-},
-{
-"folio": "57r",
-"name": "Blue",
-"taxon": "Field Madder Sherardia arvensis"
-},
-{
-"folio": "65r",
-"name": "Ladys",
-"taxon": "Mantle Alchemilla vulgaris"
-},
-{
-"folio": "65v",
-"name": "Cornflower",
-"taxon": "Centaurea cyanus"
-},
-{
-"folio": "66v",
-"name": "Winter",
-"taxon": "Savory Satureja montana"
-},
-{
-"folio": "87r",
-"name": "Summer",
-"taxon": "Savory Satureja hortensis"
-},
-{
-"folio": "90r1",
-"name": "Opium",
-"taxon": "Poppy Papaver somniferum"
-},
-{
-"folio": "93r",
-"name": "Tansy",
-"taxon": "Tanacetum vulgare"
-},
-{
-"folio": "93v",
-"name": "Baneberry",
-"taxon": "Actaea rubra"
-},
-{
-"folio": "94r",
-"name": "Moonwort",
-"taxon": "Botrychium lunaria"
-},
-{
-"folio": "94v",
-"name": "Corncockle",
-"taxon": "Agrostemma githago"
-},
-{
-"folio": "95r1",
-"name": "Liquorice",
-"taxon": "Glycyrrhiza glabra"
-},
-{
-"folio": "95r2",
-"name": "Plantain",
-"taxon": "Plantago lanceolata"
-},
-{
-"folio": "95v1",
-"name": "Hollyhock",
-"taxon": "Althaea rosea"
-},
-{
-"folio": "95v2",
-"name": "Elderberry",
-"taxon": "Sambucus nigra"
-},
-{
-"folio": "96r",
-"name": "Hellebore",
-"taxon": "Helleborus foetidus"
-},
-{
-"folio": "96v",
-"name": "Black",
-"taxon": "Bryony Tamus communis"
-},
-{
-"folio": "99v",
-"name": "Venus",
-"taxon": "Fly Trap Dionaea muscipula"
-},
-{
-"folio": "101v1",
-"name": "Ginger",
-"taxon": "Zingiber officinale"
-}
+ {
+  "folio": "1r",
+  "name": "Cloves",
+  "taxon": "Syzygium aromaticum"
+ },
+ {
+  "folio": "1v",
+  "name": "Belladonna",
+  "taxon": "Atropa belladonna"
+ },
+ {
+  "folio": "2r",
+  "name": "Diffuse Knapweed",
+  "taxon": "Centaurea diffusa"
+ },
+ {
+  "folio": "2v",
+  "name": "Nymphoides",
+  "taxon": "Nymphoides aquatica"
+ },
+ {
+  "folio": "3r",
+  "name": "Feathery Amaranth",
+  "taxon": "Celosia argentea"
+ },
+ {
+  "folio": "3v",
+  "name": "Monkshood",
+  "taxon": "Aconitum columbianum"
+ },
+ {
+  "folio": "4r",
+  "name": "Alpine Saxifrage",
+  "taxon": "Saxifraga cespitosa"
+ },
+ {
+  "folio": "4v",
+  "name": "Rampion",
+  "taxon": "Campanula rapunculus"
+ },
+ {
+  "folio": "5r",
+  "name": "Arnica",
+  "taxon": "Arnica montana"
+ },
+ {
+  "folio": "5v",
+  "name": "Mallow",
+  "taxon": "Malva sylvestris"
+ },
+ {
+  "folio": "6r",
+  "name": "Acanthus",
+  "taxon": "Acanthus mollis"
+ },
+ {
+  "folio": "6v",
+  "name": "Castor",
+  "taxon": "Ricinus communis"
+ },
+ {
+  "folio": "7r",
+  "name": "Starflower",
+  "taxon": "Trientalis europaea"
+ },
+ {
+  "folio": "7v",
+  "name": "Bog Myrtle",
+  "taxon": "Myrica gale"
+ },
+ {
+  "folio": "8r",
+  "name": "Green Pea",
+  "taxon": "Pisum sativum"
+ },
+ {
+  "folio": "8v",
+  "name": "Comfrey",
+  "taxon": "Symphytum officinale"
+ },
+ {
+  "folio": "9r",
+  "name": "Curly Dock",
+  "taxon": "Rumex crispus"
+ },
+ {
+  "folio": "9v",
+  "name": "Violet",
+  "taxon": "Viola bertolonii"
+ },
+ {
+  "folio": "10r",
+  "name": "Chicory",
+  "taxon": "Cichorium pumilum"
+ },
+ {
+  "folio": "10v",
+  "name": "Twinflower",
+  "taxon": "Linnaea borealis"
+ },
+ {
+  "folio": "11r",
+  "name": "Rosemary",
+  "taxon": "Rosmarinus officinalis"
+ },
+ {
+  "folio": "11v",
+  "name": "Turmeric",
+  "taxon": "Curcuma longa"
+ },
+ {
+  "folio": "13r",
+  "name": "Banana",
+  "taxon": "Musa acuminata"
+ },
+ {
+  "folio": "13v",
+  "name": "Honeysuckle",
+  "taxon": "Lonicera periclymenum"
+ },
+ {
+  "folio": "14r",
+  "name": "Black Salsify",
+  "taxon": "Scorzonera hispanica"
+ },
+ {
+  "folio": "14v",
+  "name": "Wood Betony",
+  "taxon": "Stachys monnieri"
+ },
+ {
+  "folio": "15r",
+  "name": "Sow Thistle",
+  "taxon": "Sonchus oleraceus"
+ },
+ {
+  "folio": "15v",
+  "name": "Herb Paris",
+  "taxon": "Paris quadrifolia"
+ },
+ {
+  "folio": "16r",
+  "name": "Cannabis",
+  "taxon": "Cannabis sativa"
+ },
+ {
+  "folio": "16v",
+  "name": "Safflower Thistle",
+  "taxon": "Carthamus lanatus"
+ },
+ {
+  "folio": "17r",
+  "name": "Cupid's Dart",
+  "taxon": "Catananche caerulea"
+ },
+ {
+  "folio": "17v",
+  "name": "Wild Buckwheat",
+  "taxon": "Fallopia convolvulus"
+ },
+ {
+  "folio": "18r",
+  "name": "Aster",
+  "taxon": "Aster alpinus"
+ },
+ {
+  "folio": "18v",
+  "name": "Fluted Pumpkin",
+  "taxon": "Telfairia pedata"
+ },
+ {
+  "folio": "19r",
+  "name": "Greek Valerian",
+  "taxon": "Polemonium caeruleum"
+ },
+ {
+  "folio": "19v",
+  "name": "Nailwort",
+  "taxon": "Draba nivalis"
+ },
+ {
+  "folio": "20r",
+  "name": "Milk Vetch",
+  "taxon": "Astragalus hypoglottis"
+ },
+ {
+  "folio": "20v",
+  "name": "Cardoon",
+  "taxon": "Cynara cardunculus"
+ },
+ {
+  "folio": "21r",
+  "name": "Pimpernel",
+  "taxon": "Anagallis arvensis"
+ },
+ {
+  "folio": "21v",
+  "name": "Burning Bush",
+  "taxon": "Dictamnus albus"
+ },
+ {
+  "folio": "22r",
+  "name": "Vervain",
+  "taxon": "Verbena officinalis"
+ },
+ {
+  "folio": "22v",
+  "name": "Tulips",
+  "taxon": "Tulipa gesneriana"
+ },
+ {
+  "folio": "23r",
+  "name": "Pasque Flower",
+  "taxon": "Pulsatilla vulgaris"
+ },
+ {
+  "folio": "23v",
+  "name": "Borage",
+  "taxon": "Borago officinalis"
+ },
+ {
+  "folio": "24r",
+  "name": "Cucumber",
+  "taxon": "Cucumis sativus"
+ },
+ {
+  "folio": "24v",
+  "name": "Kudzu",
+  "taxon": "Pueraria lobata"
+ },
+ {
+  "folio": "25r",
+  "name": "Wild Thyme",
+  "taxon": "Thymus capitata"
+ },
+ {
+  "folio": "25v",
+  "name": "Woad",
+  "taxon": "Isatis tinctoria"
+ },
+ {
+  "folio": "26r",
+  "name": "Selfheal",
+  "taxon": "Prunella vulgaris"
+ },
+ {
+  "folio": "26v",
+  "name": "Lentil",
+  "taxon": "Lens culinaris"
+ },
+ {
+  "folio": "27r",
+  "name": "Spinach",
+  "taxon": "Spinacia oleracea"
+ },
+ {
+  "folio": "27v",
+  "name": "Dianthus",
+  "taxon": "Dianthus superbus"
+ },
+ {
+  "folio": "28r",
+  "name": "Birthwort",
+  "taxon": "Aristolochia sp."
+ },
+ {
+  "folio": "28v",
+  "name": "Rhododendron",
+  "taxon": "Rhododendron caucasicum"
+ },
+ {
+  "folio": "29r",
+  "name": "Romaine",
+  "taxon": "Lactuca sativa"
+ },
+ {
+  "folio": "29v",
+  "name": "Black Cumin",
+  "taxon": "Nigella sativa"
+ },
+ {
+  "folio": "30r",
+  "name": "Healall",
+  "taxon": "Prunella vulgaris"
+ },
+ {
+  "folio": "30v",
+  "name": "Dodder",
+  "taxon": "Cuscuta europaea"
+ },
+ {
+  "folio": "31r",
+  "name": "Fleabane",
+  "taxon": "Erigeron acris"
+ },
+ {
+  "folio": "31v",
+  "name": "Valerian",
+  "taxon": "Valeriana officinalis"
+ },
+ {
+  "folio": "32r",
+  "name": "Speedwell",
+  "taxon": "Veronica triphyllos"
+ },
+ {
+  "folio": "32v",
+  "name": "Harebell",
+  "taxon": "Campanula rotundifolia"
+ },
+ {
+  "folio": "33r",
+  "name": "Bladder Campion",
+  "taxon": "Silene vulgaris"
+ },
+ {
+  "folio": "33v",
+  "name": "Feverfew",
+  "taxon": "Tanacetum parthenium"
+ },
+ {
+  "folio": "34r",
+  "name": "Canadian Thistle",
+  "taxon": "Cirsium arvense"
+ },
+ {
+  "folio": "34v",
+  "name": "Honesty",
+  "taxon": "Lunaria annua"
+ },
+ {
+  "folio": "35r",
+  "name": "Radicchio",
+  "taxon": "Cichorium intybus"
+ },
+ {
+  "folio": "35v",
+  "name": "Black Currant",
+  "taxon": "Ribes nigrum"
+ },
+ {
+  "folio": "36r",
+  "name": "Delphinium",
+  "taxon": "Delphinium staphisagria"
+ },
+ {
+  "folio": "36v",
+  "name": "Henbit",
+  "taxon": "Lamium amplexicaule"
+ },
+ {
+  "folio": "37r",
+  "name": "Mint",
+  "taxon": "Mentha longifolia"
+ },
+ {
+  "folio": "37v",
+  "name": "Tassel Flower",
+  "taxon": "Emilia fosbergii"
+ },
+ {
+  "folio": "38r",
+  "name": "Horsetail",
+  "taxon": "Equisetum arvense"
+ },
+ {
+  "folio": "38v",
+  "name": "Purple Loosestrife",
+  "taxon": "Lythrum salicaria"
+ },
+ {
+  "folio": "39r",
+  "name": "Saffron Crocus",
+  "taxon": "Crocus sativus"
+ },
+ {
+  "folio": "39v",
+  "name": "French Marigold",
+  "taxon": "Tagetes patula"
+ },
+ {
+  "folio": "40r",
+  "name": "Stork's Bill",
+  "taxon": "Erodium malacoides"
+ },
+ {
+  "folio": "40v",
+  "name": "Giant Crocus",
+  "taxon": "Crocus vernus"
+ },
+ {
+  "folio": "41r",
+  "name": "Wild Marjoram",
+  "taxon": "Origanum vulgare"
+ },
+ {
+  "folio": "41v",
+  "name": "Coriander",
+  "taxon": "Coriandrum sativum"
+ },
+ {
+  "folio": "42v",
+  "name": "Columbine",
+  "taxon": "Aquilegia vulgaris"
+ },
+ {
+  "folio": "43r",
+  "name": "Chickweed",
+  "taxon": "Stellaria media"
+ },
+ {
+  "folio": "43v",
+  "name": "Buckwheat",
+  "taxon": "Fagopyrum esculentum"
+ },
+ {
+  "folio": "44r",
+  "name": "Mandrake",
+  "taxon": "Mandragora officinarum"
+ },
+ {
+  "folio": "44v",
+  "name": "Celery",
+  "taxon": "Apium graveolens"
+ },
+ {
+  "folio": "45r",
+  "name": "Orach",
+  "taxon": "Atriplex hortensis"
+ },
+ {
+  "folio": "45v",
+  "name": "Lavender",
+  "taxon": "Lavandula angustifolia"
+ },
+ {
+  "folio": "46r",
+  "name": "Oxeye Daisy",
+  "taxon": "Leucanthemum vulgare"
+ },
+ {
+  "folio": "46v",
+  "name": "Ploughman's Spikenard",
+  "taxon": "Inula conyza"
+ },
+ {
+  "folio": "47r",
+  "name": "Houseleek",
+  "taxon": "Sempervivum tectorum"
+ },
+ {
+  "folio": "47v",
+  "name": "Lungwort",
+  "taxon": "Pulmonaria officinalis"
+ },
+ {
+  "folio": "48r",
+  "name": "Henbane",
+  "taxon": "Hyoscyamus niger"
+ },
+ {
+  "folio": "48v",
+  "name": "Rue",
+  "taxon": "Ruta graveolens"
+ },
+ {
+  "folio": "49r",
+  "name": "Blue Lotus",
+  "taxon": "Nymphaea caerulea"
+ },
+ {
+  "folio": "49v",
+  "name": "Gotu Kola",
+  "taxon": "Centella asiatica"
+ },
+ {
+  "folio": "50r",
+  "name": "Masterwort",
+  "taxon": "Astrantia major"
+ },
+ {
+  "folio": "50v",
+  "name": "Stiff Gentian",
+  "taxon": "Gentiana frigida"
+ },
+ {
+  "folio": "51r",
+  "name": "Searocket",
+  "taxon": "Cakile maritima"
+ },
+ {
+  "folio": "51v",
+  "name": "Sage",
+  "taxon": "Salvia officinalis"
+ },
+ {
+  "folio": "52r",
+  "name": "Poppy Anemone",
+  "taxon": "Anemone coronaria"
+ },
+ {
+  "folio": "52v",
+  "name": "Lady Fern",
+  "taxon": "Athyrium filix-femina"
+ },
+ {
+  "folio": "53r",
+  "name": "Sneezewort",
+  "taxon": "Achillea ptarmica"
+ },
+ {
+  "folio": "53v",
+  "name": "Hawkweed",
+  "taxon": "Hieracium aurantiacum"
+ },
+ {
+  "folio": "54r",
+  "name": "Cabbage Thistle",
+  "taxon": "Cirsium oleraceum"
+ },
+ {
+  "folio": "54v",
+  "name": "Russian Sage",
+  "taxon": "Perovskia atriplicifolia"
+ },
+ {
+  "folio": "55r",
+  "name": "Fumitory",
+  "taxon": "Fumaria officinalis"
+ },
+ {
+  "folio": "55v",
+  "name": "Broccoli",
+  "taxon": "Brassica oleracea"
+ },
+ {
+  "folio": "56r",
+  "name": "Sundew",
+  "taxon": "Drosera intermedia"
+ },
+ {
+  "folio": "56v",
+  "name": "Sago Palm",
+  "taxon": "Cycas revoluta"
+ },
+ {
+  "folio": "57r",
+  "name": "Blue Field Madder",
+  "taxon": "Sherardia arvensis"
+ },
+ {
+  "folio": "65r",
+  "name": "Lady's Mantle",
+  "taxon": "Alchemilla vulgaris"
+ },
+ {
+  "folio": "65v",
+  "name": "Cornflower",
+  "taxon": "Centaurea cyanus"
+ },
+ {
+  "folio": "66v",
+  "name": "Winter Savory",
+  "taxon": "Satureja montana"
+ },
+ {
+  "folio": "87r",
+  "name": "Summer Savory",
+  "taxon": "Satureja hortensis"
+ },
+ {
+  "folio": "90r1",
+  "name": "Opium Poppy",
+  "taxon": "Papaver somniferum"
+ },
+ {
+  "folio": "93r",
+  "name": "Tansy",
+  "taxon": "Tanacetum vulgare"
+ },
+ {
+  "folio": "93v",
+  "name": "Baneberry",
+  "taxon": "Actaea rubra"
+ },
+ {
+  "folio": "94r",
+  "name": "Moonwort",
+  "taxon": "Botrychium lunaria"
+ },
+ {
+  "folio": "94v",
+  "name": "Corncockle",
+  "taxon": "Agrostemma githago"
+ },
+ {
+  "folio": "95r1",
+  "name": "Liquorice",
+  "taxon": "Glycyrrhiza glabra"
+ },
+ {
+  "folio": "95r2",
+  "name": "Plantain",
+  "taxon": "Plantago lanceolata"
+ },
+ {
+  "folio": "95v1",
+  "name": "Hollyhock",
+  "taxon": "Althaea rosea"
+ },
+ {
+  "folio": "95v2",
+  "name": "Elderberry",
+  "taxon": "Sambucus nigra"
+ },
+ {
+  "folio": "96r",
+  "name": "Hellebore",
+  "taxon": "Helleborus foetidus"
+ },
+ {
+  "folio": "96v",
+  "name": "Black Bryony",
+  "taxon": "Tamus communis"
+ },
+ {
+  "folio": "99v",
+  "name": "Venus' Fly Trap",
+  "taxon": "Dionaea muscipula"
+ },
+ {
+  "folio": "101v1",
+  "name": "Ginger",
+  "taxon": "Zingiber officinale"
+ }
 ]
