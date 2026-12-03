@@ -24,9 +24,9 @@ from scripts.analysis.text import herbal_volume as hv
 
 NAME = "catalog_model"
 PREP = set("sub super in intra inter ad ab ex de cum pro per ante post contra circa sine".split())
-ONS = _inv.ONS_CIPHER
-VOW = _inv.VOW
-COD = [""] + _inv.COD
+ONSET = _inv.ONS_CIPHER
+VOWEL = _inv.VOW
+CODA = [""] + _inv.COD
 SYM = "abcdefghijklmnopqrstuvxyz"
 
 
@@ -37,13 +37,13 @@ def tokens(text):
 def onset(w):
     m = re.match(r"[^aeioy]*", w)
     o = m.group(0)[:2]
-    return o if o in ONS else (o[:1] if o[:1] in ONS else "")
+    return o if o in ONSET else (o[:1] if o[:1] in ONSET else "")
 
 
 def coda(w):
     m = re.search(r"[^aeioy]*$", w)
     c = m.group(0)[:1]
-    return c if c in COD else ""
+    return c if c in CODA else ""
 
 
 def main():
@@ -63,7 +63,7 @@ def main():
     print(f"предлогов в источнике: {prep_share:.1%}")
 
     onc = collections.Counter(onset(w) for w in content)
-    vov = collections.Counter(v for w in content for v in re.findall(r"[aeioy]", w) if v in VOW)
+    vov = collections.Counter(v for w in content for v in re.findall(r"[aeioy]", w) if v in VOWEL)
     coc = collections.Counter(coda(w) for w in content)
 
     def draw(counter):
