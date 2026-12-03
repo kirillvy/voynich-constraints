@@ -57,7 +57,7 @@ def main():
 
     # латынь: статьи Tractatus
     arts, cur = [], []
-    for ln in open("data/third_party/tractatus.txt"):
+    for ln in open(C.path(C.TRACTATUS)):
         if re.match(r"(?i)^de\s", ln) and cur:
             arts.append(cur)
             cur = []
