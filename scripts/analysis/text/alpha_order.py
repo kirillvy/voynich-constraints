@@ -7,11 +7,6 @@ import corpus
 порядке, что и есть контроль).
 """
 import json, random, statistics, collections
-import importlib.util
-from repo import find_file as _repo  # пути к файлам scripts/
-def load(n,p):
-    s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-C=load("C","metrics.py")
 
 def first_glyph(w):
     for g in ("cth","ckh","cfh","cph","ch","sh"):

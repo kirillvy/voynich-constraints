@@ -2,28 +2,21 @@
 Устройство (список слов + таблица переходов + распределение длин строк) строится
 из текста-источника, затем те же параметры перебора, что и в tune_grid.py.
 """
-import collections, importlib.util, json, random, re, sys
+import collections, json, random
 import corpus
 import device as _DEV  # имена файлов устройства
-from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
 
-def load(name, path):
-    spec = importlib.util.spec_from_file_location(name, _repo(path))
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-
-C = load("C", _repo("metrics.py"))
+from scripts.lib.core import metrics as C
 
 from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
 from regexes import LETTER_RUN  # именованные регулярки
 import results as R  # куда писать
 import report as rep  # вывод
 
-
 def corpus_words(path):
     raw = open(corpus.path(path), encoding="utf-8").read()
     return [w.lower() for w in LETTER_RUN.findall(raw)]
-
 
 def build(words, lo=6, hi=12):
     lines, i = [], 0
@@ -42,7 +35,6 @@ def build(words, lo=6, hi=12):
         tr[a] = {b: v / s for b, v in d.items()}
     lens = [len(l) for l in lines]
     return lex, tr, lens
-
 
 def gen(lex, tr, lens, Cc, r, eps, share, seed=1, nlines=4100):
     R = random.Random(seed)
@@ -81,11 +73,9 @@ def gen(lex, tr, lens, Cc, r, eps, share, seed=1, nlines=4100):
         out.append(ws)
     return out
 
-
 def score(m):
     d = {k: abs(m[k] - v) / abs(v) for k, v in MS.items()}
     return sum(d.values()) / len(d), max(d.values())
-
 
 def main():
     sources = [("рукопись (device/*.tsv)", None), ("Cucina", "cucina.txt"),

@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Колесо с таблицей путей: ячейки с жёсткими стрелками, слово = путь по таблице."""
-import random, collections, math, statistics as st, importlib.util
+import random
 import inventory as _inv  # единый инвентарь слогов
-from repo import find_file as _repo  # пути к файлам scripts/
 import report as rep  # вывод
-spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
-w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
+from scripts.mechanisms.wheels import wheel_final as w
 
 ONS, VOW, COD = _inv.ONS_PATH, _inv.VOW, _inv.COD_PATH
 R=random.Random(13)

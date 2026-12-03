@@ -2,15 +2,10 @@
 Использует тот же генератор, что device.py, и ту же функцию метрик,
 что остальные скрипты.
 """
-import importlib.util, json, sys
-from repo import find_file as _repo  # пути к файлам scripts/
+import json
 
-def load(name, path):
-    spec = importlib.util.spec_from_file_location(name, _repo(path))
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-
-D = load("D", _repo("device.py"))
-C = load("C", _repo("metrics.py"))
+from scripts.lib.out import device as D
+from scripts.lib.core import metrics as C
 
 from canon import EVA as MS  # единственный источник
 import results as R  # куда писать

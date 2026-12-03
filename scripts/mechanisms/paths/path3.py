@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Таблица путей v3: явные адреса переходов (12x12, по 7 путей из ячейки)."""
-import random, collections, math, statistics as st, importlib.util
+import random
 import inventory as _inv  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
-spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
-w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
+from scripts.mechanisms.wheels import wheel_final as w
 SYL = _inv.SYL_PATH
 R0=random.Random(4); SYL=sorted(set(SYL)); R0.shuffle(SYL)
 RC = _inv.RC

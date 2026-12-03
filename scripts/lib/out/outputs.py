@@ -12,7 +12,7 @@ import os
 
 import results as R
 
-from repo import REPO as ROOT  # корень репозитория
+from scripts import REPO as ROOT  # корень репозитория
 
 # каталог -> (что это, кто пишет, строгий ли учёт)
 # строгий: имя файла должно быть в KNOWN; свободный: имена задаются по ходу опыта,
@@ -45,11 +45,9 @@ KNOWN = {
     os.path.join("data", "notes"): {"summa_perfectionis.md"},
 }
 
-
 def path(name, section):
     """Путь записи в results/<section>/<name> (для data — results/data)."""
     return R.path(section, name)
-
 
 def audit():
     """Что лежит в каталогах и чего нет в KNOWN. Возвращает список «сюрпризов»."""
@@ -66,7 +64,6 @@ def audit():
             if f not in KNOWN.get(d, ()):
                 unknown.append(os.path.join(d, f))
     return unknown
-
 
 def show():
     print("каталог                                        что                кто пишет")

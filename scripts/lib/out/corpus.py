@@ -7,17 +7,15 @@
     man  = corpus.manuscript()          # рукопись, список токенов
     toks = corpus.file("../data/dante.txt")
 """
-import os, re, json, collections
+import os
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in os.sys.path:
     os.sys.path.insert(0, _HERE)
-import metrics as C
 import report as rep  # вывод
 
 START = ("*** START OF", "INCOMINCIASI IL LIBRO DE LA COCINA")
 END = ("*** END OF", "End of Project Gutenberg")
-
 
 def _root():
     d = _HERE
@@ -25,9 +23,7 @@ def _root():
         d = os.path.dirname(d)
     return d
 
-
 ROOT = _root()
-
 
 _DIRS = ("third_party", "corpora", "annotations", "notes")
 
@@ -68,7 +64,6 @@ def path(name):
             return cand
     return os.path.join(ROOT, name)
 
-
 def file(name, cut=True):
     """Токены файла: нижний регистр, u/v и i/j сведены, только буквы EVA-алфавита."""
     _p = path(name)
@@ -87,8 +82,8 @@ def file(name, cut=True):
             if i >= 0:
                 t = t[:i]
                 break
-    return [w for w in (C.norm(x) for x in t.split()) if w]
-
+    from metrics import norm  # ленивый импорт: metrics тянет syllables → layout
+    return [w for w in (norm(x) for x in t.split()) if w]
 
 def manuscript(lines=False):
     """Рукопись: абзацные строки из data/eva_lines.jsonl.
@@ -101,7 +96,6 @@ def manuscript(lines=False):
     if lines:
         return [p for p in pages.values()]
     return [w for p in pages.values() for w in p]
-
 
 def sample(toks, n):
     """Первые n токенов (правило равных объёмов)."""

@@ -12,7 +12,6 @@
 """
 import math, random, collections
 import inventory as _inv  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
 import syllables as S
 import corpus  # пути к данным
 
@@ -26,11 +25,9 @@ POOL = ["chet", "chedy", "chol", "chor", "daiin", "dar", "dal", "dan",
         "dai", "te", "ko", "ke", "po", "py", "lo", "lp", "ry", "ro"]
 AL = _inv.EVA_ALPHABET
 
-
 def norm(t):
     t = t.lower().replace("v", "u").replace("j", "i")
     return "".join(c for c in t if c in AL)
-
 
 def collapse(t):
     out = []
@@ -38,7 +35,6 @@ def collapse(t):
         if not out or out[-1] != c:
             out.append(c)
     return "".join(out)
-
 
 def enc_homophone(text, H, space=2, seed=1):
     rnd = random.Random(seed)
@@ -52,7 +48,6 @@ def enc_homophone(text, H, space=2, seed=1):
         toks.append("".join(cur))
     return toks
 
-
 def enc_syllabary(text, table, seed=1):
     rnd = random.Random(seed)
     out = []
@@ -60,7 +55,6 @@ def enc_syllabary(text, table, seed=1):
         for s in S.syllabify(w):
             out.append(rnd.choice(table.get(s, ["daiin"])))
     return out
-
 
 def enc_poly(text, tabs, k=3, seed=1):
     toks, cur = [], []
@@ -73,7 +67,6 @@ def enc_poly(text, tabs, k=3, seed=1):
     if cur:
         toks.append("".join(cur))
     return toks
-
 
 def metrics(toks):
     flat = "".join(toks)
@@ -143,13 +136,11 @@ def metrics(toks):
     return dict(types=len(cnt), hapax=100 * hap / len(cnt), length=len(flat) / n,
                 h2=h2, succ=2 ** cond, top10=top, within=within, boundary=bound)
 
-
 def show(name, m):
     print("%-26s типы %5d  гапакс %4.1f%%  длина %4.2f  h2 %4.2f  продолж %5.2f  "
           "топ10 %4.1f%%  внутри %5.3f  стык %5.3f"
           % (name, m["types"], m["hapax"], m["length"], m["h2"],
              m["succ"], m["top10"], m["within"], m["boundary"]))
-
 
 def main():
     raw = open(corpus.path(corpus.CATO), encoding="utf-8").read()

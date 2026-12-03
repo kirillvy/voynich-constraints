@@ -2,9 +2,7 @@
 """Единая батарея: одна выгрузка рукописи, одна функция метрик, все корпуса.
 Печатает таблицу, по которой сравниваются устройство и фоны.
 Запуск: python3 baseline.py"""
-import os
 import corpus
-from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C
 
 def man_tokens():
@@ -14,7 +12,6 @@ def file_tokens(p):
     return corpus.file(p)
 
 import corpora  # единый реестр корпусов
-import tables  # единое оформление таблиц
 import record as rec  # типизированная запись
 
 def run():

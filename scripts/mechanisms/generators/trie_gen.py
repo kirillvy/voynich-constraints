@@ -1,16 +1,13 @@
 from canon import MAP  # noqa: F401  (единственный источник)
 import corpus
-from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
 from target import to_glyphs  # noqa: F401
 """Генератор-дерево: слово — путь по префиксному дереву рукописи (глифы ZL).
 Корень берётся таблицей стыка (шум eps), дальше ветви выбираются по весам,
 остановка — по доле токенов, кончающихся в узле."""
-import json,re,collections,random,importlib.util
+import json,collections,random
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
-def load(n,p):
-    s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-C=load("c","metrics.py"); D=load("d","device.py")
+from scripts.lib.core import metrics as C
 def glyphs(t):
     t=t.lower(); out=[]; i=0
     while i<len(t):

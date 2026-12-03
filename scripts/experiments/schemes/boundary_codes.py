@@ -3,7 +3,6 @@
 Итог: стык вытягивается максимум до 0.070 при эталонном (см. canon.EVA), а омофоны рушат внутри 1.66→1.09."""
 import collections, random
 import corpus
-from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C
 import syllables as S
 

@@ -6,12 +6,9 @@ import corpus
 слово) и рукопись. Метрики — C.metrics; отдельно MI на стыке слов ВНУТРИ строки
 и ЧЕРЕЗ границу строк, с поправкой на смещение маленькой выборки.
 """
-import json, random, collections, math, importlib.util
-from repo import find_file as _repo  # пути к файлам scripts/
-spec = importlib.util.spec_from_file_location("c", _repo("metrics.py"))
-C = importlib.util.module_from_spec(spec); spec.loader.exec_module(C)
-spec = importlib.util.spec_from_file_location("d", _repo("device.py"))
-D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
+import json, random, collections, math
+from scripts.lib.core import metrics as C
+from scripts.lib.out import device as D
 
 def mi(pairs):
     ca=collections.Counter(a for a,b in pairs); cb=collections.Counter(b for a,b in pairs)

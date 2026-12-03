@@ -14,7 +14,6 @@
 
 import collections
 import inventory as _inv  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C
 
 ALPHA = _inv.EVA_ALPHABET
@@ -23,12 +22,10 @@ SUFFIX_CODES = "0123456789"
 ONSETS = _inv.ONS_MORPH
 ONSET_CODE = "!@#$%^&*()"
 
-
 def _drop(w):
     """оставить только буквы алфавита"""
     w = "".join(ch for ch in w.lower() if ch in ALPHA)
     return w
-
 
 def build_table(toks, P=5, S=5, M=11):
     cnt = collections.Counter(toks)
@@ -46,7 +43,6 @@ def build_table(toks, P=5, S=5, M=11):
     suffixes = {s: SUFFIX_CODES[i] for i, (s, _) in enumerate(suff.most_common(S))}
     ones = {ch for ch, _ in letters.most_common(M)}
     return prefixes, suffixes, ones
-
 
 def encode_word(w, prefixes, suffixes, ones, onset=False):
     out = ""
@@ -77,7 +73,6 @@ def encode_word(w, prefixes, suffixes, ones, onset=False):
         # снимаем дубль первого символа, если он уже закодирован onset-знаком
         pass
     return out + body + suf
-
 
 def encode_corpus(toks, P=5, S=5, M=11, onset=False):
     toks = [_drop(w) for w in toks]

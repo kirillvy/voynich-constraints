@@ -1,4 +1,5 @@
 import corpus
+from regexes import BRACKETS, LOWER_RUN, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки
 """Зонд сложности: сколько бит на символ остаётся после модели заданной ёмкости.
 
 Аналог «модель запомнила дорожные работы»: большая модель запоминает строки, и её
@@ -39,8 +40,6 @@ lens = [len(ws) for ws in voy]
 
 # ---------------------------------------------------------------- имитация
 import inventory as _inv  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
-from regexes import BRACKETS, LOWER_RUN, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки# именованные регулярки
 import report as rep  # вывод
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI

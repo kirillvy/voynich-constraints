@@ -5,16 +5,12 @@ import corpus
 даёт. Тогда слово из 1–2 кодов имеет длину 2–6, набор возможных слов —
 84 + 84² = 7140 — примерно словарь рукописи (см. canon.EVA).
 """
-import re, sys, collections, importlib.util, glob
-from repo import find_file as _repo  # пути к файлам scripts/
+import collections
 from regexes import LETTER_RUN  # именованные регулярки
 import tables as T  # эталон и таблицы
 import report as rep  # вывод
 
-def load(name, path):
-    spec = importlib.util.spec_from_file_location(name, _repo(path))
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-C = load("C", _repo("metrics.py"))
+from scripts.lib.core import metrics as C
 VOW = set("aeiou")
 
 def codes_from_manuscript():

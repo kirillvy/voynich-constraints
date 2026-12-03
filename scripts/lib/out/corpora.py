@@ -68,24 +68,19 @@ ORDER = ("martino", "frati", "dante", "occit", "cucina", "summa", "latin",
 # набор по умолчанию для «быстрых» прогонов
 DEFAULT = ("cucina", "pliny", "medit", "martino")
 
-
 def keys():
     return list(ORDER)
-
 
 def pairs(keys=None):
     """[(заголовок, ключ), ...] в каноническом порядке."""
     return [(CORPORA[k]["title"], k) for k in (keys or ORDER)]
 
-
 def title(key):
     return CORPORA[key]["title"]
-
 
 def exists(key):
     f = CORPORA[key].get("file")
     return bool(f) and os.path.exists(corpus.path(f))
-
 
 def load(key, n=None):
     """Токены корпуса; n — отрезать до n токенов (правило равных объёмов)."""
@@ -98,10 +93,8 @@ def load(key, n=None):
         toks = corpus.file(f)
     return toks[:n] if n else toks
 
-
 def sample(key, n=30000, seed=1):
     return corpus.sample(load(key), n)
-
 
 def table(keys=None, n=30000):
     """[(заголовок, метрики, токенов), ...] — по одной линейке metrics()."""
@@ -112,7 +105,6 @@ def table(keys=None, n=30000):
         toks = load(key)
         rows.append((title_, C.metrics(corpus.sample(toks, n)), len(toks)))
     return rows
-
 
 def names(keys=None):
     return ", ".join(title(k) for k in (keys or ORDER))

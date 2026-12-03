@@ -5,26 +5,16 @@
   (2) связь на стыке слов (см. canon.EVA["boundary"]),
   (3) связь внутри слова (1.67).
 """
-import importlib.util, re
 import corpus  # пути к данным
-from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
-from regexes import DE_HEADING, LETTER_RUN  # именованные регулярки# именованные регулярки
+from regexes import DE_HEADING, LETTER_RUN  # именованные регулярки
 
-
-def imp(name, path):
-    spec = importlib.util.spec_from_file_location(name, _repo(path))
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-
-
-D = imp("D", "decode.py")
-C = imp("C", "metrics.py")
+from scripts.lib.cipher import decode as D
+from scripts.lib.core import metrics as C
 H = D.build_table(2)          # буква -> 4 кода
-
 
 CODES = sorted({c for lst in H.values() for c in lst})
 IDX = {c: i for i, c in enumerate(CODES)}
-
 
 def encode(seq, mode="plain", seed=0, lastv=0):
     """seq — список слов; возвращает список закодированных слов и новое состояние."""
@@ -67,7 +57,6 @@ def encode(seq, mode="plain", seed=0, lastv=0):
             seed = (seed + ord(w[-1]) + len(w)) % 4
     return out, seed, lastv
 
-
 def load_entries(path=corpus.path(corpus.TRACTATUS)):
     raw = open(path, encoding="utf-8").read()
     parts = DE_HEADING.split(raw)
@@ -77,7 +66,6 @@ def load_entries(path=corpus.path(corpus.TRACTATUS)):
         if len(toks) >= 5:
             out.append((toks[:2], toks[2:]))
     return out
-
 
 def main():
     entries = load_entries()

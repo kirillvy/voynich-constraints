@@ -1,13 +1,11 @@
 """Подбор параметров устройства (список + табличка + очередь) под 8 чисел рукописи.
 Генерация только из device/*.tsv, без обращения к тексту рукописи.
 """
-import collections, json, math, random, sys
+import collections, json, random
 import device as _DEV  # имена файлов устройства
-from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C  # единая линейка
 import results as R  # куда писать
 import report as rep  # вывод
-
 
 def load():
     lex = []
@@ -41,7 +39,6 @@ def load():
     tot = sum(v for _, v in lens)
     lens = [(l, v / tot) for l, v in lens]
     return lex, tr, lens
-
 
 def metrics_of_lines(lines_or_toks):
     """Единая линейка: см. scripts/lib/metrics.py (своих формул не держим)."""
@@ -80,7 +77,6 @@ def gen(lex, tr, lens, C=100, r=0.30, eps=0.0, ntok=35200, seed=1, maxlen=9):
         last = w[-1]
     return out
 
-
 def score(m):
     from canon import EVA as MS  # единственный источник
     d = []
@@ -88,7 +84,6 @@ def score(m):
         dv = m[k]
         d.append(abs(dv - v) / max(1e-9, abs(v)))
     return sum(d) / len(d), max(d)
-
 
 def main():
     lex, tr, lens = load()

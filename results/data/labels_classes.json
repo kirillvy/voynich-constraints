@@ -39,13 +39,13 @@
   {
    "class": "банки",
    "diversity": 1.0,
-   "length": 7.071428571428571,
+   "length": 7.071429,
    "n": 42,
    "top_onset": 0.5
   },
   {
    "class": "объекты",
-   "diversity": 0.9583333333333334,
+   "diversity": 0.958333,
    "length": 6.03125,
    "n": 192,
    "top_onset": 0.53125

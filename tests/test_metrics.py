@@ -5,7 +5,6 @@
 Каждый тест строит крошечный текст, для которого ответ известен из теории.
 """
 import os as _os
-import sys as _sys
 import unittest
 
 _d = _os.path.dirname(_os.path.abspath(__file__))

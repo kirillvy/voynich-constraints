@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
 import corpus
 """Поиск таблицы омофонов, при которой диск воспроизводит словарь рукописи."""
-import random, collections, math, statistics as st, importlib.util, itertools
+import random, collections
 import metrics as C  # единая линейка
 import inventory as _inv  # единый инвентарь слогов
 from canon import EVA as REF  # единственный источник
-from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
 import report as rep  # вывод
-spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
-w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 
 PRE = _inv.PRE_WHEEL
 CORE = _inv.CORE_WHEEL

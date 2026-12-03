@@ -11,6 +11,8 @@ import os as _os
 import sys as _sys
 
 _ROOT = _os.path.dirname(_os.path.abspath(__file__))
+SCRIPTS = _ROOT                      # каталог scripts/
+REPO = _os.path.dirname(_ROOT)       # корень репозитория (там data/, results/, device/)
 
 _SUBDIRS = ("lib", "mechanisms", "experiments", "corpora")
 

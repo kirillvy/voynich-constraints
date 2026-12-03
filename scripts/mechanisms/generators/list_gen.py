@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 import corpus
 """Двухуровневое устройство: список слов (номенклатура) + табличка переходов."""
-import random, collections, math, statistics as st, importlib.util
-spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
-w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
-import re, json
-from repo import find_file as _repo  # пути к файлам scripts/
+import random, collections
+from scripts.mechanisms.wheels import wheel_final as w
+import json
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 def cleanv(t):
     t=TAGS.sub("",t); t=BRACKETS.sub("",t)

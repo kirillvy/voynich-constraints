@@ -6,26 +6,23 @@
 
 Запуск: python3 scripts/corpora/fetch_all.py [имя ...]
 """
-import os, re, sys, html, subprocess, urllib.request
+import os, re, sys, html, urllib.request
 from regexes import DOTALL_TAGS  # именованные регулярки
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "third_party")
 UA = {"User-Agent": "Mozilla/5.0 (VoynichResearch)"}
 
-
 def get(url, timeout=60):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "ignore")
-
 
 def save(name, text):
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, name)
     open(p, "w", encoding="utf-8").write(text)
     print("  -> %s (%d КБ)" % (name, len(text) // 1024))
-
 
 def gutenberg(num, name):
     for url in ("https://www.gutenberg.org/files/%d/%d-0.txt" % (num, num),
@@ -38,12 +35,10 @@ def gutenberg(num, name):
             print("  %s: %s" % (url, e))
     print("  НЕ СКАЧАЛОСЬ:", name)
 
-
 def martino():
     url = ("https://raw.githubusercontent.com/ConstiDami/Libro-de-Arte-Coquinaria/"
            "refs/heads/main/final%20transcriptions/librodeartecoquinaria.txt")
     save("martino_clean.txt", get(url))
-
 
 def frati():
     t = get("https://www.uni-giessen.de/de/fbz/fb05/germanistik/absprache/sprachverwendung/gloning/tx/frati.htm")
@@ -51,10 +46,8 @@ def frati():
     t = DOTALL_TAGS.sub(" ", t)
     save("frati.txt", html.unescape(t))
 
-
 def lipsum():
     save("lorem.txt", get("https://www.lipsum.com/feed/plain?start=yes&amount=60"))
-
 
 def tractatus():
     out = []
@@ -63,7 +56,6 @@ def tractatus():
         t = DOTALL_TAGS.sub(" ", t)
         out.append(html.unescape(t))
     save("tractatus.txt", "\n".join(out))
-
 
 JOBS = {"dante.txt": lambda: gutenberg(1000, "dante.txt"),
         "cucina.txt": lambda: gutenberg(33954, "cucina.txt"),
@@ -88,7 +80,6 @@ MANUAL = """
 
 Подробности — data/SOURCES.md
 """
-
 
 def main(argv):
     want = argv[1:] or list(JOBS)

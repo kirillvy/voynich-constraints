@@ -1,7 +1,7 @@
-import json,re,random,math,collections
-from repo import find_file as _repo  # пути к файлам scripts/
+import math,collections
+from scripts.mechanisms.generators import section_gen as _section_gen  # пути к файлам scripts/
 import report as rep  # вывод
-exec(open(_repo("section_gen.py")).read().split('SECT=')[0])
+exec(open(_section_gen.__file__).read().split('SECT=')[0])
 def train(lines,k=2):
     c=collections.Counter(); ctx=collections.Counter()
     for l in lines:

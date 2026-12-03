@@ -18,7 +18,7 @@ __all__ = ["CORRIDOR", "check", "dev", "show", "to_glyphs"]
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(__doc__)
-        sys.exit(1)
+        sys.exit(0)   # справка без аргументов — не ошибка
     try:
         toks = corpus.file(sys.argv[1])
     except Exception:

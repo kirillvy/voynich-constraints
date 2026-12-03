@@ -7,7 +7,6 @@ import corpus
 мазь) может давать свой морфологический класс.
 """
 import random, statistics, collections
-from repo import find_file as _repo  # пути к файлам scripts/
 import record as rec  # типизированная запись
 
 def load():

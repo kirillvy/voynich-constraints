@@ -1,9 +1,8 @@
 import corpus
-import re,json,collections,random,math,importlib.util
-from repo import find_file as _repo  # пути к файлам scripts/
+import re,json,collections,random,math
 from regexes import NOT_LOWER, PUNCT_SPACE_TAGS  # именованные регулярки# именованные регулярки
 import tables as T  # эталон и таблицы
-spec=importlib.util.spec_from_file_location("s", _repo("syllables.py")); S=importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
+from scripts.lib.text import syllables as S
 def sy(w): return S.syllabify(w)
 names=set()
 for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):

@@ -16,9 +16,8 @@ h2, связь внутри слова, связь через пробел, до
 
 Запуск: python3 encode_old.py
 """
-import json, math, random, re, collections, statistics as st
+import json, math, random, collections, statistics as st
 import inventory as _inv  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER, TAGS  # именованные регулярки
 import report as rep  # вывод
 

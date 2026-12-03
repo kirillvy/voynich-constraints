@@ -1,7 +1,6 @@
 import corpus
 """Попытка расшифровки краёв: первый/последний знак = позиции колёс (23/24)."""
 import json, collections
-from repo import find_file as _repo  # пути к файлам scripts/
 import report as rep  # вывод
 def it_words(p):
     out=[]

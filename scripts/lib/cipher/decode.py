@@ -18,7 +18,7 @@ import corpus
 
 Запуск: python3 decode.py
 """
-import re, random, collections
+import random
 
 import inventory as _inv  # единый инвентарь
 ONSETS = _inv.ONS_DECODE
@@ -29,7 +29,6 @@ RHYMES = _inv.RHYMES
 CODES = [o + r for o in ONSETS for r in RHYMES]          # 84 штуки
 AL = "abcdefghilmnopqrstuvx"                              # 21 буква
 
-
 def build_table(seed=2):
     rnd = random.Random(seed)
     pool = CODES[:]
@@ -37,11 +36,9 @@ def build_table(seed=2):
     assert len(pool) == len(AL) * 4, (len(pool), len(AL))
     return {ch: pool[i * 4:(i + 1) * 4] for i, ch in enumerate(AL)}
 
-
 def norm(t):
     t = t.lower().replace("v", "u").replace("j", "i")
     return NOT_LOWER.sub("", t)
-
 
 def encode(text, H, mode="letter", seed=3, word_len=(1, 2)):
     rnd = random.Random(seed)
@@ -63,7 +60,6 @@ def encode(text, H, mode="letter", seed=3, word_len=(1, 2)):
             n_word = 0
     return "".join(out)
 
-
 def inverse(H):
     inv = {}
     for ch, hs in H.items():
@@ -71,7 +67,6 @@ def inverse(H):
             assert h not in inv, "таблица не инъективна: %s" % h
             inv[h] = ch
     return inv
-
 
 def decode(encoded, inv, max_codes=2):
     """Токен -> все варианты разбиения на 1..max_codes кодов -> буквы."""
@@ -99,7 +94,6 @@ def decode(encoded, inv, max_codes=2):
             ambiguous += 1
         letters.extend(inv[c] for c in variants[0])
     return "".join(letters), ambiguous, fails
-
 
 def report():
     plain = norm(open(corpus.path(corpus.PLINY), encoding="utf-8").read())[:2000]

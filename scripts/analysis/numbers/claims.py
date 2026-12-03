@@ -3,11 +3,9 @@ import corpus
 A adjMI  B внутрисловная/стыковая MI  C новизна словаря  D числовой слой
 Запуск из корня репозитория: python3 claims.py
 """
-import json, re, math, collections
-from repo import find_file as _repo  # пути к файлам scripts/
+import re, math, collections
 from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
 import report as rep  # вывод
-
 
 def clean_v(t):
     t = TAGS.sub("", t)
@@ -15,16 +13,13 @@ def clean_v(t):
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
     return [x.lower() for x in NOT_LETTER_DOT.sub(".", t).split(".") if x]
 
-
 def load_ms():
     # один загрузчик для всего проекта: те же 34 960 токенов, что в baseline.py
     return [l for l in corpus.manuscript(lines=True) if l]
 
-
 def load_plain(path):
     raw = open(path, encoding="utf-8").read()
     return [w.lower() for w in LETTER_RUN.findall(raw)]
-
 
 def lineify(words, lo=6, hi=12):
     out, i, n = [], 0, len(words)
@@ -33,7 +28,6 @@ def lineify(words, lo=6, hi=12):
         out.append(words[i:i + k])
         i += k
     return out
-
 
 def mi(xs, ys):
     n = len(xs)
@@ -47,7 +41,6 @@ def mi(xs, ys):
         p = v / n
         m += p * math.log2(p / ((cx[a] / n) * (cy[b] / n)))
     return m
-
 
 def compute(name, lines):
     gx, gy = [], []
@@ -82,7 +75,6 @@ def compute(name, lines):
                 nov_end=(sum(nov[-10:]) / min(10, len(nov)) if nov else 0),
                 roman=1000 * roman / len(words))
 
-
 def predictive(lines, lam=0.6, K=1.0):
     tr = [l for i, l in enumerate(lines) if i % 5]
     te = [l for i, l in enumerate(lines) if i % 5 == 0]
@@ -103,7 +95,6 @@ def predictive(lines, lam=0.6, K=1.0):
     u = sum(-math.log2(pu(w)) for l in te for w in l)
     un = sum(len(l) for l in te)
     return b / bn, u / un, ((u / un) - (b / bn)) / (u / un)
-
 
 def main():
     ms = load_ms()

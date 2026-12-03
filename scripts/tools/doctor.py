@@ -5,10 +5,9 @@
 import os
 import sys
 
-import repo
+from scripts import REPO
 
 MIN = (3, 11)
-
 
 def main():
     print("python      %s" % sys.version.split()[0])
@@ -30,7 +29,7 @@ def main():
         print("mlx         %s" % getattr(mlx.core if False else __import__("mlx.core", fromlist=["x"]), "__version__", "есть"))
     except Exception:
         print("mlx         нет (необязательно: нейросетевые зонды)")
-    d = os.path.join(repo.REPO, "data", "third_party", "eva_lines.jsonl")
+    d = os.path.join(REPO, "data", "third_party", "eva_lines.jsonl")
     print("рукопись    %s" % ("есть" if os.path.exists(d) else "НЕТ: scripts/corpora/fetch_all.py"))
     if not os.path.exists(d):
         problems.append("нет data/third_party/eva_lines.jsonl")

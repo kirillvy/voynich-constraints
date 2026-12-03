@@ -11,10 +11,9 @@ import corpus
 
 Запуск: python3 lexicon.py
 """
-import json, re, collections, random, importlib.util
-from repo import find_file as _repo  # пути к файлам scripts/
+import json, re, collections, random
+from scripts.lib.text import layout as _m_layout
 from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки# именованные регулярки
-
 
 def load_manuscript():
     recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
@@ -25,7 +24,6 @@ def load_manuscript():
         pages[r["page_id"]].extend(tok for tok in re.split(PUNCT, t)
                                    if tok.strip() and re.fullmatch(r"[a-z]+", tok.strip()))
     return pages
-
 
 def stats(name, words):
     c = collections.Counter(words)
@@ -46,7 +44,6 @@ def stats(name, words):
              100 * (1 - sum(grow) / len(grow) / V)))
     return V, chao
 
-
 def load_latin(path=corpus.path(corpus.PLINY)):
     txt = open(path, encoding="utf-8", errors="ignore").read().lower()
     txt = txt.replace("æ", "e").replace("œ", "oe").replace("j", "i").replace("u", "v")
@@ -61,7 +58,6 @@ if __name__ == "__main__":
     stats("латынь (Плиний)", lat)
     cato = [w for w in re.split(NOT_LOWER_PLUS, open(corpus.path(corpus.LATIN), encoding="utf-8").read().lower()) if w]
     stats("латынь (Цезарь)", cato)
-    spec = importlib.util.spec_from_file_location("L", _repo("layout.py"))
-    L = importlib.util.module_from_spec(spec); spec.loader.exec_module(L)
+    L = _m_layout
     gen = [x for p in L.gen_wrap(1) for l in p for x in l.split()]
     stats("наш генератор", gen)

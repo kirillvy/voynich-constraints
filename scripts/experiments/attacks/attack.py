@@ -14,12 +14,10 @@ B) Ключа нет. Кодируем со случайным выбором о
 """
 import difflib, collections, random
 import corpus  # пути к данным
-from repo import find_file as _repo  # пути к файлам scripts/
 import numpy as np
 import decode as D
 import roundtrip as R
 import report as rep  # вывод
-
 
 def metrics(plain, orig, n):
     H = D.build_table(2)
@@ -35,7 +33,6 @@ def metrics(plain, orig, n):
     words = sum(b.size for b in sm2.get_matching_blocks())
     return 100 * letters / len(plain), 100 * words / len(orig), multi, len(enc.split())
 
-
 def part_a():
     rep.note("A) С КЛЮЧОМ — растёт ли точность с длиной")
     print("   %6s %8s %8s %8s %10s" % ("букв", "буквы%", "слова%", "токенов", "неоднозн."))
@@ -45,7 +42,6 @@ def part_a():
         lp, wp, multi, ntok = metrics(plain, orig, n)
         print("   %6d %8.2f %8.1f %8d %6d (%d%%)" % (
             len(plain), lp, wp, ntok, multi, 100 * multi / ntok))
-
 
 def encode_with_codes(text, H, seed=5):
     rnd = random.Random(seed)
@@ -63,7 +59,6 @@ def encode_with_codes(text, H, seed=5):
         toks.append((list(cur), "".join(cur)))
     return toks
 
-
 def longest_match(tok, codes):
     out, i = [], 0
     while i < len(tok):
@@ -75,7 +70,6 @@ def longest_match(tok, codes):
         else:
             return None
     return out
-
 
 def build_contexts(seqs, idx, n):
     X = np.zeros((len(idx), 2 * n))
@@ -93,7 +87,6 @@ def build_contexts(seqs, idx, n):
                 cnt[i, n + idx[seq[k + 1]]] += 1
     return X / np.maximum(cnt, 1)
 
-
 def kmeans(X, k, seed=0, iters=100, restarts=15):
     rng = np.random.default_rng(seed)
     best = (1e18, None)
@@ -110,7 +103,6 @@ def kmeans(X, k, seed=0, iters=100, restarts=15):
         if inertia < best[0]:
             best = (inertia, lab)
     return best[1]
-
 
 def part_b():
     rep.note("\nB) БЕЗ КЛЮЧА — восстановление таблицы по контексту")

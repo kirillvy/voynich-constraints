@@ -8,14 +8,12 @@ import corpus
 Подбор — IPF по строкам/столбцам при фиксированной форме связи T (лог-шансы
 таблицы переходов корпуса).
 """
-import json,re,collections,random,math,importlib.util
+import json,collections,random
 import numpy as np
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 import tables as T  # эталон и таблицы
-def load(n,p):
-    s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-C=load("c","metrics.py"); D=load("d","device.py")
+from scripts.lib.core import metrics as C
+from scripts.lib.out import device as D
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
     t=TAGS.sub("",t); t=BRACKETS.sub("",t)

@@ -7,9 +7,8 @@ import corpus
 
 Печатает таблицу и сохраняет results/mechanisms/shorthand.md.
 """
-import re, glob, collections, math, random, sys
+import re, glob, collections, math, random
 import xml.etree.ElementTree as ET
-from repo import find_file as _repo  # пути к файлам scripts/
 import results as _res  # куда писать
 from regexes import LOWER_RUN  # именованные регулярки
 

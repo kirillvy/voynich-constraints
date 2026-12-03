@@ -1,12 +1,9 @@
 import corpus
 """Две колонки-колеса (начало и конец) + средняя колонка из чужого языка."""
-import json, collections, random, importlib.util
-from repo import find_file as _repo  # пути к файлам scripts/
+import json, collections, random
 import tables as T  # эталон и таблицы
 import report as rep  # вывод
-def load(n,p):
-    s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-C=load("C","metrics.py")
+from scripts.lib.core import metrics as C
 def ms_tokens():
     t=[]
     for line in open(corpus.path(corpus.EVA_LINES),encoding="utf-8"):

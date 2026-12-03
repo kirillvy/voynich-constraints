@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 import corpus
 """Криб-атака на СВОЙ шифр: сколько нужно известных слов, чтобы прочитать остальное."""
-import re, collections, importlib.util
-from repo import find_file as _repo  # пути к файлам scripts/
+import re, collections
 from regexes import LOWER_RUN  # именованные регулярки
-spec = importlib.util.spec_from_file_location("d", _repo("decode.py"))
-d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
+from scripts.lib.cipher import decode as d
 H = d.build_table(2); inv = d.inverse(H)
 CODES = sorted(inv, key=len, reverse=True)
 def enc_word(w): return "".join(H[ch][0] for ch in w)

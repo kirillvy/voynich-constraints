@@ -1,8 +1,7 @@
 import corpus
 """Статистика внутри отдельного рецепта (абзаца) против всего корпуса.
 Абзацы размечены маркерами <%> ... <$> в поле text."""
-import json, re, math, collections, statistics as st
-from repo import find_file as _repo  # пути к файлам scripts/
+import json, collections, statistics as st
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 import report as rep  # вывод
 

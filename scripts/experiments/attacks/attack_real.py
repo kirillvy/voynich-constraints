@@ -10,9 +10,8 @@ FIT(text) = средний лог-шанс буквы по биграммам и
 
 Запуск: python3 attack_real.py
 """
-import json, re, collections, math, random
+import collections, math, random
 import corpus  # пути к данным
-from repo import find_file as _repo  # пути к файлам scripts/
 import syllables as S
 import decode as D
 import report as rep  # вывод
@@ -20,16 +19,13 @@ import report as rep  # вывод
 N_SYL = 60          # рабочий инвентарь слогов
 K = 21              # сколько букв ищем
 
-
 def load():
     pages = S.load_manuscript()
     toks = [t for p in pages.values() for t in p]
     return pages, toks
 
-
 def syllabify_all(toks):
     return [[S.syllabify(t) for t in toks]]
-
 
 def inventory(toks, n=N_SYL):
     c = collections.Counter()
@@ -38,14 +34,12 @@ def inventory(toks, n=N_SYL):
             c[s] += 1
     return [s for s, _ in c.most_common(n)], c
 
-
 def build_lm(path):
     t = "".join(ch for ch in open(path, encoding="utf-8").read().lower() if ch.isalpha())
     ctx = collections.defaultdict(collections.Counter)
     for a, b in zip(t, t[1:]):
         ctx[a][b] += 1
     return ctx
-
 
 def logp(ctx, a, b):
     if a is None:
@@ -55,7 +49,6 @@ def logp(ctx, a, b):
         return math.log(1 / 26)
     tot = sum(c.values())
     return math.log((c.get(b, 0) + 0.5) / (tot + 26 * 0.5))
-
 
 def fit(seq, mapping, ctx):
     """Средний лог-шанс буквы после отображения кластер -> буква."""
@@ -68,7 +61,6 @@ def fit(seq, mapping, ctx):
         tot += logp(ctx, prev, ch)
         prev = ch
     return tot / max(1, sum(1 for ch in letters if ch != "?"))
-
 
 def contexts(seqs, inv, order=2):
     idx = {s: i for i, s in enumerate(inv)}
@@ -85,7 +77,6 @@ def contexts(seqs, inv, order=2):
                 if k + d < len(seq) and seq[k + d] in idx:
                     X[i][order * n + (d - 1) * n + idx[seq[k + d]]] += 1
     return X, idx
-
 
 def kmeans_np(X, k, seed=0, iters=100, restarts=10):
     import numpy as np
@@ -105,7 +96,6 @@ def kmeans_np(X, k, seed=0, iters=100, restarts=10):
         if inertia < best[0]:
             best = (inertia, lab)
     return best[1]
-
 
 def main():
     pages, toks = load()

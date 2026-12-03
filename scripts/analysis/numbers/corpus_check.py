@@ -2,8 +2,6 @@
 Использование: python3 corpus_check.py data/файл.txt [...]
 Печатает семь чисел + слоговой профиль + орфографические флажки эпохи."""
 import collections, sys
-import corpus
-from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C
 import syllables as S
 

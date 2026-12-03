@@ -29,7 +29,6 @@ SCHEMA = 1
 # Колонки чисел — те же, что в таблицах (порядок и подписи из tables.py).
 METRIC_COLUMNS = [(k, _T.HEAD[k], _T.FMT[k]) for k in _T.METRICS]
 
-
 def make(name, columns, rows, params=None, notes=None, source=None):
     """Собрать запись. rows — список словарей; ключи обязаны быть в columns."""
     cols = [dict(key=k, title=t, fmt=f) for k, t, f in columns]
@@ -44,13 +43,11 @@ def make(name, columns, rows, params=None, notes=None, source=None):
                 params=params or {}, notes=list(notes or []),
                 columns=cols, rows=rows)
 
-
 def _caller():
     try:
         return os.path.relpath(sys.argv[0], os.getcwd())
     except Exception:
         return "?"
-
 
 def _stable(x, nd=6):
     """Float до 6 знаков: разные версии python дают последний бит по-разному."""
@@ -61,7 +58,6 @@ def _stable(x, nd=6):
     if isinstance(x, (list, tuple)):
         return [_stable(v, nd) for v in x]
     return x
-
 
 def save(rec, section=None):
     """Записать в results/data/<имя>.json (отсортированные ключи, стабильный float).
@@ -77,18 +73,15 @@ def save(rec, section=None):
         f.write("\n")
     return p
 
-
 def load(name):
     with open(R.path(R.DATA, name + ".json"), encoding="utf-8") as f:
         return json.load(f)
-
 
 def _fmt(col, v):
     try:
         return col["fmt"] % v
     except (TypeError, ValueError):
         return str(v)
-
 
 def render(rec, md=True):
     """Таблица из записи: markdown (для файла) или выровненный текст."""
@@ -106,7 +99,6 @@ def render(rec, md=True):
     if rec.get("notes"):
         out += ["", *("  " + n for n in rec["notes"])]
     return "\n".join(out)
-
 
 def compare(a, b, keys=("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary")):
     """Сравнить две записи построчно: те же колонки, значение до, после, разница.
@@ -137,7 +129,6 @@ def compare(a, b, keys=("types", "hapax", "length", "h2", "succ", "top10", "with
     return make(a["name"] + "_vs_" + b["name"], cols, rows,
                 params={"сравнение": "%s → %s" % (a["name"], b["name"])},
                 source="scripts/lib/record.py::compare")
-
 
 def write_md(rec, section=None, name=None):
     """Записать markdown-версию записи (по умолчанию — рядом с json)."""

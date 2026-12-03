@@ -22,22 +22,18 @@ FMT = {"types": "%.0f", "hapax": "%.1f", "length": "%.2f", "h2": "%.2f",
 
 MIN_TOK = 300  # куски меньше этого по числу токенов не считаются
 
-
 def cell(key, value):
     s = FMT[key] % value
     return s + "%" if key in ("hapax", "top10") else s
-
 
 def header(first="корпус", pre_head=(), extra_head=()):
     cols = [first] + list(pre_head or ()) + [HEAD[k] for k in METRICS] + list(extra_head or ())
     return "| " + " | ".join(cols) + " |\n|" + "---|" * len(cols)
 
-
 def row(name, m, pre=(), extra=()):
     cells = ([str(name)] + [str(x) for x in pre]
              + [cell(k, m[k]) for k in METRICS] + [str(x) for x in extra])
     return "| " + " | ".join(cells) + " |"
-
 
 def table(rows, first="корпус", pre_head=(), extra_head=(), pres=None, extras=None):
     out = [header(first, pre_head, extra_head)]
@@ -45,7 +41,6 @@ def table(rows, first="корпус", pre_head=(), extra_head=(), pres=None, ext
         out.append(row(name, m, pres[i] if pres else (),
                        extras[i] if extras else ()))
     return "\n".join(out)
-
 
 def show(rows, first="корпус", pre_head=(), extra_head=(), pres=None, extras=None):
     print(table(rows, first, pre_head, extra_head, pres, extras))
@@ -58,17 +53,14 @@ if __name__ == "__main__":
         EVA = dict(types=0, hapax=0, length=0, h2=0, succ=0, top10=0, within=0, boundary=0)
     show([("рукопись", EVA)])
 
-
 def reference(unit="eva"):
     """Эталон рукописи из canon.py — всегда актуальный, без копий в скриптах."""
     import canon
     return dict(canon.GLYPH if unit == "glyph" else canon.EVA)
 
-
 def ref_row(name="рукопись", unit="eva", pre=(), extra=()):
     """Строка эталона в том же формате, что и все остальные строки таблицы."""
     return row(name, reference(unit), pre, extra)
-
 
 def ref_line(unit="eva", name="рукопись"):
     """Однострочная запись эталона для печати без шапки."""

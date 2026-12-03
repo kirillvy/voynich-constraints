@@ -11,8 +11,7 @@ import corpus
 
 Выход: data/annotations/labels.tsv
 """
-import json, re, collections
-from repo import find_file as _repo  # пути к файлам scripts/
+import json, collections
 from regexes import SPACES, TAGS  # именованные регулярки
 
 PHARMA = ["f88r", "f88v", "f89r1", "f89r2", "f89v1", "f89v2",

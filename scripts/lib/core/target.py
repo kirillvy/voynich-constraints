@@ -26,29 +26,23 @@ import metrics as C  # noqa: E402
 
 from canon import CORRIDOR, EVA, FOR_CALIBRATION, GLYPH, HELD_OUT, MAP, NOT_IN_ACCEPTANCE  # noqa: E402,F401
 
-
-
 def to_glyphs(w):
     for a, b in MAP:
         w = w.replace(a, b)
     return w
 
-
 def target(unit="eva"):
     """Средние: unit="eva" или "glyph"."""
     return EVA if unit == "eva" else GLYPH
-
 
 def dev(value, key, unit="eva"):
     """Относительное отклонение от среднего (доля, не проценты)."""
     t = target(unit)[key]
     return (value - t) / t if t else 0.0
 
-
 def devs(m, unit="eva"):
     """dict мерка → относительное отклонение."""
     return {k: dev(m[k], k, unit) for k in target(unit) if k in m}
-
 
 def mean_dev(m, unit="eva", keys=None):
     """Среднее абсолютное отклонение по указанным мерам."""
@@ -56,7 +50,6 @@ def mean_dev(m, unit="eva", keys=None):
     if not keys:
         return 0.0
     return sum(abs(dev(m[k], k, unit)) for k in keys) / len(keys)
-
 
 def report(m, unit="eva", corridor=False):
     """Строки отчёта: мерка, значение, среднее, отклонение, [коридор, вердикт]."""
@@ -71,7 +64,6 @@ def report(m, unit="eva", corridor=False):
         rows.append(row)
     return rows
 
-
 def check(toks, glyphs=True):
     """Приёмка механизма по коридору. toks — токены в EVA."""
     data = [to_glyphs(w) for w in toks] if glyphs else list(toks)
@@ -83,7 +75,6 @@ def check(toks, glyphs=True):
         if not ok:
             failed.append(k)
     return dict(rows=rows, failed=failed, ok=not failed, metrics=m)
-
 
 def show(name, toks, glyphs=True):
     r = check(toks, glyphs)
@@ -97,7 +88,7 @@ def show(name, toks, glyphs=True):
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(__doc__)
-        sys.exit(1)
+        sys.exit(0)   # справка без аргументов — не ошибка
     p = sys.argv[1]
     try:
         toks = corpus.file(p)          # известные корпуса: с чисткой шапок и нормой

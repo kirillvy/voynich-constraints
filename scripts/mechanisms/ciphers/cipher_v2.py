@@ -2,7 +2,6 @@
 import collections, random
 import corpus
 import device as _DEV  # имена файлов устройства
-from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C
 import syllables as S
 

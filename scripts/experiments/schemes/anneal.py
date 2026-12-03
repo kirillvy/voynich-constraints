@@ -8,18 +8,15 @@
 
 Запуск: python3 anneal.py [restarts]
 """
-import json, math, random, re, sys, collections
+import math, random, sys, collections
 import inventory as _inv  # единый инвентарь
 import corpus  # пути к данным
-from repo import find_file as _repo  # пути к файлам scripts/
-import tables as T  # эталон и таблицы
 import syllables as S
 
 AL = _inv.LATIN_ALPHABET
 from regexes import NOT_LOWER  # именованные регулярки
 import results as R  # куда писать
 import report as rep  # вывод
-
 
 def load_words(path):
     out = []
@@ -29,13 +26,11 @@ def load_words(path):
             out.append(w)
     return out
 
-
 def syllabify(w):
     try:
         return S.syllabify(w)
     except Exception:
         return [w]
-
 
 def build_lm(words):
     tri = collections.Counter()
@@ -49,7 +44,6 @@ def build_lm(words):
         logp[k] = math.log(c / tot)
     return logp, unk
 
-
 def score(mapping, toks_syl, logp, unk):
     s = 0.0
     for syls in toks_syl:
@@ -57,14 +51,12 @@ def score(mapping, toks_syl, logp, unk):
         s += out_score(out, logp, unk)
     return s
 
-
 def out_score(w, logp, unk):
     s = "^" + w + "$"
     tot = 0.0
     for i in range(len(s) - 2):
         tot += logp.get(s[i:i + 3], unk)
     return tot
-
 
 def main():
     restarts = int(sys.argv[1]) if len(sys.argv) > 1 else 3

@@ -2,22 +2,14 @@ import corpus
 """Проверка устройства на отложенных страницах: 80% страниц — обучение, 20% — проверка.
 Вопрос: предсказывает ли машина то, чего в ней нет, или только пересчитывает виденное.
 """
-import collections, importlib.util, json, random, re
-from repo import find_file as _repo  # пути к файлам scripts/
+import collections, json, random
 from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
 import results as R  # куда писать
-
-
-def load(name, path):
-    spec = importlib.util.spec_from_file_location(name, _repo(path))
-    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-
 
 def clean_v(t):
     t = TAGS.sub("", t); t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
     return [x.lower() for x in NOT_LETTER_DOT.sub(".", t).split(".") if x]
-
 
 def manuscript_lines():
     recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
@@ -29,7 +21,6 @@ def manuscript_lines():
         if ws:
             out.append((r["page_id"], ws))
     return out
-
 
 def build(lines):
     lex = collections.Counter(w for _, l in lines for w in l)
@@ -44,7 +35,6 @@ def build(lines):
         tr[a] = {b: v / s for b, v in d.items()}
     lens = [len(l) for _, l in lines]
     return lex_sorted, tr, lens
-
 
 def gen(lex, tr, lens, Cc=200, r=0.30, eps=0.10, share=0.35, seed=1, nlines=4100):
     R = random.Random(seed)
@@ -83,7 +73,6 @@ def gen(lex, tr, lens, Cc=200, r=0.30, eps=0.10, share=0.35, seed=1, nlines=4100
         out.append(ws)
     return [w for l in out for w in l]
 
-
 def report(name, train, test):
     lex, tr, lens = build(train)
     LEX = set(w for w, _ in lex)
@@ -98,7 +87,6 @@ def report(name, train, test):
     print("%-22s обучение: %d типов | тест: %d токенов, покрытие словарём %.1f%% | невиданных типов %d (%d токенов), из них предсказано %d (%.1f%% типов, %.1f%% токенов)" % (
         name, len(lex), len(tt), cov, len(unseen), unseen_tok, hit, 100 * hit / max(1, len(unseen)), 100 * hit_tok / max(1, unseen_tok)))
     return dict(cover=cov, unseen=len(unseen), unseen_tok=unseen_tok, hit=hit, hit_tok=hit_tok)
-
 
 def main():
     lines = manuscript_lines()

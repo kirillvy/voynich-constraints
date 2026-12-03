@@ -15,35 +15,29 @@
     rep.warn("стык на 30k шумит")                # предупреждение
 """
 import os as _os
-import sys as _sys
 
 import tables as _T
 
 _HEADER_PRINTED = {"on": False}
 _QUIET = {"on": bool(_os.environ.get("VOYNICH_QUIET"))}
 
-
 def _p(*a, **k):
     if not _QUIET["on"]:
         print(*a, **k)
-
 
 def quiet(on=True):
     """Выключить вывод (для тестов и вложенных вызовов)."""
     _QUIET["on"] = bool(on)
 
-
 def title(text):
     _p("\n" + text)
 
-
-def note(text):
-    _p("  " + text)
-
+def note(*parts, end="\n"):
+    """Строка комментария: note("a", 1, "b") → «  a 1 b»."""
+    _p("  " + " ".join(str(x) for x in parts), end=end)
 
 def warn(text):
     _p("  ! " + text)
-
 
 def kv(pairs):
     """Пары «ключ — значение», выровненные по самому длинному ключу."""
@@ -53,19 +47,16 @@ def kv(pairs):
     for k, v in pairs:
         _p("  %-*s %s" % (w, k, v))
 
-
 def header(first="текст", pre_head=None, extra_head=None):
     """Напечатать шапку таблицы чисел (колонки — из tables.py)."""
     _p(_T.header(first, pre_head, extra_head))
     _HEADER_PRINTED["on"] = True
-
 
 def line(name, m, pre=(), extra=()):
     """Строка таблицы чисел. m — словарь metrics()."""
     if not _HEADER_PRINTED["on"]:
         header()
     _p(_T.row(name, m, pre, extra))
-
 
 def table(rows, first="текст", pre_head=None, extra_head=None,
           pres=lambda r: (), extras=lambda r: ()):
@@ -74,10 +65,8 @@ def table(rows, first="текст", pre_head=None, extra_head=None,
     for name, m in rows:
         line(name, m, pres((name, m)), extras((name, m)))
 
-
 def reset():
     _HEADER_PRINTED["on"] = False
-
 
 def params(**cfg):
     """Параметры прогона одной строкой: `C=200 r=0.30 eps=0.10`.
@@ -92,12 +81,10 @@ def params(**cfg):
             out.append("%s=%s" % (k, v))
     return " ".join(out)
 
-
 def scored(name, m, mean, worst, pre=(), extra=()):
     """Строка с оценкой: имя, средняя и худшая ошибка, затем числа метрик."""
     line(name, m, pre=("ср %.3f" % mean, "макс %.3f" % worst) + tuple(pre),
          extra=extra)
-
 
 def audit(root=None):
     """Сколько строк таблиц ещё собирается руками (%‑форматом).
@@ -106,7 +93,7 @@ def audit(root=None):
     """
     import os, re
     if root is None:
-        from repo import ROOT as root
+        from scripts import SCRIPTS as root
     pat = re.compile(r'print\(\s*"%[-\d]*\w*.*тип')
     found = []
     for base, _d, files in os.walk(root):

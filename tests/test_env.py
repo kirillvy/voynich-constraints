@@ -16,11 +16,13 @@ class TestEnv(unittest.TestCase):
         import numpy  # noqa: F401
         import pandas  # noqa: F401
 
-    def test_find_file_is_unique(self):
-        import repo
-        idx = repo._index()
-        dup = {k: v for k, v in idx.items() if len(v) > 1}
-        self.assertEqual(dup, {}, "в scripts/ есть файлы с одинаковыми именами")
+    def test_repo_root(self):
+        """Корень репозитория определяется из пакета, а не поиском по диску."""
+        import os
+        import scripts
+        self.assertTrue(os.path.isdir(os.path.join(scripts.REPO, "scripts")))
+        self.assertTrue(os.path.isfile(os.path.join(scripts.REPO, "AGENTS.md")))
+        self.assertEqual(os.path.basename(scripts.SCRIPTS), "scripts")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os as _os
-from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import inventory as _inv  # единый инвентарь
+from scripts.lib.text import layout as _m_layout
 import corpus  # пути к данным (data/third_party и т.д.)
 """Слоговой тест: разложить слова на слоги по позиционной статистике и посмотреть,
 получается ли замкнутый инвентарь (силлабарий) или открытый набор (фонетическая запись).
@@ -17,7 +17,6 @@ import json, re, collections, statistics, random, math
 from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 
-
 def glyphs(w):
     out, i = [], 0
     while i < len(w):
@@ -27,7 +26,6 @@ def glyphs(w):
         else:
             out.append(w[i]); i += 1
     return out
-
 
 def syllabify(w):
     g = glyphs(w)
@@ -50,9 +48,8 @@ def syllabify(w):
         if b > a: out.append("".join(g[a:b]))
     return out
 
-
 def load_manuscript():
-    from repo import REPO as _root  # корень репозитория
+    from scripts import REPO as _root  # корень репозитория
     _p = _os.path.join(_root, "data", "third_party", "eva_lines.jsonl")
     if not _os.path.exists(_p):
         _p = _os.path.join(_root, "data", "eva_lines.jsonl")
@@ -66,14 +63,12 @@ def load_manuscript():
             if tok and re.fullmatch(r"[a-z]+", tok): pages[r["page_id"]].append(tok)
     return pages
 
-
 def load_latin(path=None):
     path = path or corpus.path(corpus.PLINY)
     txt = open(path, encoding="utf-8", errors="ignore").read().lower()
     txt = txt.replace("æ", "e").replace("œ", "oe").replace("j", "i").replace("u", "v")
     ws = [w for w in re.split(NOT_LOWER_PLUS, txt) if w]
     return {"latin": ws}
-
 
 def fit(words):
     syl = collections.Counter()
@@ -82,7 +77,6 @@ def fit(words):
         s = syllabify(w)
         syl.update(s); per.append(s)
     return syl, per
-
 
 def report(name, words, holed=None):
     syl, per = fit(words)
@@ -110,7 +104,6 @@ def report(name, words, holed=None):
              "" if oov is None else "  новых слогов %4.1f%%" % oov))
     return syl
 
-
 WORDS_OUT = set()
 if __name__ == "__main__":
     pages = load_manuscript()
@@ -125,9 +118,7 @@ if __name__ == "__main__":
     lat = load_latin()
     report("латынь (Плиний)", lat["latin"])
     try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("L", _repo("layout.py"))
-        L = importlib.util.module_from_spec(spec); spec.loader.exec_module(L)
+        L = _m_layout
         gen = [x for p in L.gen_wrap(1) for l in p for x in l.split()]
         report("наш генератор", gen)
     except Exception as e:

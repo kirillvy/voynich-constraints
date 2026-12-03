@@ -13,7 +13,7 @@
 """
 import json, os
 
-from repo import REPO as ROOT  # корень репозитория
+from scripts import REPO as ROOT  # корень репозитория
 DIR = os.path.join(ROOT, "results")
 
 # --- разделы ---------------------------------------------------------------
@@ -72,11 +72,9 @@ RECORDS = {
     REC_LABELS_CLASSES: "разметка: банки против объектов (class_test.py)",
 }
 
-
 def records():
     """Что за типизированные записи мы пишем."""
     return dict(RECORDS)
-
 
 def path(section, name):
     """Путь к записи; каталог создаётся. Падает, если раздел не из списка."""
@@ -87,7 +85,6 @@ def path(section, name):
     os.makedirs(os.path.dirname(p) or DIR, exist_ok=True)
     return p
 
-
 def write(section, name, text, note=True):
     """Записать текстовую запись. Возвращает путь (для печати)."""
     p = path(section, name)
@@ -96,7 +93,6 @@ def write(section, name, text, note=True):
     with open(p, "w", encoding="utf-8") as f:
         f.write(text if text.endswith("\n") else text + "\n")
     return p
-
 
 def raw(name, payload):
     """Записать сырую выгрузку: dict/list — json, строка — как есть."""
@@ -108,7 +104,6 @@ def raw(name, payload):
         with open(p, "w", encoding="utf-8") as f:
             f.write(payload if str(payload).endswith("\n") else str(payload) + "\n")
     return p
-
 
 def raw_path(name):
     return path(RAW, name)

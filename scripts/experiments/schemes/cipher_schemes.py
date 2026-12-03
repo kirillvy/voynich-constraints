@@ -1,4 +1,5 @@
-import corpus
+import corpus as _corpus
+from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER_SPACE, SPACES, TAGS  # именованные регулярки
 """Проверка гипотезы «слово, распластанное по строке».
 
 Строим вербозный гомофонический шифр по латинскому источнику и варьируем
@@ -13,7 +14,6 @@ import corpus
 """
 import json
 import sys
-import re
 import random
 import collections
 import math
@@ -115,16 +115,16 @@ def clean(t):
     return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
 
-corpus = []
-for ln in open(corpus.path(corpus.EVA_LINES)):
+LINES = []
+for ln in open(_corpus.path(_corpus.EVA_LINES)):
     d = json.loads(ln)
     ws = clean(d.get("text_clean") or d.get("text_raw") or "")
     if len(ws) >= 2:
-        corpus.append(ws)
+        LINES.append(ws)
 
 # ---------------- генератор ----------------
 GLYPHS = list("abcdefghiklmnopqrstvxy")          # 22 глифа
-SRC = sys.argv[1] if len(sys.argv) > 1 else corpus.path(corpus.LATIN)
+SRC = sys.argv[1] if len(sys.argv) > 1 else _corpus.path(_corpus.LATIN)
 print("источник:", SRC)
 latin = open(SRC, encoding="utf-8", errors="ignore").read().lower()
 latin = NOT_LOWER_SPACE.sub(" ", latin)
@@ -148,8 +148,6 @@ CODES = make_codes()
 
 # структурные коды: onset + гласная + coda из маленьких инвентарей
 import inventory as _inv  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
-from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER_SPACE, SPACES, TAGS  # именованные регулярки
 import report as rep  # вывод
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
@@ -246,11 +244,11 @@ def wrap(tokens, lens):
 
 # ---------------- прогон ----------------
 words = [w for w in latin.split(" ") if w]
-TARGET = len([t for ws in corpus for t in ws])
-lens = [len(ws) for ws in corpus]
+TARGET = len([t for ws in LINES for t in ws])
+lens = [len(ws) for ws in LINES]
 
 rep.note("\n--- цели по рукописи и контролю ---")
-show(battery(corpus, "VOYNICH"))
+show(battery(LINES, "VOYNICH"))
 
 for name, gen in (("V1 внутри", gen_inside), ("V2 по буквам", gen_byletters),
                   ("V3 структурные", gen_structured)):

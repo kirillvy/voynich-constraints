@@ -11,10 +11,9 @@ import corpus
 
 Запуск: python3 phonotactics.py
 """
-import json, re, collections, math, statistics, random
+import json, re, collections, math, random
 
 import inventory as _inv  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки# именованные регулярки
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 SON = {"p": 1, "t": 1, "k": 1, "q": 1, "c": 1, "cth": 1, "ckh": 1, "cph": 1, "cfh": 1,
@@ -24,7 +23,6 @@ LAT_SON = {"p": 1, "t": 1, "k": 1, "c": 1, "b": 1, "d": 1, "g": 1, "q": 1,
            "f": 2, "s": 2, "h": 2, "x": 2,
            "m": 3, "n": 3, "l": 4, "r": 4, "v": 5, "i": 5, "u": 5}
 
-
 def glyphs(w, multi=MULTI):
     out, i = [], 0
     while i < len(w):
@@ -33,7 +31,6 @@ def glyphs(w, multi=MULTI):
         else:
             out.append(w[i]); i += 1
     return out
-
 
 def syllabify(w, vow=VOW, multi=MULTI):
     g = glyphs(w, multi); n = len(g)
@@ -48,7 +45,6 @@ def syllabify(w, vow=VOW, multi=MULTI):
     st[0] = 0
     return ["".join(g[a:b]) for a, b in zip(st, st[1:] + [n]) if b > a]
 
-
 def parts(s, vow=VOW, multi=MULTI, son=SON):
     g = glyphs(s, multi)
     i = 0
@@ -58,16 +54,13 @@ def parts(s, vow=VOW, multi=MULTI, son=SON):
     coda = g[v:]
     return onset, g[i:v], coda
 
-
 def ssp(cl, son):
     vals = [son.get(c, 3) for c in cl]
     return all(a < b for a, b in zip(vals, vals[1:]))   # начало растёт
 
-
 def ssp_down(cl, son):
     vals = [son.get(c, 3) for c in cl]
     return all(a > b for a, b in zip(vals, vals[1:]))   # хвост падает
-
 
 def analyse(name, words, vow, multi, son):
     sy = [s for w in words for s in syllabify(w, vow, multi)]

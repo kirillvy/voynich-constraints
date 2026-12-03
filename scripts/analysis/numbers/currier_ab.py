@@ -8,23 +8,19 @@ import corpus
 И контроль на жанр внутри одного языка: ботаника B против биологии B.
 """
 import json
-import re
 import math
 import random
 import collections
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 import report as rep  # вывод
 
 random.seed(3)
-
 
 def clean(t):
     t = TAGS.sub("", t)
     t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
     return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
-
 
 rows = []
 for ln in open(corpus.path(corpus.EVA_LINES)):
@@ -43,7 +39,6 @@ rep.note("доступные группы (язык, раздел): строки
 for k in sorted(groups, key=lambda x: -sum(len(v) for v in groups[x].values())):
     n = sum(len(v) for v in groups[k].values())
     print("  %-1s %-14s %5d строк  %3d стр." % (k[0], k[1], n, len(groups[k])))
-
 
 class CharLM:
     def __init__(self, order=6, D=0.75):
@@ -87,7 +82,6 @@ class CharLM:
                 n += 1
         return tot / n
 
-
 def texts(pages, test_frac=0.5):
     ids = sorted(pages)
     random.shuffle(ids)
@@ -95,7 +89,6 @@ def texts(pages, test_frac=0.5):
     tr = [" ".join(ws) for p in ids[:cut] for ws in pages[p]]
     te = [" ".join(ws) for p in ids[cut:] for ws in pages[p]]
     return tr, te
-
 
 def show(target, sources, k=5):
     tr, te = texts(groups[target])
@@ -115,10 +108,8 @@ show(("B", "biological"), [("B", "biological"), ("B", "stars"), ("A", "herbal")]
 
 rep.note("\n=== глобально: кривые A и B ===")
 
-
 def all_text(pages):
     return [" ".join(ws) for p in pages for ws in pages[p]]
-
 
 Apage = collections.defaultdict(list)
 Bpage = collections.defaultdict(list)

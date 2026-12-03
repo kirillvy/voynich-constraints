@@ -1,9 +1,8 @@
 import corpus
 """Свип правила расходования списка: закрытый класс + очередь, параметр возврата."""
-import json,re,collections,random,importlib.util,sys
-from repo import find_file as _repo  # пути к файлам scripts/
+import json,collections,random
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
-spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py")); w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
+from scripts.mechanisms.wheels import wheel_final as w
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
     t=TAGS.sub("",t); t=BRACKETS.sub("",t)

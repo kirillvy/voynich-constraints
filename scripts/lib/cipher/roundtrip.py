@@ -17,11 +17,9 @@ import report as rep  # вывод
 
 N_LETTERS = 800
 
-
 def norm_words(path):
     raw = open(path, encoding="utf-8").read().lower()
     return [D.norm(w) for w in re.split(r"[^A-Za-z]+", raw) if w]
-
 
 def take(ws, n):
     """Первые n букв, целыми словами."""
@@ -33,14 +31,12 @@ def take(ws, n):
         cnt += len(w)
     return out
 
-
 def train_letter_lm(path):
     t = D.norm(open(path, encoding="utf-8").read())
     ctx = collections.defaultdict(collections.Counter)
     for a, b in zip(t, t[1:]):
         ctx[a][b] += 1
     return ctx
-
 
 def logp(ctx, a, b):
     if a is None:
@@ -50,7 +46,6 @@ def logp(ctx, a, b):
         return math.log(1 / 26)
     tot = sum(c.values())
     return math.log((c.get(b, 0) + 0.5) / (tot + 26 * 0.5))
-
 
 def decode_with_lm(enc, inv, ctx):
     out, multi = [], 0
@@ -79,12 +74,10 @@ def decode_with_lm(enc, inv, ctx):
         out.extend(inv[c] for c in best)
     return "".join(out), multi
 
-
 def build_lexicon(path, min_freq=2):
     words = collections.Counter(norm_words(path))
     total = sum(words.values())
     return {w: -math.log(c / total) for w, c in words.items() if c >= min_freq and len(w) < 15}
-
 
 def segment(s, lex, oov_base=8.0, oov_letter=2.5, maxlen=14):
     n = len(s)
@@ -104,7 +97,6 @@ def segment(s, lex, oov_base=8.0, oov_letter=2.5, maxlen=14):
         i = back[i]
     return out[::-1]
 
-
 def bounds(ws):
     pos, out = 0, set()
     for w in ws:
@@ -112,7 +104,6 @@ def bounds(ws):
         out.add(pos)
     out.discard(0)
     return out
-
 
 def main():
     orig = take(norm_words(corpus.path(corpus.CATO)), N_LETTERS)

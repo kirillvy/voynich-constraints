@@ -7,9 +7,7 @@
 """
 import os as _os
 import corpus
-from repo import find_file as _repo  # пути к файлам scripts/
 
-import collections
 import metrics as C
 import syllables as S
 import device as D
@@ -20,7 +18,6 @@ import corpora  # единый реестр корпусов
 import tables  # единое оформление таблиц
 import results as R  # куда писать
 import report as rep  # вывод
-
 
 def file_tokens(path):
     return corpus.file(path)

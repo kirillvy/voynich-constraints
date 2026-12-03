@@ -3,14 +3,10 @@
 Счётное колесо задаёт число слогов независимо от открытого текста; подстановочное
 переводит слог в код, с омофонами по позиции колеса.
 """
-import re, random, collections, importlib.util, sys
+import random
 import inventory as _inv  # единый инвентарь
 import corpus  # пути к данным
-from repo import find_file as _repo  # пути к файлам scripts/
-import tables as T  # эталон и таблицы
-def load(n,p):
-    s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-C=load("C","metrics.py")
+from scripts.lib.core import metrics as C
 V = _inv.VOWELS_AEIOU
 CODES=["ch","sh","ct","ck","ok","ot","qo","dy","ai","ol","in","ar","or","al","ey","ee"]
 def syllables(w):

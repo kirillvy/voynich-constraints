@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 import corpus
 """Диск с неравномерной раздачей омофонов: подбор таблицы под словарь рукописи."""
-import random, sys, collections, importlib.util
+import random
 import inventory as _inv  # единый инвентарь слогов
-from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
-spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
-w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
+from scripts.mechanisms.wheels import wheel_final as w
 
 PRE = _inv.PRE_WHEEL
 CORE = _inv.CORE_WHEEL

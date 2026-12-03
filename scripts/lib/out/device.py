@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 import os as _os
-from repo import find_file as _repo  # пути к файлам scripts/
 """Генерация только из файлов устройства (device/), без обращения к корпусу.
 
 Правило: закрытый класс (C самых частых слов) берётся свободно; остальной
@@ -13,10 +12,9 @@ reset=True — на первом слове строки таблица не п�
 
 Запуск: python3 device.py [seed]
 """
-import sys, random, collections, importlib.util
+import sys, random, collections
 
-spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
-w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
+from scripts.mechanisms.wheels import wheel_final as w
 
 # Имена файлов устройства. Скрипты передают эти константы, а не строки.
 LEXICON = "device/lexicon.tsv"
@@ -28,7 +26,7 @@ PARAGRAPH_LINES = "device/paragraph_lines.tsv"
 
 def path(name):
     """Путь к файлу устройства по имени (корень репозитория считается от этого файла)."""
-    from repo import REPO
+    from scripts import REPO
     root = REPO
     return _os.path.join(root, name)
 

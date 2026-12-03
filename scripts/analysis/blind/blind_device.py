@@ -15,7 +15,6 @@ share, reset. Настройка только на четырёх числах (
 
 import sys
 import corpus
-from repo import find_file as _repo  # пути к файлам scripts/
 import collections
 import itertools
 import multiprocessing as mp
@@ -31,11 +30,8 @@ from tables import HEAD as NAMES  # единые подписи
 import report as rep  # вывод
 import record as rec  # типизированная запись
 
-
-
 def load(path):
     return corpus.file(path)
-
 
 def set_source(lines):
     lex = collections.Counter(w for ln in lines for w in ln)
@@ -48,8 +44,6 @@ def set_source(lines):
     D.LEX = [(w, c) for w, c in lex.items()]
     D.TR = {x: {y: c / last[x] for y, c in d.items()} for x, d in tr.items()}
     D.LEN = [len(ln) for ln in lines]
-
-
 
 def _source_lines(mode, man_lines):
     if mode == "self":
@@ -64,17 +58,14 @@ def _source_lines(mode, man_lines):
         out.append(cur)
     return out
 
-
 def _cfg(cfg):
     c, r, e, sh, rs = cfg
     return "C=%d r=%.2f eps=%.2f share=%.2f reset=%s" % (c, r, e, sh, rs)
-
 
 def _init(lines, tgt):
     global _TGT
     _TGT = tgt
     set_source(lines)
-
 
 def _run_one(cfg):
     c, r, e, sh, rs = cfg
@@ -85,7 +76,6 @@ def _run_one(cfg):
     tr = sum(rel(m[k], _TGT[k]) for k in TRAIN) / len(TRAIN)
     te = sum(rel(m[k], _TGT[k]) for k in TEST) / len(TEST)
     return (tr, te, cfg, m)
-
 
 def rel(a, b):
     return abs(a - b) / max(1e-9, abs(b))

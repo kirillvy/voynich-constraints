@@ -6,7 +6,7 @@ import corpus
 глиф слова k+1», с выравниванием n по минимальному количеству пар и вычитанием
 нуль-модели. Сравниваются рукопись, настоящий текст и две версии устройства.
 """
-import json, collections, math, random, importlib.util
+import json, collections, math, random
 
 def mi(pairs):
     ca = collections.Counter(a for a, b in pairs); cb = collections.Counter(b for a, b in pairs)
@@ -44,8 +44,6 @@ for ln in open(corpus.path(corpus.EVA_LINES), encoding="utf-8"):
     if len(ws) >= 3: lines.append(ws)
 print("рукопись:", " ".join("%d:%.3f" % (k, v[0]) for k, v in profile(lines).items()))
 
-import re
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import LETTER_RUN  # именованные регулярки
 w = [x.lower() for x in LETTER_RUN.findall(open(corpus.path(corpus.CUCINA), encoding="utf-8").read())][:40000]
 R = random.Random(5); it = []; i = 0
@@ -53,8 +51,7 @@ while i < len(w) - 8:
     k = R.choice([6, 7, 8, 9, 10]); it.append(w[i:i + k]); i += k
 print("Cucina:  ", " ".join("%d:%.3f" % (k, v[0]) for k, v in profile(it).items()))
 
-spec = importlib.util.spec_from_file_location("d", _repo("device.py"))
-D = importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
+from scripts.lib.out import device as D
 D.C_CLOSED = 200; D.RETURN = 0.30
 for name, kw in (("устр тау=25", dict(reset=True, share=0.35, tau=25)),
                  ("устр без зат", dict(reset=True, share=0.35)),

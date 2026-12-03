@@ -10,8 +10,8 @@ import corpus
 Мера: выигрыш биграммной модели на отложенных строках при реальном порядке
 против перемешанного внутри строки.
 """
-import json, re, math, random, collections, importlib.util, sys
-from repo import find_file as _repo  # пути к файлам scripts/
+import json, re, math, random, collections
+from scripts.lib.cipher import decode as _m_decode
 from regexes import NOT_LOWER  # именованные регулярки
 import results as R  # куда писать
 
@@ -62,8 +62,7 @@ def gain(lines, seed=5):
     return bits(True)-bits(False), sum(map(len,lines))
 
 def main():
-    spec=importlib.util.spec_from_file_location("d", _repo("decode.py"))
-    D=importlib.util.module_from_spec(spec); spec.loader.exec_module(D)
+    D = _m_decode
     H=D.build_table(2)
     rows=[]
     for name,lines in [("Войнич",voy_lines()),

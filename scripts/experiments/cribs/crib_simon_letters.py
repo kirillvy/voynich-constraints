@@ -1,6 +1,5 @@
 import corpus
 import re,json,collections,random,math,sys
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import NOT_LOWER, PUNCT_SPACE_TAGS  # именованные регулярки# именованные регулярки
 import tables as T  # эталон и таблицы
 names=set()

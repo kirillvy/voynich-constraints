@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 import corpus
 """Двухуровневое устройство: список слов (номенклатура) + табличка переходов на колене."""
-import random, collections, math, statistics as st, importlib.util
+import random, collections
 import inventory as _inv  # единый инвентарь слогов
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
-spec=importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
-w=importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
+from scripts.mechanisms.wheels import wheel_final as w
 
 PRE = _inv.PRE_CHAIN
 CORE = _inv.CORE_CHAIN
@@ -26,7 +24,7 @@ def build_lexicon(n_lex=8000, seed=3):
 
 # табличка переходов из рукописи: последняя буква -> первая буква следующего слова
 def build_table():
-    import re, json
+    import json
     def cleanv(t):
         t=TAGS.sub("",t); t=BRACKETS.sub("",t)
         t=t.replace(",",".").replace(";",".").replace("?",".")

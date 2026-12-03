@@ -14,7 +14,6 @@
 
 import itertools
 import corpus
-from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C
 from target import to_glyphs  # глифовая линейка
 import syllables as S
@@ -25,21 +24,16 @@ TEST = ("h2", "succ", "hapax", "boundary")
 from tables import HEAD as NAMES  # единые подписи
 import report as rep  # вывод
 
-
-
 def load(path, limit=None):
     toks = corpus.file(path)
     return toks[:limit] if limit else toks
 
-
 def rel(a, b):
     return abs(a - b) / max(1e-9, abs(b))
-
 
 def target():
     toks = [w for p in S.load_manuscript().values() for w in p]
     return C.metrics([to_glyphs(w) for w in toks])
-
 
 def run(toks, P, Sz, Mz, onset):
     enc = M.encode_corpus(toks, P, Sz, Mz, onset)

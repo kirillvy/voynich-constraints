@@ -2,12 +2,9 @@
 import corpus
 """Взлом СВОЕГО шифра без ключа: инвентарь кодов известен, буквы — нет.
 Проверяем, восстанавливается ли привязка «код → буква» отжигом по итальянской модели."""
-import random, math, re, collections, importlib.util, sys
-from repo import find_file as _repo  # пути к файлам scripts/
-import tables as T  # эталон и таблицы
+import random, math, re, collections
 from regexes import LOWER_RUN  # именованные регулярки
-spec = importlib.util.spec_from_file_location("d", _repo("decode.py"))
-d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
+from scripts.lib.cipher import decode as d
 AL = d.AL
 
 def norm(t): return [w for w in re.findall(LOWER_RUN, t.lower()) if len(w) > 2]

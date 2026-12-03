@@ -9,25 +9,20 @@ import corpus
 
 Запуск: python3 layout.py [seed]
 """
-import json, re, random, collections, statistics, importlib.util
+import json, random, collections, statistics
 import device as _DEV  # имена файлов устройства
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 
-spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
-w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
-
+from scripts.mechanisms.wheels import wheel_final as w
 
 def clean(t):
     t = TAGS.sub("", t); t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
     return [x.lower() for x in NOT_LETTER_DOT.sub(".", t).split(".") if x]
 
-
 def load(p):
     rows = [l.rstrip("\n").split("\t") for l in open(p, encoding="utf-8")]
     return [dict(zip(rows[0], r)) for r in rows[1:]]
-
 
 def manuscript():
     """Абзацы рукописи: список абзацев, в каждом список строк (строк)."""
@@ -40,7 +35,6 @@ def manuscript():
         if ws: cur.append(" ".join(ws))
     if cur: out.append(cur)
     return [p for p in out if len(p) >= 2]
-
 
 LEX = [(r["word"], int(r["count"])) for r in load(_DEV.path(_DEV.LEXICON))]
 TR = collections.defaultdict(dict)
@@ -55,7 +49,6 @@ LEN = [int(r["words_per_line"]) for r in load(_DEV.path(_DEV.LENGTHS))
 BY = collections.defaultdict(list)
 for wd, q in LEX: BY[wd[0]].append(wd)
 
-
 def _next(R, prev, queue):
     d = TR.get(prev); ch = None
     if d:
@@ -67,7 +60,6 @@ def _next(R, prev, queue):
     for i, wd in enumerate(queue):
         if wd[0] == ch: queue.pop(i); return wd
     return R.choice(BY[ch])
-
 
 def gen_wrap(seed=1, npar=740, scale=0.88, soft=0.08, first=1.17, last=0.72):
     R = random.Random(seed)
@@ -93,7 +85,6 @@ def gen_wrap(seed=1, npar=740, scale=0.88, soft=0.08, first=1.17, last=0.72):
         out.append(par)
     return out
 
-
 def gen_global(seed=1, npar=740):
     """Как раньше: длина строки из общего распределения, не из абзаца."""
     R = random.Random(seed)
@@ -110,7 +101,6 @@ def gen_global(seed=1, npar=740):
         out.append(par)
     return out
 
-
 def layout_stats(pars):
     cvs, fills, nws = [], [], []
     for p in pars:
@@ -119,7 +109,6 @@ def layout_stats(pars):
         for x in L: fills.append(x / max(L))
         nws.extend(len(x.split()) for x in p)
     return statistics.mean(cvs), statistics.mean(fills), statistics.mean(nws)
-
 
 def main(seed=1):
     ms = manuscript()

@@ -34,7 +34,6 @@ def clean(t):
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
     return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
-
 pages = collections.defaultdict(list)
 for ln in open(corpus.path(corpus.EVA_LINES)):
     d = json.loads(ln)
@@ -47,7 +46,6 @@ lens = [len(ws) for ws in voy_lines]
 
 # имитация тем же генератором, что и раньше
 import inventory as _inv  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, LOWER_RUN, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки# именованные регулярки
 import tables as T  # эталон и таблицы
 import report as rep  # вывод
@@ -59,7 +57,6 @@ lat_txt = NOT_LOWER_SPACE.sub(" ", lat_txt)
 lat_words = lat_txt.split()
 LETTERS = sorted(set("".join(lat_words)))
 
-
 def make_codes(n=3):
     out = {}
     for ch in LETTERS:
@@ -70,7 +67,6 @@ def make_codes(n=3):
                 v.append(c)
         out[ch] = v
     return out
-
 
 CODES = make_codes()
 enc = lambda w: "".join(random.choice(CODES[c]) for c in w if c in CODES)
@@ -102,10 +98,8 @@ while i < len(all_lat) and sum(len(x) for x in lat_lines) < N_TOK:
         lat_lines.append(ch)
     i += n
 
-
 def text_of(lines):
     return "\n".join(" ".join(ws) for ws in lines)
-
 
 def split_pages(lines, pages_map=None):
     ids = sorted(pages)
@@ -114,7 +108,6 @@ def split_pages(lines, pages_map=None):
     tr = [ws for p in ids[:cut] for ws in pages[p]]
     va = [ws for p in ids[cut:] for ws in pages[p]]
     return tr, va
-
 
 def split_blocks(lines, size=20):
     blocks = [lines[i:i + size] for i in range(0, len(lines), size)]
@@ -160,7 +153,6 @@ class Attn(nn.Module):
         o = (a @ v).transpose(0, 2, 1, 3).reshape(B, T, D)
         return self.out(o)
 
-
 class Block(nn.Module):
     def __init__(self, d, h, drop=0.1):
         super().__init__()
@@ -175,7 +167,6 @@ class Block(nn.Module):
         x = x + self.drop(self.attn(self.ln1(x), mask))
         x = x + self.drop(self.fc2(nn.gelu(self.fc1(self.ln2(x)))))
         return x
-
 
 class LM(nn.Module):
     def __init__(self, vocab, d, h, nlayer, ctx):
@@ -193,11 +184,9 @@ class LM(nn.Module):
             h = b(h, mask)
         return self.head(self.ln(h))
 
-
 def causal_mask(T):
     m = mx.full((1, 1, T, T), -1e9)
     return mx.triu(m, k=1)
-
 
 def batches(ids, T, bs):
     n = len(ids) - T - 1
@@ -206,7 +195,6 @@ def batches(ids, T, bs):
         x = mx.array([[ids[o + j] for j in range(T)] for o in off])
         y = mx.array([[ids[o + j + 1] for j in range(T)] for o in off])
         yield x, y
-
 
 def run(name, T, steps=700, d=128, h=4, L=2, bs=32, lr=3e-4, seed=0):
     mx.random.seed(seed)

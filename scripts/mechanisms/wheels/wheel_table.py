@@ -13,10 +13,9 @@
 Запуск: python3 wheel_table.py            # подбор + отчёт
         python3 wheel_table.py --gen 200   # сгенерировать строки
 """
-import json, corpus, math, random, re, collections, statistics as st, sys
+import json, corpus, math, random, collections, statistics as st
 import inventory as _inv  # единый инвентарь слогов
 import corpus  # путь к данным  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
 
 EVA = corpus.path(corpus.EVA_LINES)
 

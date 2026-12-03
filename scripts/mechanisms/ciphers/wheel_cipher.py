@@ -3,16 +3,12 @@
 Начало/гласная/конец берутся из классов, поэтому слово остаётся длиной ~5, а
 сдвиг выбора варианта зависит от последних двух знаков предыдущего слова (ротор).
 """
-import re, collections, importlib.util
 import inventory as _inv  # единый инвентарь слогов
 import corpus  # пути к данным
-from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
 from regexes import LETTER_RUN  # именованные регулярки
 import report as rep  # вывод
-def load(n,p):
-    s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-C=load("C","metrics.py")
+from scripts.lib.core import metrics as C
 V = _inv.VOWELS_AEIOU
 ONS, COD = _inv.ONS_CIPHER, _inv.COD_CIPHER
 GL_O={"":["",""],"k":["k","t"],"t":["t","p"],"d":["d","s"],"q":["q","d"],"ch":["ch","c"],"sh":["sh","s"],

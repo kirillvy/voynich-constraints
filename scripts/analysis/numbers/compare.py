@@ -9,13 +9,12 @@
 """
 import os, sys
 import corpus
-from repo import SCRIPTS as _SCRIPTS
+from scripts import SCRIPTS as _SCRIPTS
 _SCRIPTS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(_SCRIPTS, "lib"))
 import metrics as C, corpus
 
 import corpora  # единый реестр: какие корпуса и в каком порядке
-import tables  # единое оформление таблиц
 import record as rec  # типизированная запись
 
 def run(n=30000):

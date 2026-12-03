@@ -10,25 +10,20 @@
     python3 scripts/analysis/subset_matrix.py              # таблица + запись results/
     python3 scripts/analysis/subset_matrix.py score <файл> # сравнить текст с матрицей
 """
-import os as _os, sys as _sys
 import corpus
-from repo import find_file as _repo  # пути к файлам scripts/
 
 from canon import MAP  # noqa: F401  (единственный источник)
 from target import to_glyphs  # noqa: F401
 
-import json, os, re
+import json, re
 import sys
 import statistics as st
 import metrics as C
-import syllables as S
 
 from tables import METRICS, HEAD, FMT, MIN_TOK  # единое оформление (scripts/lib/tables.py)
 from regexes import PUNCT, TAGS  # именованные регулярки# именованные регулярки
 import results as R  # куда писать
 import report as rep  # вывод
-
-
 
 def load_lines():
     out = []
@@ -46,13 +41,11 @@ def load_lines():
                         "currier": d.get("currier_language") or "?", "toks": toks})
     return out
 
-
 def groups(lines, key):
     g = {}
     for L in lines:
         g.setdefault(L[key], []).append(L)
     return {k: [w for L in v for w in L["toks"]] for k, v in g.items()}
-
 
 def compute(toks):
     if len(toks) < MIN_TOK:
@@ -60,7 +53,6 @@ def compute(toks):
     m = C.metrics(toks)
     m["tokens"] = len(toks)
     return m
-
 
 def matrix():
     lines = load_lines()
@@ -74,7 +66,6 @@ def matrix():
                 rows.append((title, k, m))
     return rows
 
-
 def envelope(rows):
     env = {}
     for k in METRICS:
@@ -86,12 +77,10 @@ def envelope(rows):
                       ratio=hi / lo if lo else float("inf"))
     return env
 
-
 def fmt_row(name, m):
     if not m:
         return "| %s | | | | | | | | | |" % name
     return "| %s | %d | " % (name, m["tokens"]) + " | ".join(FMT[k] % m[k] for k in METRICS) + " |"
-
 
 def write_md(rows, env):
     head = ("| подмножество | токен | " + " | ".join(HEAD[k] for k in METRICS) + " |\n"
@@ -118,7 +107,6 @@ def write_md(rows, env):
               ensure_ascii=False, indent=1, default=str)
     print(md)
 
-
 def score(path):
     toks = [to_glyphs(C.norm(w)) for w in open(path, encoding="utf-8", errors="ignore").read().split()]
     toks = [w for w in toks if w][:40000]
@@ -143,11 +131,7 @@ def score(path):
     for d, name in best[:5]:
         print("  %-28s %.2f" % (name, d))
 
-
-
-
 RATIO = [k for k in METRICS if k != "types"]
-
 
 def robust(rows):
     """Коридор по «ядру»: выбрасываем группы, дальние от медианы (>2.5 MAD)."""

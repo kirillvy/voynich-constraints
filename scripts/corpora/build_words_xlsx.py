@@ -6,7 +6,6 @@
 import json
 import corpus  # путь к данным  # единый инвентарь
 import tables as T  # эталон и таблицы
-import re
 import collections
 import math
 
@@ -24,7 +23,6 @@ def clean(t):
     t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
     return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
-
 
 lines = []
 with open(CORPUS) as fh:
@@ -44,7 +42,6 @@ def types_with(s, side):
     if side == "pre":
         return sum(1 for w in tok if w.startswith(s) and len(w) > len(s))
     return sum(1 for w in tok if w.endswith(s) and len(w) > len(s))
-
 
 PROD_P = {w[:i] for w in tok for i in range(2, min(4, len(w))) if types_with(w[:i], "pre") >= 30}
 PROD_S = {w[-i:] for w in tok for i in range(2, min(4, len(w))) if types_with(w[-i:], "suf") >= 30}

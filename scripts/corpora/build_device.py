@@ -6,7 +6,7 @@ import corpus
 Выход: device/lexicon.tsv, device/transitions.tsv, device/lengths.tsv, device/wheel.tsv
 Запуск: python3 build_device.py
 """
-import json, re, collections, os
+import json, collections, os
 import inventory as _inv  # единый инвентарь слогов
 import device as _DEV  # имена файлов устройства
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки

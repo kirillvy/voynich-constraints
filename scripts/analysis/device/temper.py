@@ -2,13 +2,11 @@ import corpus
 """Темперированная таблица переходов: маргинал держим, силу связи крутим.
 w(ch|prev) ∝ marg(ch) * (p(ch|prev)/marg(ch))**beta
 beta=1 -> исходная таблица, beta=0 -> независимые начала (MI=0)."""
-import json,re,collections,random,importlib.util,math
-from repo import find_file as _repo  # пути к файлам scripts/
+import json,collections,random
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 import tables as T  # эталон и таблицы
-def load(n,p):
-    s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-w=load("w","wheel_final.py"); C=load("c","metrics.py"); D=load("d","device.py")
+from scripts.lib.core import metrics as C
+from scripts.lib.out import device as D
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
     t=TAGS.sub("",t); t=BRACKETS.sub("",t)
