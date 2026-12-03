@@ -64,6 +64,14 @@
 `results/structure/zodiac_prefix_sets.md`). Значит, внешнего ключа нет, и получить
 его из статистики самой рукописи нельзя — нужен независимый источник.
 
+**Аудит старых опытов.** Записи, которые когда-то давали совпадение по продолжениям,
+пересчитаны одной линейкой: `twowheel`, `twolevel`, `hybrid`, `wordcipher`, `decay`,
+`encode_summa`, `medit_full_battery`. Ни один не «заработал»: прежние 12,78 у рукописи
+и 13–45 у схем были старой формулой, на текущей — 8,23 и 5,4–13,7. Совпадения
+с 6–7 числами из 8 оказались артефактом формулы, а не механизма. Скрипты
+восстановлены (`scripts/mechanisms/generators/`, `scripts/analysis/device/decay.py`),
+сводка — `results/review.md`.
+
 **Что проверено и отвергнуто.** Простая замена (шифр Цезаря и омофоническая):
 выход не воспроизводит связь внутри слова. Сокращённое письмо и лигатуры: чтобы
 поднять плотность, нужно ~100 лигатур — алфавит вчетверо больше рукописного.
@@ -143,3 +151,11 @@ class rejected, and no closed list of 20–25 names per page exists
 prefixes are not tied to the sign (0.24 within a sign vs 0.24 between,
 `results/structure/zodiac_prefix_sets.md`). So there is no external key, and statistics
 of the manuscript itself cannot supply one.
+
+**Audit of old experiments.** Records that once matched on continuations were recomputed
+on one ruler: `twowheel`, `twolevel`, `hybrid`, `wordcipher`, `decay`, `encode_summa`,
+`medit_full_battery`. None of them "started working": the old 12.78 for the manuscript and
+13–45 for the schemes came from the old formula, the current values are 8.23 and 5.4–13.7.
+Matches on 6–7 of 8 numbers were an artifact of the formula, not of a mechanism. The
+scripts are restored (`scripts/mechanisms/generators/`, `scripts/analysis/device/decay.py`);
+the summary is `results/review.md`.
