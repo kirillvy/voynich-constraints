@@ -434,6 +434,24 @@ corridor was built on the device and may be biased; equal volume of 30,000
 words is unavailable for short corpora; distances are a heuristic, not a
 probability.
 
+
+### Why the absence of a crib does not identify a mechanism
+
+The rarity of repeats (68% hapax) is often read as "words do not repeat
+— therefore rotation is at work". The check does not support this. If
+rotation blurred repeats, identical words would be periodic: the share
+of pairs "word = word k words apart" would peak at the period. In the
+herbal section (11 587 words) this share exceeds the independence
+expectation (0.45%) by 1.3–2.2× at **every** lag 1–30 and shows no peak
+at 13 or any other period (`results/structure/repeat_periodicity.md`).
+This is page-level clustering, not rotation.
+
+The P/C/S constructor with no rotation produces the same profile: five
+of eight measures in the band, hapax 54–61%
+(`results/mechanisms/constructor_pcs.md`). The absence of a crib is thus
+a property of the vocabulary, not a signature of a particular mechanism:
+the data do not distinguish rotation from any other rare-repeat generator.
+
 ## 12. Conclusion
 
 The statistics of the manuscript give no key to reading: all internal crib
