@@ -1,6 +1,6 @@
 # `scripts/corpora` — сборка данных
 
-Запуск из корня: `python3 -m scripts.corpora.<имя>`.
+Запуск из корня: `./run -m scripts.corpora.<имя>`.
 
 | файл | что делает |
 |---|---|

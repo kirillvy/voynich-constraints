@@ -3,7 +3,7 @@
 Запуск из корня репозитория:
 
 ```
-PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12 scripts/<путь>/<скрипт>.py
+./run scripts/<путь>/<скрипт>.py
 ```
 
 Bootstrap встроен в скрипты: он поднимается до `scripts/` и подключает `lib/` и подпапки,

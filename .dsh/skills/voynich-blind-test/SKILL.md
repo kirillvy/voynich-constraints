@@ -40,7 +40,7 @@ when-to-use: Когда проверяешь механизм, шифр или �
 `типы` в критерий не входят: они растут с объёмом. Проверяй коридор командой:
 
 ```bash
-python3 -m scripts.analysis.numbers.subset_matrix core
+./run -m scripts.analysis.numbers.subset_matrix core
 ```
 
 ## 4. Три режима
@@ -54,11 +54,11 @@ python3 -m scripts.analysis.numbers.subset_matrix core
    на остальных. Если из чужого текста выходит проза — он описывает нашу настройку.
 
 ```bash
-python3 -m scripts.analysis.blind.blind_device self      # подогнанный
-python3 -m scripts.analysis.blind.blind_device blind     # слепой
-python3 -m scripts.analysis.blind.blind_morpheme         # слепой, морфемы
-python3 -m scripts.analysis.device.source_fit            # устройство из чужого
-python3 -m scripts.analysis.device.tune_foreign          # перенос на чужие
+./run -m scripts.analysis.blind.blind_device self      # подогнанный
+./run -m scripts.analysis.blind.blind_device blind     # слепой
+./run -m scripts.analysis.blind.blind_morpheme         # слепой, морфемы
+./run -m scripts.analysis.device.source_fit            # устройство из чужого
+./run -m scripts.analysis.device.tune_foreign          # перенос на чужие
 ```
 
 Приёмка — только если **все три** режима дают 0 из 7 вне ядра. Выход хотя бы по
@@ -71,7 +71,7 @@ python3 -m scripts.analysis.device.tune_foreign          # перенос на �
 глифах (`ch/sh/cth/ckh/cfh/cph` = один знак):
 
 ```bash
-python3 -m scripts.analysis.numbers.glyph_rebase
+./run -m scripts.analysis.numbers.glyph_rebase
 ```
 
 ## 6. Запись
@@ -85,7 +85,7 @@ python3 -m scripts.analysis.numbers.glyph_rebase
 ## Проверка
 
 ```bash
-python3 -m scripts.analysis.numbers.subset_matrix core | tail -8
+./run -m scripts.analysis.numbers.subset_matrix core | tail -8
 grep -n "обучающ\|тестов" results/device/blind_<name>.md
 grep -n "blind_<name>" results/INDEX.md
 git status --short

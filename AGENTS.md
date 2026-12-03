@@ -110,26 +110,43 @@ results/             архив опытов, по разделам; INDEX.md �
 .dsh/agents/         роли субагентов (см. ниже)
 ```
 
+## Окружение
+
+Один интерпретатор на весь проект — **python 3.15 из `.venv`**. Системный `python3`
+(3.9) и brew-3.12 не используются: разные версии уже давали разные модули и разные
+пути к файлам.
+
+```bash
+uv venv --python 3.15 .venv          # один раз
+uv pip install -r requirements.txt   # numpy, pandas, pyarrow (+ mlx на Apple Silicon)
+./run -m scripts.tools.doctor        # проверить, что окружение на месте
+```
+
+`./run` — тонкая обёртка над `.venv/bin/python`; всё запускается только через неё.
+`requirements.txt` — единственный список зависимостей; добавлять пакеты мимо него
+запрещено. Поиск файлов внутри `scripts/` (`repo.find_file`) детерминирован:
+индекс строится один раз, одинаковые имена файлов — ошибка, тест `test_env` это ловит.
+
 ## Как запускать
 
 Из корня репозитория:
 
 ```bash
-python3 -m scripts.analysis.numbers.baseline          # восемь чисел по всем корпусам
-python3 -m scripts.analysis.numbers.glyph_rebase      # то же на глифах
-python3 -m scripts.analysis.numbers.claims            # проверка заявленных чисел
-python3 -m scripts.analysis.device.tune_foreign       # устройство из чужого корпуса
+./run -m scripts.analysis.numbers.baseline          # восемь чисел по всем корпусам
+./run -m scripts.analysis.numbers.glyph_rebase      # то же на глифах
+./run -m scripts.analysis.numbers.claims            # проверка заявленных чисел
+./run -m scripts.analysis.device.tune_foreign       # устройство из чужого корпуса
 ```
 
-Скрипты с parquet (`corpora/emlap_lemmas.py`) требуют pandas:
+Скрипты с parquet (`corpora/emlap_lemmas.py`) требуют pandas — он в `.venv`:
 
 ```bash
-PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 -m scripts.corpora.emlap_lemmas
+./run -m scripts.corpora.emlap_lemmas
 ```
 
 Скрипты — модули пакета `scripts`, пути к `lib/mechanisms/experiments/corpora`
 выставляет `scripts/__init__.py` один раз. Поэтому запуск только через `-m` из корня:
-`python3 -m scripts.<путь через точку>`. Прямой запуск `python3 scripts/...` больше
+`./run -m scripts.<путь через точку>`. Прямой запуск `python3 scripts/...` больше
 не поддерживается (тест `L1` ловит старый блок `_scripts_root` в файлах).
 
 ## Скиллы

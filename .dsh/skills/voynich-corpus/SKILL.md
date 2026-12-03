@@ -12,8 +12,8 @@ when-to-use: Когда добавляешь новый текст в data/ ил
 и печатает число файлов, слов и символов.
 
 ```bash
-python3 -m scripts.corpora.build_emlap ../corpora/EMLAP_ETL
-python3 -m scripts.corpora.extract <каталог-ALTO> data/<name>.txt
+./run -m scripts.corpora.build_emlap ../corpora/EMLAP_ETL
+./run -m scripts.corpora.extract <каталог-ALTO> data/<name>.txt
 ```
 
 Скрипт запускается из корня, путь к источнику — аргументом. Исходный 37-МБ
@@ -23,7 +23,7 @@ python3 -m scripts.corpora.extract <каталог-ALTO> data/<name>.txt
 Только функцией проекта, не своим regex:
 
 ```bash
-python3 -c "import sys; sys.path.insert(0,'scripts/lib'); import metrics as C; print(C.norm('Vinum & JACTARE'))"
+./run -c "import sys; sys.path.insert(0,'scripts/lib'); import metrics as C; print(C.norm('Vinum & JACTARE'))"
 # uinumiactare
 ```
 
@@ -42,7 +42,7 @@ python3 -c "import sys; sys.path.insert(0,'scripts/lib'); import metrics as C; p
 нормализации и бери первые 30 000:
 
 ```bash
-python3 - <<'PY'
+../run - <<'PY'
 import sys
 sys.path.insert(0, "scripts/lib")
 import metrics as C
@@ -71,10 +71,10 @@ grep -n "data/<name>.txt" scripts/analysis/numbers/baseline.py scripts/analysis/
 
 ## 5. Прогон и запись
 ```bash
-python3 -m scripts.analysis.numbers.corpus_check data/<name>.txt
-python3 -m scripts.analysis.numbers.baseline
-python3 -m scripts.analysis.numbers.subset_matrix score data/<name>.txt
-python3 -m scripts.analysis.numbers.glyph_rebase
+./run -m scripts.analysis.numbers.corpus_check data/<name>.txt
+./run -m scripts.analysis.numbers.baseline
+./run -m scripts.analysis.numbers.subset_matrix score data/<name>.txt
+./run -m scripts.analysis.numbers.glyph_rebase
 ```
 
 Результат — `results/numbers/corpus_<name>.md` по `voynich-result`: вопрос,
@@ -88,7 +88,7 @@ python3 -m scripts.analysis.numbers.glyph_rebase
 test -f data/<name>.txt && wc -w data/<name>.txt
 git diff --stat -- data/ scripts/
 grep -n "<name>" results/INDEX.md
-python3 -m scripts.analysis.numbers.baseline | grep "<name>"
+./run -m scripts.analysis.numbers.baseline | grep "<name>"
 ```
 
 Если строки корпуса нет в таблице — забыта регистрация в `FILES`. Если токенов

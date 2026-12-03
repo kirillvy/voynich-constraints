@@ -1,6 +1,6 @@
 # Слепой тест морфемного кода (по протоколу)
 
-Прогон: `python3 -m scripts.analysis.blind.blind_morpheme`
+Прогон: `./run -m scripts.analysis.blind.blind_morpheme`
 Механизм: `scripts/mechanisms/ciphers/morpheme.py`
 
 ## Предсказание (записано до кода)

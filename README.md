@@ -166,8 +166,8 @@ Cucina, Martino, Плиния — она выдаёт обычную прозу:
 шаг 2а; коридор — [results/numbers/subsets.md](results/numbers/subsets.md).
 
 ```
-python3 -m scripts.analysis.numbers.subset_matrix core     # коридор
-python3 -m scripts.analysis.numbers.subset_matrix score X  # проверить текст X
+./run -m scripts.analysis.numbers.subset_matrix core     # коридор
+./run -m scripts.analysis.numbers.subset_matrix score X  # проверить текст X
 ```
 
 **Вывод.** Восемь совпавших чисел — переописание, а не порождение. Они говорят:
@@ -242,7 +242,7 @@ python3 -m scripts.analysis.numbers.subset_matrix score X  # проверить 
   5 241 слово, транскрипция GitHub-корпуса с дегифенированием.
 - `data/third_party/occit.txt` — HTRomance medieval-occitan (HTR, ALTO), 12 008 слов, «livre des sorts».
 - `data/third_party/emlap.txt` — EMLAP, 100 латинских алхимических трудов, 5,0 млн слов (в репозиторий
-  не кладётся, 37 МБ; собрать: `python3 build_emlap.py ../corpora/EMLAP_ETL`).
+  не кладётся, 37 МБ; собрать: `../run -m scripts.corpora.build_emlap ../corpora/EMLAP_ETL`).
 - `data/third_party/frati.txt` — «Libro di cucina» (венец., XIV–XV вв.), изд. Фрати 1899,
   14 290 слов, с римскими цифрами и дробями.
 - `data/third_party/pliny.txt` — Плиний, естественная история (латинский контроль).
@@ -257,25 +257,31 @@ python3 -m scripts.analysis.numbers.subset_matrix score X  # проверить 
 
 ## Запуск
 
-Нужен только Python 3.9+ и стандартная библиотека (кроме `nn_probe.py` —
-там нужен `mlx` на Apple Silicon, и `build_words_xlsx.py` — там `openpyxl`).
-Запускать из корня репозитория.
+Один интерпретатор на весь проект — python 3.15 из `.venv` (системный 3.9 не годится):
 
 ```bash
-python3 section_gen.py   # генератор по разделам
-python3 paragraphs.py          # статистика внутри рецепта
-python3 list_gen.py      # двухуровневое устройство
-python3 wheel_final.py         # колесо
-python3 cipher_schemes.py data/third_party/pliny.txt   # шифровальная батарея
+uv venv --python 3.15 .venv
+uv pip install -r requirements.txt
+./run -m scripts.tools.doctor        # проверить окружение
+```
+
+Дальше всё запускается через `./run` из корня репозитория:
+
+```bash
+./run -m scripts.mechanisms.generators.section_gen   # генератор по разделам
+./run -m scripts.analysis.text.paragraphs            # статистика внутри рецепта
+./run -m scripts.mechanisms.generators.list_gen      # двухуровневое устройство
+./run -m scripts.mechanisms.wheels.wheel_final       # колесо
+./run -m scripts.experiments.schemes.cipher_schemes data/third_party/pliny.txt
 ```
 
 Каждый скрипт печатает таблицу метрик; часть пишет результат в `results/`.
 
-**pandas-работа с EMLAP.** Лемматизированный parquet читается в `pandas`-окружении
-(системный Python 3.12 + `../.pylibs`), это ~1 секунда на 6,5 млн токенов:
+**pandas-работа с EMLAP.** Лемматизированный parquet читается в окружении проекта
+(pandas уже стоит в `.venv`), это ~1 секунда на 6,5 млн токенов:
 
 ```bash
-PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 scripts/corpora/emlap_lemmas.py ../corpora/EMLAP_ETL
+./run -m scripts.corpora.emlap_lemmas
 ```
 
 Скрипт пишет `results/raw/emlap_lemmas.tsv` (лемма, POS, частота; 131 тыс. лемм).
@@ -311,10 +317,10 @@ voynich_generated_sample.txt  образец сгенерированного т
 Все скрипты запускаются из корня репозитория, например:
 
 ```
-python3 -m scripts.analysis.numbers.baseline     # восемь чисел по всем корпусам
-python3 -m scripts.analysis.numbers.glyph_rebase         # то же на глифах
-python3 -m scripts.corpora.build_device          # собрать device/
-python3 -m scripts.lib.device        # прогнать устройство
+./run -m scripts.analysis.numbers.baseline     # восемь чисел по всем корпусам
+./run -m scripts.analysis.numbers.glyph_rebase         # то же на глифах
+./run -m scripts.corpora.build_device          # собрать device/
+./run -m scripts.lib.device        # прогнать устройство
 ```
 
 Новые проверки добавляются по протоколу `docs/PROTOCOL.md`: предсказание,

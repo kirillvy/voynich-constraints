@@ -6,3 +6,5 @@ data/emlap.txt
 # чужие тексты не публикуем, но папка должна существовать
 data/third_party/*
 !data/third_party/.gitkeep
+.venv/
+.uvpython/

@@ -1,3 +1,19 @@
+## Окружение (уровень L0b)
+
+Один интерпретатор: python 3.15 из `.venv`, запуск через `./run`. Тест `test_env.py`
+проверяет четыре вещи: версию (>= 3.11), что мы **в** виртуальном окружении,
+что `numpy`/`pandas` импортируются и что в `scripts/` нет двух файлов с одним именем
+(иначе `repo.find_file` неоднозначен).
+
+```bash
+uv venv --python 3.15 .venv && uv pip install -r requirements.txt
+./run -m scripts.tools.doctor     # печатает версию, зависимости, наличие данных
+./run tests/run_all.py
+```
+
+Записи `results/data/*.json` пишутся с округлением float до 6 знаков (`record._stable`),
+поэтому повторный прогон на другой машине не даёт диффа из-за последнего бита.
+
 # Тесты: как мы убеждаемся, что скрипты делают то, что надо
 
 ## Зачем это нужно
@@ -16,7 +32,7 @@
 
 | уровень | что ловит | где |
 |---|---|---|
-| L0 | синтаксис и импорт | `python3 -m py_compile`, ручной смоук |
+| L0 | синтаксис и импорт | `ast.parse (py_compile падает на кэше в песочнице)`, ручной смоук |
 | L1 | метрики считают то, что мы думаем | `tests/test_metrics.py` |
 | L2 | канон воспроизводится | `tests/test_canonical.py` |
 | L3 | загрузчик ведёт себя одинаково | `tests/test_corpus.py` |
@@ -42,17 +58,17 @@
 ## Как запускать
 
 ```bash
-python3 tests/run_all.py          # 14 тестов, меньше секунды
+./run tests/run_all.py          # 14 тестов, меньше секунды
 ```
 
 Смоук (долго, отдельно) — по одному представителю каждого семейства:
 
 ```bash
-python3 -m scripts.mechanisms.wheels.wheel
-python3 -m scripts.mechanisms.disks.disk_v3
-python3 -m scripts.analysis.text.segment
-python3 -m scripts.analysis.numbers.baseline
-python3 -m scripts.analysis.blind.blind_device self   # ~40 минут
+./run -m scripts.mechanisms.wheels.wheel
+./run -m scripts.mechanisms.disks.disk_v3
+./run -m scripts.analysis.text.segment
+./run -m scripts.analysis.numbers.baseline
+./run -m scripts.analysis.blind.blind_device self   # ~40 минут
 ```
 
 
@@ -62,10 +78,10 @@ python3 -m scripts.analysis.blind.blind_device self   # ~40 минут
 `experiments`, `corpora`. Поэтому скрипты запускаются только как модули:
 
 ```bash
-python3 -m scripts.analysis.numbers.baseline
+./run -m scripts.analysis.numbers.baseline
 ```
 
-Прямой запуск файла (`python3 scripts/analysis/numbers/baseline.py`) работать
+Прямой запуск файла (`./run -m scripts.analysis.numbers.baseline`) работать
 перестал — он не видит соседние модули. Блок `_scripts_root()` в каждом файле
 удалён; тест `L1` не даёт вернуть его обратно.
 
@@ -150,7 +166,7 @@ rep["failed"]                   # список мер, по которым не 
 Или из командной строки:
 
 ```bash
-python3 -m scripts.lib.accept путь/к/файлу.txt   # код возврата 0 — принят, 2 — нет
+./run -m scripts.lib.accept путь/к/файлу.txt   # код возврата 0 — принят, 2 — нет
 ```
 
 Коридор задан в `accept.py` (те же значения, что в `docs/INDEX.md`). «Типы» в приёмку

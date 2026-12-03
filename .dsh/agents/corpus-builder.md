@@ -8,12 +8,12 @@
 
 **Шаги.**
 1. Зафиксировать провенанс: `ls -l <источник>`, `shasum -a 256 <источник>`, издание/год/URL. Проверить, что `data/<имя>.txt` ещё нет: `test -f data/<имя>.txt && echo EXISTS`; без разрешения родителя не перезаписывать.
-2. Взять существующий сборщик, а не писать новый: ALTO-XML — `python3 -m scripts.corpora.extract <src> <dst>`; EMLAP — `python3 -m scripts.corpora.build_emlap <src>`; Tractatus — `python3 -m scripts.corpora.fetch_tractatus`. Для нового формата копировать bootstrap из этих файлов.
+2. Взять существующий сборщик, а не писать новый: ALTO-XML — `./run -m scripts.corpora.extract <src> <dst>`; EMLAP — `./run -m scripts.corpora.build_emlap <src>`; Tractatus — `./run -m scripts.corpora.fetch_tractatus`. Для нового формата копировать bootstrap из этих файлов.
 3. Снять обвязку издания: шапку и колонтитул Project Gutenberg, номера страниц, служебные пометки. Каждое удаление посчитать и записать; сомнительные места не вычищать молча. Если источник — распознавание, отдельно указать долю страниц, прошедших ручную проверку.
 4. Нормализовать только `metrics.norm()` из `scripts/lib/core/metrics.py`: нижний регистр, `v→u`, `j→i`, оставить `AL`. Своих алфавитов и правил не добавлять.
-5. Прогнать батарею: `python3 -m scripts.analysis.numbers.corpus_check data/<имя>.txt`. Записать все восемь чисел, число слов, слоговый профиль и орфографические флажки. Строку «рукопись» из этого вывода не считать эталоном: `REF` в скрипте устарел, канон — `baseline.py` и `docs/INDEX.md`.
+5. Прогнать батарею: `./run -m scripts.analysis.numbers.corpus_check data/<имя>.txt`. Записать все восемь чисел, число слов, слоговый профиль и орфографические флажки. Строку «рукопись» из этого вывода не считать эталоном: `REF` в скрипте устарел, канон — `baseline.py` и `docs/INDEX.md`.
 6. Посчитать долю латиницы и длину слова по нормализованному тексту:
-   `python3 -c "import sys;sys.path.insert(0,'scripts/lib');import metrics as M;t=open('data/<имя>.txt',encoding='utf-8').read();a=[c for c in t if c.isalpha()];w=[M.norm(x) for x in t.split() if M.norm(x)];print('latin %.3f'%(sum(c.isascii() for c in a)/max(1,len(a))),'tokens',len(w),'avg %.2f'%(sum(map(len,w))/max(1,len(w))))"`
+   `./run -c "import sys;sys.path.insert(0,'scripts/lib');import metrics as M;t=open('data/<имя>.txt',encoding='utf-8').read();a=[c for c in t if c.isalpha()];w=[M.norm(x) for x in t.split() if M.norm(x)];print('latin %.3f'%(sum(c.isascii() for c in a)/max(1,len(a))),'tokens',len(w),'avg %.2f'%(sum(map(len,w))/max(1,len(w))))"`
 7. Выровнять объём: для сравнения с рукописью — 30 000 токенов; хранить полный текст и отдельно срез 30k с командой, которой он получен. Если корпус короче 30k — не добивать чужим текстом, отдать весь и написать «объём меньше эталонного».
 8. Проверить потери и дубли: сверить число исходных страниц/XML-файлов с числом непустых строк; прогнать `shasum` по `data/*.txt`; при пересечении изданий указать, какое взято и почему.
 

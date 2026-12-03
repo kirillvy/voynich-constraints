@@ -45,7 +45,7 @@
 ### Шаг 1. Батарея на рукописи
 
 ```
-python3 -m scripts.analysis.numbers.baseline
+./run -m scripts.analysis.numbers.baseline
 ```
 
 Записать восемь чисел механизма рядом с рукописью и тремя корпусами.
@@ -99,9 +99,9 @@ python3 -m scripts.analysis.numbers.baseline
 он **описывает нашу настройку**, а не рукопись, и кандидатом не считается.
 
 ```
-python3 -m scripts.analysis.numbers.subset_matrix          # матрица по группам
-python3 -m scripts.analysis.numbers.subset_matrix core     # коридор ядра
-python3 -m scripts.analysis.numbers.subset_matrix score X  # z-оценки для файла X
+./run -m scripts.analysis.numbers.subset_matrix          # матрица по группам
+./run -m scripts.analysis.numbers.subset_matrix core     # коридор ядра
+./run -m scripts.analysis.numbers.subset_matrix score X  # z-оценки для файла X
 ```
 
 Проверка критерия на практике: подогнанное устройство даёт 0 из 7 вне ядра,
@@ -118,8 +118,8 @@ python3 -m scripts.analysis.numbers.subset_matrix score X  # z-оценки дл
 а нашу настройку.** Это проверка на подгонку, и она важнее всех остальных.
 
 ```
-python3 -m scripts.analysis.device.source_fit
-python3 -m scripts.analysis.device.tune_foreign
+./run -m scripts.analysis.device.source_fit
+./run -m scripts.analysis.device.tune_foreign
 ```
 
 ### Шаг 4. Пересчёт на глифах
@@ -127,7 +127,7 @@ python3 -m scripts.analysis.device.tune_foreign
 `ch/sh/cth/ckh/cfh/cph` — один знак. Все числа повторить на 31-знаковом алфавите.
 
 ```
-python3 -m scripts.analysis.numbers.glyph_rebase
+./run -m scripts.analysis.numbers.glyph_rebase
 ```
 
 Причина: транслитерация EVA раздувает частоты пар и меняет длину слова на 10%.
@@ -143,7 +143,7 @@ python3 -m scripts.analysis.numbers.glyph_rebase
 Если это шифр — он должен раскодироваться: текст → шифр → текст, с возвратом пробелов.
 
 ```
-python3 -m scripts.lib.roundtrip
+./run -m scripts.lib.roundtrip
 ```
 
 Требование: буквы ≥ 99%, слова ≥ 95%. Если хуже — это не шифр, а генератор.

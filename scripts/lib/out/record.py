@@ -52,6 +52,17 @@ def _caller():
         return "?"
 
 
+def _stable(x, nd=6):
+    """Float до 6 знаков: разные версии python дают последний бит по-разному."""
+    if isinstance(x, float):
+        return round(x, nd)
+    if isinstance(x, dict):
+        return {k: _stable(v, nd) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_stable(v, nd) for v in x]
+    return x
+
+
 def save(rec, section=None):
     """Записать в results/data/<имя>.json (отсортированные ключи, стабильный float).
 
@@ -62,7 +73,7 @@ def save(rec, section=None):
         raise ValueError("запись %r не объявлена в results.RECORDS" % rec["name"])
     p = R.path(section or R.DATA, rec["name"] + ".json")
     with open(p, "w", encoding="utf-8") as f:
-        json.dump(rec, f, ensure_ascii=False, indent=1, sort_keys=True)
+        json.dump(_stable(rec), f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
     return p
 

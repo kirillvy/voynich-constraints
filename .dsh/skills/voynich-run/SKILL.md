@@ -17,18 +17,17 @@ cd "$(git rev-parse --show-toplevel)"
 
 | что запускаешь | чем |
 |---|---|
-| обычные скрипты `analysis`, `mechanisms`, `experiments` | `python3` (3.9+) |
-| parquet/pandas (`corpora/emlap_lemmas.py`) | `PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12` |
-| `experiments/probes/nn_probe.py` | Python 3.12 с `mlx` на Apple Silicon |
+| всё | `./run -m scripts.…` — python 3.15 из `.venv`, системный не годится |
+| проверка окружения | `./run -m scripts.tools.doctor` |
 
-`.pylibs/` лежит в корне и в git не входит. Если его нет, обычные скрипты работают;
-падают только читающие parquet. Не создавай venv и не подменяй `PYTHONPATH` без нужды.
+`.venv` собирается один раз: `uv venv --python 3.15 .venv && uv pip install -r requirements.txt`.
+Системный `python3` (3.9) и brew-3.12 больше не используются — тест `test_env` это ловит.
 
 ## 2. Команда
 
 ```bash
-python3 -m scripts.<папка>.<скрипт> [аргументы]
-PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12 scripts/corpora/emlap_lemmas.py ../corpora/EMLAP_ETL
+./run -m scripts.<папка>.<скрипт> [аргументы]
+./run scripts/corpora/emlap_lemmas.py ../corpora/EMLAP_ETL
 ```
 
 Bootstrap встроен в каждый скрипт: он поднимается до `scripts/` и добавляет
@@ -38,24 +37,24 @@ Bootstrap встроен в каждый скрипт: он поднимаетс
 ## 3. Точки входа
 
 ```bash
-python3 -m scripts.analysis.numbers.baseline                  # восемь чисел по корпусам
-python3 -m scripts.analysis.numbers.glyph_rebase              # то же на глифах
-python3 -m scripts.analysis.numbers.corpus_check data/medit.txt
-python3 -m scripts.analysis.numbers.subset_matrix             # матрица по группам
-python3 -m scripts.analysis.numbers.subset_matrix core        # коридор ядра
-python3 -m scripts.analysis.numbers.subset_matrix score data/medit.txt
-python3 -m scripts.analysis.numbers.claims                    # проверка заявленных чисел
-python3 -m scripts.analysis.blind.blind_device self           # подогнанный тест устройства
-python3 -m scripts.analysis.blind.blind_morpheme              # слепой тест морфем
-python3 -m scripts.analysis.device.source_fit                 # устройство из чужого текста
-python3 -m scripts.analysis.device.tune_foreign               # перенос на чужие корпуса
-python3 -m scripts.lib.roundtrip                              # обратимость шифра
+./run -m scripts.analysis.numbers.baseline                  # восемь чисел по корпусам
+./run -m scripts.analysis.numbers.glyph_rebase              # то же на глифах
+./run -m scripts.analysis.numbers.corpus_check data/medit.txt
+./run -m scripts.analysis.numbers.subset_matrix             # матрица по группам
+./run -m scripts.analysis.numbers.subset_matrix core        # коридор ядра
+./run -m scripts.analysis.numbers.subset_matrix score data/medit.txt
+./run -m scripts.analysis.numbers.claims                    # проверка заявленных чисел
+./run -m scripts.analysis.blind.blind_device self           # подогнанный тест устройства
+./run -m scripts.analysis.blind.blind_morpheme              # слепой тест морфем
+./run -m scripts.analysis.device.source_fit                 # устройство из чужого текста
+./run -m scripts.analysis.device.tune_foreign               # перенос на чужие корпуса
+./run -m scripts.lib.roundtrip                              # обратимость шифра
 ```
 
 Долгие переборы (`blind_device.py`, `tune_foreign.py`) запускай в фоне и не дублируй:
 ```bash
 mkdir -p results/raw
-python3 -m scripts.analysis.blind.blind_device blind 2>&1 | tee results/raw/blind_device_repro.txt
+./run -m scripts.analysis.blind.blind_device blind 2>&1 | tee results/raw/blind_device_repro.txt
 echo "exit=${PIPESTATUS[0]}"
 ```
 
@@ -73,7 +72,7 @@ echo "exit=${PIPESTATUS[0]}"
 ## 5. Признак успеха
 
 ```bash
-python3 -m scripts.analysis.numbers.baseline; echo "exit=$?"
+./run -m scripts.analysis.numbers.baseline; echo "exit=$?"
 ```
 
 Успех — это одновременно:
@@ -87,7 +86,7 @@ python3 -m scripts.analysis.numbers.baseline; echo "exit=$?"
 ## Проверка
 ```bash
 test -f scripts/analysis/numbers/baseline.py && echo ok
-python3 -m scripts.analysis.numbers.baseline | head -3
+./run -m scripts.analysis.numbers.baseline | head -3
 git status --short
 ```
 
