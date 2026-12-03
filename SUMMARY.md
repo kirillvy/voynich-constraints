@@ -104,6 +104,17 @@
 `results/structure/headwords.md`. Опровергло бы: если на отложенных страницах регистр
 заголовков исчезает.
 
+**Словарные слои (гипотеза).** Восемь разделов делят 45 типов — это 20% всех токенов
+(ядро: `daiin`, `chedy`, `ol`, `chol`…); 7 197 типов (78% словаря) встречаются только
+в одном разделе и дают 22% текста; остальные 58% токенов — слова из 2–7 разделов.
+Слои различаются устройством строки: приватные слова длиннее (7,0 против 4,0), втрое
+чаще стоят на краях строки и открывают абзацы (1,9% против 0,0%), ядро — короткий
+клей середины строки. Чёткой границы между слоями нет — роль меняется плавно;
+«отдельных словарей разделов» как дискретных наборов гипотеза не подтверждает.
+Проверка — `results/structure/section_vocab_overlap.md`, `core_vs_private.md`.
+Опровергло бы: приватные слова, начинающие абзац, не отличаются от прочих
+на отложенных страницах.
+
 ---
 
 ## English
@@ -186,3 +197,14 @@ word-forming root: shared onsets are a property of the whole EVA lexicon. This d
 how the text is organised, not how it was encoded; see `results/structure/vocab_position.md`
 and `results/structure/headwords.md`. It would be refuted if the head-word register
 disappears on held-out pages.
+
+**Vocabulary layers (hypothesis).** The eight sections share 45 types — 20% of all
+tokens (the core: `daiin`, `chedy`, `ol`, `chol`…); 7,197 types (78% of the vocabulary)
+occur in one section only and give 22% of the text; the remaining 58% of tokens are
+words from 2–7 sections. The layers differ in line structure: private words are longer
+(7.0 vs 4.0), three times as often at line edges, and they open paragraphs (1.9% vs
+0.0%); the core is the short glue of the line middle. There is no sharp boundary — the
+role changes gradually; separate section dictionaries as discrete sets are not
+supported. See `results/structure/section_vocab_overlap.md` and `core_vs_private.md`.
+It would be refuted if paragraph-initial private words stop differing from the rest
+on held-out pages.
