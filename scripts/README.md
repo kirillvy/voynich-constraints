@@ -17,7 +17,7 @@
 | [`mechanisms/`](mechanisms/README.md) | генераторы и шифры-кандидаты — ciphers, disks, generators, paths, wheels |
 | [`experiments/`](experiments/README.md) | атаки и разовые опыты — attacks, cracking, cribs, probes, schemes |
 | [`corpora/`](corpora/README.md) | сборка текстов — скрипты |
-| [`tools/`](tools/) | утилиты: `doctor.py` (окружение), `canon_doc.py` (таблица канона в документации) |
+| [`tools/`](tools/) | утилиты: `doctor.py` (окружение), `canon_doc.py` (таблица канона в документации), `figures.py` (рисунки для README) |
 
 Общие модули (`lib/`) подключены во все скрипты через bootstrap: он поднимается
 до `scripts/` и добавляет нужные пути, поэтому скрипт работает с любой глубины.

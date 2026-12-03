@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="880" viewBox="0 0 2400 880">
+<rect width="2400" height="880" fill="#f7f0e3"/>
+<text x="70" y="100" font-family="Times New Roman, Georgia, serif" font-size="52" font-weight="bold" fill="#3c2d1e">Устройство: список → колесо → табличка → очередь</text>
+<rect x="70" y="190" width="470" height="300" rx="18" fill="#eee1cb" stroke="#966e46" stroke-width="3"/>
+<text x="98" y="252" font-family="Times New Roman, Georgia, serif" font-size="38" font-weight="bold" fill="#3c2d1e">Список</text>
+<text x="98" y="320" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="bold" fill="#3c2d1e">7 045 названий</text>
+<text x="98" y="378" font-family="Times New Roman, Georgia, serif" font-size="28" font-weight="normal" fill="#3c2d1e">daiin · chol · qokeedy</text>
+<text x="98" y="436" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">частота каждого — из рукописи</text>
+<rect x="660" y="190" width="470" height="300" rx="18" fill="#eee1cb" stroke="#966e46" stroke-width="3"/>
+<text x="688" y="252" font-family="Times New Roman, Georgia, serif" font-size="38" font-weight="bold" fill="#3c2d1e">Колесо</text>
+<text x="688" y="320" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">разбивает имя на слоги</text>
+<text x="688" y="378" font-family="Times New Roman, Georgia, serif" font-size="28" font-weight="bold" fill="#3c2d1e">qo|k|ee|dy → qokeedy</text>
+<text x="688" y="436" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">хвост зависит от гласной</text>
+<rect x="1250" y="190" width="470" height="300" rx="18" fill="#eee1cb" stroke="#966e46" stroke-width="3"/>
+<text x="1278" y="252" font-family="Times New Roman, Georgia, serif" font-size="38" font-weight="bold" fill="#3c2d1e">Табличка</text>
+<text x="1278" y="320" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="bold" fill="#3c2d1e">P(первый глиф | последний)</text>
+<text x="1278" y="378" font-family="Times New Roman, Georgia, serif" font-size="28" font-weight="normal" fill="#3c2d1e">y → q 0,28 · y → o 0,19</text>
+<text x="1278" y="436" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">строки — последний глиф</text>
+<rect x="1840" y="190" width="470" height="300" rx="18" fill="#eee1cb" stroke="#966e46" stroke-width="3"/>
+<text x="1868" y="252" font-family="Times New Roman, Georgia, serif" font-size="38" font-weight="bold" fill="#3c2d1e">Очередь</text>
+<text x="1868" y="320" font-family="Times New Roman, Georgia, serif" font-size="28" font-weight="bold" fill="#3c2d1e">C = 200 закрытых слов</text>
+<text x="1868" y="378" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">возврат r = 0,30</text>
+<text x="1868" y="436" font-family="Times New Roman, Georgia, serif" font-size="26" font-weight="normal" fill="#3c2d1e">мимо таблицы ε = 0,10</text>
+<line x1="552" y1="360" x2="619" y2="360" stroke="#966e46" stroke-width="4"/><polygon points="635,360 615,350 615,370" fill="#966e46"/>
+<text x="555" y="334" font-family="Times New Roman, Georgia, serif" font-size="24" font-weight="normal" fill="#966e46">разбить</text>
+<line x1="1142" y1="360" x2="1209" y2="360" stroke="#966e46" stroke-width="4"/><polygon points="1225,360 1205,350 1205,370" fill="#966e46"/>
+<text x="1145" y="334" font-family="Times New Roman, Georgia, serif" font-size="24" font-weight="normal" fill="#966e46">связать</text>
+<line x1="1732" y1="360" x2="1799" y2="360" stroke="#966e46" stroke-width="4"/><polygon points="1815,360 1795,350 1795,370" fill="#966e46"/>
+<text x="1735" y="334" font-family="Times New Roman, Georgia, serif" font-size="24" font-weight="normal" fill="#966e46">вернуть</text>
+<line x1="70" y1="590" x2="2330" y2="590" stroke="#966e46" stroke-width="2"/>
+<text x="70" y="650" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">Длина строки — из ширины абзаца, а не из общего распределения; share = 0,35.</text>
+<text x="70" y="712" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">Восемь чисел рукописи воспроизводятся с ошибкой около 1,2% —</text>
+<text x="70" y="756" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">только если список и табличка взяты из самой рукописи.</text>
+<text x="70" y="830" font-family="Times New Roman, Georgia, serif" font-size="30" font-weight="normal" fill="#3c2d1e">Из чужого текста та же машина даёт обычную прозу: средняя ошибка 37–44%.</text>
+</svg>

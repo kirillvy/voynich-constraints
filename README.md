@@ -14,6 +14,12 @@ profile is described by a two-level “list + table” device — but it is desc
 fitting, not generated (see “What this proves and what it does not”).** The full
 report, all tables and limitations are in [RESULTS.md](RESULTS.md).
 
+![The device end to end: list → wheel → table → queue](figures/device.png)
+
+*The device end to end: list → wheel → table → queue. The eight numbers are reproduced
+with an error of about 1.2% — but only if the list and the table are taken from the
+manuscript itself; from a foreign text the same machine gives ordinary prose.*
+
 ![The device: the wheel and the junction table](figures/tool.png)
 
 *Left: the “letter → four syllables” volvelle (the encoder). Right: the device's
