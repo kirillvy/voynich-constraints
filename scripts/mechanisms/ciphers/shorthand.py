@@ -11,6 +11,7 @@ import re, glob, collections, math, random, sys
 import xml.etree.ElementTree as ET
 from repo import find_file as _repo  # пути к файлам scripts/
 import results as _res  # куда писать
+from regexes import LOWER_RUN  # именованные регулярки
 
 def load_cremma():
     dipp, expp = [], []
@@ -78,7 +79,7 @@ def main():
         out.append(row("раскрытая запись", exp))
         base = exp
     else:
-        base = [w.lower() for w in re.findall(r"[a-z]+", open(corpus.path(corpus.PLINY),encoding="utf-8").read().lower())][:20000]
+        base = [w.lower() for w in re.findall(LOWER_RUN, open(corpus.path(corpus.PLINY),encoding="utf-8").read().lower())][:20000]
         out.append(row("латынь как есть", base))
     # уровни порчи
     for lvl in range(1, 5):

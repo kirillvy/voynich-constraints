@@ -24,7 +24,7 @@ import metrics as C
 import syllables as S
 
 from tables import METRICS, HEAD, FMT, MIN_TOK  # единое оформление (scripts/lib/tables.py)
-from regexes import TAGS  # именованные регулярки
+from regexes import PUNCT, TAGS  # именованные регулярки# именованные регулярки
 import results as R  # куда писать
 
 
@@ -37,7 +37,7 @@ def load_lines():
             if d.get("line_type") != "paragraph":
                 continue
             raw = TAGS.sub(" ", d.get("text_clean") or "")
-            toks = [w.strip().lower() for w in re.split(r"[.,;?]", raw)]
+            toks = [w.strip().lower() for w in re.split(PUNCT, raw)]
             toks = [to_glyphs(w) for w in toks if w and re.fullmatch(r"[a-z]+", w)]
             if not toks:
                 continue

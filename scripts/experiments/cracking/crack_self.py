@@ -5,11 +5,12 @@ import corpus
 import random, math, re, collections, importlib.util, sys
 from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
+from regexes import LOWER_RUN  # именованные регулярки
 spec = importlib.util.spec_from_file_location("d", _repo("decode.py"))
 d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
 AL = d.AL
 
-def norm(t): return [w for w in re.findall(r"[a-z]+", t.lower()) if len(w) > 2]
+def norm(t): return [w for w in re.findall(LOWER_RUN, t.lower()) if len(w) > 2]
 
 def trigram_lm(words):
     c = collections.defaultdict(collections.Counter)

@@ -6,6 +6,7 @@
 """
 import re, html, urllib.request, pathlib
 import corpus  # пути к данным
+from regexes import TAGS  # именованные регулярки
 
 OUT = pathlib.Path(corpus.path(corpus.TRACTATUS))
 
@@ -18,7 +19,7 @@ def lines_of(raw):
     out = []
     for m in re.finditer(r'(?s)<div class="line"[^>]*>(.*?)</div></div>', raw):
         ws = re.findall(r'(?s)<span class="w"[^>]*>(.*?)</span>', m.group(1))
-        t = " ".join(html.unescape(re.sub(r"<[^>]+>", "", w)).strip() for w in ws if w.strip())
+        t = " ".join(html.unescape(TAGS.sub("", w)).strip() for w in ws if w.strip())
         if t:
             out.append(t)
     return out

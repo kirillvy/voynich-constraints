@@ -15,7 +15,7 @@ import json, re, collections, math, statistics, random
 
 import inventory as _inv  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
-from regexes import TAGS  # именованные регулярки
+from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки# именованные регулярки
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 SON = {"p": 1, "t": 1, "k": 1, "q": 1, "c": 1, "cth": 1, "ckh": 1, "cph": 1, "cfh": 1,
        "f": 2, "s": 2, "sh": 2, "ch": 2, "h": 2,
@@ -103,10 +103,10 @@ if __name__ == "__main__":
     for r in recs:
         if r.get("line_type") != "paragraph": continue
         t = TAGS.sub(" ", r.get("text_clean") or "")
-        mw += [x.strip().lower() for x in re.split(r"[.,;?]", t)
+        mw += [x.strip().lower() for x in re.split(PUNCT, t)
                if x.strip() and re.fullmatch(r"[A-Za-z]+", x.strip())]
     msy = analyse("рукопись", mw, VOW, MULTI, SON)
-    lat = [w for w in re.split(r"[^a-z]+", open(corpus.path(corpus.PLINY), encoding="utf-8").read().lower()) if w]
+    lat = [w for w in re.split(NOT_LOWER_PLUS, open(corpus.path(corpus.PLINY), encoding="utf-8").read().lower()) if w]
     lat = [w.replace("j", "i").replace("u", "v") for w in lat]
     lsy = analyse("латынь", lat, set("aeiouy"), [], LAT_SON)
     # переходы между слогами внутри слова
@@ -123,7 +123,7 @@ if __name__ == "__main__":
     pages = collections.defaultdict(list)
     for r in recs:
         if r.get("line_type") != "paragraph": continue
-        pages[r["page_id"]].extend(s for x in re.split(r"[.,;?]", TAGS.sub(" ", r.get("text_clean") or ""))
+        pages[r["page_id"]].extend(s for x in re.split(PUNCT, TAGS.sub(" ", r.get("text_clean") or ""))
                                    if x.strip() and re.fullmatch(r"[A-Za-z]+", x.strip()) for s in syllabify(x))
     ps = sorted(pages); random.Random(11).shuffle(ps)
     out = set(ps[:int(len(ps) * 0.1)])

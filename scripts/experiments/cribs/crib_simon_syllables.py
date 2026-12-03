@@ -1,7 +1,7 @@
 import corpus
 import re,json,collections,random,math,importlib.util
 from repo import find_file as _repo  # пути к файлам scripts/
-from regexes import NOT_LOWER  # именованные регулярки
+from regexes import NOT_LOWER, PUNCT_SPACE_TAGS  # именованные регулярки# именованные регулярки
 import tables as T  # эталон и таблицы
 spec=importlib.util.spec_from_file_location("s", _repo("syllables.py")); S=importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 def sy(w): return S.syllabify(w)
@@ -14,7 +14,7 @@ for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):
 name_syl=collections.Counter(s for n in names for s in sy(n))
 print("имён:",len(names),"| слогов в именах:",len(name_syl))
 recs=[json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
-lab=[w for r in recs if r.get("line_type")=="label" for w in re.split(r"[.,\s<>]+",(r.get("text_clean") or "").lower()) if w]
+lab=[w for r in recs if r.get("line_type")=="label" for w in re.split(PUNCT_SPACE_TAGS,(r.get("text_clean") or "").lower()) if w]
 freq=collections.Counter(w for w in lab if w and len(w)>=2)
 code=collections.Counter(s for w in freq for s in sy(w))
 print("подписей:",len(freq),"| слогов в подписях:",len(code))

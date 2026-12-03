@@ -3,6 +3,7 @@ import corpus
 """Криб-атака на СВОЙ шифр: сколько нужно известных слов, чтобы прочитать остальное."""
 import re, collections, importlib.util
 from repo import find_file as _repo  # пути к файлам scripts/
+from regexes import LOWER_RUN  # именованные регулярки
 spec = importlib.util.spec_from_file_location("d", _repo("decode.py"))
 d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
 H = d.build_table(2); inv = d.inverse(H)
@@ -50,7 +51,7 @@ def decode(cw, known, guess):
     return "".join(out), unk
 
 if __name__=="__main__":
-    words=[w for w in re.findall(r"[a-z]+", open(corpus.path(corpus.MARTINO_EPUB),encoding="utf-8").read().lower()) if len(w)>2 and all(ch in d.AL for ch in w)]
+    words=[w for w in re.findall(LOWER_RUN, open(corpus.path(corpus.MARTINO_EPUB),encoding="utf-8").read().lower()) if len(w)>2 and all(ch in d.AL for ch in w)]
     freq=collections.Counter(ch for w in words[:5000] for ch in w)
     guess=freq.most_common(1)[0][0]
     print("%6s %8s %8s %8s"%("криб","кодов","букв","длина"))

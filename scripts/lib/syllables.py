@@ -14,7 +14,7 @@ dy, ly, ry — это C+V).
 """
 import json, re, collections, statistics, random, math
 
-from regexes import TAGS  # именованные регулярки
+from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки# именованные регулярки
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 
 
@@ -61,7 +61,7 @@ def load_manuscript():
     for r in recs:
         if r.get("line_type") != "paragraph": continue
         t = TAGS.sub(" ", r.get("text_clean") or "")
-        for tok in re.split(r"[.,;?]", t):
+        for tok in re.split(PUNCT, t):
             tok = tok.strip().lower()
             if tok and re.fullmatch(r"[a-z]+", tok): pages[r["page_id"]].append(tok)
     return pages
@@ -71,7 +71,7 @@ def load_latin(path=None):
     path = path or corpus.path(corpus.PLINY)
     txt = open(path, encoding="utf-8", errors="ignore").read().lower()
     txt = txt.replace("æ", "e").replace("œ", "oe").replace("j", "i").replace("u", "v")
-    ws = [w for w in re.split(r"[^a-z]+", txt) if w]
+    ws = [w for w in re.split(NOT_LOWER_PLUS, txt) if w]
     return {"latin": ws}
 
 

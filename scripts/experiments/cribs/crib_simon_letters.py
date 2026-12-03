@@ -1,7 +1,7 @@
 import corpus
 import re,json,collections,random,math,sys
 from repo import find_file as _repo  # пути к файлам scripts/
-from regexes import NOT_LOWER  # именованные регулярки
+from regexes import NOT_LOWER, PUNCT_SPACE_TAGS  # именованные регулярки# именованные регулярки
 import tables as T  # эталон и таблицы
 names=set()
 for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):
@@ -10,7 +10,7 @@ for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):
     n=NOT_LOWER.sub("",p[1].lower())
     if 4<=len(n)<=14: names.add(n)
 recs=[json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
-lab=[w for r in recs if r.get("line_type")=="label" for w in re.split(r"[.,\s<>]+",(r.get("text_clean") or "").lower()) if w]
+lab=[w for r in recs if r.get("line_type")=="label" for w in re.split(PUNCT_SPACE_TAGS,(r.get("text_clean") or "").lower()) if w]
 freq=collections.Counter(w for w in lab if len(w)>=4)
 letters=sorted({c for w in freq for c in w}); alpha="abcdefghijklmnopqrstuvwxyz"
 by_len=collections.defaultdict(list)

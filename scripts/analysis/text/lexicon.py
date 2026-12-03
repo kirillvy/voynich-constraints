@@ -13,7 +13,7 @@ import corpus
 """
 import json, re, collections, random, importlib.util
 from repo import find_file as _repo  # пути к файлам scripts/
-from regexes import TAGS  # именованные регулярки
+from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки# именованные регулярки
 
 
 def load_manuscript():
@@ -22,7 +22,7 @@ def load_manuscript():
     for r in recs:
         if r.get("line_type") != "paragraph": continue
         t = TAGS.sub(" ", r.get("text_clean") or "")
-        pages[r["page_id"]].extend(tok for tok in re.split(r"[.,;?]", t)
+        pages[r["page_id"]].extend(tok for tok in re.split(PUNCT, t)
                                    if tok.strip() and re.fullmatch(r"[a-z]+", tok.strip()))
     return pages
 
@@ -50,7 +50,7 @@ def stats(name, words):
 def load_latin(path=corpus.path(corpus.PLINY)):
     txt = open(path, encoding="utf-8", errors="ignore").read().lower()
     txt = txt.replace("æ", "e").replace("œ", "oe").replace("j", "i").replace("u", "v")
-    return [w for w in re.split(r"[^a-z]+", txt) if w]
+    return [w for w in re.split(NOT_LOWER_PLUS, txt) if w]
 
 
 if __name__ == "__main__":
@@ -59,7 +59,7 @@ if __name__ == "__main__":
     stats("рукопись", mw)
     lat = load_latin()
     stats("латынь (Плиний)", lat)
-    cato = [w for w in re.split(r"[^a-z]+", open(corpus.path(corpus.LATIN), encoding="utf-8").read().lower()) if w]
+    cato = [w for w in re.split(NOT_LOWER_PLUS, open(corpus.path(corpus.LATIN), encoding="utf-8").read().lower()) if w]
     stats("латынь (Цезарь)", cato)
     spec = importlib.util.spec_from_file_location("L", _repo("layout.py"))
     L = importlib.util.module_from_spec(spec); spec.loader.exec_module(L)

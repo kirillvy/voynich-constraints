@@ -9,7 +9,7 @@ import importlib.util, re
 import corpus  # пути к данным
 from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
-from regexes import LETTER_RUN  # именованные регулярки
+from regexes import DE_HEADING, LETTER_RUN  # именованные регулярки# именованные регулярки
 
 
 def imp(name, path):
@@ -70,7 +70,7 @@ def encode(seq, mode="plain", seed=0, lastv=0):
 
 def load_entries(path=corpus.path(corpus.TRACTATUS)):
     raw = open(path, encoding="utf-8").read()
-    parts = re.split(r"\bDE\s+", raw)
+    parts = DE_HEADING.split(raw)
     out = []
     for p in parts[1:]:
         toks = LETTER_RUN.findall(p)

@@ -40,7 +40,7 @@ lens = [len(ws) for ws in voy]
 # ---------------------------------------------------------------- имитация
 import inventory as _inv  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
-from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки
+from regexes import BRACKETS, LOWER_RUN, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки# именованные регулярки
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE
@@ -95,7 +95,7 @@ def gen_lines(n_tokens):
 
 imi = gen_lines(N_TOK)
 
-caesar = re.findall(r"[a-z]+", NOT_LOWER_SPACE.sub(" ", open(corpus.path(corpus.LATIN), encoding="utf-8", errors="ignore").read().lower()))
+caesar = re.findall(LOWER_RUN, NOT_LOWER_SPACE.sub(" ", open(corpus.path(corpus.LATIN), encoding="utf-8", errors="ignore").read().lower()))
 lat_words = lat_words + caesar
 lat, i = [], 0
 while i < len(lat_words) and sum(len(x) for x in lat) < N_TOK:
