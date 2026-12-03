@@ -44,6 +44,7 @@ Bootstrap встроен в скрипты: он поднимается до `sc
 | `boundary_codes.py` | таблица стыка на кодах |
 | `cipher_schemes.py` | ранний тест схем шифра |
 | `decode_edges.py` | расшифровка по краям слов |
+| `rot_device.py` | ротация знаков поверх устройства |
 | `syllabary_simple.py` | простейший силлабарий (N частых слогов) |
 
 ## `experiments/probes/` — зонды и модели

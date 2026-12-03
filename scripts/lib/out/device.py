@@ -48,18 +48,48 @@ LEN = [int(r["words_per_line"]) for r in load(path(LENGTHS))
 C_CLOSED = 100
 RETURN = 0.30
 
-def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False, tau=None):
+# Алфавит устройства: все знаки, встречающиеся в его списке. Ротация
+# сдвигает знак по этому кольцу, поэтому порядок должен быть стабильным.
+ALPHA = sorted({c for wd, _q in LEX for c in wd})
+IDX = {c: i for i, c in enumerate(ALPHA)}
+
+
+def _rotate(wd, shift, kind):
+    """Сдвиг знаков слова по кольцу ALPHA.
+
+    kind: "word"  — всё слово на один сдвиг;
+          "pos"   — сдвиг растёт с позицией знака;
+          "first" — только первый знак (стык таблицы при этом ломается);
+          "inner" — всё, кроме первого (стык сохраняется).
+    """
+    out = []
+    for i, c in enumerate(wd):
+        if kind == "pos":
+            sh = shift + i
+        elif kind == "first":
+            sh = shift if i == 0 else 0
+        elif kind == "inner":
+            sh = shift if i else 0
+        else:
+            sh = shift
+        out.append(ALPHA[(IDX[c] + sh) % len(ALPHA)])
+    return "".join(out)
+
+
+def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False, tau=None,
+        rot=0, rot_kind="word", rot_step=1, c=C_CLOSED):
     R = random.Random(seed)
     byfirst = collections.defaultdict(list)
     for wd, q in LEX: byfirst[wd[0]].append(wd)
     lex_sorted = sorted(LEX, key=lambda x: -x[1])
-    closed = [wd for wd, q in lex_sorted[:C_CLOSED]]
-    openq = [wd for wd, q in lex_sorted[C_CLOSED:]]
+    closed = [wd for wd, q in lex_sorted[:c]]
+    openq = [wd for wd, q in lex_sorted[c:]]
     R.shuffle(openq)
     byf_open = collections.defaultdict(list)
     for wd in openq: byf_open[wd[0]].append(wd)
     closed_w = {wd: q for wd, q in LEX}
     out, prev, _used = [], "a", 0
+    state = 0
     while len(out) < nlines:
         n = R.choice(LEN); ws = []
         if reset: prev = None
@@ -78,14 +108,17 @@ def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False, tau=None
             pool = [x for x in closed if x[0] == ch]
             if pool and R.random() < share:
                 wd = R.choices(pool, weights=[closed_w[x] for x in pool])[0]
-                ws.append(wd); prev = wd[-1]
             else:
                 avail = byf_open.get(ch, [])
                 if avail:
-                    wd = avail.pop(); ws.append(wd); prev = wd[-1]
+                    wd = avail.pop()
                     if R.random() < RETURN: byf_open[ch].append(wd)
                 else:
-                    wd = R.choice(pool or closed); ws.append(wd); prev = wd[-1]
+                    wd = R.choice(pool or closed)
+            if rot:
+                wd = _rotate(wd, state % len(ALPHA), rot_kind)
+                state += rot_step
+            ws.append(wd); prev = wd[-1]
         out.append(ws)
     return out
 
