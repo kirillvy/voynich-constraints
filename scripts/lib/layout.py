@@ -30,7 +30,7 @@ def load(p):
 
 def manuscript():
     """Абзацы рукописи: список абзацев, в каждом список строк (строк)."""
-    recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
+    recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
     out, cur = [], []
     for r in recs:
         if r.get("line_type") != "paragraph": continue

@@ -116,20 +116,20 @@ def bounds(ws):
 
 
 def main():
-    orig = take(norm_words(corpus.path("cato.txt")), N_LETTERS)
+    orig = take(norm_words(corpus.path(corpus.CATO)), N_LETTERS)
     plain = "".join(orig)
     H = D.build_table(2)
     inv = D.inverse(H)
     enc = D.encode(plain, H, mode="letter")
 
-    ctx = train_letter_lm(corpus.path("pliny.txt"))
+    ctx = train_letter_lm(corpus.path(corpus.PLINY))
     dec, multi = decode_with_lm(enc, inv, ctx)
     hit = sum(1 for a, b in zip(dec, plain) if a == b)
     print("1) БУКВЫ")
     print("   исходник %d, декод %d, совпало %d (%.1f%%)" % (len(plain), len(dec), hit, 100 * hit / len(plain)))
     print("   неоднозначных токенов: %d из %d" % (multi, len(enc.split())))
 
-    got = segment(dec, build_lexicon(corpus.path("cato.txt"), 1))
+    got = segment(dec, build_lexicon(corpus.path(corpus.CATO), 1))
     real = bounds(orig)
     db = bounds(got)
     inter = db & real
@@ -144,7 +144,7 @@ def main():
         if tag == "equal":
             same += i2 - i1
     print("   слов %d, совпало слово-в-слово %d (%.0f%%)" % (len(orig), same, 100 * same / max(1, len(orig))))
-    foreign = segment(dec, build_lexicon(corpus.path("pliny.txt"), 2))
+    foreign = segment(dec, build_lexicon(corpus.path(corpus.PLINY), 2))
     fb, ob = bounds(foreign), real
     ii = fb & ob
     fp = len(ii) / len(fb) if fb else 0

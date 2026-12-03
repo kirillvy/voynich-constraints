@@ -30,7 +30,7 @@ from tables import METRICS, HEAD, FMT, MIN_TOK  # единое оформлен�
 
 def load_lines():
     out = []
-    with open(corpus.path("eva_lines.jsonl"), encoding="utf-8") as fh:
+    with open(corpus.path(corpus.EVA_LINES), encoding="utf-8") as fh:
         for line in fh:
             d = json.loads(line)
             if d.get("line_type") != "paragraph":

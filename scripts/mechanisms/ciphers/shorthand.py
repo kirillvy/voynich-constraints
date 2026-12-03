@@ -78,7 +78,7 @@ def main():
         out.append(row("раскрытая запись", exp))
         base = exp
     else:
-        base = [w.lower() for w in re.findall(r"[a-z]+", open(corpus.path("pliny.txt"),encoding="utf-8").read().lower())][:20000]
+        base = [w.lower() for w in re.findall(r"[a-z]+", open(corpus.path(corpus.PLINY),encoding="utf-8").read().lower())][:20000]
         out.append(row("латынь как есть", base))
     # уровни порчи
     for lvl in range(1, 5):

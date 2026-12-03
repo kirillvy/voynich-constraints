@@ -14,5 +14,5 @@ src = sys.argv[1] if len(sys.argv) > 1 else "../corpora/EMLAP_ETL"
 files = sorted(glob.glob(os.path.join(src, "data/emlap_corpus_public/emlap_txts/*.txt")))
 parts = [open(f, encoding="utf-8", errors="ignore").read() for f in files]
 text = "\n".join(parts)
-open(corpus.path("emlap.txt"), "w", encoding="utf-8").write(text)
+open(corpus.path(corpus.EMLAP), "w", encoding="utf-8").write(text)
 print("файлов", len(files), "слов", len(text.split()), "символов", len(text))

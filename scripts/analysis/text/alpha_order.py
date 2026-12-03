@@ -21,7 +21,7 @@ def first_glyph(w):
 
 def tokens():
     out=[]
-    for line in open(corpus.path("eva_lines.jsonl"),encoding="utf-8"):
+    for line in open(corpus.path(corpus.EVA_LINES),encoding="utf-8"):
         d=json.loads(line)
         if d.get("line_type")!="paragraph": continue
         out.append((d["page_id"], [w for w in d["text_clean"].replace("."," ").split() if w]))

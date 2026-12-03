@@ -39,7 +39,7 @@ def profile(L, upto=8):
     return out
 
 lines = []
-for ln in open(corpus.path("eva_lines.jsonl"), encoding="utf-8"):
+for ln in open(corpus.path(corpus.EVA_LINES), encoding="utf-8"):
     o = json.loads(ln)
     if o.get("line_type") != "paragraph": continue
     ws = [w for w in o["text_clean"].split(".") if w]
@@ -47,7 +47,7 @@ for ln in open(corpus.path("eva_lines.jsonl"), encoding="utf-8"):
 print("рукопись:", " ".join("%d:%.3f" % (k, v[0]) for k, v in profile(lines).items()))
 
 import re
-w = [x.lower() for x in re.findall(r"[A-Za-z]+", open(corpus.path("cucina.txt"), encoding="utf-8").read())][:40000]
+w = [x.lower() for x in re.findall(r"[A-Za-z]+", open(corpus.path(corpus.CUCINA), encoding="utf-8").read())][:40000]
 R = random.Random(5); it = []; i = 0
 while i < len(w) - 8:
     k = R.choice([6, 7, 8, 9, 10]); it.append(w[i:i + k]); i += k

@@ -67,7 +67,7 @@ def load_manuscript():
 
 
 def load_latin(path=None):
-    path = path or corpus.path("pliny.txt")
+    path = path or corpus.path(corpus.PLINY)
     txt = open(path, encoding="utf-8", errors="ignore").read().lower()
     txt = txt.replace("æ", "e").replace("œ", "oe").replace("j", "i").replace("u", "v")
     ws = [w for w in re.split(r"[^a-z]+", txt) if w]

@@ -98,7 +98,7 @@ def analyse(name, words, vow, multi, son):
 
 
 if __name__ == "__main__":
-    recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
+    recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
     mw = []
     for r in recs:
         if r.get("line_type") != "paragraph": continue
@@ -106,7 +106,7 @@ if __name__ == "__main__":
         mw += [x.strip().lower() for x in re.split(r"[.,;?]", t)
                if x.strip() and re.fullmatch(r"[A-Za-z]+", x.strip())]
     msy = analyse("рукопись", mw, VOW, MULTI, SON)
-    lat = [w for w in re.split(r"[^a-z]+", open(corpus.path("pliny.txt"), encoding="utf-8").read().lower()) if w]
+    lat = [w for w in re.split(r"[^a-z]+", open(corpus.path(corpus.PLINY), encoding="utf-8").read().lower()) if w]
     lat = [w.replace("j", "i").replace("u", "v") for w in lat]
     lsy = analyse("латынь", lat, set("aeiouy"), [], LAT_SON)
     # переходы между слогами внутри слова

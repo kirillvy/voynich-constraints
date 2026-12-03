@@ -118,7 +118,7 @@ def main():
     flat = [x for s in seqs for x in s]
     print("токенов %d, разобрано в слоги %d, слогов в потоке %d, инвентарь %d" % (
         len(toks), len(seqs), len(flat), len(inv)))
-    ctx = build_lm(corpus.path("cucina.txt"))
+    ctx = build_lm(corpus.path(corpus.CUCINA))
 
     X, idx = contexts(seqs, inv, order=2)
     lab = kmeans_np(X, K, seed=1)

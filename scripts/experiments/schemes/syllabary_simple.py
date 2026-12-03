@@ -20,7 +20,7 @@ for w in ms:
 codes = [s for s, _ in inv.most_common()]
 
 import re
-raw = open(corpus.path("cucina.txt"), encoding="utf-8").read()
+raw = open(corpus.path(corpus.CUCINA), encoding="utf-8").read()
 words = [w.lower() for w in re.findall(r"[A-Za-z]+", raw)]
 
 it_inv = collections.Counter()

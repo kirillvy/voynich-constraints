@@ -75,7 +75,7 @@ def main():
     cover = sum(cnt[s] for s in top) / sum(cnt.values())
     print(f"слогов в рукописи: {len(cnt)}, топ-300 покрывают {cover:.1%}")
 
-    it = load_words(corpus.path("cucina.txt")) + load_words(corpus.path("dante.txt"))
+    it = load_words(corpus.path(corpus.CUCINA)) + load_words(corpus.path(corpus.DANTE))
     logp, unk = build_lm(it)
     dict_ = set(it)
     # пул слогов итальянского

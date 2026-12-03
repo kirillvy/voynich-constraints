@@ -38,7 +38,7 @@ def clean(t):
 
 
 pages = collections.defaultdict(list)
-for ln in open(corpus.path("eva_lines.jsonl")):
+for ln in open(corpus.path(corpus.EVA_LINES)):
     d = json.loads(ln)
     ws = clean(d.get("text_clean") or d.get("text_raw") or "")
     if len(ws) >= 2:
@@ -52,7 +52,7 @@ import inventory as _inv  # единый инвентарь
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE
-lat_txt = open(corpus.path("antidot.txt"), encoding="utf-8", errors="ignore").read().lower()
+lat_txt = open(corpus.path(corpus.ANTIDOT), encoding="utf-8", errors="ignore").read().lower()
 lat_txt = re.sub(r"[^a-z ]", " ", lat_txt)
 lat_words = lat_txt.split()
 LETTERS = sorted(set("".join(lat_words)))
@@ -90,7 +90,7 @@ while i < len(imi_toks):
         imi_lines.append(ch)
     i += n
 
-caesar = re.findall(r"[a-z]+", re.sub(r"[^a-z ]", " ", open(corpus.path("latin.txt"), encoding="utf-8", errors="ignore").read().lower()))
+caesar = re.findall(r"[a-z]+", re.sub(r"[^a-z ]", " ", open(corpus.path(corpus.LATIN), encoding="utf-8", errors="ignore").read().lower()))
 all_lat = lat_words + caesar
 lat_lines, i = [], 0
 while i < len(all_lat) and sum(len(x) for x in lat_lines) < N_TOK:

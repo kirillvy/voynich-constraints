@@ -19,7 +19,7 @@ def clean_v(t):
 
 
 def manuscript_lines():
-    recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
+    recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
     out = []
     for r in recs:
         if r.get("line_type") != "paragraph":
@@ -108,7 +108,7 @@ def main():
     print("страниц всего %d, тест %d" % (len(pages), len(test_pages)))
     a = report("рукопись (80/20)", train, test)
     # контроль: устройство из Cucina против тех же тестовых страниц
-    raw = open(corpus.path("cucina.txt"), encoding="utf-8").read()
+    raw = open(corpus.path(corpus.CUCINA), encoding="utf-8").read()
     w = [x.lower() for x in re.findall(r"[A-Za-z]+", raw)]
     lines2, i = [], 0
     while i < len(w):

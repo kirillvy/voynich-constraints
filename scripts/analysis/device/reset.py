@@ -36,7 +36,7 @@ def split(L):
     return corr(sub), corr(across)
 
 MS=[ [w for w in json.loads(x)["text_clean"].split(".") if w]
-     for x in open(corpus.path("eva_lines.jsonl"),encoding="utf-8")
+     for x in open(corpus.path(corpus.EVA_LINES),encoding="utf-8")
      if json.loads(x).get("line_type")=="paragraph"]
 MS=[l for l in MS if len(l)>=3]
 print("рукопись: внутри %.3f | через строку %.3f" % split(MS))

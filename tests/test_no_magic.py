@@ -159,3 +159,24 @@ class TestNoDataPaths(unittest.TestCase):
                     bad.append(os.path.relpath(p, ROOT))
         self.assertEqual(bad, [], "пути к данным — через corpus.path(): %s"
                          % ", ".join(sorted(bad)))
+
+
+class TestCorpusNameConstants(unittest.TestCase):
+    """L4h: имена файлов данных не пишутся строками — только corpus.<ИМЯ>."""
+
+    PAT = re.compile(r'corpus\.(?:path|file)\("([^"]+\.(?:txt|jsonl|tsv|json|parquet))"\)')
+
+    def test_no_literal_filenames(self):
+        bad = []
+        for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
+            if "__pycache__" in base:
+                continue
+            for f in files:
+                if not f.endswith(".py") or f == "corpus.py":
+                    continue
+                p = os.path.join(base, f)
+                for i, ln in enumerate(open(p, encoding="utf-8", errors="ignore"), 1):
+                    m = self.PAT.search(ln)
+                    if m:
+                        bad.append("%s:%d %s" % (os.path.relpath(p, ROOT), i, m.group(1)))
+        self.assertEqual(bad, [], "имена файлов — через corpus.<ИМЯ>: " + ", ".join(bad[:8]))

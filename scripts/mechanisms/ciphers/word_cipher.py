@@ -17,7 +17,7 @@ VOW = set("aeiou")
 
 def codes_from_manuscript():
     words = []
-    for ln in open(corpus.path("eva_lines.jsonl"), encoding="utf-8"):
+    for ln in open(corpus.path(corpus.EVA_LINES), encoding="utf-8"):
         import json
         o = json.loads(ln)
         if o.get("line_type") != "paragraph": continue
@@ -37,7 +37,7 @@ def syllabify(w):
 
 def make_map(codes):
     """слог по рангу частоты -> код"""
-    words = [w.lower() for w in re.findall(r"[A-Za-z]+", open(corpus.path("cucina.txt"), encoding="utf-8").read())]
+    words = [w.lower() for w in re.findall(r"[A-Za-z]+", open(corpus.path(corpus.CUCINA), encoding="utf-8").read())]
     cnt = collections.Counter(s for w in words for s in syllabify(w))
     table = {}
     for i, (s, _) in enumerate(cnt.most_common(400)):
@@ -59,7 +59,7 @@ def encode(words, smap, codes, rotor=True):
         out.append(word); prev = word[-2:] if len(word) >= 2 else word
     return out
 
-def main(corpus=corpus.path("cucina.txt"), rotor=True):
+def main(corpus=corpus.path(corpus.CUCINA), rotor=True):
     codes = codes_from_manuscript()
     smap, _ = make_map(codes)
     words = [w for w in re.findall(r"[A-Za-z]+", open(corpus, encoding="utf-8").read())]
@@ -71,6 +71,6 @@ def main(corpus=corpus.path("cucina.txt"), rotor=True):
 
 if __name__ == "__main__":
     print("рукопись:      типы 7045 гапакс 68% длина 4.98 h2 2.32 продолж 12.8 топ-10 35.6% внутри 1.67 стык 0.164")
-    for c in (corpus.path("cucina.txt"), corpus.path("medit.txt"), corpus.path("martino_clean.txt")):
+    for c in (corpus.path(corpus.CUCINA), corpus.path(corpus.MEDIT), corpus.path(corpus.MARTINO)):
         try: main(c, True); main(c, False)
         except FileNotFoundError: pass

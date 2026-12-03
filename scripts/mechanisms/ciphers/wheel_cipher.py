@@ -65,7 +65,7 @@ def run(path, rotor=True):
         path.split("/")[-1],rotor,m["types"],m["hapax"],m["length"],m["h2"],m["succ"],m["top10"],m["within"],m["boundary"]))
 if __name__=="__main__":
     print("рукопись        rotor - | типы 7045 гапакс 68% длина 4.98 h2 2.32 продолж 8.23 топ-10 35.6% внутри 1.67 стык 0.164")
-    for p in (corpus.path("cucina.txt"),corpus.path("medit.txt"),corpus.path("martino_clean.txt")):
+    for p in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):
         try:
             run(p,True); run(p,False)
         except FileNotFoundError: pass

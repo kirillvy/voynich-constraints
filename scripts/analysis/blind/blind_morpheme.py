@@ -48,7 +48,7 @@ def run(toks, P, Sz, Mz, onset):
 
 if __name__ == "__main__":
     tgt = target()
-    src = load(corpus.path("cucina.txt")) + load(corpus.path("martino_clean.txt"))
+    src = load(corpus.path(corpus.CUCINA)) + load(corpus.path(corpus.MARTINO))
     print("источник настройки: Cucina+Martino, %d токенов" % len(src))
     print("цель (рукопись, глифы): " + " ".join("%s=%.3f" % (k, tgt[k]) for k in TRAIN + TEST))
 
@@ -83,8 +83,8 @@ if __name__ == "__main__":
     # перенос на чужие корпуса
     P, Sz, Mz, onset = best[2]
     print("\n=== ПЕРЕНОС ЛУЧШЕЙ КОНФИГУРАЦИИ ===")
-    for name, path in (("Cucina", corpus.path("cucina.txt")), ("Martino", corpus.path("martino_clean.txt")),
-                       ("Сумма", corpus.path("summa_perfectionis.txt")), ("Плиний", corpus.path("pliny.txt"))):
+    for name, path in (("Cucina", corpus.path(corpus.CUCINA)), ("Martino", corpus.path(corpus.MARTINO)),
+                       ("Сумма", corpus.path(corpus.SUMMA)), ("Плиний", corpus.path(corpus.PLINY))):
         m, n = run(load(path), P, Sz, Mz, onset)
         tr = sum(rel(m[k], tgt[k]) for k in TRAIN) / len(TRAIN)
         te = sum(rel(m[k], tgt[k]) for k in TEST) / len(TEST)

@@ -63,7 +63,7 @@ def run(cipher, codes, lm, DICT, seed, iters=8000):
     return best, bs
 
 if __name__ == "__main__":
-    words = norm(open(corpus.path("martino_epub.txt"), encoding="utf-8").read())
+    words = norm(open(corpus.path(corpus.MARTINO_EPUB), encoding="utf-8").read())
     plain = " ".join(words[:700])
     lm = build_lm(words[:15000]); DICT = set(words)
     H = d.build_table(2)

@@ -26,7 +26,7 @@ def clean(t):
 
 
 rows = []
-for ln in open(corpus.path("eva_lines.jsonl")):
+for ln in open(corpus.path(corpus.EVA_LINES)):
     d = json.loads(ln)
     ws = clean(d.get("text_clean") or d.get("text_raw") or "")
     if len(ws) >= 2:

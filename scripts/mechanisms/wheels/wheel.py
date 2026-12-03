@@ -14,7 +14,7 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 """
 import json, corpus, math, random, re, collections, statistics as st
 
-EVA = corpus.path("eva_lines.jsonl")
+EVA = corpus.path(corpus.EVA_LINES)
 ORDER = 5          # берём порядок 5 как сжатый компромисс
 SEED = 1
 

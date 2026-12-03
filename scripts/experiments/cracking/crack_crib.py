@@ -51,7 +51,7 @@ def decode(cw, known, guess):
     return "".join(out), unk
 
 if __name__=="__main__":
-    words=[w for w in re.findall(r"[a-z]+", open(corpus.path("martino_epub.txt"),encoding="utf-8").read().lower()) if len(w)>2 and all(ch in d.AL for ch in w)]
+    words=[w for w in re.findall(r"[a-z]+", open(corpus.path(corpus.MARTINO_EPUB),encoding="utf-8").read().lower()) if len(w)>2 and all(ch in d.AL for ch in w)]
     freq=collections.Counter(ch for w in words[:5000] for ch in w)
     guess=freq.most_common(1)[0][0]
     print("%6s %8s %8s %8s"%("криб","кодов","букв","длина"))

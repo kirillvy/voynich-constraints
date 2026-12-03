@@ -12,7 +12,7 @@ def syl(w):
     return max(1,n)
 def ms():
     t=[]
-    for line in open(corpus.path("eva_lines.jsonl"),encoding="utf-8"):
+    for line in open(corpus.path(corpus.EVA_LINES),encoding="utf-8"):
         d=json.loads(line)
         if d.get("line_type")!="paragraph": continue
         t += [w for w in d["text_clean"].replace("."," ").split() if w]
@@ -23,14 +23,14 @@ def it(p):
         w="".join(ch for ch in w if ch.isalpha())
         if len(w)>=3: out.append(w)
     return out
-for name,words in [("рукопись",ms()),("Cucina",it(corpus.path("cucina.txt"))),("Martino",it(corpus.path("martino_clean.txt")))]:
+for name,words in [("рукопись",ms()),("Cucina",it(corpus.path(corpus.CUCINA))),("Martino",it(corpus.path(corpus.MARTINO)))]:
     cnt=collections.Counter(words)
     by=collections.Counter(syl(w) for w in cnt)
     print("%-10s типов %5d; по слогам: %s"%(name,len(cnt),
           " ".join("%d:%d"%(k,v) for k,v in sorted(by.items()) if k<=5)))
 # необходимое условие биекции: для каждого k типов рукописи <= типов итальянского
 cms=collections.Counter(syl(w) for w in collections.Counter(ms()))
-cit=collections.Counter(syl(w) for w in collections.Counter(it(corpus.path("cucina.txt"))))
+cit=collections.Counter(syl(w) for w in collections.Counter(it(corpus.path(corpus.CUCINA))))
 print("\nнеобходимое условие слоговой биекции (рукопись <= итал):")
 ok=True
 for k in sorted(set(cms)|set(cit)):

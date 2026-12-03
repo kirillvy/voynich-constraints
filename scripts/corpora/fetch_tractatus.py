@@ -9,7 +9,7 @@ from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файл
 import re, html, urllib.request, pathlib
 import corpus  # пути к данным
 
-OUT = pathlib.Path(corpus.path("tractatus.txt"))
+OUT = pathlib.Path(corpus.path(corpus.TRACTATUS))
 
 def fetch(n):
     url = f"https://ancientlibrary.net/anonymous-tractatus-de-herbis/{n}/"

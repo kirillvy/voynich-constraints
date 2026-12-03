@@ -22,7 +22,7 @@ VISUAL = {"f99r": [14, 9, 9, 2], "f100r": [11, 6]}
 
 def main():
     recs = collections.defaultdict(list)
-    for line in open(corpus.path("eva_lines.jsonl"), encoding="utf-8"):
+    for line in open(corpus.path(corpus.EVA_LINES), encoding="utf-8"):
         r = json.loads(line)
         if r["page_id"] in PHARMA:
             t = re.sub(r"<[^>]*>", " ", r.get("text_clean") or "").strip()
@@ -51,7 +51,7 @@ def main():
                 kind = "jar" if oi == 0 else "object"
                 clean = re.sub(r"\s+", "", txt).replace(".", "/").replace(",", "/")
                 out.append(f"{page}\t{gi}\t{oi+1}\t{page}:{idx}\t{clean}\t{kind}\t{conf}")
-    open(corpus.path("labels.tsv"), "w", encoding="utf-8").write("\n".join(out) + "\n")
+    open(corpus.path(corpus.LABELS), "w", encoding="utf-8").write("\n".join(out) + "\n")
 
     # сводка
     jar = [l.split("\t")[4] for l in out[1:] if l.split("\t")[5] == "jar"]

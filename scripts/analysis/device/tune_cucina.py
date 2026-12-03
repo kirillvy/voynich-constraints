@@ -42,7 +42,7 @@ def score(m):
 
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else corpus.path("cucina.txt")
+    src = sys.argv[1] if len(sys.argv) > 1 else corpus.path(corpus.CUCINA)
     lex, tr, lens = build(corpus(src))
     best = []
     for Cc in (100, 200):

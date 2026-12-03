@@ -118,7 +118,7 @@ def clean(t):
 
 
 corpus = []
-for ln in open(corpus.path("eva_lines.jsonl")):
+for ln in open(corpus.path(corpus.EVA_LINES)):
     d = json.loads(ln)
     ws = clean(d.get("text_clean") or d.get("text_raw") or "")
     if len(ws) >= 2:
@@ -126,7 +126,7 @@ for ln in open(corpus.path("eva_lines.jsonl")):
 
 # ---------------- генератор ----------------
 GLYPHS = list("abcdefghiklmnopqrstvxy")          # 22 глифа
-SRC = sys.argv[1] if len(sys.argv) > 1 else corpus.path("latin.txt")
+SRC = sys.argv[1] if len(sys.argv) > 1 else corpus.path(corpus.LATIN)
 print("источник:", SRC)
 latin = open(SRC, encoding="utf-8", errors="ignore").read().lower()
 latin = re.sub(r"[^a-z ]", " ", latin)

@@ -11,7 +11,7 @@ import corpus
 import random, statistics, collections
 
 def load():
-    rows = [l.rstrip("\n").split("\t") for l in open(corpus.path("labels.tsv"), encoding="utf-8")][1:]
+    rows = [l.rstrip("\n").split("\t") for l in open(corpus.path(corpus.LABELS), encoding="utf-8")][1:]
     jar = [r[4] for r in rows if r[5] == "jar"]
     obj = [r[4] for r in rows if r[5] == "object"]
     return jar, obj

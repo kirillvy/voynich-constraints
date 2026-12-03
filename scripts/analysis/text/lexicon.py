@@ -17,7 +17,7 @@ import json, re, collections, random, importlib.util
 
 
 def load_manuscript():
-    recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
+    recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
     pages = collections.defaultdict(list)
     for r in recs:
         if r.get("line_type") != "paragraph": continue
@@ -47,7 +47,7 @@ def stats(name, words):
     return V, chao
 
 
-def load_latin(path=corpus.path("pliny.txt")):
+def load_latin(path=corpus.path(corpus.PLINY)):
     txt = open(path, encoding="utf-8", errors="ignore").read().lower()
     txt = txt.replace("æ", "e").replace("œ", "oe").replace("j", "i").replace("u", "v")
     return [w for w in re.split(r"[^a-z]+", txt) if w]
@@ -59,7 +59,7 @@ if __name__ == "__main__":
     stats("рукопись", mw)
     lat = load_latin()
     stats("латынь (Плиний)", lat)
-    cato = [w for w in re.split(r"[^a-z]+", open(corpus.path("latin.txt"), encoding="utf-8").read().lower()) if w]
+    cato = [w for w in re.split(r"[^a-z]+", open(corpus.path(corpus.LATIN), encoding="utf-8").read().lower()) if w]
     stats("латынь (Цезарь)", cato)
     spec = importlib.util.spec_from_file_location("L", _repo("layout.py"))
     L = importlib.util.module_from_spec(spec); spec.loader.exec_module(L)

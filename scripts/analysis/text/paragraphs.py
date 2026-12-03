@@ -10,7 +10,7 @@ def clean(t):
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
     return [x.lower() for x in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if x]
 
-recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
+recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
 recs = [r for r in recs if r.get("line_type") == "paragraph"]
 
 # сборка абзацев по маркерам

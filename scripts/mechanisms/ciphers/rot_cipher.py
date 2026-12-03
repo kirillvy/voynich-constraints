@@ -67,7 +67,7 @@ def encode(seq, mode="plain", seed=0, lastv=0):
     return out, seed, lastv
 
 
-def load_entries(path=corpus.path("tractatus.txt")):
+def load_entries(path=corpus.path(corpus.TRACTATUS)):
     raw = open(path, encoding="utf-8").read()
     parts = re.split(r"\bDE\s+", raw)
     out = []

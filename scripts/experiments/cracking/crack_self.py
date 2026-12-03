@@ -62,9 +62,9 @@ def attack(cipher, codes_list, lm, seed, iters=20000):
     return best, bs, m
 
 if __name__ == "__main__":
-    plain = " ".join(norm(open(corpus.path("martino_epub.txt"), encoding="utf-8").read()))[:3000]
+    plain = " ".join(norm(open(corpus.path(corpus.MARTINO_EPUB), encoding="utf-8").read()))[:3000]
     words = plain.split()
-    lm = trigram_lm(norm(open(corpus.path("martino_epub.txt"), encoding="utf-8").read())[:20000])
+    lm = trigram_lm(norm(open(corpus.path(corpus.MARTINO_EPUB), encoding="utf-8").read())[:20000])
     H = d.build_table(2); inv = d.inverse(H)
     codes_list = [c for hs in H.values() for c in hs]
     cipher = d.encode(plain, H=H, mode="letter", seed=1)

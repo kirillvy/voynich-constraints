@@ -102,7 +102,7 @@ def decode(encoded, inv, max_codes=2):
 
 
 def report():
-    plain = norm(open(corpus.path("pliny.txt"), encoding="utf-8").read())[:2000]
+    plain = norm(open(corpus.path(corpus.PLINY), encoding="utf-8").read())[:2000]
     H = build_table(2)
     inv = inverse(H)
     enc = encode(plain, H, mode="letter")

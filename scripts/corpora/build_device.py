@@ -16,7 +16,7 @@ def clean(t):
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
     return [w.lower() for w in re.sub(r"[^a-zA-Z.]", ".", t).split(".") if w]
 
-recs = [json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
+recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
 recs = [r for r in recs if r.get("line_type") == "paragraph"]
 lines = []
 sec_of = collections.defaultdict(collections.Counter)

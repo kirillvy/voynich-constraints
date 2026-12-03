@@ -32,6 +32,24 @@ ROOT = _root()
 _DIRS = ("third_party", "corpora", "annotations", "notes")
 
 
+# Имена файлов данных. Скрипты передают эти константы, а не строки.
+EVA_LINES = "eva_lines.jsonl"
+CUCINA = "cucina.txt"
+PLINY = "pliny.txt"
+MARTINO = "martino_clean.txt"
+LATIN = "latin.txt"
+CATO = "cato.txt"
+MARTINO_EPUB = "martino_epub.txt"
+MEDIT = "medit.txt"
+DANTE = "dante.txt"
+TRACTATUS = "tractatus.txt"
+LABELS = "labels.tsv"
+MEDLAT = "medlat.txt"
+ANTIDOT = "antidot.txt"
+SIMON_NAMES = "simon_names.tsv"
+SUMMA = "summa_perfectionis.txt"
+EMLAP = "emlap.txt"
+
 def path(name):
     """Путь к файлу данных.
 

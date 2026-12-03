@@ -5,14 +5,14 @@ import re,json,collections,random,math,importlib.util
 spec=importlib.util.spec_from_file_location("s", _repo("syllables.py")); S=importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 def sy(w): return S.syllabify(w)
 names=set()
-for line in open(corpus.path("simon_names.tsv"),encoding="utf-8"):
+for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):
     p=line.rstrip("\n").split("\t")
     if len(p)<2 or p[0]=="modern": continue
     n=re.sub(r"[^a-z]","",p[1].lower())
     if 3<=len(n)<=14: names.add(n)
 name_syl=collections.Counter(s for n in names for s in sy(n))
 print("имён:",len(names),"| слогов в именах:",len(name_syl))
-recs=[json.loads(l) for l in open(corpus.path("eva_lines.jsonl"))]
+recs=[json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
 lab=[w for r in recs if r.get("line_type")=="label" for w in re.split(r"[.,\s<>]+",(r.get("text_clean") or "").lower()) if w]
 freq=collections.Counter(w for w in lab if w and len(w)>=2)
 code=collections.Counter(s for w in freq for s in sy(w))

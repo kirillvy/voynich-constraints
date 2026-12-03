@@ -8,7 +8,7 @@ def load(n,p):
 C=load("C","metrics.py")
 def ms_tokens():
     t=[]
-    for line in open(corpus.path("eva_lines.jsonl"),encoding="utf-8"):
+    for line in open(corpus.path(corpus.EVA_LINES),encoding="utf-8"):
         d=json.loads(line)
         if d.get("line_type")!="paragraph": continue
         t += [w for w in d["text_clean"].replace("."," ").split() if w]
@@ -37,7 +37,7 @@ def run(src, n=35201, seed=5):
     return C.metrics(out)
 print("%-14s | %5s %4s %5s %4s %5s %5s %4s %5s"%("источник","типы","гап","дл","h2","прод","топ","вн","стык"))
 print("%-14s | %5d %4.0f %5.2f %4.2f %5.1f %5.1f %4.2f %5.3f"%("рукопись",7045,68,4.98,2.32,12.8,35.6,1.67,0.164))
-for src in (corpus.path("cucina.txt"),corpus.path("medit.txt"),corpus.path("martino_clean.txt")):
+for src in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):
     try: m=run(src)
     except FileNotFoundError: continue
     print("%-14s | %5d %4.0f %5.2f %4.2f %5.1f %5.1f %4.2f %5.3f"%(src.split("/")[-1][:14],m["types"],m["hapax"],m["length"],m["h2"],m["succ"],m["top10"],m["within"],m["boundary"]))

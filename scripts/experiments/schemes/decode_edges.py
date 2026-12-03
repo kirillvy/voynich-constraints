@@ -11,12 +11,12 @@ def it_words(p):
     return out
 def ms_words():
     t=[]
-    for line in open(corpus.path("eva_lines.jsonl"),encoding="utf-8"):
+    for line in open(corpus.path(corpus.EVA_LINES),encoding="utf-8"):
         d=json.loads(line)
         if d.get("line_type")!="paragraph": continue
         t += [w for w in d["text_clean"].replace("."," ").split() if w]
     return t
-ms=ms_words(); it=it_words(corpus.path("cucina.txt"))
+ms=ms_words(); it=it_words(corpus.path(corpus.CUCINA))
 def dist(seq):
     c=collections.Counter(seq); n=sum(c.values())
     return {k:v/n for k,v in c.items()}
