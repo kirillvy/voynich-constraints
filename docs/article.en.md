@@ -106,8 +106,35 @@ not 5,000.
 
 ## 3. Metrics and canon
 
-Eight measures are defined for any text and do not depend on a hypothesis
-about the language:
+The eight measures are computed over symbol sequences and do not depend on a
+hypothesis about the language. Two of them — “within” and “boundary” — are
+built on the same quantity, mutual information (MI), and appear most often in
+the paper, so we start with it.
+
+**What MI is.** Let `p(a,b)` be the share of pairs in which symbol `a` stands
+immediately before `b`, and `p(a)`, `p(b)` the shares of the symbols
+themselves. Then
+
+$$I = \sum p(a,b) \log_2 \frac{p(a,b)}{p(a)\,p(b)}.$$
+
+This is “how much more often `a` and `b` stand next to each other than if they
+were chosen independently”. Zero means independence; a positive value means
+the neighbourhood is more frequent than chance (as `q` before `u`); a
+negative one means the symbols avoid each other. It is measured in bits: one
+bit means “twice as often as chance”.
+
+**“Within”** is the MI of adjacent symbol pairs inside a word. It answers: how
+predictable is the next symbol from the previous one while we stay inside a
+word. For prose it is 0.5–0.8 bits; for the manuscript, 1.50.
+
+**“Boundary”** is the same MI, but for pairs “last symbol of a word — first
+symbol of the next word”. A null is subtracted: the mean MI after shuffling
+first symbols. The null removes the frequency contribution (frequent symbols
+co-occur often anyway) and leaves only the order contribution. Hence the
+boundary can be negative; 0.174 means the end of a word predicts the beginning
+of the next noticeably better than a random shuffle.
+
+The eight measures and what they count:
 
 | measure | what it counts |
 |---|---|
@@ -117,11 +144,8 @@ about the language:
 | h2 | second-order entropy over symbols, $H_2 = -\sum p(a) \sum p(b|a) \log_2 p(b|a)$ |
 | continuations | `2` to the power of the conditional entropy of the word's first symbol given the previous word's last symbol |
 | top-10 | share of the ten most frequent symbol **pairs** |
-| within | MI of adjacent symbols inside a word, $I = \sum p(a,b) \log_2 \frac{p(a,b)}{p(a)p(b)}$ |
-| boundary | the same MI on the pair “last symbol of a word — first symbol of the next”, minus the shuffling null |
-
-The boundary measure subtracts a null obtained by shuffling first symbols: this
-removes the frequency contribution unrelated to order.
+| within | MI of adjacent symbols inside a word (above) |
+| boundary | MI at the word boundary minus the shuffled null (above) |
 
 Manuscript canon (glyphs, 34,960 words):
 
@@ -324,9 +348,11 @@ detail is taken from the manuscript.
 
 Three tests show why this is not an explanation:
 
-- **Symbol rotation.** A third “rotor” layer by position or last letter
-  destroys within (1.50 → 0.32–0.48) and h2 (2.50 → 4.35), while the boundary
-  rises (0.163 → 0.43–0.53).
+- **Symbol rotation.** A third “rotor” layer replaces each symbol with one of
+  several variants; which variant is taken is set by a counter that advances
+  on every symbol (“by position”) or is reset by the word's last letter (“by
+  last letter”). Such substitution destroys within (1.50 → 0.32–0.48) and h2
+  (2.50 → 4.35), while the boundary rises (0.163 → 0.43–0.53).
 - **Inventory limit.** A queue of 2 words raises within and top-10, but cuts
   types by 28%.
 - **Transfer to a foreign text.** From Cucina the device yields prose, not the
