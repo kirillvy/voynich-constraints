@@ -21,7 +21,7 @@ TEXTS = {
     "ru": {
         "title": "Карта словаря Войнича",
         "h1": "Карта словаря",
-        "hint": "точка — слово; клик — подробности; колесо — зум, перетаскивание — сдвиг",
+        "hint": "точка — слово; клик — подробности; колесо — зум; перетаскивание — сдвиг; Shift+перетаскивание — поворот",
         "placeholder": "слово или часть слова",
         "total": "всего слов",
         "private": "приватных (1 раздел)",
@@ -37,7 +37,7 @@ TEXTS = {
     "en": {
         "title": "Voynich vocabulary map",
         "h1": "Vocabulary map",
-        "hint": "a dot is a word; click for details; wheel — zoom, drag — pan",
+        "hint": "a dot is a word; click for details; wheel — zoom; drag — pan; Shift+drag — rotate",
         "placeholder": "word or part of a word",
         "total": "words in total",
         "private": "private (1 section)",
@@ -115,7 +115,7 @@ a.lang{float:right;font-size:11px;color:#8a6a3a}
 const SECTIONS = __SECTIONS__, L = __T__;
 const DATA = __DATA__;
 const c = document.getElementById('cv'), ctx = c.getContext('2d');
-let W = 1400, H = 900, pts = [], hover = null, query = '', view = {s:1, x:0, y:0};
+let W = 1400, H = 900, pts = [], hover = null, query = '', view = {s:1, r:0, x:0, y:0};
 const COL = {};
 SECTIONS.forEach((s,i)=>{ COL[s] = 'hsl('+(i*45%360)+',55%,42%)'; });
 const cloudCol = n=>'hsl('+(n*40%360)+',40%,55%)';
@@ -195,8 +195,12 @@ function layout(){
 function draw(){
   ctx.setTransform(1,0,0,1,0,0);
   ctx.clearRect(0,0,c.width,c.height);
-  ctx.setTransform(devicePixelRatio*view.s,0,0,devicePixelRatio*view.s,
-                   view.x*devicePixelRatio, view.y*devicePixelRatio);
+  ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  ctx.translate(view.x, view.y);
+  ctx.translate(W/2, H/2);
+  ctx.rotate(view.r);
+  ctx.scale(view.s, view.s);
+  ctx.translate(-W/2, -H/2);
   ctx.font = '13px Georgia';
   const cnt = {};
   for (const p of pts) if (p.kind==='b'){
@@ -225,7 +229,9 @@ function draw(){
 }
 function toWorld(e){
   const r = c.getBoundingClientRect();
-  return {x: ((e.clientX-r.left) - view.x)/view.s, y: ((e.clientY-r.top) - view.y)/view.s};
+  const sx = (e.clientX-r.left) - view.x - W/2, sy = (e.clientY-r.top) - view.y - H/2;
+  const cs = Math.cos(-view.r), sn = Math.sin(-view.r);
+  return {x: (cs*sx - sn*sy)/view.s + W/2, y: (sn*sx + cs*sy)/view.s + H/2};
 }
 function pick(x,y){
   let best=null, bd=81/view.s;
@@ -233,12 +239,17 @@ function pick(x,y){
   return best;
 }
 let drag = null, moved = 0;
-c.addEventListener('mousedown', e=>{ drag = {x:e.clientX, y:e.clientY, vx:view.x, vy:view.y}; moved = 0; });
+c.addEventListener('mousedown', e=>{ drag = {x:e.clientX, y:e.clientY, vx:view.x, vy:view.y, vr:view.r}; moved = 0; });
 window.addEventListener('mouseup', ()=>{ drag = null; });
 c.addEventListener('mousemove', e=>{
   if (drag){
     const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
-    if (Math.abs(dx)+Math.abs(dy) > 2){ moved = 1; view.x = drag.vx+dx; view.y = drag.vy+dy; draw(); }
+    if (Math.abs(dx)+Math.abs(dy) > 2){
+      moved = 1;
+      if (e.shiftKey){ view.r = drag.vr + dx*0.006; }
+      else { view.x = drag.vx+dx; view.y = drag.vy+dy; }
+      draw();
+    }
     return;
   }
   const w = toWorld(e), p = pick(w.x, w.y);
@@ -255,7 +266,7 @@ c.addEventListener('wheel', e=>{
   view.x = mx - (mx-view.x)*kk; view.y = my - (my-view.y)*kk; view.s = ns;
   draw();
 }, {passive:false});
-c.addEventListener('dblclick', ()=>{ view = {s:1,x:0,y:0}; draw(); });
+c.addEventListener('dblclick', ()=>{ view = {s:1,r:0,x:0,y:0}; draw(); });
 c.addEventListener('click', e=>{
   if (moved) return;
   const w = toWorld(e), p = pick(w.x, w.y);
