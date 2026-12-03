@@ -9,6 +9,7 @@ import corpus  # пути к данным
 from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
 from regexes import LETTER_RUN  # именованные регулярки
+import report as rep  # вывод
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("C","metrics.py")
@@ -62,8 +63,7 @@ def run(path, rotor=True):
         e=encode_word(w, sh, None)
         if e: out.append(e); prev=e
     m=C.metrics(out)
-    print("%-16s rotor=%d | типы %d гапакс %.0f%% длина %.2f h2 %.2f продолж %.1f топ-10 %.1f%% внутри %.2f стык %.3f"%(
-        path.split("/")[-1],rotor,m["types"],m["hapax"],m["length"],m["h2"],m["succ"],m["top10"],m["within"],m["boundary"]))
+    rep.line(path.split("/")[-1][:16], m, pre=("rotor=%d" % rotor,))
 if __name__=="__main__":
     print(T.ref_line())
     for p in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):

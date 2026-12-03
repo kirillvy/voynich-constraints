@@ -29,7 +29,7 @@ def cell(key, value):
 
 
 def header(first="корпус", pre_head=(), extra_head=()):
-    cols = [first] + list(pre_head) + [HEAD[k] for k in METRICS] + list(extra_head)
+    cols = [first] + list(pre_head or ()) + [HEAD[k] for k in METRICS] + list(extra_head or ())
     return "| " + " | ".join(cols) + " |\n|" + "---|" * len(cols)
 
 

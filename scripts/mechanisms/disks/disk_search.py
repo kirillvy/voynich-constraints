@@ -7,6 +7,7 @@ import inventory as _inv  # единый инвентарь слогов
 from canon import EVA as REF  # единственный источник
 from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
+import report as rep  # вывод
 spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 
@@ -78,5 +79,4 @@ for n in (120,180,240):
                 best.append((score(m),m))
 best.sort(key=lambda x:x[0])
 for s,m in best[:8]:
-    print("%.3f  %-22s типов %5d гапакс %3.0f%% длина %4.2f продолж %4.2f топ10 %3.0f%% стык %+.3f внутр %.2f"%(
-        s,m["cfg"],m["types"],m["hapax"],m["length"],m["succ"],m["top"],m["boundary"],m["inside"]))
+    rep.line(str(m["cfg"]), dict(types=m["types"], hapax=m["hapax"], length=m["length"], h2=0.0, succ=m["succ"], top10=m["top"], within=m["inside"], boundary=m["boundary"]), pre=("%.3f" % s,))

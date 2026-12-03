@@ -9,6 +9,7 @@ import re, sys, collections, importlib.util, glob
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import LETTER_RUN  # именованные регулярки
 import tables as T  # эталон и таблицы
+import report as rep  # вывод
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, _repo(path))
@@ -66,8 +67,7 @@ def main(corpus=corpus.path(corpus.CUCINA), rotor=True):
     words = [w for w in LETTER_RUN.findall(open(corpus, encoding="utf-8").read())]
     enc = encode(words[:40000], smap, codes, rotor)
     m = C.metrics(enc)
-    print("%s rotor=%s | типы %d гапакс %.0f%% длина %.2f h2 %.2f продолж %.1f топ-10 %.1f%% внутри %.2f стык %.3f" % (
-        corpus.split("/")[-1], rotor, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]))
+    rep.line(corpus.split("/")[-1][:16], m, pre=("rotor=%s" % rotor,))
     return m
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@ import corpus
 import json, collections, random, importlib.util
 from repo import find_file as _repo  # пути к файлам scripts/
 import tables as T  # эталон и таблицы
+import report as rep  # вывод
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("C","metrics.py")
@@ -35,9 +36,8 @@ def run(src, n=35201, seed=5):
         m=rng.choice(mid)
         out.append(a+m+c)
     return C.metrics(out)
-print("%-14s | %5s %4s %5s %4s %5s %5s %4s %5s"%("источник","типы","гап","дл","h2","прод","топ","вн","стык"))
-print(T.ref_line())
+rep.header("источник"); rep.line("рукопись", T.reference())
 for src in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):
     try: m=run(src)
     except FileNotFoundError: continue
-    print("%-14s | %5d %4.0f %5.2f %4.2f %5.1f %5.1f %4.2f %5.3f"%(src.split("/")[-1][:14],m["types"],m["hapax"],m["length"],m["h2"],m["succ"],m["top10"],m["within"],m["boundary"]))
+    rep.line(src.split("/")[-1][:14], m)

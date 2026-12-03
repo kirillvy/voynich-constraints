@@ -48,12 +48,11 @@ def run(path, count_mode="cycle", homophones=3, seed=1):
     return m
 from canon import EVA as MAN  # единственный источник (scripts/lib/canon.py)
 from regexes import LETTER_RUN  # именованные регулярки
-print("%-10s %-7s %-3s | %6s %5s %6s %5s %6s %6s %5s %6s"%("корпус","счёт","омо","типы","гап%","длина","h2","прод","топ10","внут","стык"))
-print(T.ref_line())
+import report as rep  # вывод
+rep.header("корпус", pre_head=("счёт", "омо")); rep.line("рукопись", MAN, pre=("-", "-"))
 for p in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):
     for cm in ("cycle","plain","square"):
         for h in (1,3):
             try: m=run(p,cm,h)
             except FileNotFoundError: continue
-            print("%-10s %-7s %-3d | %6d %5.0f %6.2f %5.2f %6.1f %5.1f %5.2f %6.3f"%(
-                p.split("/")[-1][:10],cm,h,m["types"],m["hapax"],m["length"],m["h2"],m["succ"],m["top10"],m["within"],m["boundary"]))
+            rep.line(p.split("/")[-1][:10], m, pre=(cm, h))
