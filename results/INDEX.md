@@ -65,6 +65,7 @@
 | `currier_split.md` | Currier A/B: два режима или разброс | итог |
 | `currier_within_section.md` | Currier A/B внутри раздела: почерк или раздел | итог |
 | `kondrak_hebrew.md` | гипотеза Кондрака: иврит через перестановку | итог |
+| `position_mi.md` | позиционная связь слов (Montemurro & Zanette) | итог |
 | `zodiac_prefix_sets.md` | привязаны ли префиксы к странице и к знаку | итог |
 | `section_inventory.md` | разный ли инвентарь у разделов и помогает ли он устройству | итог |
 | `section_transitions.md` | объясняет ли таблица переходов по разделам разницу чисел | итог |
