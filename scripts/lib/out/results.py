@@ -69,6 +69,7 @@ REC_LABELS_CLASSES = "labels_classes"      # банки против объек�
 REC_ACCEPTANCE = "acceptance"              # устройство против коридора ядра
 REC_SCHEMA_CIPHER = "schema_cipher"         # телеграфная схема статьи через шифраторы
 REC_SYLLABLE_CIPHER = "syllable_cipher"     # слог->знак и буква->знак
+REC_SYLLABLE_GENERATOR = "syllable_generator"  # генератор слов из слоговых классов
 
 # все известные записи; record.save() не пускает незарегистрированное имя
 RECORDS = {
@@ -80,6 +81,7 @@ RECORDS = {
     REC_ACCEPTANCE: "приёмка устройства по коридору ядра (core_acceptance.py)",
     REC_SCHEMA_CIPHER: "телеграфная схема статьи через шифраторы (schema_cipher.py)",
     REC_SYLLABLE_CIPHER: "слоговой шифр с односимвольными кодами (syllable_cipher.py)",
+    REC_SYLLABLE_GENERATOR: "слоговой генератор слов (syllable_generator.py)",
 }
 
 def records():

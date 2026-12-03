@@ -37,7 +37,7 @@ KNOWN = {
                                       "compare_corpora.json", "compare_corpora.md",
                                       "blind_device.json", "blind_device.md",
                                       "blind_device_self.json", "blind_device_self.md",
-                                      "acceptance.json", "schema_cipher.json", "syllable_cipher.json", "acceptance.md", "schema_cipher.md"},
+                                      "acceptance.json", "schema_cipher.json", "syllable_cipher.json", "syllable_generator.json", "acceptance.md", "schema_cipher.md"},
     "device": {"lexicon.tsv", "transitions.tsv", "lengths.tsv", "widths.tsv",
                "wheel.tsv", "paragraph_lines.tsv", "README.md"},
     os.path.join("data", "annotations"): {"labels.tsv", "botanical_list.json",

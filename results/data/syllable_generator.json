@@ -1,0 +1,61 @@
+{
+ "columns": [
+  {
+   "fmt": "{}",
+   "key": "metric",
+   "title": "мера"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "generator",
+   "title": "генератор"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "manuscript",
+   "title": "рукопись"
+  }
+ ],
+ "generated_by": "scripts/experiments/cribs/syllable_generator.py",
+ "name": "syllable_generator",
+ "notes": [],
+ "params": {},
+ "rows": [
+  {
+   "generator": 42.9,
+   "manuscript": 68.0,
+   "metric": "hapax"
+  },
+  {
+   "generator": 3.73,
+   "manuscript": 4.98,
+   "metric": "length"
+  },
+  {
+   "generator": 2.37,
+   "manuscript": 2.32,
+   "metric": "h2"
+  },
+  {
+   "generator": 6.81,
+   "manuscript": 8.23,
+   "metric": "succ"
+  },
+  {
+   "generator": 29.1,
+   "manuscript": 35.6,
+   "metric": "top10"
+  },
+  {
+   "generator": 1.14,
+   "manuscript": 1.67,
+   "metric": "within"
+  },
+  {
+   "generator": -0.0,
+   "manuscript": 0.16,
+   "metric": "boundary"
+  }
+ ],
+ "schema": 1
+}
