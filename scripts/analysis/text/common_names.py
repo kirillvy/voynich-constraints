@@ -35,12 +35,24 @@ def main():
     sim = [r["name"] for r in csv.DictReader(
         open(C.path("data/annotations/simon_names.tsv"), encoding="utf-8"),
         delimiter="\t")]
+    items = []
+    for line in open("data/annotations/simon_items.txt", encoding="utf-8"):
+        line = line.strip()
+        if ":" not in line:
+            continue
+        head, rest = line.split(":", 1)
+        items.append(head.strip())
+        items += [s.strip() for s in rest.split(",") if len(s.strip()) > 2]
     st = {}
     for w in toc:
         st.setdefault(norm(w), w)
     ss = {}
     for w in sim:
         ss.setdefault(norm(w), w)
+    si = {}
+    for w in items:
+        si.setdefault(norm(w), w)
+    exact_items = [(st[k], si[k]) for k in st if k in si]
     exact = [(st[k], ss[k]) for k in st if k in ss]
     near = []
     for k, w in st.items():
@@ -54,9 +66,13 @@ def main():
     md = ["# Общие названия: Tractatus и Симон", "",
           f"Оглавление Tractatus: {len(toc)} названий, {len(st)} основ; "
           f"список Симона: {len(sim)} названий, {len(ss)} основ; "
-          f"точных общих основ: **{len(exact)}**, близких (префикс): {len(near)}.", "",
+          f"с Симоном: точных общих основ: **{len(exact)}**, близких (префикс): {len(near)}; "
+          f"с полным списком вещей (`simon_items.txt`, {len(items)} названий, "
+          f"{len(si)} основ): **{len(exact_items)}** общих.", "",
           "| Tractatus | Симон |", "|---|---|"]
     md += [f"| {a} | {b} |" for a, b in exact]
+    md += ["", "Общие с полным списком вещей:", ""]
+    md += [f"- {a} — {b}" for a, b in exact_items]
     md += ["", "Общих названий мало — списки разных традиций; для криба этого "
                "мало, но это единственные пары, где мы знаем оба имени."]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
