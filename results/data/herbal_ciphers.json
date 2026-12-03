@@ -1,0 +1,141 @@
+{
+ "columns": [
+  {
+   "fmt": "{}",
+   "key": "mechanism",
+   "title": "вариант"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "hapax",
+   "title": "hapax"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "length",
+   "title": "length"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "h2",
+   "title": "h2"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "succ",
+   "title": "succ"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "top10",
+   "title": "top10"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "within",
+   "title": "within"
+  },
+  {
+   "fmt": "{:.2f}",
+   "key": "boundary",
+   "title": "boundary"
+  }
+ ],
+ "generated_by": "scripts/experiments/cribs/herbal_ciphers.py",
+ "name": "herbal_ciphers",
+ "notes": [],
+ "params": {},
+ "rows": [
+  {
+   "boundary": 0.06,
+   "h2": 2.33,
+   "hapax": 5.31,
+   "length": 6.36,
+   "mechanism": "замена letter",
+   "succ": 11.61,
+   "top10": 39.8,
+   "within": 1.51
+  },
+  {
+   "boundary": 0.12,
+   "h2": 2.33,
+   "hapax": 5.88,
+   "length": 6.36,
+   "mechanism": "замена plus1",
+   "succ": 9.85,
+   "top10": 39.46,
+   "within": 1.54
+  },
+  {
+   "boundary": 0.0,
+   "h2": 2.32,
+   "hapax": 67.41,
+   "length": 21.91,
+   "mechanism": "ротор rotor",
+   "succ": 11.56,
+   "top10": 39.63,
+   "within": 1.43
+  },
+  {
+   "boundary": 0.07,
+   "h2": 2.34,
+   "hapax": 77.0,
+   "length": 21.86,
+   "mechanism": "зацеп chain",
+   "succ": 11.06,
+   "top10": 39.38,
+   "within": 1.41
+  },
+  {
+   "boundary": 0.26,
+   "h2": 2.33,
+   "hapax": 73.75,
+   "length": 21.76,
+   "mechanism": "зацеп chain2",
+   "succ": 9.98,
+   "top10": 39.45,
+   "within": 1.42
+  },
+  {
+   "boundary": 0.0,
+   "h2": 2.33,
+   "hapax": 66.86,
+   "length": 21.92,
+   "mechanism": "по длине",
+   "succ": 11.42,
+   "top10": 39.4,
+   "within": 1.42
+  },
+  {
+   "boundary": 0.07,
+   "h2": 2.33,
+   "hapax": 67.41,
+   "length": 21.91,
+   "mechanism": "по последней",
+   "succ": 11.04,
+   "top10": 39.55,
+   "within": 1.42
+  },
+  {
+   "boundary": 0.01,
+   "h2": 3.29,
+   "hapax": 33.66,
+   "length": 3.81,
+   "mechanism": "wheel_cipher",
+   "succ": 15.8,
+   "top10": 16.17,
+   "within": 0.99
+  },
+  {
+   "boundary": 0.14,
+   "h2": 2.4,
+   "hapax": 68.59,
+   "length": 4.75,
+   "mechanism": "рукопись",
+   "succ": 7.88,
+   "top10": 35.65,
+   "within": 1.6
+  }
+ ],
+ "schema": 1
+}
