@@ -32,10 +32,9 @@ def verdict(m):
 
 
 def seed_rows():
-    D.C_CLOSED, D.RETURN = 200, 0.30
     rows = []
     for seed in SEEDS:
-        out = D.gen(seed=seed, nlines=4100, eps=0.10, mix=0.0, share=0.35, reset=False)
+        out = D.gen(seed=seed, nlines=4100, eps=0.10, mix=0.0, share=0.35, reset=False, c=200)
         toks = [w for ln in out for w in ln]
         m = C.metrics([to_glyphs(w) for w in toks])
         bad = verdict(m)
