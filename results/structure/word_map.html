@@ -32,6 +32,13 @@ const DATA = [["acthhy", [["astronomical", 1]]], ["acthy", [["text_only", 1]]], 
 const c = document.getElementById('cv'), ctx = c.getContext('2d');
 let W = 1400, H = 900, pts = [], hover = null, query = '';
 let view = {a:0, p:0.30, s:1, x:0, y:0};
+const SEC = {};
+SECTIONS.forEach(s=>SEC[s]={u:0,sh:0,tot:0});
+for (const d of DATA) for (const a of d[1]){
+  const st = SEC[a[0]]; if (!st) continue;
+  st.tot++;
+  if (d[1].length === 1) st.u++; else st.sh++;
+}
 const COL = {};
 SECTIONS.forEach((s,i)=>{ COL[s] = 'hsl('+(i*45%360)+',55%,42%)'; });
 const cloudCol = n=>'hsl('+(n*40%360)+',40%,55%)';
@@ -163,8 +170,9 @@ function draw(){
     const n = nodes[s], rl = Math.min(W,H)*0.42;
     const q = project({x: W/2 + rl*Math.cos(n.a), y: H/2 + rl*Math.sin(n.a), z: 0});
     ctx.textAlign='center'; ctx.lineWidth=3; ctx.strokeStyle='#f4efe2';
-    ctx.strokeText(L.names[s], q.sx, q.sy); ctx.fillStyle = COL[s];
-    ctx.fillText(L.names[s], q.sx, q.sy);
+    const lab = `${L.names[s]} (${SEC[s].u}/${SEC[s].sh})`;
+    ctx.strokeText(lab, q.sx, q.sy); ctx.fillStyle = COL[s];
+    ctx.fillText(lab, q.sx, q.sy);
   });
 }
 
@@ -224,12 +232,8 @@ const n1=DATA.filter(d=>d[1].length===1).length,
       n3=DATA.filter(d=>d[1].length>=3).length;
 let rows = '';
 for (const s of SECTIONS){
-  let u = 0, sh = 0;
-  for (const d of DATA) for (const a of d[1]) if (a[0] === s){
-    if (d[1].length === 1) u++; else sh++;
-  }
   rows += `<tr><td><span class="dot" style="background:${COL[s]}"></span>${L.names[s]}</td>`+
-          `<td align="right">${u}</td><td align="right">${sh}</td></tr>`;
+          `<td align="right">${SEC[s].u}</td><td align="right">${SEC[s].sh}</td></tr>`;
 }
 document.getElementById('legend').innerHTML =
   `<hr><b>${L.total}: ${DATA.length}</b><br>${L.private}: ${n1}<br>`+
