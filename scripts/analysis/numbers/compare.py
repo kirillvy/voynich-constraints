@@ -8,10 +8,11 @@
 Запуск: python3 scripts/analysis/numbers/compare.py [N]
 """
 import os, sys
+import corpus
+from repo import SCRIPTS as _SCRIPTS
 _SCRIPTS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(_SCRIPTS, "lib"))
 import metrics as C, corpus
-import corpus
 
 import corpora  # единый реестр: какие корпуса и в каком порядке
 import tables  # единое оформление таблиц

@@ -16,6 +16,7 @@
     python3 scripts/lib/target.py путь/к/файлу.txt
 """
 import os
+import corpus  # пути к данным
 import sys
 
 _here = os.path.dirname(os.path.abspath(__file__))
@@ -97,7 +98,6 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)
-    import corpus
     p = sys.argv[1]
     try:
         toks = corpus.file(p)          # известные корпуса: с чисткой шапок и нормой

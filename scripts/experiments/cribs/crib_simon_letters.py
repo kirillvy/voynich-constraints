@@ -2,6 +2,7 @@ import corpus
 import re,json,collections,random,math,sys
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import NOT_LOWER  # именованные регулярки
+import tables as T  # эталон и таблицы
 names=set()
 for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):
     p=line.rstrip("\n").split("\t")

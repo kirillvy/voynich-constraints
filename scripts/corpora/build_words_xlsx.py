@@ -4,6 +4,8 @@
 Выход: voynich_words.xlsx (3 листа).
 """
 import json
+import corpus  # путь к данным  # единый инвентарь
+import tables as T  # эталон и таблицы
 import re
 import collections
 import math
@@ -11,7 +13,6 @@ import math
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
-import corpus  # путь к данным  # единый инвентарь
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 
 CORPUS = corpus.path(corpus.EVA_LINES)

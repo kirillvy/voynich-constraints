@@ -11,8 +11,8 @@
 Запуск: python3 roundtrip.py
 """
 import math, collections, re
-import decode as D
 import corpus  # пути к данным
+import decode as D
 
 N_LETTERS = 800
 

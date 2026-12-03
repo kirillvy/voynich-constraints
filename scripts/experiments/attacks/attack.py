@@ -13,11 +13,11 @@ B) Ключа нет. Кодируем со случайным выбором о
 Запуск: python3 attack.py
 """
 import difflib, collections, random
+import corpus  # пути к данным
+from repo import find_file as _repo  # пути к файлам scripts/
 import numpy as np
 import decode as D
 import roundtrip as R
-import corpus  # пути к данным
-from repo import find_file as _repo  # пути к файлам scripts/
 
 
 def metrics(plain, orig, n):

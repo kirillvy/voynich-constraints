@@ -4,6 +4,9 @@
 """
 import collections, importlib.util, json, random, re, sys
 import corpus
+import device as _DEV  # имена файлов устройства
+from repo import find_file as _repo  # пути к файлам scripts/
+import tables as T  # эталон и таблицы
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, _repo(path))
@@ -12,8 +15,6 @@ def load(name, path):
 C = load("C", _repo("metrics.py"))
 
 from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
-import device as _DEV  # имена файлов устройства
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import LETTER_RUN  # именованные регулярки
 
 
@@ -121,7 +122,7 @@ def main():
         print("%-22s типов в источнике %5d | мср %.3f макс %.3f | %d %.0f%% %.2f %.2f %.2f %.1f%% %.2f %.3f" % (
             name, len(lex), s, mx, m["types"], m["hapax"], m["length"], m["h2"],
             m["succ"], m["top10"], m["within"], m["boundary"]), flush=True)
-    print("рукопись:                       7045 |           |     | 7045 68% 4.98 2.32 8.23 35.6 1.67 0.164")
+    print(T.ref_line())
     json.dump([dict(source=n, types=l, score=s, max=mx, m=m) for n, l, s, mx, m in rows],
               open("results/raw/tune_sources.json", "w"), ensure_ascii=False, indent=1)
 

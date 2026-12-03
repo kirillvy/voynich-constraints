@@ -2,6 +2,7 @@ import corpus
 """Две колонки-колеса (начало и конец) + средняя колонка из чужого языка."""
 import json, collections, random, importlib.util
 from repo import find_file as _repo  # пути к файлам scripts/
+import tables as T  # эталон и таблицы
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("C","metrics.py")
@@ -35,7 +36,7 @@ def run(src, n=35201, seed=5):
         out.append(a+m+c)
     return C.metrics(out)
 print("%-14s | %5s %4s %5s %4s %5s %5s %4s %5s"%("источник","типы","гап","дл","h2","прод","топ","вн","стык"))
-print("%-14s | %5d %4.0f %5.2f %4.2f %5.1f %5.1f %4.2f %5.3f"%("рукопись",7045,68,4.98,2.32,12.8,35.6,1.67,0.164))
+print(T.ref_line())
 for src in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):
     try: m=run(src)
     except FileNotFoundError: continue

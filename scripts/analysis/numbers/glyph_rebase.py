@@ -6,10 +6,11 @@
 Запуск из корня репозитория: python3 scripts/analysis/glyph_rebase.py
 """
 import os as _os
+import corpus
+from repo import find_file as _repo  # пути к файлам scripts/
 
 import collections
 import metrics as C
-import corpus
 import syllables as S
 import device as D
 
@@ -17,7 +18,6 @@ from canon import MAP  # noqa: F401  (единственный источник)
 from target import to_glyphs  # noqa: F401
 import corpora  # единый реестр корпусов
 import tables  # единое оформление таблиц
-from repo import find_file as _repo  # пути к файлам scripts/
 
 
 def file_tokens(path):

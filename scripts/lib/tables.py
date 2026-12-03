@@ -57,3 +57,22 @@ if __name__ == "__main__":
     except ImportError:
         EVA = dict(types=0, hapax=0, length=0, h2=0, succ=0, top10=0, within=0, boundary=0)
     show([("рукопись", EVA)])
+
+
+def reference(unit="eva"):
+    """Эталон рукописи из canon.py — всегда актуальный, без копий в скриптах."""
+    import canon
+    return dict(canon.GLYPH if unit == "glyph" else canon.EVA)
+
+
+def ref_row(name="рукопись", unit="eva", pre=(), extra=()):
+    """Строка эталона в том же формате, что и все остальные строки таблицы."""
+    return row(name, reference(unit), pre, extra)
+
+
+def ref_line(unit="eva", name="рукопись"):
+    """Однострочная запись эталона для печати без шапки."""
+    m = reference(unit)
+    return (f"{name}  типы {m['types']:.0f}  гапакс {m['hapax']:.1f}%  "
+            f"длина {m['length']:.2f}  h2 {m['h2']:.2f}  продолж {m['succ']:.2f}  "
+            f"топ-10 {m['top10']:.1f}%  внутри {m['within']:.2f}  стык {m['boundary']:.3f}")

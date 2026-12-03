@@ -2,6 +2,7 @@ import corpus
 import re,json,collections,random,math,importlib.util
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import NOT_LOWER  # именованные регулярки
+import tables as T  # эталон и таблицы
 spec=importlib.util.spec_from_file_location("s", _repo("syllables.py")); S=importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
 def sy(w): return S.syllabify(w)
 names=set()

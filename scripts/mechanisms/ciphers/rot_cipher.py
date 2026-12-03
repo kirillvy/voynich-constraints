@@ -2,12 +2,13 @@
 
 Проверяем, может ли ротация объяснить три вещи одновременно:
   (1) отсутствие эха имён в тексте (у рукописи 1.8%),
-  (2) связь на стыке слов (0.171),
+  (2) связь на стыке слов (см. canon.EVA["boundary"]),
   (3) связь внутри слова (1.67).
 """
 import importlib.util, re
 import corpus  # пути к данным
 from repo import find_file as _repo  # пути к файлам scripts/
+import tables as T  # эталон и таблицы
 from regexes import LETTER_RUN  # именованные регулярки
 
 
@@ -99,7 +100,7 @@ def main():
         print("%-6s эхо: первый токен %4.1f%%, вся цепочка %4.1f%%  | внутри %.2f h2 %.2f прод %5.1f топ %.1f стык %.3f" % (
             mode, 100 * n_first / max(tot, 1), 100 * n_seq / max(tot, 1),
             m["within"], m["h2"], m["succ"], m["top10"], m["boundary"]))
-    print("рукопись: эхо 1.8%% | внутри 1.67 h2 2.32 прод 12.8 топ 35.6 стык 0.171")
+    print("рукопись: " + T.ref_line())
 
 
 if __name__ == "__main__":

@@ -3,8 +3,9 @@
 Печатает таблицу, по которой сравниваются устройство и фоны.
 Запуск: python3 baseline.py"""
 import os
-import metrics as C
 import corpus
+from repo import find_file as _repo  # пути к файлам scripts/
+import metrics as C
 
 def man_tokens():
     return corpus.manuscript()
@@ -14,7 +15,6 @@ def file_tokens(p):
 
 import corpora  # единый реестр корпусов
 import tables  # единое оформление таблиц
-from repo import find_file as _repo  # пути к файлам scripts/
 
 if __name__ == "__main__":
     rows = [("Войнич", man_tokens())]

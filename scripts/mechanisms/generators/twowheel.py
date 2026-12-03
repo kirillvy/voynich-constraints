@@ -4,6 +4,10 @@
 переводит слог в код, с омофонами по позиции колеса.
 """
 import re, random, collections, importlib.util, sys
+import inventory as _inv  # единый инвентарь
+import corpus  # пути к данным
+from repo import find_file as _repo  # пути к файлам scripts/
+import tables as T  # эталон и таблицы
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("C","metrics.py")
@@ -43,12 +47,9 @@ def run(path, count_mode="cycle", homophones=3, seed=1):
     m=C.metrics(out)
     return m
 from canon import EVA as MAN  # единственный источник (scripts/lib/canon.py)
-import inventory as _inv  # единый инвентарь
-import corpus  # пути к данным
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import LETTER_RUN  # именованные регулярки
 print("%-10s %-7s %-3s | %6s %5s %6s %5s %6s %6s %5s %6s"%("корпус","счёт","омо","типы","гап%","длина","h2","прод","топ10","внут","стык"))
-print("%-10s %-7s %-3s | %6d %5.0f %6.2f %5.2f %6.1f %5.1f %5.2f %6.3f"%("рукопись","-","-",7045,68.0,4.98,2.32,8.23,35.6,1.67,0.164))
+print(T.ref_line())
 for p in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):
     for cm in ("cycle","plain","square"):
         for h in (1,3):

@@ -15,12 +15,12 @@
 таблицах, которые используют `pairs()`. Файл ищется через corpus.path().
 """
 import os
+import corpus  # noqa: E402
 import sys
 
 _here = os.path.dirname(os.path.abspath(__file__))
 if _here not in sys.path:
     sys.path.insert(0, _here)
-import corpus  # noqa: E402
 import metrics as C  # noqa: E402
 
 # ключ → заголовок в таблицах, файл, семья, примечание

@@ -14,17 +14,17 @@ share, reset. Настройка только на четырёх числах (
 """
 
 import sys
+import corpus
+from repo import find_file as _repo  # пути к файлам scripts/
 import collections
 import itertools
 import metrics as C
-import corpus
 import syllables as S
 import device as D
 
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
 from tables import HEAD as NAMES  # единые подписи
-from repo import find_file as _repo  # пути к файлам scripts/
 
 
 

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os as _os
+from repo import find_file as _repo  # пути к файлам scripts/
 """Генерация только из файлов устройства (device/), без обращения к корпусу.
 
 Правило: закрытый класс (C самых частых слов) берётся свободно; остальной
@@ -13,7 +14,6 @@ reset=True — на первом слове строки таблица не п�
 Запуск: python3 device.py [seed]
 """
 import sys, random, collections, importlib.util
-from repo import find_file as _repo  # пути к файлам scripts/
 
 spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)

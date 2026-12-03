@@ -5,6 +5,7 @@
     python3 scripts/lib/accept.py файл.txt
 """
 import os
+import corpus  # пути к данным
 import sys
 
 _here = os.path.dirname(os.path.abspath(__file__))
@@ -18,7 +19,6 @@ if __name__ == "__main__":
     if len(sys.argv) < 2:
         print(__doc__)
         sys.exit(1)
-    import corpus
     try:
         toks = corpus.file(sys.argv[1])
     except Exception:

@@ -7,6 +7,7 @@ import re, collections, importlib.util
 import inventory as _inv  # единый инвентарь слогов
 import corpus  # пути к данным
 from repo import find_file as _repo  # пути к файлам scripts/
+import tables as T  # эталон и таблицы
 from regexes import LETTER_RUN  # именованные регулярки
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
@@ -64,7 +65,7 @@ def run(path, rotor=True):
     print("%-16s rotor=%d | типы %d гапакс %.0f%% длина %.2f h2 %.2f продолж %.1f топ-10 %.1f%% внутри %.2f стык %.3f"%(
         path.split("/")[-1],rotor,m["types"],m["hapax"],m["length"],m["h2"],m["succ"],m["top10"],m["within"],m["boundary"]))
 if __name__=="__main__":
-    print("рукопись        rotor - | типы 7045 гапакс 68% длина 4.98 h2 2.32 продолж 8.23 топ-10 35.6% внутри 1.67 стык 0.164")
+    print(T.ref_line())
     for p in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):
         try:
             run(p,True); run(p,False)

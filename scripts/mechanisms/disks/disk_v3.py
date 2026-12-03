@@ -4,6 +4,7 @@ import corpus
 import random, sys, collections, importlib.util
 import inventory as _inv  # единый инвентарь слогов
 from repo import find_file as _repo  # пути к файлам scripts/
+import tables as T  # эталон и таблицы
 spec = importlib.util.spec_from_file_location("w", _repo("wheel_final.py"))
 w = importlib.util.module_from_spec(spec); spec.loader.exec_module(w)
 

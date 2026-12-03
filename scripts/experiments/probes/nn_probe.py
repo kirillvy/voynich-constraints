@@ -49,6 +49,7 @@ lens = [len(ws) for ws in voy_lines]
 import inventory as _inv  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки
+import tables as T  # эталон и таблицы
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE

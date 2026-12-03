@@ -11,10 +11,10 @@ FIT(text) = средний лог-шанс буквы по биграммам и
 Запуск: python3 attack_real.py
 """
 import json, re, collections, math, random
-import syllables as S
-import decode as D
 import corpus  # пути к данным
 from repo import find_file as _repo  # пути к файлам scripts/
+import syllables as S
+import decode as D
 
 N_SYL = 60          # рабочий инвентарь слогов
 K = 21              # сколько букв ищем

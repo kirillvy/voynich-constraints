@@ -5,6 +5,7 @@ beta=1 -> исходная таблица, beta=0 -> независимые на
 import json,re,collections,random,importlib.util,math
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+import tables as T  # эталон и таблицы
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 w=load("w","wheel_final.py"); C=load("c","metrics.py"); D=load("d","device.py")
@@ -61,7 +62,7 @@ def gen(beta,seed=1,nlines=4100):
         out.append(ws)
     return out
 if __name__=="__main__":
-    print("рукопись    типы 7045 гапакс 68.0% длина 4.98 продолж 8.23 топ10 35.6% внутри 1.667 стык 0.171")
+    print(T.ref_line())
     for beta in (0.2,0.35,0.5,0.7,0.85,1.0):
         L=gen(beta); flat=[w for l in L for w in l]; m=C.metrics(flat)
         print("beta=%.2f   типы %d гапакс %.1f%% длина %.2f продолж %.2f топ10 %.1f%% внутри %.3f стык %.3f"%(beta,m['types'],m['hapax'],m['length'],m['succ'],m['top10'],m['within'],m['boundary']))

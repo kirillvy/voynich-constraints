@@ -1,6 +1,5 @@
 """Поиск файла по имени внутри scripts/ (замена блока _repo в каждом скрипте).
 
-    from repo import find_file
     spec = importlib.util.spec_from_file_location("D", find_file("device.py"))
 """
 import os

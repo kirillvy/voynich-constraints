@@ -1,11 +1,12 @@
 from canon import MAP  # noqa: F401  (единственный источник)
-from target import to_glyphs  # noqa: F401
 import corpus
+from repo import find_file as _repo  # пути к файлам scripts/
+import tables as T  # эталон и таблицы
+from target import to_glyphs  # noqa: F401
 """Генератор-дерево: слово — путь по префиксному дереву рукописи (глифы ZL).
 Корень берётся таблицей стыка (шум eps), дальше ветви выбираются по весам,
 остановка — по доле токенов, кончающихся в узле."""
 import json,re,collections,random,importlib.util
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
@@ -80,7 +81,7 @@ def gen(seed=1,eps=0.0,nlines=4100,alpha=1.0):
         out.append(ws)
     return out
 if __name__=="__main__":
-    print("рукопись  типы 7045 гапакс 68.0% длина 4.98 h2 2.32 продолж 8.23 топ10 35.6% внутри 1.667 стык 0.171")
+    print(T.ref_line())
     for alpha in (0.0,0.3,0.5,0.7,1.0):
         Lg=gen(1,0.1,alpha=alpha); flat=[w for l in Lg for w in l]; m=C.metrics(flat)
         print("alpha=%.1f типы %d гапакс %.1f%% длина %.2f h2 %.3f продолж %.2f топ10 %.1f%% внутри %.3f стык %.3f"%(

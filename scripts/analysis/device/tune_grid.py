@@ -3,6 +3,7 @@
 что остальные скрипты.
 """
 import importlib.util, json, sys
+from repo import find_file as _repo  # пути к файлам scripts/
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, _repo(path))
@@ -12,7 +13,6 @@ D = load("D", _repo("device.py"))
 C = load("C", _repo("metrics.py"))
 
 from canon import EVA as MS  # единственный источник
-from repo import find_file as _repo  # пути к файлам scripts/
 def metrics_of_lines(lines):
     return C.metrics([w for l in lines for w in l])
 

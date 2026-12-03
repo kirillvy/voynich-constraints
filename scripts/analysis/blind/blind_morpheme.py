@@ -13,16 +13,16 @@
 """
 
 import itertools
+import corpus
+from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C
 from target import to_glyphs  # глифовая линейка
-import corpus
 import syllables as S
 import morpheme as M
 
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
 from tables import HEAD as NAMES  # единые подписи
-from repo import find_file as _repo  # пути к файлам scripts/
 
 
 

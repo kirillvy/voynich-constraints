@@ -2,9 +2,9 @@
 Генерация только из device/*.tsv, без обращения к тексту рукописи.
 """
 import collections, json, math, random, sys
-import metrics as C  # единая линейка
 import device as _DEV  # имена файлов устройства
 from repo import find_file as _repo  # пути к файлам scripts/
+import metrics as C  # единая линейка
 
 
 def load():

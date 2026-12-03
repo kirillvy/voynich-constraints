@@ -203,3 +203,29 @@ class TestNamedRegexes(unittest.TestCase):
                 if self.PAT.search(txt):
                     bad.append(rel)
         self.assertEqual(bad, [], "регулярки — из regexes.py: " + ", ".join(sorted(bad)))
+
+
+class TestNoHardcodedReference(unittest.TestCase):
+    """L4j: эталонные числа не пишутся в скриптах — только из canon.py/tables.py."""
+
+    NUM = re.compile(r"\b(7045|7121|8\.23|12\.78|35\.6|1\.667|1\.670|0\.171|0\.164)\b")
+    ALLOW = {"lib/canon.py", "lib/tables.py", "lib/target.py"}
+
+    def test_no_reference_numbers(self):
+        bad = []
+        for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
+            if "__pycache__" in base:
+                continue
+            for f in files:
+                if not f.endswith(".py"):
+                    continue
+                rel = os.path.relpath(os.path.join(base, f), os.path.join(ROOT, "scripts"))
+                if rel in self.ALLOW:
+                    continue
+                for i, ln in enumerate(open(os.path.join(base, f), encoding="utf-8", errors="ignore"), 1):
+                    code = re.sub(r"#.*$", "", ln)          # комментарий не считаем
+                    if code.strip().startswith('"""') or code.strip().startswith('#'):
+                        continue
+                    if self.NUM.search(code):
+                        bad.append("%s:%d" % (rel, i))
+        self.assertEqual(bad, [], "эталон — из canon.py: " + ", ".join(bad[:8]))

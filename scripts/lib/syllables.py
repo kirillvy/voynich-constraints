@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import os as _os
 from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
+import inventory as _inv  # единый инвентарь
+import corpus  # пути к данным (data/third_party и т.д.)
 """Слоговой тест: разложить слова на слоги по позиционной статистике и посмотреть,
 получается ли замкнутый инвентарь (силлабарий) или открытый набор (фонетическая запись).
 
@@ -12,8 +14,6 @@ dy, ly, ry — это C+V).
 """
 import json, re, collections, statistics, random, math
 
-import inventory as _inv  # единый инвентарь
-import corpus  # пути к данным (data/third_party и т.д.)
 from regexes import TAGS  # именованные регулярки
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 

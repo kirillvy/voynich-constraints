@@ -1,11 +1,11 @@
 """Шаг (1): таблица стыка, выведенная из самой рукописи на уровне кодов.
 Свип λ — доля слов, у которых первый код выбирается по таблице.
-Итог: стык вытягивается максимум до 0.070 при 0.164, а омофоны рушат внутри 1.66→1.09."""
+Итог: стык вытягивается максимум до 0.070 при эталонном (см. canon.EVA), а омофоны рушат внутри 1.66→1.09."""
 import collections, random
-import metrics as C
 import corpus
-import syllables as S
 from repo import find_file as _repo  # пути к файлам scripts/
+import metrics as C
+import syllables as S
 
 ms = [t for p in S.load_manuscript().values() for t in p]
 cnt = collections.Counter(s for t in ms for s in S.syllabify(t))

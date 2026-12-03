@@ -9,12 +9,13 @@
 Запуск: python3 anneal.py [restarts]
 """
 import json, math, random, re, sys, collections
-import syllables as S
 import inventory as _inv  # единый инвентарь
-
-AL = _inv.LATIN_ALPHABET
 import corpus  # пути к данным
 from repo import find_file as _repo  # пути к файлам scripts/
+import tables as T  # эталон и таблицы
+import syllables as S
+
+AL = _inv.LATIN_ALPHABET
 from regexes import NOT_LOWER  # именованные регулярки
 
 

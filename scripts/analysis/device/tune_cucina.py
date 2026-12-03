@@ -1,5 +1,8 @@
 """Можно ли подогнать параметры так, чтобы машина из Cucina дала метрики рукописи?"""
 import collections, importlib.util, json, random, re, sys
+import corpus  # пути к данным
+from repo import find_file as _repo  # пути к файлам scripts/
+import tables as T  # эталон и таблицы
 
 
 def imp(name, path):
@@ -11,8 +14,6 @@ C = imp("C", "metrics.py")
 T = imp("T", "tune_foreign.py")
 
 from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
-import corpus  # пути к данным
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import LETTER_RUN  # именованные регулярки
 
 
@@ -59,7 +60,7 @@ def main():
     for s, mx, Cc, r, eps, sh, m in best[:5]:
         print("  C=%3d r=%.2f eps=%.2f share=%.2f | мср %.3f макс %.3f | типы %d гап %.1f длина %.2f h2 %.2f прод %.1f топ %.1f внутр %.2f стык %.3f" % (
             Cc, r, eps, sh, s, mx, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]))
-    print("рукопись:                        | 7045 68.0 4.98 2.32 12.8 35.6 1.67 0.171")
+    print(T.ref_line())
     json.dump([dict(Cc=Cc, r=r, eps=e, share=sh, score=s, max=mx, m=m) for s, mx, Cc, r, e, sh, m in best[:10]],
               open("results/raw/tune_cucina.json", "w"), ensure_ascii=False, indent=1)
 

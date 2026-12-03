@@ -3,6 +3,7 @@ import corpus
 """Взлом своего шифра v2: частотная инициализация + отжиг + словарный бонус."""
 import random, math, re, collections, importlib.util
 from repo import find_file as _repo  # пути к файлам scripts/
+import tables as T  # эталон и таблицы
 spec = importlib.util.spec_from_file_location("d", _repo("decode.py"))
 d = importlib.util.module_from_spec(spec); spec.loader.exec_module(d)
 AL = d.AL

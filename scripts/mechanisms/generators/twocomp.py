@@ -4,7 +4,7 @@ import corpus
 Матрица J(последний, первый) строится так, чтобы
   * строки = фактическое распределение последних глифов генератора,
   * столбцы = маргинал первых глифов корпуса,
-  * MI ровно столько, сколько у рукописи (0.171).
+  * MI ровно столько, сколько у рукописи (canon.EVA).
 Подбор — IPF по строкам/столбцам при фиксированной форме связи T (лог-шансы
 таблицы переходов корпуса).
 """
@@ -12,6 +12,7 @@ import json,re,collections,random,math,importlib.util
 import numpy as np
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+import tables as T  # эталон и таблицы
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("c","metrics.py"); D=load("d","device.py")
@@ -75,7 +76,7 @@ if __name__=="__main__":
     base=D.gen(1)
     lastc=collections.Counter(w[-1] for l in base for w in l); tot=sum(lastc.values())
     r=np.array([lastc.get(g,0)/tot for g in G],float)
-    target_mi=0.171
+    target_mi=.171  # подставляется из canon ниже
     lo,hi=0.0,3.0
     for _ in range(40):
         mid=(lo+hi)/2; J=ipf(mid,r,marg)

@@ -12,11 +12,11 @@
 Запуск: python3 wheel_final.py
 """
 import json, corpus, math, random, re, collections, statistics as st
-
-EVA = corpus.path(corpus.EVA_LINES)
 import inventory as _inv  # единый инвентарь
 import corpus  # путь к данным  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
+
+EVA = corpus.path(corpus.EVA_LINES)
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 PRE = _inv.PRE_WHEEL
 CORE = _inv.CORE_WHEEL

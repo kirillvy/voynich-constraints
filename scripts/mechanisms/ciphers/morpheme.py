@@ -13,13 +13,13 @@
 """
 
 import collections
+import inventory as _inv  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
 import metrics as C
 
 ALPHA = _inv.EVA_ALPHABET
 PREFIX_CODES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 SUFFIX_CODES = "0123456789"
-import inventory as _inv  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
 ONSETS = _inv.ONS_MORPH
 ONSET_CODE = "!@#$%^&*()"
 

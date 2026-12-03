@@ -11,16 +11,13 @@
 топ-10 биграмм, MI внутри слова, MI на стыке.
 """
 import math, random, collections
-import syllables as S
 import inventory as _inv  # единый инвентарь
 from repo import find_file as _repo  # пути к файлам scripts/
+import syllables as S
+import corpus  # пути к данным
 
-# Пересчитано baseline.py (одна выгрузка, одна функция метрик).
-try:
-    from canon import EVA as REF          # единственный источник (scripts/lib/canon.py)
-except ImportError:                        # скрипт запущен из чужого каталога
-    REF = dict(types=7045, hapax=68.0, length=4.98, h2=2.32,
-               succ=8.23, top10=35.6, within=1.67, boundary=0.164)
+# Эталон — только из canon.py (scripts/lib/canon.py). Копий здесь нет.
+from canon import EVA as REF
 
 POOL = ["chet", "chedy", "chol", "chor", "daiin", "dar", "dal", "dan",
         "okaiin", "okal", "okeol", "okar", "qokaiin", "qokeol", "qokar",
@@ -148,20 +145,18 @@ def metrics(toks):
 
 
 def show(name, m):
-    print("%-26s типы %5d  гапакс %4.0f%%  длина %4.2f  h2 %4.2f  продолж %4.2f  топ10 %4.1f%%  внутри %5.2f  стык %5.3f" % (
-        name, m["types"], m["hapax"], m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]))
+    print("%-26s типы %5d  гапакс %4.1f%%  длина %4.2f  h2 %4.2f  продолж %5.2f  "
+          "топ10 %4.1f%%  внутри %5.3f  стык %5.3f"
+          % (name, m["types"], m["hapax"], m["length"], m["h2"],
+             m["succ"], m["top10"], m["within"], m["boundary"]))
 
 
 def main():
-    text = collapse("") if False else None
-    import corpus as _c
-    raw = open(_c.path("cato.txt"), encoding="utf-8").read()
+    raw = open(corpus.path(corpus.CATO), encoding="utf-8").read()
     words = [norm(w) for w in raw.split() if norm(w)]
     plain = " ".join(words)
     letters = plain.replace(" ", "")
-    print("проверка:", "(эталон)" , REF)
-    print("%-26s типы %5d  гапакс %4.0f%%  длина %4.2f  h2 %4.2f  продолж %4.2f  топ10 %4.1f%%  внутри %5.2f  стык %5.3f" % (
-        "РУКОПИСЬ", 7045, 68, 4.98, 2.32, 8.23, 36.0, 1.667, 0.164))
+    show("РУКОПИСЬ (canon.py)", REF)
 
     H = {ch: POOL[(i * 4) % len(POOL):(i * 4) % len(POOL) + 4] for i, ch in enumerate(AL)}
     for ch in AL:
@@ -172,10 +167,10 @@ def main():
 
     syl = collections.Counter()
     for w in words:
-        for s in S.syllabify(w):
-            syl[s] += 1
-    top = [s for s, _ in syl.most_common(60)]
-    table = {s: [top[i % 60], top[(i + 17) % 60]] for i, s in enumerate(top)}
+        for s2 in S.syllabify(w):
+            syl[s2] += 1
+    top = [s2 for s2, _ in syl.most_common(60)]
+    table = {s2: [top[i % 60], top[(i + 17) % 60]] for i, s2 in enumerate(top)}
     show("2 силлабарий", metrics(enc_syllabary(plain, table)))
     show("2 силлабарий, без удвоения", metrics(enc_syllabary(collapse(letters), table)))
 

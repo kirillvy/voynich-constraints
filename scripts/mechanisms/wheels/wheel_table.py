@@ -14,10 +14,12 @@
         python3 wheel_table.py --gen 200   # сгенерировать строки
 """
 import json, corpus, math, random, re, collections, statistics as st, sys
+import inventory as _inv  # единый инвентарь слогов
+import corpus  # путь к данным  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
 
 EVA = corpus.path(corpus.EVA_LINES)
 
-import inventory as _inv  # единый инвентарь слогов
 ONS_FULL, VOW, COD = _inv.ONS_FULL, _inv.VOW, _inv.COD
 
 # ------------------------------------------------------------- измерения
@@ -90,8 +92,6 @@ def wheel_lines(n_lines, ons, skew, two_syll, seed):
 # ------------------------------------------------------------- подбор колеса
 from canon import EVA as _C  # единственный источник (scripts/lib/canon.py)
 import metrics as C  # единая линейка
-import corpus  # путь к данным  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 TARGET = dict(types=_C["types"], hapax=_C["hapax"], length=_C["length"],
               succ=_C["succ"], top10=_C["top10"], bnd=_C["boundary"], inn=_C["within"])

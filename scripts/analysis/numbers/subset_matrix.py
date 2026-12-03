@@ -11,6 +11,8 @@
     python3 scripts/analysis/subset_matrix.py score <файл> # сравнить текст с матрицей
 """
 import os as _os, sys as _sys
+import corpus
+from repo import find_file as _repo  # пути к файлам scripts/
 
 from canon import MAP  # noqa: F401  (единственный источник)
 from target import to_glyphs  # noqa: F401
@@ -19,11 +21,9 @@ import json, os, re
 import sys
 import statistics as st
 import metrics as C
-import corpus
 import syllables as S
 
 from tables import METRICS, HEAD, FMT, MIN_TOK  # единое оформление (scripts/lib/tables.py)
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import TAGS  # именованные регулярки
 
 

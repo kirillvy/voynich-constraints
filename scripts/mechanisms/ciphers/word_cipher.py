@@ -3,11 +3,12 @@ import corpus
 
 Идея: алфавит 31 знак не даёт 84 однознаковых кода, но 84 ДВУХзнаковых кода —
 даёт. Тогда слово из 1–2 кодов имеет длину 2–6, набор возможных слов —
-84 + 84² = 7140, что совпадает со словарём рукописи (7045).
+84 + 84² = 7140 — примерно словарь рукописи (см. canon.EVA).
 """
 import re, sys, collections, importlib.util, glob
 from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import LETTER_RUN  # именованные регулярки
+import tables as T  # эталон и таблицы
 
 def load(name, path):
     spec = importlib.util.spec_from_file_location(name, _repo(path))
@@ -70,7 +71,7 @@ def main(corpus=corpus.path(corpus.CUCINA), rotor=True):
     return m
 
 if __name__ == "__main__":
-    print("рукопись:      типы 7045 гапакс 68% длина 4.98 h2 2.32 продолж 12.8 топ-10 35.6% внутри 1.67 стык 0.164")
+    print(T.ref_line())
     for c in (corpus.path(corpus.CUCINA), corpus.path(corpus.MEDIT), corpus.path(corpus.MARTINO)):
         try: main(c, True); main(c, False)
         except FileNotFoundError: pass

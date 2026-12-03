@@ -11,6 +11,9 @@
 Запуск:  python3 wheel.py
 """
 import json, corpus, math, random, re, collections, statistics as st
+import inventory as _inv  # единый инвентарь слогов
+import corpus  # путь к данным  # единый инвентарь
+from repo import find_file as _repo  # пути к файлам scripts/
 
 EVA = corpus.path(corpus.EVA_LINES)
 ORDER = 5          # берём порядок 5 как сжатый компромисс
@@ -30,9 +33,6 @@ def load_voynich():
     return [l for l in lines if len(l) >= 2]
 
 # ---------------------------------------------------------------- устройство
-import inventory as _inv  # единый инвентарь слогов
-import corpus  # путь к данным  # единый инвентарь
-from repo import find_file as _repo  # пути к файлам scripts/
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 ONS, VOW, COD = _inv.ONS_FULL[:18], _inv.VOW, _inv.COD
 
