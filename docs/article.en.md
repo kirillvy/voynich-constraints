@@ -409,6 +409,17 @@ The next step is not a new mechanism but a test of what is left: syllabic codes
 that change the structure of the word, and external data that could provide a
 crib.
 
+### What would be needed to continue
+
+Continuing makes sense only if an external key of one of three kinds appears:
+a parallel text (a bilingual version of the same content), labelled pages
+(an image with known names or numbers that can be aligned with the labels),
+or a historical “symbol ↔ known word” pair with verifiable provenance.
+Without such a key the space of mechanisms is unconstrained: parameters can be
+fitted to any of them, and there is no way to distinguish fitting from
+explanation. The internal crib routes (names, degrees, label prefixes) are
+already closed by negative results; repeating them without new data is pointless.
+
 ## 12. Reproduction
 
 ```bash
