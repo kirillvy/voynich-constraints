@@ -12,25 +12,8 @@ share, reset. Настройка только на четырёх числах (
 
 Запуск из корня: python3 scripts/analysis/blind_device.py [self|blind]
 """
-# --- path bootstrap: скрипты переехали в scripts/, общие модули в scripts/lib ---
-import os as _os, sys as _sys
-
-def _scripts_root():
-    _d = _os.path.dirname(_os.path.abspath(__file__))
-    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "lib")):
-        _d = _os.path.dirname(_d)
-    return _d
-_SCRIPTS = _scripts_root()
-for _sub in ("lib", "mechanisms", "experiments", "corpora"):
-    _sys.path.insert(0, _os.path.join(_SCRIPTS, _sub))
-    for _d in ("wheels", "paths", "disks", "ciphers", "generators"):
-        _p = _os.path.join(_SCRIPTS, _sub, _d)
-        if _os.path.isdir(_p):
-            _sys.path.insert(0, _p)
-_sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
-from canon import MAP  # noqa: F401  (единственный источник)
-from target import to_glyphs  # noqa: F401
-_sys.path.insert(0, _os.path.join(_SCRIPTS, "mechanisms"))
+import os as _os
+from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 
 import sys
 import collections

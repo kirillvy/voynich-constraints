@@ -40,7 +40,7 @@ grep -n "Запуск\|python3" results/<раздел>/<файл>.md | head
 cd "$(git rev-parse --show-toplevel)"
 git status --short
 mkdir -p results/raw
-python3 scripts/<папка>/<скрипт>.py 2>&1 | tee results/raw/repro_<name>.txt
+python3 -m scripts.<папка>.<скрипт> 2>&1 | tee results/raw/repro_<name>.txt
 echo "exit=${PIPESTATUS[0]}"
 ```
 

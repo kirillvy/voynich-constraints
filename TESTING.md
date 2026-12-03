@@ -48,13 +48,26 @@ python3 tests/run_all.py          # 14 тестов, меньше секунды
 Смоук (долго, отдельно) — по одному представителю каждого семейства:
 
 ```bash
-python3 scripts/mechanisms/wheels/wheel.py
-python3 scripts/mechanisms/disks/disk_v3.py
-python3 scripts/analysis/text/segment.py
-python3 scripts/analysis/numbers/baseline.py
-python3 scripts/analysis/blind/blind_device.py self   # ~40 минут
+python3 -m scripts.mechanisms.wheels.wheel
+python3 -m scripts.mechanisms.disks.disk_v3
+python3 -m scripts.analysis.text.segment
+python3 -m scripts.analysis.numbers.baseline
+python3 -m scripts.analysis.blind.blind_device self   # ~40 минут
 ```
 
+
+## Скрипты — модули пакета
+
+`scripts/` — пакет: `scripts/__init__.py` выставляет пути к `lib`, `mechanisms`,
+`experiments`, `corpora`. Поэтому скрипты запускаются только как модули:
+
+```bash
+python3 -m scripts.analysis.numbers.baseline
+```
+
+Прямой запуск файла (`python3 scripts/analysis/numbers/baseline.py`) работать
+перестал — он не видит соседние модули. Блок `_scripts_root()` в каждом файле
+удалён; тест `L1` не даёт вернуть его обратно.
 
 ## Инвентари слогов — из одного места
 
@@ -137,7 +150,7 @@ rep["failed"]                   # список мер, по которым не 
 Или из командной строки:
 
 ```bash
-python3 scripts/lib/accept.py путь/к/файлу.txt   # код возврата 0 — принят, 2 — нет
+python3 -m scripts.lib.accept путь/к/файлу.txt   # код возврата 0 — принят, 2 — нет
 ```
 
 Коридор задан в `accept.py` (те же значения, что в `docs/INDEX.md`). «Типы» в приёмку

@@ -12,8 +12,8 @@ when-to-use: Когда добавляешь новый текст в data/ ил
 и печатает число файлов, слов и символов.
 
 ```bash
-python3 scripts/corpora/build_emlap.py ../corpora/EMLAP_ETL
-python3 scripts/corpora/extract.py <каталог-ALTO> data/<name>.txt
+python3 -m scripts.corpora.build_emlap ../corpora/EMLAP_ETL
+python3 -m scripts.corpora.extract <каталог-ALTO> data/<name>.txt
 ```
 
 Скрипт запускается из корня, путь к источнику — аргументом. Исходный 37-МБ
@@ -71,10 +71,10 @@ grep -n "data/<name>.txt" scripts/analysis/numbers/baseline.py scripts/analysis/
 
 ## 5. Прогон и запись
 ```bash
-python3 scripts/analysis/numbers/corpus_check.py data/<name>.txt
-python3 scripts/analysis/numbers/baseline.py
-python3 scripts/analysis/numbers/subset_matrix.py score data/<name>.txt
-python3 scripts/analysis/numbers/glyph_rebase.py
+python3 -m scripts.analysis.numbers.corpus_check data/<name>.txt
+python3 -m scripts.analysis.numbers.baseline
+python3 -m scripts.analysis.numbers.subset_matrix score data/<name>.txt
+python3 -m scripts.analysis.numbers.glyph_rebase
 ```
 
 Результат — `results/numbers/corpus_<name>.md` по `voynich-result`: вопрос,
@@ -88,7 +88,7 @@ python3 scripts/analysis/numbers/glyph_rebase.py
 test -f data/<name>.txt && wc -w data/<name>.txt
 git diff --stat -- data/ scripts/
 grep -n "<name>" results/INDEX.md
-python3 scripts/analysis/numbers/baseline.py | grep "<name>"
+python3 -m scripts.analysis.numbers.baseline | grep "<name>"
 ```
 
 Если строки корпуса нет в таблице — забыта регистрация в `FILES`. Если токенов

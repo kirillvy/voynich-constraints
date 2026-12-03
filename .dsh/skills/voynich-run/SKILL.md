@@ -27,7 +27,7 @@ cd "$(git rev-parse --show-toplevel)"
 ## 2. Команда
 
 ```bash
-python3 scripts/<папка>/<скрипт>.py [аргументы]
+python3 -m scripts.<папка>.<скрипт> [аргументы]
 PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12 scripts/corpora/emlap_lemmas.py ../corpora/EMLAP_ETL
 ```
 
@@ -38,24 +38,24 @@ Bootstrap встроен в каждый скрипт: он поднимаетс
 ## 3. Точки входа
 
 ```bash
-python3 scripts/analysis/numbers/baseline.py                  # восемь чисел по корпусам
-python3 scripts/analysis/numbers/glyph_rebase.py              # то же на глифах
-python3 scripts/analysis/numbers/corpus_check.py data/medit.txt
-python3 scripts/analysis/numbers/subset_matrix.py             # матрица по группам
-python3 scripts/analysis/numbers/subset_matrix.py core        # коридор ядра
-python3 scripts/analysis/numbers/subset_matrix.py score data/medit.txt
-python3 scripts/analysis/numbers/claims.py                    # проверка заявленных чисел
-python3 scripts/analysis/blind/blind_device.py self           # подогнанный тест устройства
-python3 scripts/analysis/blind/blind_morpheme.py              # слепой тест морфем
-python3 scripts/analysis/device/source_fit.py                 # устройство из чужого текста
-python3 scripts/analysis/device/tune_foreign.py               # перенос на чужие корпуса
-python3 scripts/lib/roundtrip.py                              # обратимость шифра
+python3 -m scripts.analysis.numbers.baseline                  # восемь чисел по корпусам
+python3 -m scripts.analysis.numbers.glyph_rebase              # то же на глифах
+python3 -m scripts.analysis.numbers.corpus_check data/medit.txt
+python3 -m scripts.analysis.numbers.subset_matrix             # матрица по группам
+python3 -m scripts.analysis.numbers.subset_matrix core        # коридор ядра
+python3 -m scripts.analysis.numbers.subset_matrix score data/medit.txt
+python3 -m scripts.analysis.numbers.claims                    # проверка заявленных чисел
+python3 -m scripts.analysis.blind.blind_device self           # подогнанный тест устройства
+python3 -m scripts.analysis.blind.blind_morpheme              # слепой тест морфем
+python3 -m scripts.analysis.device.source_fit                 # устройство из чужого текста
+python3 -m scripts.analysis.device.tune_foreign               # перенос на чужие корпуса
+python3 -m scripts.lib.roundtrip                              # обратимость шифра
 ```
 
 Долгие переборы (`blind_device.py`, `tune_foreign.py`) запускай в фоне и не дублируй:
 ```bash
 mkdir -p results/raw
-python3 scripts/analysis/blind/blind_device.py blind 2>&1 | tee results/raw/blind_device_repro.txt
+python3 -m scripts.analysis.blind.blind_device blind 2>&1 | tee results/raw/blind_device_repro.txt
 echo "exit=${PIPESTATUS[0]}"
 ```
 
@@ -73,7 +73,7 @@ echo "exit=${PIPESTATUS[0]}"
 ## 5. Признак успеха
 
 ```bash
-python3 scripts/analysis/numbers/baseline.py; echo "exit=$?"
+python3 -m scripts.analysis.numbers.baseline; echo "exit=$?"
 ```
 
 Успех — это одновременно:
@@ -87,7 +87,7 @@ python3 scripts/analysis/numbers/baseline.py; echo "exit=$?"
 ## Проверка
 ```bash
 test -f scripts/analysis/numbers/baseline.py && echo ok
-python3 scripts/analysis/numbers/baseline.py | head -3
+python3 -m scripts.analysis.numbers.baseline | head -3
 git status --short
 ```
 

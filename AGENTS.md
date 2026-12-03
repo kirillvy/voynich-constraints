@@ -99,20 +99,22 @@ results/             архив опытов, по разделам; INDEX.md �
 Из корня репозитория:
 
 ```bash
-python3 scripts/analysis/numbers/baseline.py          # восемь чисел по всем корпусам
-python3 scripts/analysis/numbers/glyph_rebase.py      # то же на глифах
-python3 scripts/analysis/numbers/claims.py            # проверка заявленных чисел
-python3 scripts/analysis/device/tune_foreign.py       # устройство из чужого корпуса
+python3 -m scripts.analysis.numbers.baseline          # восемь чисел по всем корпусам
+python3 -m scripts.analysis.numbers.glyph_rebase      # то же на глифах
+python3 -m scripts.analysis.numbers.claims            # проверка заявленных чисел
+python3 -m scripts.analysis.device.tune_foreign       # устройство из чужого корпуса
 ```
 
 Скрипты с parquet (`corpora/emlap_lemmas.py`) требуют pandas:
 
 ```bash
-PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12 scripts/corpora/emlap_lemmas.py
+PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12 -m scripts.corpora.emlap_lemmas
 ```
 
-Bootstrap путей встроен в каждый скрипт: он поднимается до `scripts/` и подключает
-`lib/` и соседние модули, поэтому скрипт работает с любой глубины.
+Скрипты — модули пакета `scripts`, пути к `lib/mechanisms/experiments/corpora`
+выставляет `scripts/__init__.py` один раз. Поэтому запуск только через `-m` из корня:
+`python3 -m scripts.<путь через точку>`. Прямой запуск `python3 scripts/...` больше
+не поддерживается (тест `L1` ловит старый блок `_scripts_root` в файлах).
 
 ## Скиллы
 

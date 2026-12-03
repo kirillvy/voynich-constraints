@@ -1,25 +1,5 @@
-# --- path bootstrap: скрипты переехали в scripts/, общие модули в scripts/lib ---
-import os as _os, sys as _sys
-
-def _scripts_root():
-    _d = _os.path.dirname(_os.path.abspath(__file__))
-    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "lib")):
-        _d = _os.path.dirname(_d)
-    return _d
-_SCRIPTS = _scripts_root()
-for _sub in ("lib", "mechanisms", "experiments", "corpora"):
-    _sys.path.insert(0, _os.path.join(_SCRIPTS, _sub))
-    for _d in ("wheels", "paths", "disks", "ciphers", "generators"):
-        _p = _os.path.join(_SCRIPTS, _sub, _d)
-        if _os.path.isdir(_p):
-            _sys.path.insert(0, _p)
-def _repo(name):
-    import os as _o
-    for _base, _dirs, _files in _o.walk(_SCRIPTS):
-        if name in _files:
-            return _o.path.join(_base, name)
-    return name
-_sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import os as _os
+from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 """Строит таблицу всех словоформ Войнича: слово / начало / конец / разбор.
 
 Вход: line-level транскрипция ZL (eva_lines.jsonl).

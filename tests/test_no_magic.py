@@ -120,3 +120,22 @@ class TestNoLocalInventories(unittest.TestCase):
                     bad.append(rel)
         self.assertEqual(bad, [], "свои формулы метрик (импортируйте metrics): %s"
                          % ", ".join(sorted(bad)))
+
+
+class TestNoBootstrap(unittest.TestCase):
+    """L1: блок _scripts_root() в скриптах больше не нужен — путь даёт пакет."""
+
+    PAT = re.compile(r"def _scripts_root|_SCRIPTS = _scripts_root\(\)")
+
+    def test_no_bootstrap(self):
+        bad = []
+        for base, _d, files in os.walk(os.path.join(ROOT, "scripts")):
+            if "__pycache__" in base:
+                continue
+            for f in files:
+                if f.endswith(".py") and self.PAT.search(
+                        open(os.path.join(base, f), encoding="utf-8",
+                             errors="ignore").read()):
+                    bad.append(os.path.relpath(os.path.join(base, f), ROOT))
+        self.assertEqual(bad, [], "уберите _scripts_root(): запускайте через -m "
+                                  "scripts.<путь>: %s" % ", ".join(sorted(bad)))

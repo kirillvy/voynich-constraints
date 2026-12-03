@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-# --- path bootstrap ---
-import os as _os, sys as _sys
-_SCRIPTS = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
-_sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+import os as _os
+from repo import SCRIPTS as _SCRIPTS, find_file as _repo  # пути к файлам scripts/
 import corpus
 """Банки против объектов: отличаются ли подписи статистически.
 

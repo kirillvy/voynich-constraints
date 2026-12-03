@@ -139,12 +139,12 @@
 ## 9. Воспроизведение
 
 ```bash
-python3 scripts/analysis/numbers/baseline.py       # восемь чисел, полная рукопись
-python3 scripts/analysis/numbers/compare.py        # сравнение при 30 000 токенов
-python3 scripts/analysis/numbers/glyph_rebase.py   # контрольная линейка на глифах
-python3 scripts/analysis/numbers/subset_matrix.py  # коридор по частям рукописи
-python3 scripts/analysis/numbers/claims.py         # проверка заявленных чисел
-python3 scripts/analysis/device/tune_foreign.py    # устройство из чужого текста
+python3 -m scripts.analysis.numbers.baseline       # восемь чисел, полная рукопись
+python3 -m scripts.analysis.numbers.compare        # сравнение при 30 000 токенов
+python3 -m scripts.analysis.numbers.glyph_rebase   # контрольная линейка на глифах
+python3 -m scripts.analysis.numbers.subset_matrix  # коридор по частям рукописи
+python3 -m scripts.analysis.numbers.claims         # проверка заявленных чисел
+python3 -m scripts.analysis.device.tune_foreign    # устройство из чужого текста
 ```
 
 Данные: `data/README.md` и `data/SOURCES.md`. Чужие тексты в репозиторий не входят
