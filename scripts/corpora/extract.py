@@ -1,5 +1,8 @@
-import sys, xml.etree.ElementTree as ET
+import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
+
+
 def text_of(p):
     try: root=ET.parse(p).getroot()
     except Exception: return ""

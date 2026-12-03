@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
 import corpus
+
 """Профиль связи ВНУТРИ строки по позициям: как слово k предсказывает k+1.
 
 Для каждой позиции k (1,2,3,…) считается MI «последний глиф слова k → первый
 глиф слова k+1», с выравниванием n по минимальному количеству пар и вычитанием
 нуль-модели. Сравниваются рукопись, настоящий текст и две версии устройства.
 """
-import json, collections, math, random
+import collections
+import json
+import math
+import random
+
 
 def mi(pairs):
     ca = collections.Counter(a for a, b in pairs); cb = collections.Counter(b for a, b in pairs)
@@ -45,6 +50,7 @@ for ln in open(corpus.path(corpus.EVA_LINES), encoding="utf-8"):
 print("рукопись:", " ".join("%d:%.3f" % (k, v[0]) for k, v in profile(lines).items()))
 
 from regexes import LETTER_RUN  # именованные регулярки
+
 w = [x.lower() for x in LETTER_RUN.findall(open(corpus.path(corpus.CUCINA), encoding="utf-8").read())][:40000]
 R = random.Random(5); it = []; i = 0
 while i < len(w) - 8:
@@ -52,6 +58,7 @@ while i < len(w) - 8:
 print("Cucina:  ", " ".join("%d:%.3f" % (k, v[0]) for k, v in profile(it).items()))
 
 from scripts.lib.out import device as D
+
 D.C_CLOSED = 200; D.RETURN = 0.30
 for name, kw in (("устр тау=25", dict(reset=True, share=0.35, tau=25)),
                  ("устр без зат", dict(reset=True, share=0.35)),

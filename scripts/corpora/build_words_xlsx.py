@@ -3,14 +3,14 @@
 Вход: line-level транскрипция ZL (eva_lines.jsonl).
 Выход: voynich_words.xlsx (3 листа).
 """
-import json
-import corpus  # путь к данным  # единый инвентарь
-import tables as T  # эталон и таблицы
 import collections
+import json
 import math
 
+import corpus  # путь к данным  # единый инвентарь
+import tables as T  # эталон и таблицы
 from openpyxl import Workbook
-from openpyxl.styles import Font, PatternFill, Alignment
+from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 

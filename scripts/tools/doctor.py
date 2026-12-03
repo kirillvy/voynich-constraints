@@ -25,7 +25,7 @@ def main():
         except Exception as e:
             problems.append("%s не установлен (%s)" % (m, e))
     try:
-        import mlx.core  # noqa: F401
+        import mlx.core
         print("mlx         %s" % getattr(mlx.core if False else __import__("mlx.core", fromlist=["x"]), "__version__", "есть"))
     except Exception:
         print("mlx         нет (необязательно: нейросетевые зонды)")

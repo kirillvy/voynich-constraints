@@ -3,10 +3,13 @@
     PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 emlap_lemmas.py ../corpora/EMLAP_ETL
 Пишет results/raw/emlap_lemmas.tsv (лемма, POS, частота) и печатает сводку.
 """
-import sys, os
+import os
+import sys
+
 import pandas as pd
-import results as R  # куда писать
 import report as rep  # вывод
+
+import results as R  # куда писать
 
 src = sys.argv[1] if len(sys.argv) > 1 else "../corpora/EMLAP_ETL"
 path = os.path.join(src, "data/emlap_corpus_public/emlap_tokens_df.parquet")

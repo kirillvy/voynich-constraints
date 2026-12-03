@@ -1,9 +1,12 @@
 """Омофоны той же длины + настоящая таблица стыка; латынь и рецептарий."""
-import collections, random
+import collections
+import random
+
 import corpus
-import device as _DEV  # имена файлов устройства
 import metrics as C
 import syllables as S
+
+import device as _DEV  # имена файлов устройства
 
 ms = [t for p in S.load_manuscript().values() for t in p]
 cnt = collections.Counter(s for t in ms for s in S.syllabify(t))

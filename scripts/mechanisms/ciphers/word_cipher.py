@@ -1,4 +1,5 @@
 import corpus
+
 """Шифр на уровне слова: слово = 1–2 кода из таблицы 84 двухзнаковых кодов.
 
 Идея: алфавит 31 знак не даёт 84 однознаковых кода, но 84 ДВУХзнаковых кода —
@@ -6,11 +7,13 @@ import corpus
 84 + 84² = 7140 — примерно словарь рукописи (см. canon.EVA).
 """
 import collections
-from regexes import LETTER_RUN  # именованные регулярки
-import tables as T  # эталон и таблицы
+
 import report as rep  # вывод
+import tables as T  # эталон и таблицы
+from regexes import LETTER_RUN  # именованные регулярки
 
 from scripts.lib.core import metrics as C
+
 VOW = set("aeiou")
 
 def codes_from_manuscript():

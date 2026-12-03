@@ -1,7 +1,12 @@
 import corpus
+
 """Попытка расшифровки краёв: первый/последний знак = позиции колёс (23/24)."""
-import json, collections
+import collections
+import json
+
 import report as rep  # вывод
+
+
 def it_words(p):
     out=[]
     for w in open(p,encoding="utf-8").read().lower().split():
@@ -33,11 +38,9 @@ def order_match(a,b):
     worse=0; tot=0
     for i,k in enumerate(sa[:n]):
         if pos[b[i]]<pos[a[k]]: pass
-    return
 # монотонность соответствия: сравнить ранги
 def spearman(a,b,m):
     xs=[a[k] for k in m if k in a]; ys=[b[m[k]] for k in m if k in b.values()]
-    return
 rep.note("\nподстановка по рангу (первые 8):")
 print("  начало:", [(k,v) for k,v in sorted(OI.items(),key=lambda x:-mi[x[0]])[:8]])
 print("  конец: ", [(k,v) for k,v in sorted(EQ.items(),key=lambda x:-me[x[0]])[:8]])

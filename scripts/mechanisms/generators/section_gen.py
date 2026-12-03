@@ -1,8 +1,15 @@
 import corpus
+
 """Генератор по разделам: у каждого раздела свои список слов и табличка переходов.
 Проверяем, воспроизводится ли привязка лексики к разделу (U(section|stem)=0.276)."""
-import json, random, math, collections, statistics as st
+import collections
+import json
+import math
+import random
+import statistics as st
+
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
 
 def clean(t):
     t=TAGS.sub("",t); t=BRACKETS.sub("",t)

@@ -10,7 +10,13 @@
 
 Запуск:  python3 wheel.py
 """
-import json, corpus, math, random, collections, statistics as st
+import collections
+import json
+import math
+import random
+import statistics as st
+
+import corpus
 import inventory as _inv  # единый инвентарь слогов
 
 EVA = corpus.path(corpus.EVA_LINES)
@@ -32,6 +38,7 @@ def load_voynich():
 
 # ---------------------------------------------------------------- устройство
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
 ONS, VOW, COD = _inv.ONS_FULL[:18], _inv.VOW, _inv.COD
 
 def wheel(n_lines=4100, on=ONS, vow=VOW, cod=COD, skew=1.5, two_syll=0.5,

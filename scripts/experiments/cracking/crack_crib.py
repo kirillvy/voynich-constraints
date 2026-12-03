@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 import corpus
+
 """Криб-атака на СВОЙ шифр: сколько нужно известных слов, чтобы прочитать остальное."""
-import re, collections
+import collections
+import re
+
 from regexes import LOWER_RUN  # именованные регулярки
+
 from scripts.lib.cipher import decode as d
+
 H = d.build_table(2); inv = d.inverse(H)
 CODES = sorted(inv, key=len, reverse=True)
 def enc_word(w): return "".join(H[ch][0] for ch in w)

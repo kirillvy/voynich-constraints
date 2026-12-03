@@ -1,7 +1,9 @@
 """Шаг (1): таблица стыка, выведенная из самой рукописи на уровне кодов.
 Свип λ — доля слов, у которых первый код выбирается по таблице.
 Итог: стык вытягивается максимум до 0.070 при эталонном (см. canon.EVA), а омофоны рушат внутри 1.66→1.09."""
-import collections, random
+import collections
+import random
+
 import corpus
 import metrics as C
 import syllables as S

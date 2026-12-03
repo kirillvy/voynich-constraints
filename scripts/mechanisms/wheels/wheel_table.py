@@ -13,7 +13,13 @@
 Запуск: python3 wheel_table.py            # подбор + отчёт
         python3 wheel_table.py --gen 200   # сгенерировать строки
 """
-import json, corpus, math, random, collections, statistics as st
+import collections
+import json
+import math
+import random
+import statistics as st
+
+import corpus
 import inventory as _inv  # единый инвентарь слогов
 
 EVA = corpus.path(corpus.EVA_LINES)
@@ -88,10 +94,11 @@ def wheel_lines(n_lines, ons, skew, two_syll, seed):
     return out
 
 # ------------------------------------------------------------- подбор колеса
-from canon import EVA as _C  # единственный источник (scripts/lib/canon.py)
 import metrics as C  # единая линейка
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 import report as rep  # вывод
+from canon import EVA as _C  # единственный источник (scripts/lib/canon.py)
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
 TARGET = dict(types=_C["types"], hapax=_C["hapax"], length=_C["length"],
               succ=_C["succ"], top10=_C["top10"], bnd=_C["boundary"], inn=_C["within"])
 

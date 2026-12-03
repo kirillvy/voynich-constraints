@@ -1,4 +1,5 @@
 import corpus
+
 """Currier A vs B: язык или жанр?
 
 В рукописи A почти целиком ботаника, B — звёзды и «биологический» раздел.
@@ -7,12 +8,13 @@ import corpus
 Чистое сравнение — на одном жанре: ботаника в A против ботаники в B.
 И контроль на жанр внутри одного языка: ботаника B против биологии B.
 """
+import collections
 import json
 import math
 import random
-import collections
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
 import report as rep  # вывод
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 
 random.seed(3)
 

@@ -16,15 +16,24 @@
     python3 scripts/lib/target.py путь/к/файлу.txt
 """
 import os
-import corpus  # пути к данным
 import sys
+
+import corpus  # пути к данным
 
 _here = os.path.dirname(os.path.abspath(__file__))
 if _here not in sys.path:
     sys.path.insert(0, _here)
-import metrics as C  # noqa: E402
+import metrics as C
+from canon import (  # noqa: F401
+    CORRIDOR,
+    EVA,
+    FOR_CALIBRATION,
+    GLYPH,
+    HELD_OUT,
+    MAP,
+    NOT_IN_ACCEPTANCE,
+)
 
-from canon import CORRIDOR, EVA, FOR_CALIBRATION, GLYPH, HELD_OUT, MAP, NOT_IN_ACCEPTANCE  # noqa: E402,F401
 
 def to_glyphs(w):
     for a, b in MAP:

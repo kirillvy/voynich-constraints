@@ -1,10 +1,17 @@
 #!/usr/bin/env python3
 import corpus
+
 """Взлом СВОЕГО шифра без ключа: инвентарь кодов известен, буквы — нет.
 Проверяем, восстанавливается ли привязка «код → буква» отжигом по итальянской модели."""
-import random, math, re, collections
+import collections
+import math
+import random
+import re
+
 from regexes import LOWER_RUN  # именованные регулярки
+
 from scripts.lib.cipher import decode as d
+
 AL = d.AL
 
 def norm(t): return [w for w in re.findall(LOWER_RUN, t.lower()) if len(w) > 2]

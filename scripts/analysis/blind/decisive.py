@@ -1,4 +1,5 @@
 import corpus
+
 """Решающий тест: несёт ли порядок слов информацию о следующем слове.
 
 Два объяснения дают разные предсказания:
@@ -10,10 +11,17 @@ import corpus
 Мера: выигрыш биграммной модели на отложенных строках при реальном порядке
 против перемешанного внутри строки.
 """
-import json, re, math, random, collections
-from scripts.lib.cipher import decode as _m_decode
+import collections
+import json
+import math
+import random
+import re
+
 from regexes import NOT_LOWER  # именованные регулярки
+
 import results as R  # куда писать
+from scripts.lib.cipher import decode as _m_decode
+
 
 def voy_lines():
     out=[]

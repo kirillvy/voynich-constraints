@@ -1,8 +1,14 @@
 import corpus
+
 """Свип правила расходования списка: закрытый класс + очередь, параметр возврата."""
-import json,collections,random
+import collections
+import json
+import random
+
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
 from scripts.mechanisms.wheels import wheel_final as w
+
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
     t=TAGS.sub("",t); t=BRACKETS.sub("",t)

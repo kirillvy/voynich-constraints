@@ -1,5 +1,12 @@
 import corpus
-from regexes import BRACKETS, LOWER_RUN, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки
+from regexes import (  # именованные регулярки
+    BRACKETS,
+    LOWER_RUN,
+    NOT_LETTER_DOT,
+    NOT_LOWER_SPACE,
+    TAGS,
+)
+
 """Зонд сложности: сколько бит на символ остаётся после модели заданной ёмкости.
 
 Аналог «модель запомнила дорожные работы»: большая модель запоминает строки, и её
@@ -11,11 +18,11 @@ from regexes import BRACKETS, LOWER_RUN, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  
 обученной на имитации. Если не дороже, чем под моделью, обученной на самом тексте,
 значит локальной структуры сверх имитации в рукописи нет.
 """
+import collections
 import json
-import re
 import math
 import random
-import collections
+import re
 
 random.seed(20261201)
 
@@ -41,6 +48,7 @@ lens = [len(ws) for ws in voy]
 # ---------------------------------------------------------------- имитация
 import inventory as _inv  # единый инвентарь
 import report as rep  # вывод
+
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE

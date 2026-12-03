@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 import corpus
+
 """Двухуровневое устройство: список слов (номенклатура) + табличка переходов на колене."""
-import random, collections
+import collections
+import random
+
 import inventory as _inv  # единый инвентарь слогов
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
 from scripts.mechanisms.wheels import wheel_final as w
 
 PRE = _inv.PRE_CHAIN

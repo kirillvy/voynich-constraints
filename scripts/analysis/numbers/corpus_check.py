@@ -1,11 +1,13 @@
 """Прогон любого корпуса той же батареей, что и рукопись.
 Использование: python3 corpus_check.py data/файл.txt [...]
 Печатает семь чисел + слоговой профиль + орфографические флажки эпохи."""
-import collections, sys
+import collections
+import sys
+
 import metrics as C
 import syllables as S
-
 from canon import EVA as REF  # канон: scripts/lib/canon.py (docs/INDEX.md)
+
 
 def text_of(path):
     t = open(path, encoding="utf-8", errors="ignore").read()

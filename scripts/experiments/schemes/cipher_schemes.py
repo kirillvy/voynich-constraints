@@ -1,5 +1,12 @@
 import corpus as _corpus
-from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER_SPACE, SPACES, TAGS  # именованные регулярки
+from regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    NOT_LOWER_SPACE,
+    SPACES,
+    TAGS,
+)
+
 """Проверка гипотезы «слово, распластанное по строке».
 
 Строим вербозный гомофонический шифр по латинскому источнику и варьируем
@@ -12,11 +19,11 @@ from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER_SPACE, SPACES, TAGS  # �
 Метрики считаются тем же кодом, что и для рукописи, и сравниваются с целями,
 которые даёт Rozanova & Temerev (2026) и мои собственные замеры.
 """
-import json
-import sys
-import random
 import collections
+import json
 import math
+import random
+import sys
 
 random.seed(20261201)
 
@@ -149,6 +156,7 @@ CODES = make_codes()
 # структурные коды: onset + гласная + coda из маленьких инвентарей
 import inventory as _inv  # единый инвентарь
 import report as rep  # вывод
+
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE

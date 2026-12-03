@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 import corpus
+
 """Сброс таблицы переходов на начале строки: что меняется.
 
 Сравниваются три генерации (без сброса, со сбросом, сброс + свободное первое
 слово) и рукопись. Метрики — C.metrics; отдельно MI на стыке слов ВНУТРИ строки
 и ЧЕРЕЗ границу строк, с поправкой на смещение маленькой выборки.
 """
-import json, random, collections, math
+import collections
+import json
+import math
+import random
+
 from scripts.lib.core import metrics as C
 from scripts.lib.out import device as D
+
 
 def mi(pairs):
     ca=collections.Counter(a for a,b in pairs); cb=collections.Counter(b for a,b in pairs)

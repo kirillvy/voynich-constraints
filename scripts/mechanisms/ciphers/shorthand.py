@@ -1,4 +1,5 @@
 import corpus
+
 """Скоропись и сокращения: три эксперимента, на которых держится один тезис.
 
 1. Дипломатическая запись против раскрытой (cremma-medieval-lat).
@@ -7,10 +8,17 @@ import corpus
 
 Печатает таблицу и сохраняет results/mechanisms/shorthand.md.
 """
-import re, glob, collections, math, random
+import collections
+import glob
+import math
+import random
+import re
 import xml.etree.ElementTree as ET
-import results as _res  # куда писать
+
 from regexes import LOWER_RUN  # именованные регулярки
+
+import results as _res  # куда писать
+
 
 def load_cremma():
     dipp, expp = [], []

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import corpus
+
 """Обратный ход: текст в духе Войнича -> латинские буквы.
 
 Зачем это здесь. У шифра из encode_old.py есть необратимая беда:
@@ -21,10 +22,12 @@ import corpus
 import random
 
 import inventory as _inv  # единый инвентарь
+
 ONSETS = _inv.ONS_DECODE
 import inventory as _inv  # единый инвентарь
-from regexes import NOT_LOWER  # именованные регулярки
 import report as rep  # вывод
+from regexes import NOT_LOWER  # именованные регулярки
+
 RHYMES = _inv.RHYMES
 CODES = [o + r for o in ONSETS for r in RHYMES]          # 84 штуки
 AL = "abcdefghilmnopqrstuvx"                              # 21 буква

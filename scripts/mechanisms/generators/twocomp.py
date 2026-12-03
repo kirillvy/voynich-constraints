@@ -1,4 +1,5 @@
 import corpus
+
 """Два компонента: маргинал начал из корпуса + слабый указатель (матрица стыка).
 
 Матрица J(последний, первый) строится так, чтобы
@@ -8,12 +9,17 @@ import corpus
 Подбор — IPF по строкам/столбцам при фиксированной форме связи T (лог-шансы
 таблицы переходов корпуса).
 """
-import json,collections,random
+import collections
+import json
+import random
+
 import numpy as np
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 import tables as T  # эталон и таблицы
+from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
 from scripts.lib.core import metrics as C
 from scripts.lib.out import device as D
+
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
     t=TAGS.sub("",t); t=BRACKETS.sub("",t)

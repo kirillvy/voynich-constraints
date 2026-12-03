@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import corpus
+
 """Раскладка: строка кончается не по распределению длин, а по ширине абзаца.
 
 Рукопись писалась в прямоугольник, который задаёт рисунок: ширина абзаца —
@@ -9,11 +10,16 @@ import corpus
 
 Запуск: python3 layout.py [seed]
 """
-import json, random, collections, statistics
-import device as _DEV  # имена файлов устройства
+import collections
+import json
+import random
+import statistics
+
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 
+import device as _DEV  # имена файлов устройства
 from scripts.mechanisms.wheels import wheel_final as w
+
 
 def clean(t):
     t = TAGS.sub("", t); t = BRACKETS.sub("", t)

@@ -6,7 +6,12 @@
 
 Запуск: python3 scripts/corpora/fetch_all.py [имя ...]
 """
-import os, re, sys, html, urllib.request
+import html
+import os
+import re
+import sys
+import urllib.request
+
 from regexes import DOTALL_TAGS  # именованные регулярки
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

@@ -1,10 +1,16 @@
 import corpus
+
 """Проверка устройства на отложенных страницах: 80% страниц — обучение, 20% — проверка.
 Вопрос: предсказывает ли машина то, чего в ней нет, или только пересчитывает виденное.
 """
-import collections, json, random
+import collections
+import json
+import random
+
 from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
 import results as R  # куда писать
+
 
 def clean_v(t):
     t = TAGS.sub("", t); t = BRACKETS.sub("", t)

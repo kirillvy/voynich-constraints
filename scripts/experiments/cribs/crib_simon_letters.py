@@ -1,7 +1,17 @@
+import collections
+import json
+import math
+import random
+import re
+import sys
+
 import corpus
-import re,json,collections,random,math,sys
-from regexes import NOT_LOWER, PUNCT_SPACE_TAGS  # именованные регулярки# именованные регулярки
 import tables as T  # эталон и таблицы
+from regexes import (  # именованные регулярки# именованные регулярки
+    NOT_LOWER,
+    PUNCT_SPACE_TAGS,
+)
+
 names=set()
 for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):
     p=line.rstrip("\n").split("\t")

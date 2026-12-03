@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import corpus
+
 """Шифр «диск с омофонами»: латинский текст -> текст в духе Войнича.
 
 Устройство XV века:
@@ -16,10 +17,15 @@ h2, связь внутри слова, связь через пробел, до
 
 Запуск: python3 encode_old.py
 """
-import json, math, random, collections, statistics as st
+import collections
+import json
+import math
+import random
+import statistics as st
+
 import inventory as _inv  # единый инвентарь
-from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER, TAGS  # именованные регулярки
 import report as rep  # вывод
+from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER, TAGS  # именованные регулярки
 
 # ---------------------------------------------------------------- шифр
 SILL = ["a", "ai", "aiin", "ar", "al", "am", "ar", "chal", "chel", "char",

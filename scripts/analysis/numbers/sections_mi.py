@@ -1,6 +1,14 @@
-import math,collections
+import collections
+import math
+
 import report as rep  # вывод
-from scripts.mechanisms.generators.section_gen import BY, entropy, gen  # переиспользуем функции
+
+from scripts.mechanisms.generators.section_gen import (  # переиспользуем функции
+    BY,
+    gen,
+)
+
+
 def train(lines,k=2):
     c=collections.Counter(); ctx=collections.Counter()
     for l in lines:

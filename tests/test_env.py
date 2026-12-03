@@ -19,6 +19,7 @@ class TestEnv(unittest.TestCase):
     def test_repo_root(self):
         """Корень репозитория определяется из пакета, а не поиском по диску."""
         import os
+
         import scripts
         self.assertTrue(os.path.isdir(os.path.join(scripts.REPO, "scripts")))
         self.assertTrue(os.path.isfile(os.path.join(scripts.REPO, "AGENTS.md")))

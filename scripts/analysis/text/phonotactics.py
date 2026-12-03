@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import corpus
+
 """Фонотактика: какие начала и хвосты слогов легальны и похоже ли это на язык.
 
 Три теста:
@@ -11,10 +12,19 @@ import corpus
 
 Запуск: python3 phonotactics.py
 """
-import json, re, collections, math, random
+import collections
+import json
+import math
+import random
+import re
 
 import inventory as _inv  # единый инвентарь
-from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки# именованные регулярки
+from regexes import (  # именованные регулярки# именованные регулярки
+    NOT_LOWER_PLUS,
+    PUNCT,
+    TAGS,
+)
+
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 SON = {"p": 1, "t": 1, "k": 1, "q": 1, "c": 1, "cth": 1, "ckh": 1, "cph": 1, "cfh": 1,
        "f": 2, "s": 2, "sh": 2, "ch": 2, "h": 2,

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 import corpus
+
 """Поиск таблицы омофонов, при которой диск воспроизводит словарь рукописи."""
-import random, collections
-import metrics as C  # единая линейка
+import collections
+import random
+
 import inventory as _inv  # единый инвентарь слогов
-from canon import EVA as REF  # единственный источник
-import tables as T  # эталон и таблицы
+import metrics as C  # единая линейка
 import report as rep  # вывод
+import tables as T  # эталон и таблицы
+from canon import EVA as REF  # единственный источник
 
 PRE = _inv.PRE_WHEEL
 CORE = _inv.CORE_WHEEL

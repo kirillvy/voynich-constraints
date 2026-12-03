@@ -1,4 +1,5 @@
 import corpus
+
 """Собирает data/emlap.txt из корпуса EMLAP (Early Modern Latin Alchemical Prints).
 
 Сам корпус в репозиторий не кладётся (37 МБ текста). Клонировать:
@@ -6,7 +7,9 @@ import corpus
 Затем:
     python3 build_emlap.py ../corpora/EMLAP_ETL
 """
-import sys, glob, os
+import glob
+import os
+import sys
 
 src = sys.argv[1] if len(sys.argv) > 1 else "../corpora/EMLAP_ETL"
 files = sorted(glob.glob(os.path.join(src, "data/emlap_corpus_public/emlap_txts/*.txt")))

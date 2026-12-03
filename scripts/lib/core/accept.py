@@ -5,13 +5,14 @@
     python3 scripts/lib/accept.py файл.txt
 """
 import os
-import corpus  # пути к данным
 import sys
+
+import corpus  # пути к данным
 
 _here = os.path.dirname(os.path.abspath(__file__))
 if _here not in sys.path:
     sys.path.insert(0, _here)
-from target import CORRIDOR, check, dev, show, to_glyphs  # noqa: F401,E402
+from target import CORRIDOR, check, dev, show, to_glyphs
 
 __all__ = ["CORRIDOR", "check", "dev", "show", "to_glyphs"]
 

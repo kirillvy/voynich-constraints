@@ -1,11 +1,12 @@
 import corpus
+
 """Простейший шифр: один знак на слог (силлабарий, без омофонов, без позиционных правил).
 Код = слог рукописи; соответствие — по рангу частоты: i-й итальянский слог -> i-й код.
 """
 import collections
 
-from scripts.lib.text import syllables as S
 from scripts.lib.core import metrics as C
+from scripts.lib.text import syllables as S
 
 ms = [w for w in S.load_manuscript() if w]
 inv = collections.Counter()
@@ -13,8 +14,9 @@ for w in ms:
     inv.update(S.syllabify(w))
 codes = [s for s, _ in inv.most_common()]
 
-from regexes import LETTER_RUN  # именованные регулярки
 import report as rep  # вывод
+from regexes import LETTER_RUN  # именованные регулярки
+
 raw = open(corpus.path(corpus.CUCINA), encoding="utf-8").read()
 words = [w.lower() for w in LETTER_RUN.findall(raw)]
 

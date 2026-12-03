@@ -1,13 +1,20 @@
-from canon import MAP  # noqa: F401  (единственный источник)
 import corpus
 import tables as T  # эталон и таблицы
+from canon import MAP
 from target import to_glyphs  # noqa: F401
+
 """Генератор-дерево: слово — путь по префиксному дереву рукописи (глифы ZL).
 Корень берётся таблицей стыка (шум eps), дальше ветви выбираются по весам,
 остановка — по доле токенов, кончающихся в узле."""
-import json,collections,random
+import collections
+import json
+import random
+
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
 from scripts.lib.core import metrics as C
+
+
 def glyphs(t):
     t=t.lower(); out=[]; i=0
     while i<len(t):
@@ -24,7 +31,7 @@ L=[[x for x in cleanv(r.get('text_clean') or '') if x] for r in recs if r.get('l
 tok=[glyphs(w) for l in L for w in l]
 CNT=collections.Counter(tuple(w) for w in tok)
 class N:
-    __slots__=("term","desc","kids")
+    __slots__=("desc", "kids", "term")
     def __init__(self): self.term=0; self.desc=0; self.kids={}
 ROOT=N()
 for w,c in CNT.items():

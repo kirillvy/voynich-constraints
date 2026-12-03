@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 import corpus
+
 """Двухуровневое устройство: список слов (номенклатура) + табличка переходов."""
-import random, collections
-from scripts.mechanisms.wheels import wheel_final as w
+import collections
 import json
+import random
+
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
+from scripts.mechanisms.wheels import wheel_final as w
+
+
 def cleanv(t):
     t=TAGS.sub("",t); t=BRACKETS.sub("",t)
     t=t.replace(",",".").replace(";",".").replace("?",".")

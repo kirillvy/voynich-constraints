@@ -11,6 +11,7 @@ from regexes import DE_HEADING, LETTER_RUN  # именованные регул�
 
 from scripts.lib.cipher import decode as D
 from scripts.lib.core import metrics as C
+
 H = D.build_table(2)          # буква -> 4 кода
 
 CODES = sorted({c for lst in H.values() for c in lst})

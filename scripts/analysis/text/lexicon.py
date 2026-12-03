@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import corpus
+
 """Словарный дешифратор: сколько в тексте разных «имён» и замыкается ли список.
 
 Три оценки объёма словаря по одному и тому же корпусу:
@@ -11,9 +12,19 @@ import corpus
 
 Запуск: python3 lexicon.py
 """
-import json, re, collections, random
+import collections
+import json
+import random
+import re
+
+from regexes import (  # именованные регулярки# именованные регулярки
+    NOT_LOWER_PLUS,
+    PUNCT,
+    TAGS,
+)
+
 from scripts.lib.text import layout as _m_layout
-from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки# именованные регулярки
+
 
 def load_manuscript():
     recs = [json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]

@@ -10,20 +10,26 @@
     python3 scripts/analysis/subset_matrix.py              # таблица + запись results/
     python3 scripts/analysis/subset_matrix.py score <файл> # сравнить текст с матрицей
 """
-import corpus
-
-from canon import MAP  # noqa: F401  (единственный источник)
-from target import to_glyphs  # noqa: F401
-
-import json, re
-import sys
+import json
+import re
 import statistics as st
-import metrics as C
+import sys
 
-from tables import METRICS, HEAD, FMT, MIN_TOK  # единое оформление (scripts/lib/tables.py)
-from regexes import PUNCT, TAGS  # именованные регулярки# именованные регулярки
-import results as R  # куда писать
+import corpus
+import metrics as C
 import report as rep  # вывод
+from canon import MAP  # noqa: F401  (единственный источник)
+from regexes import PUNCT, TAGS  # именованные регулярки# именованные регулярки
+from tables import (  # единое оформление (scripts/lib/tables.py)
+    FMT,
+    HEAD,
+    METRICS,
+    MIN_TOK,
+)
+from target import to_glyphs
+
+import results as R  # куда писать
+
 
 def load_lines():
     out = []

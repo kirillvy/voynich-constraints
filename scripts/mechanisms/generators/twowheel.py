@@ -4,9 +4,12 @@
 переводит слог в код, с омофонами по позиции колеса.
 """
 import random
-import inventory as _inv  # единый инвентарь
+
 import corpus  # пути к данным
+import inventory as _inv  # единый инвентарь
+
 from scripts.lib.core import metrics as C
+
 V = _inv.VOWELS_AEIOU
 CODES=["ch","sh","ct","ck","ok","ot","qo","dy","ai","ol","in","ar","or","al","ey","ee"]
 def syllables(w):
@@ -42,9 +45,10 @@ def run(path, count_mode="cycle", homophones=3, seed=1):
         out.append(w); k+=1
     m=C.metrics(out)
     return m
+import report as rep  # вывод
 from canon import EVA as MAN  # единственный источник (scripts/lib/canon.py)
 from regexes import LETTER_RUN  # именованные регулярки
-import report as rep  # вывод
+
 rep.header("корпус", pre_head=("счёт", "омо")); rep.line("рукопись", MAN, pre=("-", "-"))
 for p in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):
     for cm in ("cycle","plain","square"):

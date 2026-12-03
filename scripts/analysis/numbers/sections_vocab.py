@@ -1,5 +1,11 @@
 import collections
-from scripts.mechanisms.generators.section_gen import BY, entropy, gen  # переиспользуем функции
+
+from scripts.mechanisms.generators.section_gen import (  # переиспользуем функции
+    BY,
+    entropy,
+    gen,
+)
+
 
 def u_section_onset(pairs):   # pairs: (onset3, section)
     n=len(pairs); H=entropy(collections.Counter(s for _,s in pairs))

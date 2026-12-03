@@ -91,7 +91,8 @@ def audit(root=None):
 
     Это не запрет, а счётчик долга: перевод на line() идёт постепенно.
     """
-    import os, re
+    import os
+    import re
     if root is None:
         from scripts import SCRIPTS as root
     pat = re.compile(r'print\(\s*"%[-\d]*\w*.*тип')

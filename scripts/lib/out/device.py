@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os as _os
+
 """Генерация только из файлов устройства (device/), без обращения к корпусу.
 
 Правило: закрытый класс (C самых частых слов) берётся свободно; остальной
@@ -12,7 +13,9 @@ reset=True — на первом слове строки таблица не п�
 
 Запуск: python3 device.py [seed]
 """
-import sys, random, collections
+import collections
+import random
+import sys
 
 from scripts.mechanisms.wheels import wheel_final as w
 

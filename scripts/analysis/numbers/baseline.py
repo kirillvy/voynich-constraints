@@ -5,6 +5,7 @@
 import corpus
 import metrics as C
 
+
 def man_tokens():
     return corpus.manuscript()
 
@@ -13,6 +14,7 @@ def file_tokens(p):
 
 import corpora  # единый реестр корпусов
 import record as rec  # типизированная запись
+
 
 def run():
     """Собрать запись «все корпуса на одной линейке»."""

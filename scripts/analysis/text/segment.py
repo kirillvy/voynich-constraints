@@ -1,10 +1,16 @@
-from canon import MAP  # noqa: F401  (единственный источник)
 import corpus
+from canon import MAP
 from target import to_glyphs  # noqa: F401
+
 """Сегментация сплошного потока глифов по дереву-словарю (DP по лог-частотам).
 Контроль — та же процедура на латыни."""
-import json,collections,math
+import collections
+import json
+import math
+
 from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
+
 def glyphs(t):
     t=t.lower(); out=[]; i=0
     while i<len(t):

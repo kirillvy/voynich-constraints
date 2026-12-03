@@ -11,7 +11,6 @@
 import os
 
 import results as R
-
 from scripts import REPO as ROOT  # корень репозитория
 
 # каталог -> (что это, кто пишет, строгий ли учёт)

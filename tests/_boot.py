@@ -9,4 +9,4 @@ import sys as _sys
 _ROOT = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 if _ROOT not in _sys.path:
     _sys.path.insert(0, _ROOT)
-import scripts  # noqa: F401,E402  — выставляет пути
+import scripts  # noqa: F401  — выставляет пути

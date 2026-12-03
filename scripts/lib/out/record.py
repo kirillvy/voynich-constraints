@@ -21,8 +21,9 @@ import json
 import os
 import sys
 
-import results as R
 import tables as _T
+
+import results as R
 
 SCHEMA = 1
 

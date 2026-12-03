@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Таблица путей v3: явные адреса переходов (12x12, по 7 путей из ячейки)."""
 import random
+
 import inventory as _inv  # единый инвентарь
 import tables as T  # эталон и таблицы
+
 from scripts.mechanisms.wheels import wheel_final as w
+
 SYL = _inv.SYL_PATH
 R0=random.Random(4); SYL=sorted(set(SYL)); R0.shuffle(SYL)
 RC = _inv.RC

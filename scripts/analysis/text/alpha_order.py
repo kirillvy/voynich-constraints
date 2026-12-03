@@ -1,4 +1,5 @@
 import corpus
+
 """Проверка: упорядочена ли таблица по инициалу (алфавитный порядок названий).
 
 Если код названия начинается со знака, зависящего от первой буквы латинского
@@ -6,7 +7,11 @@ import corpus
 а последовательность первых знаков — монотонно идти по алфавиту (или в обратном
 порядке, что и есть контроль).
 """
-import json, random, statistics, collections
+import collections
+import json
+import random
+import statistics
+
 
 def first_glyph(w):
     for g in ("cth","ckh","cfh","cph","ch","sh"):

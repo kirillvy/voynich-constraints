@@ -1,8 +1,12 @@
 import corpus
+
 """Верхние границы для трёх классов шифра: слово, буква, слог (+ слова в начале строк)."""
-import json, collections
+import collections
+import json
+
 import inventory as _inv  # единый инвентарь
 import report as rep  # вывод
+
 V = _inv.VOWELS_AEIOU | {"y"}
 def syl(w): return max(1,sum(1 for ch in w if ch in V))
 def load_ms():

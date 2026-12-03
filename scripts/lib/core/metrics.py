@@ -10,10 +10,13 @@
 Замер тот же, что на рукописи: типы, гапакс, длина, h2, продолжения,
 топ-10 биграмм, MI внутри слова, MI на стыке.
 """
-import math, random, collections
+import collections
+import math
+import random
+
+import corpus  # пути к данным
 import inventory as _inv  # единый инвентарь
 import syllables as S
-import corpus  # пути к данным
 
 # Эталон — только из canon.py (scripts/lib/canon.py). Копий здесь нет.
 from canon import EVA as REF

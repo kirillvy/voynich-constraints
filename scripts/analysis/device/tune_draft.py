@@ -1,11 +1,16 @@
 """Подбор параметров устройства (список + табличка + очередь) под 8 чисел рукописи.
 Генерация только из device/*.tsv, без обращения к тексту рукописи.
 """
-import collections, json, random
-import device as _DEV  # имена файлов устройства
+import collections
+import json
+import random
+
 import metrics as C  # единая линейка
-import results as R  # куда писать
 import report as rep  # вывод
+
+import device as _DEV  # имена файлов устройства
+import results as R  # куда писать
+
 
 def load():
     lex = []

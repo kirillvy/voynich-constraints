@@ -11,9 +11,11 @@
 
 Разделы: numbers, device, structure, mechanisms, archive, raw.
 """
-import json, os
+import json
+import os
 
 from scripts import REPO as ROOT  # корень репозитория
+
 DIR = os.path.join(ROOT, "results")
 
 # --- разделы ---------------------------------------------------------------

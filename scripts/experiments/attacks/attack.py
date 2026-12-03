@@ -12,12 +12,16 @@ B) Ключа нет. Кодируем со случайным выбором о
 
 Запуск: python3 attack.py
 """
-import difflib, collections, random
+import collections
+import difflib
+import random
+
 import corpus  # пути к данным
-import numpy as np
 import decode as D
-import roundtrip as R
+import numpy as np
 import report as rep  # вывод
+import roundtrip as R
+
 
 def metrics(plain, orig, n):
     H = D.build_table(2)

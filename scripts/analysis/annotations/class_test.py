@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 import corpus
+
 """Банки против объектов: отличаются ли подписи статистически.
 
 Если текст — каталог названий, классы «сосуд» и «растение» должны вести себя
 как обычные слова. Если это шифр связного текста, содержимое сосудов (сироп,
 мазь) может давать свой морфологический класс.
 """
-import random, statistics, collections
+import collections
+import random
+import statistics
+
 import record as rec  # типизированная запись
+
 
 def load():
     rows = [l.rstrip("\n").split("\t") for l in open(corpus.path(corpus.LABELS), encoding="utf-8")][1:]

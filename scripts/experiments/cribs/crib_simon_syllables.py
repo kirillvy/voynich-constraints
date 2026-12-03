@@ -1,8 +1,19 @@
+import collections
+import json
+import math
+import random
+import re
+
 import corpus
-import re,json,collections,random,math
-from regexes import NOT_LOWER, PUNCT_SPACE_TAGS  # именованные регулярки# именованные регулярки
 import tables as T  # эталон и таблицы
+from regexes import (  # именованные регулярки# именованные регулярки
+    NOT_LOWER,
+    PUNCT_SPACE_TAGS,
+)
+
 from scripts.lib.text import syllables as S
+
+
 def sy(w): return S.syllabify(w)
 names=set()
 for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):

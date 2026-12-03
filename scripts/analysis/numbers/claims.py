@@ -1,11 +1,16 @@
 import corpus
+
 """Одна выгрузка: четыре уцелевших утверждения о рукописи против контролей.
 A adjMI  B внутрисловная/стыковая MI  C новизна словаря  D числовой слой
 Запуск из корня репозитория: python3 claims.py
 """
-import re, math, collections
-from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
+import collections
+import math
+import re
+
 import report as rep  # вывод
+from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
 
 def clean_v(t):
     t = TAGS.sub("", t)

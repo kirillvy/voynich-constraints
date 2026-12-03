@@ -4,7 +4,11 @@
 Источник: https://ancientlibrary.net/anonymous-tractatus-de-herbis/1/ … /6/
 Выдача: data/tractatus.txt — по строке на строку рукописи (слова из <span class="w">).
 """
-import re, html, urllib.request, pathlib
+import html
+import pathlib
+import re
+import urllib.request
+
 import corpus  # пути к данным
 from regexes import TAGS  # именованные регулярки
 

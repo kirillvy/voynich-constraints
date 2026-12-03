@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Таблица путей v2: короткие слоги (1-2 знака), ветвление, вход по последней букве."""
 import random
+
 import inventory as _inv  # единый инвентарь
 import tables as T  # эталон и таблицы
+
 from scripts.mechanisms.wheels import wheel_final as w
 
 SYL = _inv.SYL_PATH

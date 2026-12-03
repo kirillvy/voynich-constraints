@@ -7,14 +7,17 @@
 
 Запуск: python3 scripts/analysis/numbers/compare.py [N]
 """
-import os, sys
+import os
+import sys
+
 import corpus
+
 _SCRIPTS = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(_SCRIPTS, "lib"))
-import metrics as C
-
 import corpora  # единый реестр: какие корпуса и в каком порядке
+import metrics as C
 import record as rec  # типизированная запись
+
 
 def run(n=30000):
     """Запись «рукопись и корпуса при равном объёме»."""

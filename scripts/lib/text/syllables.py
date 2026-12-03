@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 import os as _os
-import inventory as _inv  # единый инвентарь
-from scripts.lib.text import layout as _m_layout
+
 import corpus  # пути к данным (data/third_party и т.д.)
+import inventory as _inv  # единый инвентарь
+
+from scripts.lib.text import layout as _m_layout
+
 """Слоговой тест: разложить слова на слоги по позиционной статистике и посмотреть,
 получается ли замкнутый инвентарь (силлабарий) или открытый набор (фонетическая запись).
 
@@ -12,9 +15,15 @@ dy, ly, ry — это C+V).
 
 Запуск: python3 syllables.py
 """
-import json, re, collections, statistics, random, math
+import collections
+import json
+import math
+import random
+import re
+import statistics
 
 from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки
+
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 
 def glyphs(w):

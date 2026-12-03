@@ -1,4 +1,5 @@
 import corpus
+
 """Нейрo-зонд на MLX: есть ли структура дальше n-грамм?
 
 Сравниваем три корпуса одинакового объёма при одинаковой ёмкости модели
@@ -11,16 +12,16 @@ import corpus
 Запуск:
   PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12 nn_probe.py
 """
-import json
-import re
-import math
-import random
 import collections
-
+import json
+import math
 import os
+import random
+import re
+
 import mlx.core as mx
-import mlx.nn as nn
 import mlx.optimizers as optim
+from mlx import nn
 from mlx.utils import tree_flatten
 
 random.seed(7)
@@ -46,9 +47,16 @@ lens = [len(ws) for ws in voy_lines]
 
 # имитация тем же генератором, что и раньше
 import inventory as _inv  # единый инвентарь
-from regexes import BRACKETS, LOWER_RUN, NOT_LETTER_DOT, NOT_LOWER_SPACE, TAGS  # именованные регулярки# именованные регулярки
-import tables as T  # эталон и таблицы
 import report as rep  # вывод
+import tables as T  # эталон и таблицы
+from regexes import (  # именованные регулярки# именованные регулярки
+    BRACKETS,
+    LOWER_RUN,
+    NOT_LETTER_DOT,
+    NOT_LOWER_SPACE,
+    TAGS,
+)
+
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI
 CODAS = _inv.COD_BASE

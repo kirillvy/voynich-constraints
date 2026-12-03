@@ -13,16 +13,18 @@
 """
 
 import itertools
+
 import corpus
 import metrics as C
-from target import to_glyphs  # глифовая линейка
-import syllables as S
 import morpheme as M
+import syllables as S
+from target import to_glyphs  # глифовая линейка
 
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
-from tables import HEAD as NAMES  # единые подписи
 import report as rep  # вывод
+from tables import HEAD as NAMES  # единые подписи
+
 
 def load(path, limit=None):
     toks = corpus.file(path)

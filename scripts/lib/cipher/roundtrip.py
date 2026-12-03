@@ -10,7 +10,10 @@
 
 Запуск: python3 roundtrip.py
 """
-import math, collections, re
+import collections
+import math
+import re
+
 import corpus  # пути к данным
 import decode as D
 import report as rep  # вывод

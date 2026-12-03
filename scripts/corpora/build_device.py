@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 import corpus
+
 """Собирает файлы устройства из корпуса: список слов, таблицу переходов,
 распределение длин строк и инвентарь колеса.
 
 Выход: device/lexicon.tsv, device/transitions.tsv, device/lengths.tsv, device/wheel.tsv
 Запуск: python3 build_device.py
 """
-import json, collections, os
+import collections
+import json
+import os
+
 import inventory as _inv  # единый инвентарь слогов
-import device as _DEV  # имена файлов устройства
 from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
+import device as _DEV  # имена файлов устройства
+
 
 def clean(t):
     t = TAGS.sub("", t); t = BRACKETS.sub("", t)
@@ -77,8 +83,7 @@ with open(_DEV.path(_DEV.PARAGRAPH_LINES), "w", encoding="utf-8") as f:
 with open(_DEV.path(_DEV.WHEEL), "w", encoding="utf-8") as f:
     f.write("slot\tsymbol\tweight\n")
     for slot, inv in (("prefix", PRE), ("core", CORE), ("vowel", VOW), ("suffix", SUF)):
-        for s in inv:
-            f.write("%s\t%s\t1\n" % (slot, s or "∅"))
+        f.writelines("%s\t%s\t1\n" % (slot, s or "∅") for s in inv)
 
 print("устройство собрано: %d слов, %d переходов, %d строк, %d узлов колеса"
       % (len(freq), len(tr), len(ln), len(PRE) + len(CORE) + len(VOW) + len(SUF)))

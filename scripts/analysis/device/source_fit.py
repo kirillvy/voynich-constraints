@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Строит устройство (список+таблица) из ЧУЖОГО текста и сравнивает выход с рукописью."""
-import sys, os, random, collections
+import collections
+import os
+import random
+import sys
+
 import corpus
 import metrics as C
 import report as rep  # вывод

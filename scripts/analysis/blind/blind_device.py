@@ -13,22 +13,25 @@ share, reset. Настройка только на четырёх числах (
 Запуск из корня: python3 scripts/analysis/blind_device.py [self|blind]
 """
 
-import sys
-import corpus
 import collections
 import itertools
 import multiprocessing as mp
 import os
+import sys
+
+import corpus
 import metrics as C
 import syllables as S
-import device as D
 from target import to_glyphs  # EVA -> глифы
+
+import device as D
 
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
-from tables import HEAD as NAMES  # единые подписи
-import report as rep  # вывод
 import record as rec  # типизированная запись
+import report as rep  # вывод
+from tables import HEAD as NAMES  # единые подписи
+
 
 def load(path):
     return corpus.file(path)

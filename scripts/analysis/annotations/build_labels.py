@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import corpus
+
 """Разметка «подпись → объект» для страниц с банками (фармацевтический раздел).
 
 Правило: подписи идут блоками; первый блок страницы — верхний ряд, каждый
@@ -11,7 +12,9 @@ import corpus
 
 Выход: data/annotations/labels.tsv
 """
-import json, collections
+import collections
+import json
+
 from regexes import SPACES, TAGS  # именованные регулярки
 
 PHARMA = ["f88r", "f88v", "f89r1", "f89r2", "f89v1", "f89v2",

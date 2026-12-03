@@ -8,15 +8,21 @@
 
 Запуск: python3 anneal.py [restarts]
 """
-import math, random, sys, collections
-import inventory as _inv  # единый инвентарь
+import collections
+import math
+import random
+import sys
+
 import corpus  # пути к данным
+import inventory as _inv  # единый инвентарь
 import syllables as S
 
 AL = _inv.LATIN_ALPHABET
-from regexes import NOT_LOWER  # именованные регулярки
-import results as R  # куда писать
 import report as rep  # вывод
+from regexes import NOT_LOWER  # именованные регулярки
+
+import results as R  # куда писать
+
 
 def load_words(path):
     out = []

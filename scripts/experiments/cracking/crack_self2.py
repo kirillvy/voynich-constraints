@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
 import corpus
+
 """Взлом своего шифра v2: частотная инициализация + отжиг + словарный бонус."""
-import random, math, re, collections
+import collections
+import math
+import random
+import re
+
 from regexes import LOWER_RUN  # именованные регулярки
+
 from scripts.lib.cipher import decode as d
+
 AL = d.AL
 ITAL = "eaionlrtscdupmvghfbqz"   # частотный порядок итальянского
 def norm(t): return [w for w in re.findall(LOWER_RUN, t.lower()) if len(w) > 2]
@@ -25,7 +32,7 @@ def greedy(tok, m):
 
 def run(cipher, codes, lm, DICT, seed, iters=8000):
     R = random.Random(seed)
-    freq = collections.Counter(cipher.replace(" ", "")[i:i+1] for i in range(0, 1))  # заглушка
+    freq = collections.Counter(cipher.replace(" ", "")[i:i+1] for i in range(1))  # заглушка
     cnt = collections.Counter()
     toks = cipher.split()
     # частота кодов (жадно по известному инвентарю)

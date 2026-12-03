@@ -13,6 +13,7 @@
 """
 
 import collections
+
 import inventory as _inv  # единый инвентарь
 import metrics as C
 

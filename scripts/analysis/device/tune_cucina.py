@@ -1,15 +1,19 @@
 """Можно ли подогнать параметры так, чтобы машина из Cucina дала метрики рукописи?"""
-import collections, json, sys
-import corpus  # пути к данным
-from scripts.lib.core import metrics as C
-from scripts.lib.out import tables as T
-from scripts.analysis.device import tune_foreign as TF  # оттуда gen()
+import collections
+import json
+import sys
 
-from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
-from regexes import LETTER_RUN  # именованные регулярки
-import results as R  # куда писать
+import corpus  # пути к данным
 import corpus as _corpus  # пути к данным
 import report as rep  # вывод
+from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
+from regexes import LETTER_RUN  # именованные регулярки
+
+import results as R  # куда писать
+from scripts.analysis.device import tune_foreign as TF  # оттуда gen()
+from scripts.lib.core import metrics as C
+from scripts.lib.out import tables as T
+
 
 def corpus(path):
     raw = open(path, encoding="utf-8").read()

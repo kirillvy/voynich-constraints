@@ -37,8 +37,8 @@ class TestNoDuplicatedLists(unittest.TestCase):
     ALLOWED = {os.path.join("scripts", "lib", "core", "canon.py"),
                os.path.join("scripts", "lib", "out", "corpora.py"),
                os.path.join("scripts", "lib", "core", "metrics.py")}
-    PAT = [re.compile(r"^MAP\s*=\s*\[", re.M),
-           re.compile(r"^(FILES|CORPORA)\s*=\s*\[", re.M)]
+    PAT = [re.compile(r"^MAP\s*=\s*\[", re.MULTILINE),
+           re.compile(r"^(FILES|CORPORA)\s*=\s*\[", re.MULTILINE)]
 
     def test_lists(self):
         bad = []
@@ -62,7 +62,7 @@ class TestNoLocalTableCode(unittest.TestCase):
     """L4d: список мерок, подписи и форматы — только в lib/tables.py."""
 
     ALLOWED = {os.path.join("scripts", "lib", "out", "tables.py")}
-    PAT = [re.compile(r"^(METRICS|HEAD|FMT)\s*=\s*[\[{]", re.M),
+    PAT = [re.compile(r"^(METRICS|HEAD|FMT)\s*=\s*[\[{]", re.MULTILINE),
            re.compile(r'\| корпус \| типы')]
 
     def test_tables(self):
@@ -116,7 +116,7 @@ class TestNoLocalInventories(unittest.TestCase):
                     continue
                 if re.search(r"^def metrics\(", open(os.path.join(base, f),
                                                      encoding="utf-8",
-                                                     errors="ignore").read(), re.M):
+                                                     errors="ignore").read(), re.MULTILINE):
                     bad.append(rel)
         self.assertEqual(bad, [], "свои формулы метрик (импортируйте metrics): %s"
                          % ", ".join(sorted(bad)))
@@ -280,7 +280,8 @@ class TestRecords(unittest.TestCase):
     """L5: записи в results/data — валидные и одного формата."""
 
     def test_records_schema(self):
-        import glob, json
+        import glob
+        import json
         files = glob.glob(os.path.join(ROOT, "results", "data", "*.json"))
         for p in files:
             with open(p, encoding="utf-8") as f:

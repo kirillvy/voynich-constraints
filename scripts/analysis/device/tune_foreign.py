@@ -2,17 +2,20 @@
 Устройство (список слов + таблица переходов + распределение длин строк) строится
 из текста-источника, затем те же параметры перебора, что и в tune_grid.py.
 """
-import collections, json, random
+import collections
+import json
+import random
+
 import corpus
-import device as _DEV  # имена файлов устройства
+import report as rep  # вывод
 import tables as T  # эталон и таблицы
-
-from scripts.lib.core import metrics as C
-
 from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
 from regexes import LETTER_RUN  # именованные регулярки
+
+import device as _DEV  # имена файлов устройства
 import results as R  # куда писать
-import report as rep  # вывод
+from scripts.lib.core import metrics as C
+
 
 def corpus_words(path):
     raw = open(corpus.path(path), encoding="utf-8").read()
