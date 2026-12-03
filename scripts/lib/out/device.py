@@ -77,17 +77,18 @@ def _rotate(wd, shift, kind):
 
 
 def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False, tau=None,
-        rot=0, rot_kind="word", rot_step=1, c=C_CLOSED):
+        rot=0, rot_kind="word", rot_step=1, c=C_CLOSED, qcap=0, lex=None):
     R = random.Random(seed)
+    lex = lex if lex is not None else LEX
     byfirst = collections.defaultdict(list)
-    for wd, q in LEX: byfirst[wd[0]].append(wd)
-    lex_sorted = sorted(LEX, key=lambda x: -x[1])
+    for wd, q in lex: byfirst[wd[0]].append(wd)
+    lex_sorted = sorted(lex, key=lambda x: -x[1])
     closed = [wd for wd, q in lex_sorted[:c]]
     openq = [wd for wd, q in lex_sorted[c:]]
     R.shuffle(openq)
     byf_open = collections.defaultdict(list)
     for wd in openq: byf_open[wd[0]].append(wd)
-    closed_w = {wd: q for wd, q in LEX}
+    closed_w = {wd: q for wd, q in lex}
     out, prev, _used = [], "a", 0
     state = 0
     while len(out) < nlines:
@@ -112,7 +113,10 @@ def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False, tau=None
                 avail = byf_open.get(ch, [])
                 if avail:
                     wd = avail.pop()
-                    if R.random() < RETURN: byf_open[ch].append(wd)
+                    if R.random() < RETURN:
+                        q = byf_open[ch]
+                        if qcap and len(q) >= qcap: q.pop(0)
+                        q.append(wd)
                 else:
                     wd = R.choice(pool or closed)
             if rot:
