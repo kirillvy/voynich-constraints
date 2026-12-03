@@ -67,7 +67,7 @@ def main():
           f"Оглавление Tractatus: {len(toc)} названий, {len(st)} основ; "
           f"список Симона: {len(sim)} названий, {len(ss)} основ; "
           f"с Симоном: точных общих основ: **{len(exact)}**, близких (префикс): {len(near)}; "
-          f"с полным списком вещей (`simon_items.txt`, {len(items)} названий, "
+          f"с полным списком вещей (`simon_items.tsv`, {len(items)} названий, "
           f"{len(si)} основ): **{len(exact_items)}** общих.", "",
           "| Tractatus | Симон |", "|---|---|"]
     md += [f"| {a} | {b} |" for a, b in exact]
