@@ -11,10 +11,10 @@
 Запуск: ./run -m scripts.experiments.probes.currier_split
 """
 import json
-import random
 
 from scripts.lib.core import metrics as C
 from scripts.lib.core.target import to_glyphs
+from scripts.lib.out import corpus
 from scripts.lib.out import results as R
 from scripts.lib.out import tables as T
 
@@ -24,7 +24,7 @@ SEEDS = (1, 2, 3)
 def lines():
     """Строки абзацев с меткой Currier: (язык, страница, токены)."""
     out = []
-    with open("data/third_party/eva_lines.jsonl", encoding="utf-8") as f:
+    with open(corpus.path(corpus.EVA_LINES), encoding="utf-8") as f:
         for raw in f:
             r = json.loads(raw)
             if r.get("line_type") != "paragraph":
