@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Собирает файлы устройства из корпуса: список слов, таблицу переходов,
 распределение длин строк и инвентарь колеса.
@@ -11,10 +11,13 @@ import collections
 import json
 import os
 
-import inventory as _inv  # единый инвентарь слогов
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
-
-import device as _DEV  # имена файлов устройства
+from scripts.lib.out import device as _DEV  # имена файлов устройства
+from scripts.lib.text import inventory as _inv  # единый инвентарь слогов
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 
 def clean(t):

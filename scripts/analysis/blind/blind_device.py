@@ -19,18 +19,17 @@ import multiprocessing as mp
 import os
 import sys
 
-import corpus
-import metrics as C
-import syllables as S
-from target import to_glyphs  # EVA -> глифы
-
-import device as D
+from scripts.lib.core import metrics as C
+from scripts.lib.core.target import to_glyphs  # EVA -> глифы
+from scripts.lib.out import corpus
+from scripts.lib.out import device as D
+from scripts.lib.text import syllables as S
 
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
-import record as rec  # типизированная запись
-import report as rep  # вывод
-from tables import HEAD as NAMES  # единые подписи
+from scripts.lib.out import record as rec  # типизированная запись
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out.tables import HEAD as NAMES  # единые подписи
 
 
 def load(path):

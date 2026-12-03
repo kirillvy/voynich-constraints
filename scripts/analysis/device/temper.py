@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Темперированная таблица переходов: маргинал держим, силу связи крутим.
 w(ch|prev) ∝ marg(ch) * (p(ch|prev)/marg(ch))**beta
@@ -7,11 +7,14 @@ import collections
 import json
 import random
 
-import tables as T  # эталон и таблицы
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
-
 from scripts.lib.core import metrics as C
 from scripts.lib.out import device as D
+from scripts.lib.out import tables as T  # эталон и таблицы
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):

@@ -2,9 +2,8 @@
 """Колесо с таблицей путей: ячейки с жёсткими стрелками, слово = путь по таблице."""
 import random
 
-import inventory as _inv  # единый инвентарь слогов
-import report as rep  # вывод
-
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text import inventory as _inv  # единый инвентарь слогов
 from scripts.mechanisms.wheels import wheel_final as w
 
 ONS, VOW, COD = _inv.ONS_PATH, _inv.VOW, _inv.COD_PATH

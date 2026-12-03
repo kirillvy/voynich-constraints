@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Разметка «подпись → объект» для страниц с банками (фармацевтический раздел).
 
@@ -15,7 +15,7 @@ import corpus
 import collections
 import json
 
-from regexes import SPACES, TAGS  # именованные регулярки
+from scripts.lib.text.regexes import SPACES, TAGS  # именованные регулярки
 
 PHARMA = ["f88r", "f88v", "f89r1", "f89r2", "f89v1", "f89v2",
           "f99r", "f99v", "f100r", "f100v", "f101r", "f101v",

@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 import os as _os
 
-import corpus  # пути к данным (data/third_party и т.д.)
-import inventory as _inv  # единый инвентарь
-
+from scripts.lib.out import corpus  # пути к данным (data/third_party и т.д.)
+from scripts.lib.text import inventory as _inv  # единый инвентарь
 from scripts.lib.text import layout as _m_layout
 
 """Слоговой тест: разложить слова на слоги по позиционной статистике и посмотреть,
@@ -22,7 +21,11 @@ import random
 import re
 import statistics
 
-from regexes import NOT_LOWER_PLUS, PUNCT, TAGS  # именованные регулярки
+from scripts.lib.text.regexes import (  # именованные регулярки
+    NOT_LOWER_PLUS,
+    PUNCT,
+    TAGS,
+)
 
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
 

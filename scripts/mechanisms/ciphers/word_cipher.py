@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Шифр на уровне слова: слово = 1–2 кода из таблицы 84 двухзнаковых кодов.
 
@@ -8,11 +8,10 @@ import corpus
 """
 import collections
 
-import report as rep  # вывод
-import tables as T  # эталон и таблицы
-from regexes import LETTER_RUN  # именованные регулярки
-
 from scripts.lib.core import metrics as C
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import tables as T  # эталон и таблицы
+from scripts.lib.text.regexes import LETTER_RUN  # именованные регулярки
 
 VOW = set("aeiou")
 

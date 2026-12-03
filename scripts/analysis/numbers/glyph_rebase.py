@@ -7,17 +7,18 @@
 """
 import os as _os
 
-import corpora  # единый реестр корпусов
-import corpus
-import metrics as C
-import report as rep  # вывод
-import syllables as S
-import tables  # единое оформление таблиц
-from canon import MAP  # noqa: F401  (единственный источник)
-from target import to_glyphs
-
-import device as D
-import results as R  # куда писать
+from scripts.lib.core import metrics as C
+from scripts.lib.core.canon import MAP  # noqa: F401  (единственный источник)
+from scripts.lib.core.target import to_glyphs
+from scripts.lib.out import (
+    corpora,  # единый реестр корпусов
+    corpus,
+    tables,  # единое оформление таблиц
+)
+from scripts.lib.out import device as D
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import results as R  # куда писать
+from scripts.lib.text import syllables as S
 
 
 def file_tokens(path):

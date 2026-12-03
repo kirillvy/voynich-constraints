@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Диск с цепным выбором омофона: индекс сдвигается от буквы к букве (ротор с трещоткой)."""
 import collections
 import random
 
-import inventory as _inv  # единый инвентарь слогов
-import metrics as C  # единая линейка
-import report as rep  # вывод
-import tables as T  # эталон и таблицы
-from canon import EVA as REF  # единственный источник
+from scripts.lib.core import metrics as C  # единая линейка
+from scripts.lib.core.canon import EVA as REF  # единственный источник
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import tables as T  # эталон и таблицы
+from scripts.lib.text import inventory as _inv  # единый инвентарь слогов
 
 PRE = _inv.PRE_CHAIN
 CORE = _inv.CORE_CHAIN

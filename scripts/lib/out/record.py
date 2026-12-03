@@ -5,7 +5,7 @@
 а печать и markdown собираются из него. Тогда изменение числа видно в git
 как изменение одного поля, а не как переформатированная таблица.
 
-    import record as rec
+    from scripts.lib.out import record as rec
     r = rec.make("tune_cucina",
                  columns=rec.METRIC_COLUMNS + [("C", "C", "%d")],
                  rows=[{"C": 200, "types": 5292, ...}],
@@ -21,9 +21,8 @@ import json
 import os
 import sys
 
-import tables as _T
-
-import results as R
+from scripts.lib.out import results as R
+from scripts.lib.out import tables as _T
 
 SCHEMA = 1
 

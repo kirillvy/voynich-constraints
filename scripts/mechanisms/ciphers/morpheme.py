@@ -14,8 +14,8 @@
 
 import collections
 
-import inventory as _inv  # единый инвентарь
-import metrics as C
+from scripts.lib.core import metrics as C
+from scripts.lib.text import inventory as _inv  # единый инвентарь
 
 ALPHA = _inv.EVA_ALPHABET
 PREFIX_CODES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -83,7 +83,7 @@ def encode_corpus(toks, P=5, S=5, M=11, onset=False):
 
 
 if __name__ == "__main__":
-    import syllables as S_
+    from scripts.lib.text import syllables as S_
     toks = [w for p in S_.load_manuscript().values() for w in p]
     enc = encode_corpus(toks, 5, 5, 11)
     m = C.metrics(enc)

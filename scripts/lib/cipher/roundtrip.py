@@ -14,9 +14,9 @@ import collections
 import math
 import re
 
-import corpus  # пути к данным
-import decode as D
-import report as rep  # вывод
+from scripts.lib.cipher import decode as D
+from scripts.lib.out import corpus  # пути к данным
+from scripts.lib.out import report as rep  # вывод
 
 N_LETTERS = 800
 

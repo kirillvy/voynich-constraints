@@ -17,11 +17,15 @@ import math
 import random
 import statistics as st
 
-import corpus
-import inventory as _inv  # единый инвентарь
+from scripts.lib.out import corpus
+from scripts.lib.text import inventory as _inv  # единый инвентарь
 
 EVA = corpus.path(corpus.EVA_LINES)
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 PRE = _inv.PRE_WHEEL
 CORE = _inv.CORE_WHEEL

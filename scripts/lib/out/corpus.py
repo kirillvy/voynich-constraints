@@ -9,21 +9,12 @@
 """
 import os
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-if _HERE not in os.sys.path:
-    os.sys.path.insert(0, _HERE)
-import report as rep  # вывод
+from scripts.lib.out import report as rep  # вывод
 
 START = ("*** START OF", "INCOMINCIASI IL LIBRO DE LA COCINA")
 END = ("*** END OF", "End of Project Gutenberg")
 
-def _root():
-    d = _HERE
-    while d != os.path.dirname(d) and not os.path.isdir(os.path.join(d, "data")):
-        d = os.path.dirname(d)
-    return d
-
-ROOT = _root()
+from scripts import REPO as ROOT  # корень репозитория
 
 _DIRS = ("third_party", "corpora", "annotations", "notes")
 
@@ -82,7 +73,9 @@ def file(name, cut=True):
             if i >= 0:
                 t = t[:i]
                 break
-    from metrics import norm  # ленивый импорт: metrics тянет syllables → layout
+    from scripts.lib.core.metrics import (
+        norm,  # ленивый импорт: metrics тянет syllables → layout
+    )
     return [w for w in (norm(x) for x in t.split()) if w]
 
 def manuscript(lines=False):
@@ -91,7 +84,7 @@ def manuscript(lines=False):
     lines=True — список строк (как в ZL); иначе плоский список токенов.
     Части слов, попавшие в line_type != paragraph (подписи и т.п.), сюда не входят.
     """
-    import syllables as S
+    from scripts.lib.text import syllables as S
     pages = S.load_manuscript()
     if lines:
         return [p for p in pages.values()]

@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Поиск таблицы омофонов, при которой диск воспроизводит словарь рукописи."""
 import collections
 import random
 
-import inventory as _inv  # единый инвентарь слогов
-import metrics as C  # единая линейка
-import report as rep  # вывод
-import tables as T  # эталон и таблицы
-from canon import EVA as REF  # единственный источник
+from scripts.lib.core import metrics as C  # единая линейка
+from scripts.lib.core.canon import EVA as REF  # единственный источник
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text import inventory as _inv  # единый инвентарь слогов
 
 PRE = _inv.PRE_WHEEL
 CORE = _inv.CORE_WHEEL
@@ -26,23 +25,23 @@ def make_pool(n, seed):
     return sorted(s)
 
 def make_table(pool, alloc, H, seed):
-    R=random.Random(seed); T={}
+    R=random.Random(seed); TAB={}
     for i,c in enumerate(AL):
         fr=FR[c]/max(1,tot)
         if alloc=="uniform": h=H
         elif alloc=="inv":   h=max(2,min(16,round(H*(0.03/max(fr,1e-4)))))
         elif alloc=="tail":  h=max(2,min(16,round(1.2/max(fr,1e-4)**0.7)))
         h=min(h,len(pool))
-        T[c]=R.sample(pool,h) if h<len(pool) else list(pool)
-    return T
+        TAB[c]=R.sample(pool,h) if h<len(pool) else list(pool)
+    return TAB
 
-def encode(inp,T,wl,seed):
+def encode(inp,TAB,wl,seed):
     R=random.Random(seed); out=[]; prev=""
     for word in inp.split():
         L=R.randint(*wl)
         ws=[]
-        for c in [c for c in word if c in T][:L]:
-            h=T[c]; k=R.randrange(len(h)); ws.append(h[k]); prev=c
+        for c in [c for c in word if c in TAB][:L]:
+            h=TAB[c]; k=R.randrange(len(h)); ws.append(h[k]); prev=c
         if ws: out.append("".join(ws))
     return out
 
@@ -72,8 +71,8 @@ for n in (120,180,240):
     for alloc in ("uniform","inv","tail"):
         for H in (4,6,8,10):
             for wl in ((1,2),(1,1),(1,3)):
-                T=make_table(pool,alloc,H,2)
-                L=encode(src,T,wl,3)
+                TAB=make_table(pool,alloc,H,2)
+                L=encode(src,TAB,wl,3)
                 lines=[L[i:i+8] for i in range(0,len(L),8)]
                 m=metrics_of_lines(lines); m["cfg"]=f"n{n}/{alloc}/H{H}/{wl}"
                 best.append((score(m),m))

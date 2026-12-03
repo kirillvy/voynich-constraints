@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
 """Совместимость: приёмка переехала в `target.py` (единый источник чисел).
 
-    from accept import check      # работает как раньше
+    from scripts.lib.core.accept import check      # работает как раньше
     python3 scripts/lib/accept.py файл.txt
 """
 import os
 import sys
 
-import corpus  # пути к данным
-
-_here = os.path.dirname(os.path.abspath(__file__))
-if _here not in sys.path:
-    sys.path.insert(0, _here)
-from target import CORRIDOR, check, dev, show, to_glyphs
+from scripts.lib.core.target import CORRIDOR, check, dev, show, to_glyphs
+from scripts.lib.out import corpus  # пути к данным
 
 __all__ = ["CORRIDOR", "check", "dev", "show", "to_glyphs"]
 

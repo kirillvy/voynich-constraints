@@ -16,8 +16,8 @@ import math
 import random
 import statistics as st
 
-import corpus
-import inventory as _inv  # единый инвентарь слогов
+from scripts.lib.out import corpus
+from scripts.lib.text import inventory as _inv  # единый инвентарь слогов
 
 EVA = corpus.path(corpus.EVA_LINES)
 ORDER = 5          # берём порядок 5 как сжатый компромисс
@@ -37,7 +37,11 @@ def load_voynich():
     return [l for l in lines if len(l) >= 2]
 
 # ---------------------------------------------------------------- устройство
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 ONS, VOW, COD = _inv.ONS_FULL[:18], _inv.VOW, _inv.COD
 

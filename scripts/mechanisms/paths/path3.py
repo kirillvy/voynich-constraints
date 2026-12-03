@@ -2,9 +2,8 @@
 """Таблица путей v3: явные адреса переходов (12x12, по 7 путей из ячейки)."""
 import random
 
-import inventory as _inv  # единый инвентарь
-import tables as T  # эталон и таблицы
-
+from scripts.lib.out import tables as T  # эталон и таблицы
+from scripts.lib.text import inventory as _inv  # единый инвентарь
 from scripts.mechanisms.wheels import wheel_final as w
 
 SYL = _inv.SYL_PATH

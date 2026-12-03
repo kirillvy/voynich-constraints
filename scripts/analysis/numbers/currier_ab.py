@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Currier A vs B: язык или жанр?
 
@@ -13,8 +13,12 @@ import json
 import math
 import random
 
-import report as rep  # вывод
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 random.seed(3)
 

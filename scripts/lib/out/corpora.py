@@ -5,7 +5,7 @@
 а списки в скриптах расходились (13 корпусов в compare.py, 10 в baseline.py,
 6 в glyph_rebase.py). Теперь набор задаётся ключами реестра.
 
-    import corpora
+    from scripts.lib.out import corpora
     toks  = corpora.load("cucina")            # все токены
     toks  = corpora.load("cucina", n=30000)   # ровно 30 000 (правило равных объёмов)
     rows  = corpora.table(["cucina", "pliny"]) # [(заголовок, метрики), ...]
@@ -15,14 +15,9 @@
 таблицах, которые используют `pairs()`. Файл ищется через corpus.path().
 """
 import os
-import sys
 
-import corpus
-
-_here = os.path.dirname(os.path.abspath(__file__))
-if _here not in sys.path:
-    sys.path.insert(0, _here)
-import metrics as C
+from scripts.lib.core import metrics as C
+from scripts.lib.out import corpus
 
 # ключ → заголовок в таблицах, файл, семья, примечание
 CORPORA = {

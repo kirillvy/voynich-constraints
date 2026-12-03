@@ -12,7 +12,7 @@ import re
 import sys
 import urllib.request
 
-from regexes import DOTALL_TAGS  # именованные регулярки
+from scripts.lib.text.regexes import DOTALL_TAGS  # именованные регулярки
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "data", "third_party")

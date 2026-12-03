@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Диск с неравномерной раздачей омофонов: подбор таблицы под словарь рукописи."""
 import random
 
-import inventory as _inv  # единый инвентарь слогов
-import tables as T  # эталон и таблицы
-
+from scripts.lib.out import tables as T  # эталон и таблицы
+from scripts.lib.text import inventory as _inv  # единый инвентарь слогов
 from scripts.mechanisms.wheels import wheel_final as w
 
 PRE = _inv.PRE_WHEEL

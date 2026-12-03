@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Двухуровневое устройство: список слов (номенклатура) + табличка переходов."""
 import collections
 import json
 import random
 
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
-
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 from scripts.mechanisms.wheels import wheel_final as w
 
 

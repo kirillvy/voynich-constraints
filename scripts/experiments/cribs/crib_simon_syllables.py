@@ -4,14 +4,12 @@ import math
 import random
 import re
 
-import corpus
-import tables as T  # эталон и таблицы
-from regexes import (  # именованные регулярки# именованные регулярки
+from scripts.lib.out import corpus
+from scripts.lib.text import syllables as S
+from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
     NOT_LOWER,
     PUNCT_SPACE_TAGS,
 )
-
-from scripts.lib.text import syllables as S
 
 
 def sy(w): return S.syllabify(w)
@@ -44,8 +42,8 @@ cur=score(mp); best=dict(mp); bs=cur
 codes=list(code)
 for it in range(800):
     m=dict(mp); c=random.choice(codes); m[c]=random.choice(inv)
-    s=score(m); T=2.0*(0.01/2.0)**(it/800)
-    if s>=cur or random.random()<math.exp((s-cur)/max(T,1e-9)):
+    s=score(m); temp=2.0*(0.01/2.0)**(it/800)
+    if s>=cur or random.random()<math.exp((s-cur)/max(temp,1e-9)):
         mp,cur=m,s
         if s>bs: bs,cur=s,s; best=dict(m)
 print("отжиг: лучший вес %.1f"%bs)

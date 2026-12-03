@@ -1,11 +1,11 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Верхняя граница для слоговой подстановки: хватает ли итальянских слов по слогам."""
 import collections
 import json
 
-import inventory as _inv  # единый инвентарь
-import report as rep  # вывод
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text import inventory as _inv  # единый инвентарь
 
 V = _inv.VOWELS_AEIOU | {"y"}
 def syl(w):

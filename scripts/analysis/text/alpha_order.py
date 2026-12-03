@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Проверка: упорядочена ли таблица по инициалу (алфавитный порядок названий).
 

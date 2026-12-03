@@ -1,6 +1,6 @@
-import corpus
-from canon import MAP
-from target import to_glyphs  # noqa: F401
+from scripts.lib.core.canon import MAP
+from scripts.lib.core.target import to_glyphs  # noqa: F401
+from scripts.lib.out import corpus
 
 """Сегментация сплошного потока глифов по дереву-словарю (DP по лог-частотам).
 Контроль — та же процедура на латыни."""
@@ -8,7 +8,12 @@ import collections
 import json
 import math
 
-from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    LETTER_RUN,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 
 def glyphs(t):

@@ -5,12 +5,11 @@
   (2) связь на стыке слов (см. canon.EVA["boundary"]),
   (3) связь внутри слова (1.67).
 """
-import corpus  # пути к данным
-import tables as T  # эталон и таблицы
-from regexes import DE_HEADING, LETTER_RUN  # именованные регулярки
-
 from scripts.lib.cipher import decode as D
 from scripts.lib.core import metrics as C
+from scripts.lib.out import corpus  # пути к данным
+from scripts.lib.out import tables as T  # эталон и таблицы
+from scripts.lib.text.regexes import DE_HEADING, LETTER_RUN  # именованные регулярки
 
 H = D.build_table(2)          # буква -> 4 кода
 

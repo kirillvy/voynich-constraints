@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Шифр «диск с омофонами»: латинский текст -> текст в духе Войнича.
 
@@ -23,9 +23,14 @@ import math
 import random
 import statistics as st
 
-import inventory as _inv  # единый инвентарь
-import report as rep  # вывод
-from regexes import BRACKETS, NOT_LETTER_DOT, NOT_LOWER, TAGS  # именованные регулярки
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text import inventory as _inv  # единый инвентарь
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    NOT_LOWER,
+    TAGS,
+)
 
 # ---------------------------------------------------------------- шифр
 SILL = ["a", "ai", "aiin", "ar", "al", "am", "ar", "chal", "chel", "char",

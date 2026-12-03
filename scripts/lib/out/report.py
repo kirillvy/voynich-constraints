@@ -5,7 +5,7 @@
 а таблицы — через `tables.py`, чтобы один и тот же набор чисел выглядел
 одинаково в любом прогоне.
 
-    import report as rep
+    from scripts.lib.out import report as rep
 
     rep.title("Устройство: подгонка")
     rep.line("рукопись", canon.EVA)              # строка в формате таблицы
@@ -16,7 +16,7 @@
 """
 import os as _os
 
-import tables as _T
+from scripts.lib.out import tables as _T
 
 _HEADER_PRINTED = {"on": False}
 _QUIET = {"on": bool(_os.environ.get("VOYNICH_QUIET"))}
@@ -116,7 +116,7 @@ def audit(root=None):
 
 
 if __name__ == "__main__":
-    from canon import EVA
+    from scripts.lib.core.canon import EVA
     title("report.py — пример")
     line("рукопись", EVA)
     note("строка собрана tables.row(), шапка — tables.header()")

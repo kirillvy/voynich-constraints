@@ -5,13 +5,13 @@
 `device.py`. Здесь — только то, что создаёт сам проект, чтобы было видно,
 куда какая запись идёт и кто её производит.
 
-    from outputs import DIRS, KNOWN
+    from scripts.lib.out.outputs import DIRS, KNOWN
     python3 -m scripts.lib.outputs        # что где лежит и что не зарегистрировано
 """
 import os
 
-import results as R
 from scripts import REPO as ROOT  # корень репозитория
+from scripts.lib.out import results as R
 
 # каталог -> (что это, кто пишет, строгий ли учёт)
 # строгий: имя файла должно быть в KNOWN; свободный: имена задаются по ходу опыта,

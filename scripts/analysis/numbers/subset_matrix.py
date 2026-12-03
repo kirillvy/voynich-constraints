@@ -15,20 +15,22 @@ import re
 import statistics as st
 import sys
 
-import corpus
-import metrics as C
-import report as rep  # вывод
-from canon import MAP  # noqa: F401  (единственный источник)
-from regexes import PUNCT, TAGS  # именованные регулярки# именованные регулярки
-from tables import (  # единое оформление (scripts/lib/tables.py)
+from scripts.lib.core import metrics as C
+from scripts.lib.core.canon import MAP  # noqa: F401  (единственный источник)
+from scripts.lib.core.target import to_glyphs
+from scripts.lib.out import corpus
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import results as R  # куда писать
+from scripts.lib.out.tables import (  # единое оформление (scripts/lib/tables.py)
     FMT,
     HEAD,
     METRICS,
     MIN_TOK,
 )
-from target import to_glyphs
-
-import results as R  # куда писать
+from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
+    PUNCT,
+    TAGS,
+)
 
 
 def load_lines():

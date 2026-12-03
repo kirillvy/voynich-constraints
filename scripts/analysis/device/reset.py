@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Сброс таблицы переходов на начале строки: что меняется.
 

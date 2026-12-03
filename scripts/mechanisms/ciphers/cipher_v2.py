@@ -2,11 +2,10 @@
 import collections
 import random
 
-import corpus
-import metrics as C
-import syllables as S
-
-import device as _DEV  # имена файлов устройства
+from scripts.lib.core import metrics as C
+from scripts.lib.out import corpus
+from scripts.lib.out import device as _DEV  # имена файлов устройства
+from scripts.lib.text import syllables as S
 
 ms = [t for p in S.load_manuscript().values() for t in p]
 cnt = collections.Counter(s for t in ms for s in S.syllabify(t))
@@ -48,7 +47,7 @@ def encode(words, codes, homs=1, table=None, seed=11):
 if __name__ == "__main__":
     lat = (corpus.file(corpus.CATO) + corpus.file(corpus.LATIN))[:34960]
     it = corpus.file(corpus.CUCINA)
-    from canon import EVA
+    from scripts.lib.core.canon import EVA
     C.show("РУКОПИСЬ", dict(EVA))
     for name, ws in [("латынь", lat), ("рецептарий", it)]:
         print("--- %s (%d слов)" % (name, len(ws)))

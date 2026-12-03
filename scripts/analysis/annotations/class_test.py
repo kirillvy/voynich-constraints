@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Банки против объектов: отличаются ли подписи статистически.
 
@@ -11,7 +11,7 @@ import collections
 import random
 import statistics
 
-import record as rec  # типизированная запись
+from scripts.lib.out import record as rec  # типизированная запись
 
 
 def load():

@@ -1,5 +1,5 @@
-import corpus as _corpus
-from regexes import (  # именованные регулярки
+from scripts.lib.out import corpus as _corpus
+from scripts.lib.text.regexes import (  # именованные регулярки
     BRACKETS,
     NOT_LETTER_DOT,
     NOT_LOWER_SPACE,
@@ -154,8 +154,8 @@ def make_codes(n_homophones=3, minlen=2, maxlen=3):
 CODES = make_codes()
 
 # структурные коды: onset + гласная + coda из маленьких инвентарей
-import inventory as _inv  # единый инвентарь
-import report as rep  # вывод
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text import inventory as _inv  # единый инвентарь
 
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI

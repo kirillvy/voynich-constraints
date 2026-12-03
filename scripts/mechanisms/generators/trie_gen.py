@@ -1,7 +1,7 @@
-import corpus
-import tables as T  # эталон и таблицы
-from canon import MAP
-from target import to_glyphs  # noqa: F401
+from scripts.lib.core.canon import MAP
+from scripts.lib.core.target import to_glyphs  # noqa: F401
+from scripts.lib.out import corpus
+from scripts.lib.out import tables as T  # эталон и таблицы
 
 """Генератор-дерево: слово — путь по префиксному дереву рукописи (глифы ZL).
 Корень берётся таблицей стыка (шум eps), дальше ветви выбираются по весам,
@@ -10,9 +10,12 @@ import collections
 import json
 import random
 
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
-
 from scripts.lib.core import metrics as C
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 
 def glyphs(t):

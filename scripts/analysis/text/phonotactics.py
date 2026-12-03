@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Фонотактика: какие начала и хвосты слогов легальны и похоже ли это на язык.
 
@@ -18,8 +18,8 @@ import math
 import random
 import re
 
-import inventory as _inv  # единый инвентарь
-from regexes import (  # именованные регулярки# именованные регулярки
+from scripts.lib.text import inventory as _inv  # единый инвентарь
+from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
     NOT_LOWER_PLUS,
     PUNCT,
     TAGS,

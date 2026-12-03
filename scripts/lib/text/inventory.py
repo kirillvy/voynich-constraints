@@ -5,14 +5,14 @@
 Свои копии в скриптах запрещены: расхождение на один знак меняет все числа
 (и уже меняло).
 
-    from inventory import ONS_FULL, VOW, COD
+    from scripts.lib.text.inventory import ONS_FULL, VOW, COD
 
 * `MULTI`, `VOWELS` — слоговой разбор (двух-трёхзнаковые знаки и гласные);
 * `ONS_FULL`, `VOW`, `COD` — инвентарь колеса (24 начала, 4 гласные, 7 концов);
 * `ONS_BASE`, `COD_BASE` — инвентарь шифровальных схем;
 * `ONS_MORPH`, `ONS_DECODE` — наборы для морфемного кода и для декодера.
 """
-from canon import MAP  # единственный источник списка глифов
+from scripts.lib.core.canon import MAP  # единственный источник списка глифов
 
 # --- слоговой разбор -------------------------------------------------------
 MULTI = [g for g, _code in MAP]   # ["cth", "ckh", "cfh", "cph", "ch", "sh"]

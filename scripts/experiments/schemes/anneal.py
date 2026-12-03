@@ -13,15 +13,14 @@ import math
 import random
 import sys
 
-import corpus  # пути к данным
-import inventory as _inv  # единый инвентарь
-import syllables as S
+from scripts.lib.out import corpus  # пути к данным
+from scripts.lib.text import inventory as _inv  # единый инвентарь
+from scripts.lib.text import syllables as S
 
 AL = _inv.LATIN_ALPHABET
-import report as rep  # вывод
-from regexes import NOT_LOWER  # именованные регулярки
-
-import results as R  # куда писать
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import results as R  # куда писать
+from scripts.lib.text.regexes import NOT_LOWER  # именованные регулярки
 
 
 def load_words(path):

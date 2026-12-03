@@ -1,5 +1,5 @@
-import corpus
-from regexes import (  # именованные регулярки
+from scripts.lib.out import corpus
+from scripts.lib.text.regexes import (  # именованные регулярки
     BRACKETS,
     LOWER_RUN,
     NOT_LETTER_DOT,
@@ -46,8 +46,8 @@ N_TOK = sum(len(ws) for ws in voy)
 lens = [len(ws) for ws in voy]
 
 # ---------------------------------------------------------------- имитация
-import inventory as _inv  # единый инвентарь
-import report as rep  # вывод
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text import inventory as _inv  # единый инвентарь
 
 ONSETS = _inv.ONS_BASE
 NUCLEI = _inv.NUCLEI

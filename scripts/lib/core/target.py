@@ -5,7 +5,7 @@
 Любой скрипт, которому нужен «эталон рукописи», импортирует отсюда —
 своих копий чисел в коде быть не должно (правило 1 из AGENTS.md).
 
-    from target import EVA, GLYPH, CORRIDOR, dev, report, check
+    from scripts.lib.core.target import EVA, GLYPH, CORRIDOR, dev, report, check
 
     EVA["succ"]                     # 8.23 — среднее по полной рукописи в единицах EVA
     GLYPH["length"]                 # 4.456 — то же на глифах
@@ -18,13 +18,8 @@
 import os
 import sys
 
-import corpus  # пути к данным
-
-_here = os.path.dirname(os.path.abspath(__file__))
-if _here not in sys.path:
-    sys.path.insert(0, _here)
-import metrics as C
-from canon import (  # noqa: F401
+from scripts.lib.core import metrics as C
+from scripts.lib.core.canon import (  # noqa: F401
     CORRIDOR,
     EVA,
     FOR_CALIBRATION,
@@ -33,6 +28,7 @@ from canon import (  # noqa: F401
     MAP,
     NOT_IN_ACCEPTANCE,
 )
+from scripts.lib.out import corpus  # пути к данным
 
 
 def to_glyphs(w):

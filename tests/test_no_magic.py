@@ -290,7 +290,7 @@ class TestRecords(unittest.TestCase):
             self.assertEqual(rec.get("schema"), 1, name + ": schema")
             self.assertIn("columns", rec, name)
             self.assertIn("rows", rec, name)
-            import results as R
+            from scripts.lib.out import results as R
             self.assertIn(rec["name"], R.RECORDS, name + ": имя не в results.RECORDS")
             keys = {c["key"] for c in rec["columns"]}
             for row in rec["rows"]:
@@ -301,6 +301,6 @@ class TestOutputs(unittest.TestCase):
     """L6: в строгих каталогах нет незарегистрированных файлов."""
 
     def test_no_unknown_outputs(self):
-        import outputs
+        from scripts.lib.out import outputs
         self.assertEqual(outputs.audit(), [],
                          "файлы вне инвентаря outputs.KNOWN")

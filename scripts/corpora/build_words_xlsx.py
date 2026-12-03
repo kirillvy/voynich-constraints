@@ -7,12 +7,16 @@ import collections
 import json
 import math
 
-import corpus  # путь к данным  # единый инвентарь
-import tables as T  # эталон и таблицы
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+
+from scripts.lib.out import corpus  # путь к данным  # единый инвентарь
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 CORPUS = corpus.path(corpus.EVA_LINES)
 OUT = "voynich_words.xlsx"
@@ -35,7 +39,7 @@ with open(CORPUS) as fh:
 words = [w for ws in lines for w in ws]
 tok = collections.Counter(words)
 N = sum(tok.values())
-T = len(tok)
+NTOK = len(tok)
 
 # ---------- инвентарь аффиксов ----------
 def types_with(s, side):
@@ -89,7 +93,7 @@ for rank, (w, n) in enumerate(tok.most_common(), 1):
 def end_share(suf):
     t = sum(n for w, n in tok.items() if w.endswith(suf))
     ty = sum(1 for w in tok if w.endswith(suf))
-    return 100 * t / N, 100 * ty / T
+    return 100 * t / N, 100 * ty / NTOK
 
 # ---------- книга ----------
 wb = Workbook()
@@ -160,7 +164,7 @@ wsum.cell(r, 1, "Манускрипт Войнича — словоформы, �
 r += 2
 for k, v in (("Корпус", "ZL / EVA, 227 страниц"),
              ("Токенов (словоупотреблений)", N),
-             ("Словоформ (разных слов)", T),
+             ("Словоформ (разных слов)", NTOK),
              ("Продуктивных начал (≥30 слов)", len(PROD_P)),
              ("Продуктивных концов (≥30 слов)", len(PROD_S))):
     wsum.cell(r, 1, k)
@@ -181,7 +185,7 @@ for suf in ("iin", "aiin", "edy", "dy", "ol", "ar", "or"):
     wsum.cell(r, 3, round(b, 1))
     r += 1
 a = 100 * sum(n for w, n in tok.items() if w.endswith(("iin", "edy"))) / N
-b = 100 * sum(1 for w in tok if w.endswith(("iin", "edy"))) / T
+b = 100 * sum(1 for w in tok if w.endswith(("iin", "edy"))) / NTOK
 wsum.cell(r, 1, "на -iin или -edy вместе").font = Font(bold=True)
 wsum.cell(r, 2, round(a, 1)).font = Font(bold=True)
 wsum.cell(r, 3, round(b, 1)).font = Font(bold=True)

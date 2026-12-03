@@ -2,8 +2,7 @@
 """Таблица путей с ветвлением: у ячейки 2-3 стрелки, вход в случайный столбец."""
 import random
 
-import inventory as _inv  # единый инвентарь слогов
-
+from scripts.lib.text import inventory as _inv  # единый инвентарь слогов
 from scripts.mechanisms.wheels import wheel_final as w
 
 ONS, VOW, COD = _inv.ONS_PATH, _inv.VOW, _inv.COD_PATH

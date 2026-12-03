@@ -5,10 +5,9 @@
 """
 import random
 
-import corpus  # пути к данным
-import inventory as _inv  # единый инвентарь
-
 from scripts.lib.core import metrics as C
+from scripts.lib.out import corpus  # пути к данным
+from scripts.lib.text import inventory as _inv  # единый инвентарь
 
 V = _inv.VOWELS_AEIOU
 CODES=["ch","sh","ct","ck","ok","ot","qo","dy","ai","ol","in","ar","or","al","ey","ee"]
@@ -45,9 +44,11 @@ def run(path, count_mode="cycle", homophones=3, seed=1):
         out.append(w); k+=1
     m=C.metrics(out)
     return m
-import report as rep  # вывод
-from canon import EVA as MAN  # единственный источник (scripts/lib/canon.py)
-from regexes import LETTER_RUN  # именованные регулярки
+from scripts.lib.core.canon import (
+    EVA as MAN,  # единственный источник (scripts/lib/canon.py)
+)
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text.regexes import LETTER_RUN  # именованные регулярки
 
 rep.header("корпус", pre_head=("счёт", "омо")); rep.line("рукопись", MAN, pre=("-", "-"))
 for p in (corpus.path(corpus.CUCINA),corpus.path(corpus.MEDIT),corpus.path(corpus.MARTINO)):

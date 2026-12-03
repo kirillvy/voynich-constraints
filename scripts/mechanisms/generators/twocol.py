@@ -1,14 +1,13 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Две колонки-колеса (начало и конец) + средняя колонка из чужого языка."""
 import collections
 import json
 import random
 
-import report as rep  # вывод
-import tables as T  # эталон и таблицы
-
 from scripts.lib.core import metrics as C
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import tables as T  # эталон и таблицы
 
 
 def ms_tokens():

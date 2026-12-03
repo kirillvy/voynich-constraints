@@ -4,7 +4,7 @@
 Любая таблица в проекте собирается здесь, чтобы два прогона одного и того же
 эксперимента нельзя было сравнить «на глаз» по-разному.
 
-    import tables
+    from scripts.lib.out import tables
     tables.show([("Cucina", m)])              # печать
     s = tables.table([("Cucina", m)])         # строка markdown
     tables.row("Cucina", m)                   # одна строка без заголовка
@@ -48,14 +48,14 @@ def show(rows, first="корпус", pre_head=(), extra_head=(), pres=None, extr
 
 if __name__ == "__main__":
     try:
-        from canon import EVA
+        from scripts.lib.core.canon import EVA
     except ImportError:
         EVA = dict(types=0, hapax=0, length=0, h2=0, succ=0, top10=0, within=0, boundary=0)
     show([("рукопись", EVA)])
 
 def reference(unit="eva"):
     """Эталон рукописи из canon.py — всегда актуальный, без копий в скриптах."""
-    import canon
+    from scripts.lib.core import canon
     return dict(canon.GLYPH if unit == "glyph" else canon.EVA)
 
 def ref_row(name="рукопись", unit="eva", pre=(), extra=()):

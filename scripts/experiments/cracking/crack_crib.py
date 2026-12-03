@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Криб-атака на СВОЙ шифр: сколько нужно известных слов, чтобы прочитать остальное."""
 import collections
 import re
 
-from regexes import LOWER_RUN  # именованные регулярки
-
 from scripts.lib.cipher import decode as d
+from scripts.lib.text.regexes import LOWER_RUN  # именованные регулярки
 
 H = d.build_table(2); inv = d.inverse(H)
 CODES = sorted(inv, key=len, reverse=True)

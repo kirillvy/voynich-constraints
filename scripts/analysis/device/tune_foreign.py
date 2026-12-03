@@ -6,15 +6,16 @@ import collections
 import json
 import random
 
-import corpus
-import report as rep  # вывод
-import tables as T  # эталон и таблицы
-from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
-from regexes import LETTER_RUN  # именованные регулярки
-
-import device as _DEV  # имена файлов устройства
-import results as R  # куда писать
 from scripts.lib.core import metrics as C
+from scripts.lib.core.canon import (
+    EVA as MS,  # единственный источник (scripts/lib/canon.py)
+)
+from scripts.lib.out import corpus
+from scripts.lib.out import device as _DEV  # имена файлов устройства
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import results as R  # куда писать
+from scripts.lib.out import tables as T  # эталон и таблицы
+from scripts.lib.text.regexes import LETTER_RUN  # именованные регулярки
 
 
 def corpus_words(path):

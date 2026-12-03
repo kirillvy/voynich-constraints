@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Профиль связи ВНУТРИ строки по позициям: как слово k предсказывает k+1.
 
@@ -49,7 +49,7 @@ for ln in open(corpus.path(corpus.EVA_LINES), encoding="utf-8"):
     if len(ws) >= 3: lines.append(ws)
 print("рукопись:", " ".join("%d:%.3f" % (k, v[0]) for k, v in profile(lines).items()))
 
-from regexes import LETTER_RUN  # именованные регулярки
+from scripts.lib.text.regexes import LETTER_RUN  # именованные регулярки
 
 w = [x.lower() for x in LETTER_RUN.findall(open(corpus.path(corpus.CUCINA), encoding="utf-8").read())][:40000]
 R = random.Random(5); it = []; i = 0

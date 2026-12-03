@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Нейрo-зонд на MLX: есть ли структура дальше n-грамм?
 
@@ -46,10 +46,10 @@ N_TOK = sum(len(ws) for ws in voy_lines)
 lens = [len(ws) for ws in voy_lines]
 
 # имитация тем же генератором, что и раньше
-import inventory as _inv  # единый инвентарь
-import report as rep  # вывод
-import tables as T  # эталон и таблицы
-from regexes import (  # именованные регулярки# именованные регулярки
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import tables as T  # эталон и таблицы
+from scripts.lib.text import inventory as _inv  # единый инвентарь
+from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
     BRACKETS,
     LOWER_RUN,
     NOT_LETTER_DOT,

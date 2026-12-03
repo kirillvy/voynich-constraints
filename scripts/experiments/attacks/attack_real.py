@@ -14,10 +14,10 @@ import collections
 import math
 import random
 
-import corpus  # пути к данным
-import decode as D
-import report as rep  # вывод
-import syllables as S
+from scripts.lib.cipher import decode as D
+from scripts.lib.out import corpus  # пути к данным
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text import syllables as S
 
 N_SYL = 60          # рабочий инвентарь слогов
 K = 21              # сколько букв ищем

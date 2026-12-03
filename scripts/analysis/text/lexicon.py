@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Словарный дешифратор: сколько в тексте разных «имён» и замыкается ли список.
 
@@ -17,13 +17,12 @@ import json
 import random
 import re
 
-from regexes import (  # именованные регулярки# именованные регулярки
+from scripts.lib.text import layout as _m_layout
+from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
     NOT_LOWER_PLUS,
     PUNCT,
     TAGS,
 )
-
-from scripts.lib.text import layout as _m_layout
 
 
 def load_manuscript():

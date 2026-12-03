@@ -1,8 +1,7 @@
 import collections
 import math
 
-import report as rep  # вывод
-
+from scripts.lib.out import report as rep  # вывод
 from scripts.mechanisms.generators.section_gen import (  # переиспользуем функции
     BY,
     gen,

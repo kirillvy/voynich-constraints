@@ -4,9 +4,11 @@
 import collections
 import sys
 
-import metrics as C
-import syllables as S
-from canon import EVA as REF  # канон: scripts/lib/canon.py (docs/INDEX.md)
+from scripts.lib.core import metrics as C
+from scripts.lib.core.canon import (
+    EVA as REF,  # канон: scripts/lib/canon.py (docs/INDEX.md)
+)
+from scripts.lib.text import syllables as S
 
 
 def text_of(path):

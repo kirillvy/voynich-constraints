@@ -6,7 +6,7 @@ r"""Именованные регулярки: что за шаблон и за�
 можно писать на месте — они локальны и не переносятся.
 
 Использование:
-    from regexes import BRACKETS
+    from scripts.lib.text.regexes import BRACKETS
     BRACKETS.sub("", text)
 """
 import re

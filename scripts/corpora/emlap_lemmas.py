@@ -7,9 +7,9 @@ import os
 import sys
 
 import pandas as pd
-import report as rep  # вывод
 
-import results as R  # куда писать
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import results as R  # куда писать
 
 src = sys.argv[1] if len(sys.argv) > 1 else "../corpora/EMLAP_ETL"
 path = os.path.join(src, "data/emlap_corpus_public/emlap_tokens_df.parquet")

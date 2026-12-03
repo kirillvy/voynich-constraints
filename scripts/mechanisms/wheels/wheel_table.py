@@ -19,8 +19,8 @@ import math
 import random
 import statistics as st
 
-import corpus
-import inventory as _inv  # единый инвентарь слогов
+from scripts.lib.out import corpus
+from scripts.lib.text import inventory as _inv  # единый инвентарь слогов
 
 EVA = corpus.path(corpus.EVA_LINES)
 
@@ -94,10 +94,16 @@ def wheel_lines(n_lines, ons, skew, two_syll, seed):
     return out
 
 # ------------------------------------------------------------- подбор колеса
-import metrics as C  # единая линейка
-import report as rep  # вывод
-from canon import EVA as _C  # единственный источник (scripts/lib/canon.py)
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+from scripts.lib.core import metrics as C  # единая линейка
+from scripts.lib.core.canon import (
+    EVA as _C,  # единственный источник (scripts/lib/canon.py)
+)
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 TARGET = dict(types=_C["types"], hapax=_C["hapax"], length=_C["length"],
               succ=_C["succ"], top10=_C["top10"], bnd=_C["boundary"], inn=_C["within"])

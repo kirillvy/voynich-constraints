@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Одна выгрузка: четыре уцелевших утверждения о рукописи против контролей.
 A adjMI  B внутрисловная/стыковая MI  C новизна словаря  D числовой слой
@@ -8,8 +8,13 @@ import collections
 import math
 import re
 
-import report as rep  # вывод
-from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    LETTER_RUN,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 
 def clean_v(t):

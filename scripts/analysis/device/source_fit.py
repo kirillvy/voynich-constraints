@@ -5,9 +5,9 @@ import os
 import random
 import sys
 
-import corpus
-import metrics as C
-import report as rep  # вывод
+from scripts.lib.core import metrics as C
+from scripts.lib.out import corpus
+from scripts.lib.out import report as rep  # вывод
 
 REF = C.REF
 TARGET_TOKENS = 35000

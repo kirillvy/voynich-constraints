@@ -5,9 +5,8 @@ import random
 import re
 import sys
 
-import corpus
-import tables as T  # эталон и таблицы
-from regexes import (  # именованные регулярки# именованные регулярки
+from scripts.lib.out import corpus
+from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
     NOT_LOWER,
     PUNCT_SPACE_TAGS,
 )
@@ -56,8 +55,8 @@ mp={c:random.choice(alpha) for c in letters}
 cur=sc(mp); best=dict(mp); bs=cur
 for it in range(iters):
     m=dict(mp); c=random.choice(letters); m[c]=random.choice(alpha)
-    s=sc(m); T=3.0*(0.02/3.0)**(it/iters)
-    if s>=cur or random.random()<math.exp((s-cur)/max(T,1e-9)):
+    s=sc(m); temp=3.0*(0.02/3.0)**(it/iters)
+    if s>=cur or random.random()<math.exp((s-cur)/max(temp,1e-9)):
         mp,cur=m,s
         if s>bs: bs,best=s,dict(m)
 print("seed",seed,"лучший вес %.2f"%bs)

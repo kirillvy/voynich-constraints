@@ -16,11 +16,12 @@ import collections
 import difflib
 import random
 
-import corpus  # пути к данным
-import decode as D
 import numpy as np
-import report as rep  # вывод
-import roundtrip as R
+
+from scripts.lib.cipher import decode as D
+from scripts.lib.cipher import roundtrip as R
+from scripts.lib.out import corpus  # пути к данным
+from scripts.lib.out import report as rep  # вывод
 
 
 def metrics(plain, orig, n):

@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Решающий тест: несёт ли порядок слов информацию о следующем слове.
 
@@ -17,10 +17,9 @@ import math
 import random
 import re
 
-from regexes import NOT_LOWER  # именованные регулярки
-
-import results as R  # куда писать
 from scripts.lib.cipher import decode as _m_decode
+from scripts.lib.out import results as R  # куда писать
+from scripts.lib.text.regexes import NOT_LOWER  # именованные регулярки
 
 
 def voy_lines():

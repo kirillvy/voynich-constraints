@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Два компонента: маргинал начал из корпуса + слабый указатель (матрица стыка).
 
@@ -14,11 +14,14 @@ import json
 import random
 
 import numpy as np
-import tables as T  # эталон и таблицы
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
 
 from scripts.lib.core import metrics as C
 from scripts.lib.out import device as D
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 recs=[json.loads(l) for l in open(corpus.path('eva_lines.jsonl'))]
 def cleanv(t):
@@ -37,9 +40,9 @@ rowt=np.array([LAST.get(g,0) for g in G],float); rowt/=rowt.sum()
 Ptab=np.zeros((n,n))
 for (a,b),q in BIG.items(): Ptab[ix[a],ix[b]]=q
 Ptab=Ptab/np.maximum(Ptab.sum(1,keepdims=True),1e-12)
-T=np.log((Ptab+1e-6)/(marg[None,:]+1e-9))
+LOGT=np.log((Ptab+1e-6)/(marg[None,:]+1e-9))
 def ipf(theta,r,c,it=200):
-    J=np.exp(theta*T)*np.outer(r,c)
+    J=np.exp(theta*LOGT)*np.outer(r,c)
     for _ in range(it):
         J*= (r/np.maximum(J.sum(1),1e-12))[:,None]
         J*= (c/np.maximum(J.sum(0),1e-12))[None,:]

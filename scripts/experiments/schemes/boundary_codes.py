@@ -4,9 +4,9 @@
 import collections
 import random
 
-import corpus
-import metrics as C
-import syllables as S
+from scripts.lib.core import metrics as C
+from scripts.lib.out import corpus
+from scripts.lib.text import syllables as S
 
 ms = [t for p in S.load_manuscript().values() for t in p]
 cnt = collections.Counter(s for t in ms for s in S.syllabify(t))
@@ -54,7 +54,7 @@ if __name__ == "__main__":
             out.append("".join(ws)); prev = ws[-1][-1] if ws else None
         return out
 
-    from canon import EVA
+    from scripts.lib.core.canon import EVA
     C.show("РУКОПИСЬ", dict(EVA))
     for lam in (0.0, 0.25, 0.5, 0.75, 1.0):
         C.show("λ=%.2f" % lam, C.metrics(encode(lam)))

@@ -9,8 +9,8 @@ import pathlib
 import re
 import urllib.request
 
-import corpus  # пути к данным
-from regexes import TAGS  # именованные регулярки
+from scripts.lib.out import corpus  # пути к данным
+from scripts.lib.text.regexes import TAGS  # именованные регулярки
 
 OUT = pathlib.Path(corpus.path(corpus.TRACTATUS))
 

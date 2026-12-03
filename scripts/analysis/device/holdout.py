@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Проверка устройства на отложенных страницах: 80% страниц — обучение, 20% — проверка.
 Вопрос: предсказывает ли машина то, чего в ней нет, или только пересчитывает виденное.
@@ -7,9 +7,13 @@ import collections
 import json
 import random
 
-from regexes import BRACKETS, LETTER_RUN, NOT_LETTER_DOT, TAGS  # именованные регулярки
-
-import results as R  # куда писать
+from scripts.lib.out import results as R  # куда писать
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    LETTER_RUN,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 
 def clean_v(t):

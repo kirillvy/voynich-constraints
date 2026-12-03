@@ -4,12 +4,11 @@
 """
 import json
 
-import report as rep  # вывод
-from canon import EVA as MS  # единственный источник
-
-import results as R  # куда писать
 from scripts.lib.core import metrics as C
+from scripts.lib.core.canon import EVA as MS  # единственный источник
 from scripts.lib.out import device as D
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import results as R  # куда писать
 
 
 def metrics_of_lines(lines):

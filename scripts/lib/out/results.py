@@ -5,7 +5,7 @@
 (или `results.raw()` для сырых выгрузок). Тогда видно, в какой раздел попадает
 запись, и нет «пути на память».
 
-    import results
+    from scripts.lib.out import results
     results.write(results.NUMBERS, results.SUBSETS, md)   # results/numbers/subsets.md
     results.raw("tune.json", payload)                     # results/raw/tune.json
 

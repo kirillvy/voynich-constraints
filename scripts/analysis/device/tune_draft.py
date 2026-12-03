@@ -5,11 +5,10 @@ import collections
 import json
 import random
 
-import metrics as C  # единая линейка
-import report as rep  # вывод
-
-import device as _DEV  # имена файлов устройства
-import results as R  # куда писать
+from scripts.lib.core import metrics as C  # единая линейка
+from scripts.lib.out import device as _DEV  # имена файлов устройства
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import results as R  # куда писать
 
 
 def load():
@@ -83,7 +82,7 @@ def gen(lex, tr, lens, C=100, r=0.30, eps=0.0, ntok=35200, seed=1, maxlen=9):
     return out
 
 def score(m):
-    from canon import EVA as MS  # единственный источник
+    from scripts.lib.core.canon import EVA as MS  # единственный источник
     d = []
     for k, v in MS.items():
         dv = m[k]
@@ -110,7 +109,7 @@ def main():
     for b in best[:3]:
         print("  мср %.3f макс %.3f при C=%d r=%.2f eps=%.2f" % (b[0], b[1], b[2], b[3], b[4]))
         print("   ", {k: round(v, 3) for k, v in b[5].items()})
-    from canon import EVA as _EVA
+    from scripts.lib.core.canon import EVA as _EVA
     print(" рукопись:", _EVA)
     json.dump([{k: (v if not isinstance(v, dict) else v) for k, v in zip(("score", "max", "C", "r", "eps", "m"), b)} for b in best[:5]],
               open(R.raw_path(R.RAW_TUNE), "w"), ensure_ascii=False, indent=1)

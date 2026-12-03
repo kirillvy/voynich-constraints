@@ -9,7 +9,8 @@ import unittest
 
 _d = _os.path.dirname(_os.path.abspath(__file__))
 import _boot  # noqa: F401  — корень репозитория и пути
-import metrics as C
+
+from scripts.lib.core import metrics as C
 
 
 class TestMetrics(unittest.TestCase):

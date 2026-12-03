@@ -1,10 +1,10 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Попытка расшифровки краёв: первый/последний знак = позиции колёс (23/24)."""
 import collections
 import json
 
-import report as rep  # вывод
+from scripts.lib.out import report as rep  # вывод
 
 
 def it_words(p):

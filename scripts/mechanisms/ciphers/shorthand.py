@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Скоропись и сокращения: три эксперимента, на которых держится один тезис.
 
@@ -15,9 +15,8 @@ import random
 import re
 import xml.etree.ElementTree as ET
 
-from regexes import LOWER_RUN  # именованные регулярки
-
-import results as _res  # куда писать
+from scripts.lib.out import results as _res  # куда писать
+from scripts.lib.text.regexes import LOWER_RUN  # именованные регулярки
 
 
 def load_cremma():

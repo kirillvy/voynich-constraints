@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Взлом своего шифра v2: частотная инициализация + отжиг + словарный бонус."""
 import collections
@@ -7,9 +7,8 @@ import math
 import random
 import re
 
-from regexes import LOWER_RUN  # именованные регулярки
-
 from scripts.lib.cipher import decode as d
+from scripts.lib.text.regexes import LOWER_RUN  # именованные регулярки
 
 AL = d.AL
 ITAL = "eaionlrtscdupmvghfbqz"   # частотный порядок итальянского

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import corpus
+from scripts.lib.out import corpus
 
 """Раскладка: строка кончается не по распределению длин, а по ширине абзаца.
 
@@ -15,9 +15,12 @@ import json
 import random
 import statistics
 
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
-
-import device as _DEV  # имена файлов устройства
+from scripts.lib.out import device as _DEV  # имена файлов устройства
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 from scripts.mechanisms.wheels import wheel_final as w
 
 

@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Генератор по разделам: у каждого раздела свои список слов и табличка переходов.
 Проверяем, воспроизводится ли привязка лексики к разделу (U(section|stem)=0.276)."""
@@ -8,7 +8,11 @@ import math
 import random
 import statistics as st
 
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 
 def clean(t):

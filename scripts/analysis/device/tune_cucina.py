@@ -3,19 +3,19 @@ import collections
 import json
 import sys
 
-import corpus  # пути к данным
-import corpus as _corpus  # пути к данным
-import report as rep  # вывод
-from canon import EVA as MS  # единственный источник (scripts/lib/canon.py)
-from regexes import LETTER_RUN  # именованные регулярки
-
-import results as R  # куда писать
 from scripts.analysis.device import tune_foreign as TF  # оттуда gen()
 from scripts.lib.core import metrics as C
+from scripts.lib.core.canon import (
+    EVA as MS,  # единственный источник (scripts/lib/canon.py)
+)
+from scripts.lib.out import corpus  # пути к данным
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import results as R  # куда писать
 from scripts.lib.out import tables as T
+from scripts.lib.text.regexes import LETTER_RUN  # именованные регулярки
 
 
-def corpus(path):
+def read_words(path):
     raw = open(path, encoding="utf-8").read()
     w = [x.lower() for x in LETTER_RUN.findall(raw)]
     L, i = [], 0
@@ -38,8 +38,8 @@ def score(m):
     return sum(d.values()) / len(d), max(d.values())
 
 def main():
-    src = sys.argv[1] if len(sys.argv) > 1 else _corpus.path(_corpus.CUCINA)
-    lex, tr, lens = build(corpus(src))  # corpus() — локальный загрузчик файла
+    src = sys.argv[1] if len(sys.argv) > 1 else corpus.path(corpus.CUCINA)
+    lex, tr, lens = build(read_words(src))  # corpus() — локальный загрузчик файла
     best = []
     for Cc in (100, 200):
         for r in (0.30, 0.60):

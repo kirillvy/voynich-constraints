@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Собирает data/emlap.txt из корпуса EMLAP (Early Modern Latin Alchemical Prints).
 

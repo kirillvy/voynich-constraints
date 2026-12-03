@@ -14,12 +14,11 @@ import collections
 import math
 import random
 
-import corpus  # пути к данным
-import inventory as _inv  # единый инвентарь
-import syllables as S
-
 # Эталон — только из canon.py (scripts/lib/canon.py). Копий здесь нет.
-from canon import EVA as REF
+from scripts.lib.core.canon import EVA as REF
+from scripts.lib.out import corpus  # пути к данным
+from scripts.lib.text import inventory as _inv  # единый инвентарь
+from scripts.lib.text import syllables as S
 
 POOL = ["chet", "chedy", "chol", "chor", "daiin", "dar", "dal", "dan",
         "okaiin", "okal", "okeol", "okar", "qokaiin", "qokeol", "qokar",

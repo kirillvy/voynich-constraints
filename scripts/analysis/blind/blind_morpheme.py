@@ -14,16 +14,16 @@
 
 import itertools
 
-import corpus
-import metrics as C
-import morpheme as M
-import syllables as S
-from target import to_glyphs  # глифовая линейка
+from scripts.lib.core import metrics as C
+from scripts.lib.core.target import to_glyphs  # глифовая линейка
+from scripts.lib.out import corpus
+from scripts.lib.text import syllables as S
+from scripts.mechanisms.ciphers import morpheme as M
 
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
-import report as rep  # вывод
-from tables import HEAD as NAMES  # единые подписи
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out.tables import HEAD as NAMES  # единые подписи
 
 
 def load(path, limit=None):

@@ -1,4 +1,4 @@
-import corpus
+from scripts.lib.out import corpus
 
 """Статистика внутри отдельного рецепта (абзаца) против всего корпуса.
 Абзацы размечены маркерами <%> ... <$> в поле text."""
@@ -6,8 +6,12 @@ import collections
 import json
 import statistics as st
 
-import report as rep  # вывод
-from regexes import BRACKETS, NOT_LETTER_DOT, TAGS  # именованные регулярки
+from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text.regexes import (  # именованные регулярки
+    BRACKETS,
+    NOT_LETTER_DOT,
+    TAGS,
+)
 
 
 def clean(t):
