@@ -33,7 +33,8 @@ DIRS = {
 
 # файлы, которые проект пишет сознательно (остальные в этих каталогах — сюрприз)
 KNOWN = {
-    os.path.join("results", R.DATA): {"labels_classes.json", "labels_classes.md"},
+    os.path.join("results", R.DATA): {"labels_classes.json", "labels_classes.md",
+                                      "baseline.json", "baseline.md"},
     "device": {"lexicon.tsv", "transitions.tsv", "lengths.tsv", "widths.tsv",
                "wheel.tsv", "paragraph_lines.tsv", "README.md"},
     os.path.join("data", "annotations"): {"labels.tsv", "botanical_list.json",

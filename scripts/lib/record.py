@@ -97,9 +97,40 @@ def render(rec, md=True):
     return "\n".join(out)
 
 
-def write_md(rec, section=None):
-    """Записать markdown-версию рядом с json — она и идёт в results/<раздел>/."""
-    name = rec["name"]
+def compare(a, b, keys=("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary")):
+    """Сравнить две записи построчно: те же колонки, значение до, после, разница.
+
+    Строки сопоставляются по первой колонке (обычно это имя корпуса или точки).
+    Возвращает новую запись: можно печатать и сохранять как обычный результат.
+    """
+    key = a["columns"][0]["key"]
+    left = {row[key]: row for row in a["rows"]}
+    right = {row[key]: row for row in b["rows"]}
+    rows = []
+    for name in left:
+        if name not in right:
+            continue
+        row = {key: name}
+        for k in keys:
+            x, y = left[name].get(k), right[name].get(k)
+            if x is None or y is None:
+                continue
+            row[k + "_было"] = x
+            row[k + "_стало"] = y
+            row[k + "_разн"] = round(y - x, 3)
+        rows.append(row)
+    cols = [(key, "строка", "%s")]
+    for k in keys:
+        cols += [(k + "_было", k + " было", "%.3f"), (k + "_стало", k + " стало", "%.3f"),
+                 (k + "_разн", k + " разн", "%+.3f")]
+    return make(a["name"] + "_vs_" + b["name"], cols, rows,
+                params={"сравнение": "%s → %s" % (a["name"], b["name"])},
+                source="scripts/lib/record.py::compare")
+
+
+def write_md(rec, section=None, name=None):
+    """Записать markdown-версию записи (по умолчанию — рядом с json)."""
+    name = name or rec["name"]
     head = "# %s\n\n" % name
     if rec.get("params"):
         head += ", ".join("%s: %s" % kv for kv in rec["params"].items()) + "\n\n"
@@ -107,8 +138,14 @@ def write_md(rec, section=None):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if not args:
         print("использование: python3 -m scripts.lib.record <имя> [--md]")
+        print("             : python3 -m scripts.lib.record <a> --compare <b>")
+        print("записи:", ", ".join(sorted(R.RECORDS)))
         raise SystemExit(2)
-    rec = load(sys.argv[1])
-    print(render(rec, md="--md" in sys.argv))
+    if "--compare" in sys.argv:
+        other = sys.argv[sys.argv.index("--compare") + 1]
+        print(render(compare(load(args[0]), load(other)), md=False))
+    else:
+        print(render(load(args[0]), md="--md" in sys.argv))

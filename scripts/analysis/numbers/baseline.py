@@ -15,11 +15,28 @@ def file_tokens(p):
 
 import corpora  # единый реестр корпусов
 import tables  # единое оформление таблиц
+import record as rec  # типизированная запись
 
-if __name__ == "__main__":
+def run():
+    """Собрать запись «все корпуса на одной линейке»."""
     rows = [("Войнич", man_tokens())]
     for name, key in corpora.pairs():
         rows.append((name, corpora.load(key)))
-    mrows = [(name, C.metrics(toks)) for name, toks in rows]
-    tables.show(mrows, pre_head=("токенов",),
-                pres=[(len(toks),) for _n, toks in rows])
+    out = []
+    for name, toks in rows:
+        m = C.metrics(toks)
+        out.append(dict({"корпус": name, "токенов": len(toks)}, **m))
+    return rec.make(
+        "baseline",
+        columns=[("корпус", "корпус", "%s"), ("токенов", "токенов", "%d")] + rec.METRIC_COLUMNS,
+        rows=out,
+        params={"линейка": "EVA", "источник": "data + третьи стороны"},
+        notes=["числа считает metrics.metrics(); эталон — canon.EVA"],
+        source="scripts/analysis/numbers/baseline.py")
+
+
+if __name__ == "__main__":
+    r = run()
+    rec.save(r)
+    rec.write_md(r, section=None, name='baseline')
+    print(rec.render(r, md=False))

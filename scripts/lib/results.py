@@ -59,10 +59,12 @@ RAW_EMLAP_LEMMAS = "emlap_lemmas.tsv"
 
 
 # --- типизированные записи (results/data/<имя>.json) ------------------------
+REC_BASELINE = "baseline"                  # все корпуса на одной линейке (EVA)
 REC_LABELS_CLASSES = "labels_classes"      # банки против объектов
 
 # все известные записи; record.save() не пускает незарегистрированное имя
 RECORDS = {
+    REC_BASELINE: "все корпуса на одной линейке, EVA (baseline.py)",
     REC_LABELS_CLASSES: "разметка: банки против объектов (class_test.py)",
 }
 
