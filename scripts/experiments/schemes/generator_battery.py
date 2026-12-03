@@ -52,3 +52,6 @@ if __name__ == "__main__":
         return corpus.manuscript()
 
     run("рукопись", manuscript)
+
+    from scripts.mechanisms.generators import timm
+    run("Timm (порт)", lambda seed: timm.generate_words(lines=4300, seed=seed))

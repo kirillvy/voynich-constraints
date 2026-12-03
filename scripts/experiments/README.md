@@ -59,3 +59,5 @@ Bootstrap встроен в скрипты: он поднимается до `sc
 | `kondrak_hebrew.py` | иврит и перестановка букв |
 | `position_mi.py` | позиционная связь слов (Montemurro) |
 | `timm_selfcitation.py` | официальный генератор Timm (Java, MIT) |
+| `timm_ablation.py` | абляции порта Timm: морфер, canFollow |
+| `generator_battery.py` | общая батарея для любого генератора |
