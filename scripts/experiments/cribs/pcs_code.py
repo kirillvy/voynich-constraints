@@ -74,6 +74,43 @@ def main():
            "Комбинаторика даёт 9–10 тыс. типов: 483 пары префикс-суффикс × 60 ядер",
            "перекрывают рукопись. Значит префикс и суффикс не свободны — они",
            "связаны с ядром/позицией, то есть снова таблица переходов."]
+    # с переходом на границе: P|S_prev, C|P, S|C
+    words = []
+    for t_ in toks:
+        p_ = parts(t_)
+        if len(p_) >= 2:
+            words.append((p_[0], "".join(p_[1:-1]), p_[-1]))
+    tps, tcp, tsc = (collections.defaultdict(collections.Counter) for _ in range(3))
+    prev = ""
+    for P_, C_, S_ in words:
+        tps[prev][P_] += 1
+        tcp[P_][C_] += 1
+        tsc[C_][S_] += 1
+        prev = S_
+
+    def pick(c):
+        tot = sum(c.values())
+        r = random.random() * tot
+        for kk, vv in c.items():
+            r -= vv
+            if r <= 0:
+                return kk
+        return next(iter(c))
+
+    out, prev = [], ""
+    for _ in range(len(words)):
+        P_ = pick(tps[prev]) if tps[prev] else pick(tps[""])
+        C_ = pick(tcp[P_]) if tcp[P_] else ""
+        S_ = pick(tsc[C_]) if tsc[C_] else pick(tsc[""])
+        out.append(P_ + C_ + S_)
+        prev = S_
+    m = M.metrics(out)
+    md += ["", "## С переходом на границе (P|S_prev, C|P, S|C)", "",
+           f"Типы {m['types']}, гапакс {m['hapax']:.1f}, длина {m['length']:.2f}, h2 {m['h2']:.2f}, "
+           f"продолж. {m['succ']:.2f}, топ-10 {m['top10']:.1f}, внутри {m['within']:.2f}.", "",
+           "Структура сходится (h2, продолжения, топ-10, внутри), но словарь",
+           "схлопывается до 2 640 и гапакс 46%: копирование таблиц без счётчика",
+           "слишком детерминировано. Энтропию даёт счётчик/семя."]
     R.write(R.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
