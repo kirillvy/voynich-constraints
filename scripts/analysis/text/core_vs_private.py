@@ -79,9 +79,42 @@ def main():
     for w in set().union(*vocab.values()):
         carrier[w] = sum(1 for s in vocab if w in vocab[s])
 
-    md = ["# Приватные слова против ядра", ""]
+    per = {c: dict(n=0, ln=0, first=0, last=0, p0=0, o=0, q=0, dy=0, m=0)
+           for c in range(1, 9)}
+    for r, toks in rows:
+        for i, w in enumerate(toks):
+            c = carrier.get(w, 0)
+            if not 1 <= c <= 8:
+                continue
+            a = per[c]
+            a["n"] += 1
+            a["ln"] += len(w)
+            a["first"] += i == 0
+            a["last"] += i == len(toks) - 1
+            a["p0"] += i == 0 and r.get("locus_type") in ("@P", "@P0")
+            a["o"] += w.startswith("o")
+            a["q"] += w.startswith("q")
+            a["dy"] += w.endswith("dy")
+            a["m"] += w.endswith("m")
+    md = ["# Приватные слова против ядра", "",
+          "## По числу разделов-носителей", "",
+          "| носителей | вхождений | длина | край строки | первое в абзаце | "
+          "на o | на q | на dy | на m |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for c in range(1, 9):
+        a = per[c]
+        n = max(a["n"], 1)
+        edge = 100 * (a["first"] + a["last"] - (a["n"] if False else 0)) / n
+        md.append(f"| {c} | {a['n']} | {a['ln']/n:.2f} | "
+                  f"{100*(a['first']+a['last'])/n:.1f}% | "
+                  f"{100*a['p0']/n:.1f}% | {100*a['o']/n:.1f}% | "
+                  f"{100*a['q']/n:.1f}% | {100*a['dy']/n:.1f}% | "
+                  f"{100*a['m']/n:.1f}% |")
+    md += [""]
     md += table(profile(rows, carrier, 1, 8), "Строго: 1 раздел / 8")
     md += [""] + table(profile(rows, carrier, 2, 7), "Мягко: ≤2 / ≥7")
+    md += [""] + table(profile(rows, carrier, 3, 6), "По 3 с каждой стороны")
+    md += [""] + table(profile(rows, carrier, 4, 5), "4/8 без середины")
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
