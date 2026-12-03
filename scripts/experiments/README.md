@@ -58,3 +58,4 @@ Bootstrap встроен в скрипты: он поднимается до `sc
 | `currier_within_section.py` | A/B внутри одного раздела |
 | `kondrak_hebrew.py` | иврит и перестановка букв |
 | `position_mi.py` | позиционная связь слов (Montemurro) |
+| `timm_selfcitation.py` | официальный генератор Timm (Java, MIT) |

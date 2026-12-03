@@ -37,6 +37,7 @@ SIMON_NAMES = "simon_names.tsv"
 SUMMA = "summa_perfectionis.txt"
 EMLAP = "emlap.txt"
 HEBREW = "tanach_hebrew.txt"
+TIMM = "timm_selfcitation.txt"
 
 def path(name):
     """Путь к файлу данных.
