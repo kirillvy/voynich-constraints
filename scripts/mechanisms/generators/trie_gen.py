@@ -20,6 +20,8 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+from canon import MAP  # noqa: F401  (единственный источник)
+from target import to_glyphs  # noqa: F401
 import corpus
 """Генератор-дерево: слово — путь по префиксному дереву рукописи (глифы ZL).
 Корень берётся таблицей стыка (шум eps), дальше ветви выбираются по весам,
@@ -28,7 +30,6 @@ import json,re,collections,random,importlib.util
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
 C=load("c","metrics.py"); D=load("d","device.py")
-MAP=[("cth","C"),("ckh","K"),("cfh","F"),("cph","P"),("ch","H"),("sh","S")]
 def glyphs(t):
     t=t.lower(); out=[]; i=0
     while i<len(t):

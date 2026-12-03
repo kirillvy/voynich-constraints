@@ -13,23 +13,12 @@ sys.path.insert(0, os.path.join(_SCRIPTS, "lib"))
 import metrics as C, corpus
 import corpus
 
-FILES = [("Martino (изд.)", "data/martino_clean.txt"), ("Frati (венец.)", "data/frati.txt"),
-         ("Данте", "data/dante.txt"), ("Окситан", "data/occit.txt"),
-         ("Cucina", "data/cucina.txt"), ("Сумма совершенства", "data/summa_perfectionis.txt"),
-         ("Цезарь", "data/latin.txt"), ("Tractatus", "data/tractatus.txt"),
-         ("medit", "data/medit.txt"), ("medlat", "data/medlat.txt"),
-         ("Плиний", "data/pliny.txt"), ("EMLAP", "data/emlap.txt"),
-         ("Суржик", "data/surzhyk.txt")]
+import corpora  # единый реестр: какие корпуса и в каком порядке
 
 def main(n=30000):
     rows = [("**Рукопись Войнича**", C.metrics(corpus.sample(corpus.manuscript(), n)))]
     base = rows[0][1]["within"]
-    for name, f in FILES:
-        p = corpus.path(f)
-        if not os.path.exists(p):
-            continue
-        toks = corpus.sample(corpus.file(p), n)
-        rows.append((name, C.metrics(toks)))
+    rows += [(n, m) for n, m, _t in corpora.table(n=n)]
     print("| корпус | типы | гапакс | длина | h2 | продолж. | топ-10 | внутри | стык | внутри/рук. |")
     print("|---|---|---|---|---|---|---|---|---|---|")
     for name, m in rows:

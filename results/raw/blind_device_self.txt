@@ -39,3 +39,52 @@
   [37/72] C=100 r=0.30 eps=0.10 share=0.35 reset=False
   [38/72] C=100 r=0.30 eps=0.10 share=0.35 reset=True
   [39/72] C=100 r=0.30 eps=0.10 share=0.55 reset=False
+  [40/72] C=100 r=0.30 eps=0.10 share=0.55 reset=True
+  [41/72] C=100 r=0.45 eps=0.00 share=0.35 reset=False
+  [42/72] C=100 r=0.45 eps=0.00 share=0.35 reset=True
+  [43/72] C=100 r=0.45 eps=0.00 share=0.55 reset=False
+  [44/72] C=100 r=0.45 eps=0.00 share=0.55 reset=True
+  [45/72] C=100 r=0.45 eps=0.10 share=0.35 reset=False
+  [46/72] C=100 r=0.45 eps=0.10 share=0.35 reset=True
+  [47/72] C=100 r=0.45 eps=0.10 share=0.55 reset=False
+  [48/72] C=100 r=0.45 eps=0.10 share=0.55 reset=True
+  [49/72] C=200 r=0.15 eps=0.00 share=0.35 reset=False
+  [50/72] C=200 r=0.15 eps=0.00 share=0.35 reset=True
+  [51/72] C=200 r=0.15 eps=0.00 share=0.55 reset=False
+  [52/72] C=200 r=0.15 eps=0.00 share=0.55 reset=True
+  [53/72] C=200 r=0.15 eps=0.10 share=0.35 reset=False
+  [54/72] C=200 r=0.15 eps=0.10 share=0.35 reset=True
+  [55/72] C=200 r=0.15 eps=0.10 share=0.55 reset=False
+  [56/72] C=200 r=0.15 eps=0.10 share=0.55 reset=True
+  [57/72] C=200 r=0.30 eps=0.00 share=0.35 reset=False
+  [58/72] C=200 r=0.30 eps=0.00 share=0.35 reset=True
+  [59/72] C=200 r=0.30 eps=0.00 share=0.55 reset=False
+  [60/72] C=200 r=0.30 eps=0.00 share=0.55 reset=True
+  [61/72] C=200 r=0.30 eps=0.10 share=0.35 reset=False
+  [62/72] C=200 r=0.30 eps=0.10 share=0.35 reset=True
+  [63/72] C=200 r=0.30 eps=0.10 share=0.55 reset=False
+  [64/72] C=200 r=0.30 eps=0.10 share=0.55 reset=True
+  [65/72] C=200 r=0.45 eps=0.00 share=0.35 reset=False
+  [66/72] C=200 r=0.45 eps=0.00 share=0.35 reset=True
+  [67/72] C=200 r=0.45 eps=0.00 share=0.55 reset=False
+  [68/72] C=200 r=0.45 eps=0.00 share=0.55 reset=True
+  [69/72] C=200 r=0.45 eps=0.10 share=0.35 reset=False
+  [70/72] C=200 r=0.45 eps=0.10 share=0.35 reset=True
+  [71/72] C=200 r=0.45 eps=0.10 share=0.55 reset=False
+  [72/72] C=200 r=0.45 eps=0.10 share=0.55 reset=True
+
+конфигураций: 72
+=== ЛУЧШАЯ ПО ОБУЧАЮЩИМ: C=200 r=0.45 eps=0.00 share=0.35 reset=False ===
+обучающая ошибка 10.1%, тестовая 11.7%
+  типы       7045.000   рукопись 7045.000   ошибка   0.0%  [обуч]
+  длина         4.095   рукопись    4.456   ошибка   8.1%  [обуч]
+  внутри        1.812   рукопись    1.503   ошибка  20.6%  [обуч]
+  топ-10       38.283   рукопись   34.230   ошибка  11.8%  [обуч]
+  h2            2.205   рукопись    2.503   ошибка  11.9%  [ТЕСТ]
+  продолж       9.238   рукопись    9.699   ошибка   4.7%  [ТЕСТ]
+  гапакс       53.953   рукопись   68.020   ошибка  20.7%  [ТЕСТ]
+  стык          0.157   рукопись    0.174   ошибка   9.5%  [ТЕСТ]
+
+=== СВЯЗЬ ОБУЧАЮЩЕЙ И ТЕСТОВОЙ ===
+  обуч.  10– 20%: конфигураций 72, тестовая 18.6% (лучшая 6.9%)
+EXIT=0

@@ -28,6 +28,8 @@ for _sub in ("lib", "mechanisms", "experiments", "corpora"):
         if _os.path.isdir(_p):
             _sys.path.insert(0, _p)
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+from canon import MAP  # noqa: F401  (единственный источник)
+from target import to_glyphs  # noqa: F401
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "mechanisms"))
 
 import sys
@@ -38,17 +40,11 @@ import corpus
 import syllables as S
 import device as D
 
-MAP = [("cth", "C"), ("ckh", "K"), ("cfh", "F"), ("cph", "P"), ("ch", "H"), ("sh", "S")]
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
 NAMES = {"types": "типы", "length": "длина", "within": "внутри", "top10": "топ-10",
          "h2": "h2", "succ": "продолж", "hapax": "гапакс", "boundary": "стык"}
 
-
-def to_glyphs(w):
-    for a, b in MAP:
-        w = w.replace(a, b)
-    return w
 
 
 def load(path):

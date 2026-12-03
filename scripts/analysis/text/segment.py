@@ -20,13 +20,14 @@ def _repo(name):
             return _o.path.join(_base, name)
     return name
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+from canon import MAP  # noqa: F401  (единственный источник)
+from target import to_glyphs  # noqa: F401
 import corpus
 """Сегментация сплошного потока глифов по дереву-словарю (DP по лог-частотам).
 Контроль — та же процедура на латыни."""
 import json,re,collections,math,importlib.util
 def load(n,p):
     s=importlib.util.spec_from_file_location(n, _repo(p)); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-MAP=[("cth","C"),("ckh","K"),("cfh","F"),("cph","P"),("ch","H"),("sh","S")]
 def glyphs(t):
     t=t.lower(); out=[]; i=0
     while i<len(t):

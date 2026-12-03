@@ -29,3 +29,30 @@ class TestNoMagicTargets(unittest.TestCase):
                     bad.append(rel)
         self.assertEqual(bad, [], "свои копии эталона (импортируйте canon/target): %s"
                          % ", ".join(sorted(bad)))
+
+
+class TestNoDuplicatedLists(unittest.TestCase):
+    """L4c: MAP и списки корпусов живут только в lib (canon.py / corpora.py)."""
+
+    ALLOWED = {os.path.join("scripts", "lib", "canon.py"),
+               os.path.join("scripts", "lib", "corpora.py"),
+               os.path.join("scripts", "lib", "metrics.py")}
+    PAT = [re.compile(r"^MAP\s*=\s*\[", re.M),
+           re.compile(r"^(FILES|CORPORA)\s*=\s*\[", re.M)]
+
+    def test_lists(self):
+        bad = []
+        for base, _dirs, files in os.walk(os.path.join(ROOT, "scripts")):
+            for f in files:
+                if not f.endswith(".py"):
+                    continue
+                p = os.path.join(base, f)
+                rel = os.path.relpath(p, ROOT)
+                if rel in self.ALLOWED:
+                    continue
+                txt = open(p, encoding="utf-8", errors="ignore").read()
+                for pat in self.PAT:
+                    if pat.search(txt):
+                        bad.append(rel)
+                        break
+        self.assertEqual(bad, [], "свои копии MAP/списка корпусов: %s" % ", ".join(sorted(set(bad))))

@@ -34,17 +34,12 @@ def man_tokens():
 def file_tokens(p):
     return corpus.file(p)
 
-FILES = [("Tractatus", "data/tractatus.txt"), ("Cucina", "data/cucina.txt"),
-         ("Dante", "data/dante.txt"), ("Плиний", "data/pliny.txt"),
-         ("Cato+Caesar", "data/latin.txt"), ("Martino", "data/martino_clean.txt"),
-         ("Frati", "data/frati.txt"), ("medit", "data/medit.txt"),
-         ("medlat", "data/medlat.txt"), ("occit", "data/occit.txt")]
+import corpora  # единый реестр корпусов
 
 if __name__ == "__main__":
     rows = [("Войнич", man_tokens())]
-    for name, f in FILES:
-        if os.path.exists(corpus.path(f)):
-            rows.append((name, file_tokens(f)))
+    for name, key in corpora.pairs():
+        rows.append((name, corpora.load(key)))
     print("| корпус | токенов | типов | гапакс | длина | h2 | продолж | топ-10 | внутри | стык |")
     print("|---|---|---|---|---|---|---|---|---|---|")
     for name, toks in rows:

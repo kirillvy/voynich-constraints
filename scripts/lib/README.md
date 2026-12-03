@@ -4,6 +4,7 @@
 
 | файл | что делает |
 |---|---|
+| `corpora.py` | реестр корпусов: `CORPORA`, `load`, `sample`, `table`, `pairs` |
 | `canon.py` | **единственный источник** целевых чисел: `EVA`, `GLYPH`, `CORRIDOR` |
 | `target.py` | отклонения и приёмка: `dev`, `report`, `check` |
 | `accept.py` | совместимость со старым именем (реэкспорт из `target`) |

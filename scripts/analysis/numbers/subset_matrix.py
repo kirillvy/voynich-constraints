@@ -25,6 +25,8 @@ for _sub in ("lib", "mechanisms", "experiments", "corpora"):
         if _os.path.isdir(_p):
             _sys.path.insert(0, _p)
 _sys.path.insert(0, _os.path.join(_SCRIPTS, "lib"))
+from canon import MAP  # noqa: F401  (единственный источник)
+from target import to_glyphs  # noqa: F401
 
 import json, os, re
 import sys
@@ -33,7 +35,6 @@ import metrics as C
 import corpus
 import syllables as S
 
-MAP = [("cth", "C"), ("ckh", "K"), ("cfh", "F"), ("cph", "P"), ("ch", "H"), ("sh", "S")]
 METRICS = ["types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"]
 HEAD = {"types": "типы", "hapax": "гапакс", "length": "длина", "h2": "h2",
         "succ": "продолж", "top10": "топ-10", "within": "внутри", "boundary": "стык"}
@@ -41,11 +42,6 @@ FMT = {"types": "%.0f", "hapax": "%.1f", "length": "%.2f", "h2": "%.2f", "succ":
        "top10": "%.1f", "within": "%.2f", "boundary": "%.3f"}
 MIN_TOK = 300
 
-
-def to_glyphs(w):
-    for a, b in MAP:
-        w = w.replace(a, b)
-    return w
 
 
 def load_lines():

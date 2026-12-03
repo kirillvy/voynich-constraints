@@ -28,16 +28,9 @@ import corpus
 import syllables as S
 import device as D
 
-MAP = [("cth", "C"), ("ckh", "K"), ("cfh", "F"), ("cph", "P"), ("ch", "H"), ("sh", "S")]
-CORPORA = [("Martino", "data/martino_clean.txt"), ("Cucina", "data/cucina.txt"),
-           ("Сумма", "data/summa_perfectionis.txt"), ("Плиний", "data/pliny.txt"),
-           ("Данте", "data/dante.txt"), ("medit", "data/medit.txt")]
-
-
-def to_glyphs(w):
-    for a, b in MAP:
-        w = w.replace(a, b)
-    return w
+from canon import MAP  # noqa: F401  (единственный источник)
+from target import to_glyphs  # noqa: F401
+import corpora  # единый реестр корпусов
 
 
 def file_tokens(path):
@@ -60,10 +53,8 @@ if __name__ == "__main__":
     dev = [x for line in gen for x in (line if isinstance(line, list) else [line])]
     rows = [("Войнич EVA", toks), ("Войнич глиф", gl),
             ("устройство EVA", dev), ("устройство глиф", [to_glyphs(w) for w in dev])]
-    for name, f in CORPORA:
-        if _os.path.exists(corpus.path(f)):
-            t = file_tokens(f)[:40000]
-            rows.append((name, t))
+    for name, key in corpora.pairs():
+        rows.append((name, corpora.load(key)[:40000]))
     head = ("| корпус | токен | типы | гапакс | длина | h2 | продолж | топ-10 | концентрация | внутри | стык |\n"
             "|---|---|---|---|---|---|---|---|---|---|---|")
     table = "\n".join([row(n, t) for n, t in rows])
