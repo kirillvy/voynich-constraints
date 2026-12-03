@@ -55,4 +55,5 @@ Bootstrap встроен в скрипты: он поднимается до `sc
 | `nn_probe.py` | нейросетевой зонд на MLX |
 | `reading_order.py` | перестановка слов: порядок чтения |
 | `currier_split.py` | Currier A/B против разброса половин |
+| `currier_within_section.py` | A/B внутри одного раздела |
 | `kondrak_hebrew.py` | иврит и перестановка букв |
