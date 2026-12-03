@@ -292,3 +292,12 @@ class TestRecords(unittest.TestCase):
             keys = {c["key"] for c in rec["columns"]}
             for row in rec["rows"]:
                 self.assertTrue(set(row) <= keys, name + ": колонка вне схемы")
+
+
+class TestOutputs(unittest.TestCase):
+    """L6: в строгих каталогах нет незарегистрированных файлов."""
+
+    def test_no_unknown_outputs(self):
+        import outputs
+        self.assertEqual(outputs.audit(), [],
+                         "файлы вне инвентаря outputs.KNOWN")
