@@ -22,6 +22,7 @@ class SelfCitationTextGenerator:
         self.seed = seed
         self.stitch = stitch
         self.stitch_mode = stitch_mode
+        self.carrier = {}
         self.lines_to_create = lines
         self.initial_lines = initial_lines
         self.rng = JavaRandom(seed)
@@ -201,6 +202,7 @@ class SelfCitationTextGenerator:
                 else:
                     tries += 1
 
+        self._learn_carrier(groups)
         self.line_arrays.append(groups)
         if is_paragraph_initial:
             self.paragraph_initial_arrays.append(groups)
@@ -210,8 +212,13 @@ class SelfCitationTextGenerator:
         """Перенос последнего глифа прошлого слова в начало следующего.
 
         Механизма связи слов у Тима нет; это добавка, которой в оригинале нет.
-        С вероятностью `stitch` первый глиф нового слова заменяется последним
-        глифом предыдущего — так же, как «носитель» в нашем устройстве.
+        Режимы:
+          replace — первый глиф нового слова заменяется последним глифом
+                    предыдущего (случайный перенос);
+          prepend — последний глиф дописывается перед словом;
+          carrier — первый глиф заменяется на самый частый продолжатель
+                    этого глифа по уже сгенерированному тексту (таблица
+                    переходов, как «носитель» в устройстве).
         """
         if self.stitch <= 0 or previous is None or not morphed:
             return morphed
@@ -224,9 +231,24 @@ class SelfCitationTextGenerator:
             if tokens and tokens[0] == last:
                 return morphed
             tokens = [last] + tokens
+        elif self.stitch_mode == "carrier":
+            counts = self.carrier.get(last)
+            if not counts:
+                return morphed
+            best = max(counts.values())
+            candidates = sorted(k for k, v in counts.items() if v == best)
+            tokens[0] = candidates[self.rng.rand(len(candidates))]
         else:
             tokens[0] = last
         return [GlyphGroup(tokens, first.generate_type)] + morphed[1:]
+
+    def _learn_carrier(self, groups):
+        """Запомнить переход «последний глиф слова → первый глиф следующего»."""
+        for i in range(1, len(groups)):
+            last = groups[i - 1].tokens[-1]
+            start = groups[i].tokens[0]
+            counts = self.carrier.setdefault(last, {})
+            counts[start] = counts.get(start, 0) + 1
 
     @staticmethod
     def _try_to_trim(group, available):
