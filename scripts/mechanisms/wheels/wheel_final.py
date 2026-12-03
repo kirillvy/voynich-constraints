@@ -44,10 +44,9 @@ def clean(tok):
     return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
 def load_voynich():
-    recs = [json.loads(l) for l in open(corpus.path(EVA))]
-    recs = [r for r in recs if r.get("line_type") == "paragraph"]
-    lines = [[w for w in clean(r.get("text_clean") or "") if w] for r in recs]
-    return [l for l in lines if len(l) >= 2]
+    # Единая линейка: тот же набор строк, что у corpus.manuscript(lines=True)
+    # (раньше здесь была своя чистка и свои 35 176 токенов вместо 34 960).
+    return corpus.manuscript(lines=True)
 
 def mi(ps, nulls=3):
     n = len(ps)

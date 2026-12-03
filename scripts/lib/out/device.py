@@ -77,7 +77,8 @@ def _rotate(wd, shift, kind):
 
 
 def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False, tau=None,
-        rot=0, rot_kind="word", rot_step=1, c=C_CLOSED, qcap=0, lex=None, tr=None):
+        rot=0, rot_kind="word", rot_step=1, c=C_CLOSED, qcap=0, lex=None, tr=None,
+        key=None):
     R = random.Random(seed)
     lex = lex if lex is not None else LEX
     tr = tr if tr is not None else TR
@@ -123,7 +124,7 @@ def gen(seed=1, nlines=4100, eps=0.0, mix=0.0, share=0.55, reset=False, tau=None
             if rot:
                 wd = _rotate(wd, state % len(ALPHA), rot_kind)
                 state += rot_step
-            ws.append(wd); prev = wd[-1]
+            ws.append(wd); prev = key(wd) if key else wd[-1]
         out.append(ws)
     return out
 
