@@ -38,5 +38,5 @@ for name,words in [("рукопись",ms),("Данте",it(corpus.path(corpus.D
 rep.note("\n=== ГРАНИЦА СЛОВЕСНОГО ШИФРА ===")
 for name,words in [("рукопись",ms),("Данте",it(corpus.path(corpus.DANTE))),("medlat",it(corpus.path(corpus.MEDLAT)))]:
     c=collections.Counter(words); n=len(words)
-    rep.note("%-10s токенов %6d типов %6d; топ-10 слов %.1f%%; топ-50 %.1f%%" % (name, n, len(c),
+    rep.note("%-10s токенов %6d типов %6d; топ-10 слов (локальный счёт) %.1f%%; топ-50 %.1f%%" % (name, n, len(c),
         100*sum(v for _,v in c.most_common(10))/n, 100*sum(v for _,v in c.most_common(50))/n))
