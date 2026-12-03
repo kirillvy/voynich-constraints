@@ -36,9 +36,17 @@ def eight(tokens):
 def main():
     text = open(corpus.path(corpora.CORPORA["tractatus"]["file"]),
                 encoding="utf-8", errors="ignore").read()
-    # частоты классов — из описаний: считаем по буквам слов
-    words = [w.lower() for w in re.findall(r"[A-Za-z]+", text) if w.lower() not in STOP]
-    words = [w for w in words if len(w) > 1][:30000]
+    # оптимизированный вход: только описания статьи (до лечебного хвоста), без служебных слов
+    KEY = re.compile(r"\b(puluis|puluer|pulver|potio|potus|bibenda|sucus|emplastr|"
+                     r"unguent|decoct|dosis|cataplasm|oximel|syrup)\w*", re.I)
+    raw = []
+    for part in re.split(r"\bDE\s+[A-Z]{3,}", text)[1:]:
+        wsz = [w.lower() for w in re.findall(r"[A-Za-z]+", part)]
+        if len(wsz) < 50:
+            continue
+        m = KEY.search(part)
+        raw += wsz[:len(re.findall(r"[A-Za-z]+", part[:m.start()]))] if m else wsz
+    words = [w for w in raw if w not in STOP and len(w) > 1][:30000]
     ons_c = collections.Counter()
     vow_c = collections.Counter()
     cod_c = collections.Counter()
@@ -85,19 +93,32 @@ def main():
             out.append(tok)
 
     m = eight(out)
-    e = EVA
+    m11 = eight(out[:11614])
+    # рукопись: только абзацы травника
+    import json
+    from scripts.lib.out import corpus as _c
+    import importlib
+    hv = importlib.import_module("scripts.analysis.text.herbal_volume")
+    toks = []
+    for r in map(json.loads, open(_c.path(_c.EVA_LINES))):
+        if r.get("section") == "herbal" and r.get("line_type") == "paragraph":
+            toks += hv.clean(r.get("text_clean") or "")
+    h = eight(toks)
+    e = h
     bad = [k for k, (lo, hi) in T.CORE_BAND.items() if not lo <= m[k] <= hi]
     out_md = ["# Слоговой генератор: слово из слоговых классов", "",
               f"Начал {len(ons)}, гласных {len(VOW)}, хвостов {len(cod)}; "
-              f"слово — 1–2 слога.", "",
-              "| мера | генератор | рукопись |", "|---|---|---|"]
+              f"слово — 1–2 слога; вход — описания Tractatus без служебных слов.", "",
+              "| мера | генератор 30k | генератор 11,6k | рукопись, травник |",
+              "|---|---|---|---|"]
     names = {"types": "типы", "hapax": "гапакс", "length": "длина", "h2": "h2",
              "succ": "продолжения", "top10": "топ-10", "within": "внутри", "boundary": "стык"}
     for k, lo_hi in T.CORE_BAND.items():
-        out_md.append(f"| {names[k]} | {m[k]:.2f} | {e[k]:.2f} |")
-    out_md += ["", f"Вне ядра: {len(bad)} из 7 ({', '.join(bad)}).", "",
-               "Предсказание было: длина и «внутри» сойдутся, потому что знак выбран",
-               "из класса, а классы ограничены. Проверяем, что сказали остальные меры."]
+        out_md.append(f"| {names[k]} | {m[k]:.2f} | {m11[k]:.2f} | {h[k]:.2f} |")
+    out_md += ["", f"Вне ядра рукописи (канон): {len(bad)} из 7 ({', '.join(bad)}).",
+               "Против травника: h2 совпадает точно (2,40), длина и внутри ниже,",
+               "стык нулевой. Разрыв — не в источнике, а в отсутствии таблицы",
+               "переходов между словами и в длине слова."]
     R.write(R.NUMBERS, f"{NAME}.md", "\n".join(out_md))
     cols = [("metric", "мера", "{}"), ("generator", "генератор", "{:.2f}"), ("manuscript", "рукопись", "{:.2f}")]
     rows = [{"metric": k, "generator": round(m[k], 2), "manuscript": round(e[k], 2)}

@@ -22,38 +22,38 @@
  "params": {},
  "rows": [
   {
-   "generator": 42.9,
-   "manuscript": 68.0,
+   "generator": 46.51,
+   "manuscript": 68.59,
    "metric": "hapax"
   },
   {
-   "generator": 3.73,
-   "manuscript": 4.98,
+   "generator": 3.76,
+   "manuscript": 4.75,
    "metric": "length"
   },
   {
-   "generator": 2.37,
-   "manuscript": 2.32,
+   "generator": 2.4,
+   "manuscript": 2.4,
    "metric": "h2"
   },
   {
-   "generator": 6.81,
-   "manuscript": 8.23,
+   "generator": 7.16,
+   "manuscript": 7.88,
    "metric": "succ"
   },
   {
-   "generator": 29.1,
-   "manuscript": 35.6,
+   "generator": 28.9,
+   "manuscript": 35.65,
    "metric": "top10"
   },
   {
-   "generator": 1.14,
-   "manuscript": 1.67,
+   "generator": 1.11,
+   "manuscript": 1.6,
    "metric": "within"
   },
   {
    "generator": -0.0,
-   "manuscript": 0.16,
+   "manuscript": 0.14,
    "metric": "boundary"
   }
  ],
