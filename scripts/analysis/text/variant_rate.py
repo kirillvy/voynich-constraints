@@ -25,12 +25,8 @@ def main():
     by = collections.defaultdict(list)
     for name in toc:
         by[norm(name.split()[0])].append(name)
-    items = []
-    for line in open(C.path("simon_items.txt"), encoding="utf-8"):
-        line = line.strip()
-        if ":" in line:
-            h, r = line.split(":", 1)
-            items += [h.strip()] + [s.strip() for s in r.split(",") if len(s.strip()) > 2]
+    items = [r["name"] for r in csv.DictReader(
+        open(C.path("simon_items.tsv"), encoding="utf-8"), delimiter="\t")]
     si = {norm(w) for w in items}
     common = [k for k in by if k in si]
     heads = []
