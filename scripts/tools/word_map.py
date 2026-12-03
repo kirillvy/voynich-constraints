@@ -259,9 +259,13 @@ function draw(){
     const n = nodes[s], rl = Math.min(W,H)*0.42;
     const q = project({x: W/2 + rl*Math.cos(n.a), y: H/2 + rl*Math.sin(n.a), z: 0});
     ctx.textAlign='center'; ctx.lineWidth=3; ctx.strokeStyle='#f4efe2';
-    const lab = `${L.names[s]} (${SEC[s].u}/${SEC[s].sh})`;
-    ctx.strokeText(lab, q.sx, q.sy); ctx.fillStyle = COL[s];
-    ctx.fillText(lab, q.sx, q.sy);
+    ctx.strokeText(L.names[s], q.sx, q.sy); ctx.fillStyle = COL[s];
+    ctx.fillText(L.names[s], q.sx, q.sy);
+    ctx.font = '11px Georgia';
+    const num = `(${SEC[s].u} / ${SEC[s].sh})`;
+    ctx.strokeText(num, q.sx, q.sy+14); ctx.fillStyle = '#6b5433';
+    ctx.fillText(num, q.sx, q.sy+14);
+    ctx.font = '13px Georgia';
   });
 }
 
