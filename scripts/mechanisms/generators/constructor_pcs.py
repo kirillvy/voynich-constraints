@@ -95,8 +95,8 @@ def main():
     keys = [("types", "типы"), ("hapax", "гапакс"), ("length", "длина"),
             ("h2", "h2"), ("succ", "продолжения"), ("top10", "топ-10"),
             ("within", "внутри"), ("boundary", "стык")]
-    herbal = {"types": 3866, "hapax": 74.2, "length": 5.21, "h2": 2.47,
-              "succ": 7.87, "top10": 34.8, "within": 1.65, "boundary": 0.14}
+    herbal = {"types": 3324, "hapax": 68.7, "length": 4.77, "h2": 2.40,
+              "succ": 7.98, "top10": 35.66, "within": 1.60, "boundary": 0.118}
     for k, name in keys:
         md.append(f"| {name} | {m[k]:.3f} | {C.EVA[k]:.3f} | {herbal[k]:.2f} |")
     md += ["", "Слово = префикс + ядро + окончание; стык — таблица "

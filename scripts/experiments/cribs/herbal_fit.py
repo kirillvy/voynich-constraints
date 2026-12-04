@@ -1,7 +1,7 @@
 """Подбор кода под ТРАВНИК (10 813 слов), а не под рукопись целиком.
 
-Цель: типы 3 866, гапакс 74,2, длина 5,21, h2 2,47, продолж. 7,87,
-топ-10 34,8, внутри 1,65, стык 0,09 (results/numbers/almagest_cut.md).
+Цель: типы 3 324, гапакс 68,7, длина 4,77, h2 2,40, продолж. 7,98,
+топ-10 35,66, внутри 1,60, стык 0,118 (results/numbers/almagest_cut.md).
 
 Сетка: доля частых диграфов p, доля позиционного ключа pf, память стыка q.
 
@@ -17,8 +17,8 @@ from scripts.lib.text.inventory import EVA_ALPHABET as AL
 VOW = "aeiouy"
 PAIRS = ["ch", "sh", "qo", "da", "ai", "in", "ol", "eo", "ed", "ar",
          "al", "or", "ot", "oc", "ee", "ct"]
-TARGET = {"types": None, "hapax": 74.21, "length": 5.21, "h2": 2.47,
-          "succ": 7.87, "top10": 34.75, "within": 1.65, "boundary": 0.09}
+TARGET = {"types": None, "hapax": 68.71, "length": 4.77, "h2": 2.40,
+          "succ": 7.98, "top10": 34.75, "within": 1.60, "boundary": 0.09}
 BAND = {"types": (3300, 4400), "hapax": (71.6, 74.3), "length": (4.75, 5.39),
         "h2": (2.38, 3.0), "succ": (7.11, 7.88), "top10": (33.5, 36.5),
         "within": (1.4, 1.72), "boundary": (0.03, 0.18)}
@@ -92,7 +92,7 @@ def main():
         md.append(f"| {p} | {pf} | {q} | {m['types']} | {m['hapax']:.1f} | {m['length']:.2f} | "
                   f"{m['h2']:.2f} | {m['succ']:.2f} | {m['top10']:.1f} | {m['within']:.2f} | "
                   f"{m['boundary']:.2f} | {d:.2f} |")
-    md += ["", "| цель (травник) | | | 3 866 | 74,2 | 5,21 | 2,47 | 7,87 | 34,8 | 1,65 | 0,09 | 0 |"]
+    md += ["", "| цель (травник) | | | 3 324 | 68,7 | 4,77 | 2,40 | 7,98 | 35,66 | 1,60 | 0,118 | 0 |"]
     R.write(R.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
