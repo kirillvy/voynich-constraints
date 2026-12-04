@@ -14,4 +14,4 @@
 Вердикт: вне ядра: hapax, h2, succ, within
 
 <!-- provenance -->
-*Команда:* `не сохранилась` · *HEAD:* `de7a3220edd2db3cd0ed5b5eb142acc505912c57` · *Дата:* `2026-12-04T09:32:04+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.run` · *HEAD:* `de7a3220edd2db3cd0ed5b5eb142acc505912c57` · *Дата:* `2026-12-04T09:32:04+03:00` · *Восстановлено:* по git
