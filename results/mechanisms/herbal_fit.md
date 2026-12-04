@@ -15,8 +15,7 @@
 
 | цель (травник) | | | 3 324 | 68,7 | 4,77 | 2,40 | 7,98 | 35,66 | 1,60 | 0,118 | 0 |
 
-## Как воспроизвести
+*Как воспроизвести.* `./run -m scripts.experiments.cribs.herbal_fit` заполняет все строки вариантов (p, pf, q).
+Столбцы-цели «травник» и «рукопись» — `./run -m scripts.analysis.numbers.herbal_target`.
 
-```bash
-./run -m scripts.experiments.cribs.herbal_fit
-```
+
