@@ -103,6 +103,7 @@ def main():
 
     rng = random.Random(SEED)
     out, prev, used = [], None, set()
+    freq = collections.Counter()
     n_words = sum(len(ws) for ws in lines())
     for _ in range(n_words):
         p = pick(T3.get(prev) or P, rng)
@@ -112,13 +113,14 @@ def main():
             w = p + c + e
         else:
             w = p + pick(T4.get(p[-1]) or E, rng)
-        if rng.random() < EXT:
-            pos = rng.randrange(1, len(w))
-            left, right = w[pos-1:pos], w[pos:pos+1]
+        if freq and rng.random() < EXT:
+            base = pick(freq, rng)
+            pos = rng.randrange(1, len(base))
+            left, right = base[pos-1:pos], base[pos:pos+1]
             for _ in range(10):
                 g = pick(T1.get(left) or Cc, rng)
                 if right in T1.get(g[-1], {}) or not T1.get(g[-1]):
-                    cand = w[:pos] + g + w[pos:]
+                    cand = base[:pos] + g + base[pos:]
                     if cand not in used and cand not in vocab:
                         used.add(cand)
                         w = cand
@@ -126,6 +128,7 @@ def main():
         if out and prev and rng.random() < BOUND:
             w = prev + w
         out.append(w)
+        freq[w] += 1
         prev = w[-1]
     m = M.metrics(out)
     HERBAL = {"types": 3866, "hapax": 74.2, "length": 5.21, "h2": 2.47,
