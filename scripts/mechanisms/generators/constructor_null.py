@@ -80,6 +80,7 @@ def main():
     T2 = collections.defaultdict(collections.Counter)
     T3 = collections.defaultdict(collections.Counter)
     T4 = collections.defaultdict(collections.Counter)
+    T7 = collections.defaultdict(collections.Counter)
     prev = None
     for ws in lines():
         for t in ws:
@@ -89,6 +90,7 @@ def main():
             p, c, e = s
             P[p] += 1
             E[e] += 1
+            T7[c + e][p] += 1
             if c:
                 Cc[c] += 1
                 T1[p[-1]][c] += 1
@@ -110,7 +112,9 @@ def main():
         else:
             w = p + pick(T4.get(p[-1]) or E, rng)
         if rng.random() < ROAM:
-            w = rng.choice(list(P)) + w
+            opts = T7.get(w)
+            if opts:
+                w = pick(opts, rng) + w
         if rng.random() < EXT:
             opts = att.get(w[-2:]) if w[-2:] in N_END else None
             for _ in range(20):
@@ -132,7 +136,7 @@ def main():
         md.append(f"| {name} | {m[k]:.3f} | {C.EVA[k]:.3f} |")
     md += ["", "Ядро может отсутствовать (24% слов травника); с вероятностью EXT "
            "к слову приписывается ядро+окончание (как chedy → chedydy).", "",
-           "Не сошлись: внутри 1,57 против 1,67, стык 0,054 против 0,164."]
+           "Не сошлись: внутри 1,58 против 1,67, стык 0,060 против 0,164."]
     RES.write(RES.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
