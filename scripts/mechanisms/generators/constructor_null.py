@@ -112,10 +112,6 @@ def main():
             w = p + c + e
         else:
             w = p + pick(T4.get(p[-1]) or E, rng)
-        if rng.random() < ROAM:
-            opts = T7.get(w)
-            if opts:
-                w = pick(opts, rng) + w
         if rng.random() < EXT:
             pos = rng.randrange(1, len(w))
             g = pick(T1.get(w[pos-1:pos]) or Cc, rng)
