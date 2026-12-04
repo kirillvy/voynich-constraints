@@ -22,9 +22,9 @@ from scripts.lib.out import results as RES
 NAME = "constructor_null"
 SEED = 3
 TAIL = 0.0
-EXT = 0.06
-BOUND = 0.06
-P_CORE = 0.80
+EXT = 0.05
+BOUND = 0.07
+P_CORE = 0.750
 N_PRE = ["ch", "sh", "qo", "d", "q", "k", "t", "p", "f", "s", "y", "o", "a",
          "e", "i", "l", "r", "m", "n", "c", "cth"]
 N_CORE = ["a", "e", "i", "o", "ai", "aii", "ee"]
