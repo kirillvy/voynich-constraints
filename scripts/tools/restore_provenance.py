@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
-"""Восстановить след генерации в старых `results/**/*.md`.
+"""Восстановить/поправить след генерации в `results/**/*.md`.
 
-Одноразовая миграция: у файлов без `<!-- provenance -->` находит коммит
-создания (`git log --follow --diff-filter=A`), команду (json-запись, блок
-«Как воспроизвести», текущий писатель или скрипт из того же коммита) и
-дописывает футер. Тело файла не меняется — это проверяется перед записью.
+У файлов без `<!-- provenance -->` находит коммит, команду (json-запись,
+блок «Как воспроизвести», скрипт из коммита создания) и дописывает футер.
+`--refresh` пересчитывает HEAD у уже восстановленных футеров (полезно после
+переименований/перемещений) и добавляет дату коммита старым футерам.
 
-    ./run -m scripts.tools.restore_provenance            # dry-run
-    ./run -m scripts.tools.restore_provenance --apply    # записать
+HEAD — последний коммит, менявший *содержимое* (`--diff-filter=M`), иначе
+коммит создания. Чистые перемещения файла (`results: убрана нумерация папок`)
+в HEAD не попадают.
 
-Футер помечен `*Восстановлено:* по git`: HEAD — коммит создания файла,
-команда — ближайшая известная, а не обязательно точный запуск. При
-следующей генерации `provenance.stamp` заменит футер обычным.
+    ./run -m scripts.tools.restore_provenance                # dry-run
+    ./run -m scripts.tools.restore_provenance --apply
+    ./run -m scripts.tools.restore_provenance --refresh --apply
+
+Тело файла не меняется — это проверяется перед записью.
 """
 import json
 import re
@@ -21,7 +24,7 @@ from collections import Counter
 from pathlib import Path
 
 from scripts import REPO
-from scripts.lib.out import provenance, results
+from scripts.lib.out import provenance
 
 ROOT = Path(REPO)
 RES = ROOT / "results"
@@ -34,27 +37,45 @@ def git(*args):
 
 
 def creation(path):
-    """Коммит, где файл появился (для поиска исторического скрипта)."""
+    """Коммит, где файл появился (с учётом переименований)."""
     rel = str(path.relative_to(ROOT))
     r = git("log", "--follow", "--diff-filter=A", "--format=%H", "--", rel)
     hs = [x for x in r.stdout.split() if re.fullmatch(r"[0-9a-f]{40}", x)]
-    if hs:
-        return hs[-1]
-    return last_head(path)
+    return hs[-1] if hs else provenance.head()
 
 
-def last_head(path):
-    """Коммит, который последним менял файл (версия записи)."""
+def footer_only(sha, path):
+    """Коммит менял только provenance-футер (миграция), не тело."""
     rel = str(path.relative_to(ROOT))
-    r = git("log", "-1", "--follow", "--format=%H", "--", rel)
-    hs = [x for x in r.stdout.split() if re.fullmatch(r"[0-9a-f]{40}", x)]
-    return hs[0] if hs else provenance.head()
+    r = git("show", "--format=", "--unified=0", sha, "--", rel)
+    changed = []
+    for line in r.stdout.splitlines():
+        if line.startswith(("+++", "---")) or line[:1] not in "+-":
+            continue
+        changed.append(line[1:].strip())
+    if not changed:
+        return False
+    for line in changed:
+        if not line:
+            continue
+        if line.startswith("<!-- provenance -->"):
+            continue
+        if line.startswith(("*Команда:*", "*HEAD:*", "*Дата:*",
+                             "*Восстановлено:*")):
+            continue
+        return False
+    return True
 
 
-def commit_md(path, sha):
-    """Файл в том виде, в каком он был в коммите."""
+def content_head(path):
+    """Последний коммит, менявший тело; чистые перемещения и футер пропускаем."""
     rel = str(path.relative_to(ROOT))
-    return git("show", "%s:%s" % (sha, rel)).stdout
+    r = git("log", "--follow", "--diff-filter=M", "--format=%H", "--", rel)
+    for sha in [x for x in r.stdout.split()
+                if re.fullmatch(r"[0-9a-f]{40}", x)]:
+        if not footer_only(sha, path):
+            return sha
+    return creation(path)
 
 
 def module_cmd(rel):
@@ -114,18 +135,47 @@ def body(text):
     return text.rstrip("\n")
 
 
-def footer(cmd, sha):
+def footer(cmd, sha, restored):
     cmd = cmd or "не сохранилась"
-    return (provenance.MARK
-            + "\n*Команда:* `%s` · *HEAD:* `%s` · *Восстановлено:* по git"
-            % (cmd, sha))
+    text = (provenance.MARK
+            + "\n*Команда:* `%s` · *HEAD:* `%s` · *Дата:* `%s`"
+            % (cmd, sha, provenance.commit_date(sha)))
+    if restored:
+        text += " · *Восстановлено:* по git"
+    return text
 
 
-def migrate(path, apply=False):
+def parse_footer(text):
+    i = text.rfind(provenance.MARK)
+    if i < 0:
+        return None
+    tail = text[i:]
+    m = re.search(r"\*Команда:\* `(.*?)`", tail)
+    h = re.search(r"\*HEAD:\* `([0-9a-f]{7,40})`", tail)
+    if not h:
+        return None
+    return (m.group(1) if m else None, h.group(1),
+            "*Восстановлено:*" in tail)
+
+
+def migrate(path, apply=False, refresh=False):
     text = path.read_text(encoding="utf-8")
     if provenance.MARK in text:
-        return ("уже есть", None, None)
-    sha = last_head(path)
+        if not refresh:
+            return ("уже есть", None, None, None)
+        parsed = parse_footer(text)
+        if not parsed:
+            return ("футер не разобран", None, None, None)
+        cmd, old, restored = parsed
+        sha = content_head(path) if restored else old
+        new = body(text) + "\n\n" + footer(cmd, sha, restored) + "\n"
+        if new == text:
+            return ("без изменений", cmd, sha, None)
+        if apply:
+            path.write_text(new, encoding="utf-8")
+        return ("refresh", cmd, sha, old)
+
+    sha = content_head(path)
     csha = creation(path)
     cmd, why = None, "none"
     for j in (path.with_suffix(".json"), RES / "data" / (path.stem + ".json")):
@@ -143,20 +193,20 @@ def migrate(path, apply=False):
         if cmd:
             why = "repro"
     if not cmd:
-        # скрипт, который в этом же коммите создал файл
         cmd = hist_cmd(csha, path)
         if cmd:
             why = "history"
-    new = body(text) + "\n\n" + footer(cmd, sha) + "\n"
+    new = body(text) + "\n\n" + footer(cmd, sha, True) + "\n"
     if body(new) != body(text):
-        return ("тело изменилось", cmd, sha)
+        return ("тело изменилось", cmd, sha, None)
     if apply:
         path.write_text(new, encoding="utf-8")
-    return (why, cmd, sha)
+    return (why, cmd, sha, None)
 
 
 def main():
     apply = "--apply" in sys.argv
+    refresh = "--refresh" in sys.argv
     limit = None
     if "--limit" in sys.argv:
         limit = int(sys.argv[sys.argv.index("--limit") + 1])
@@ -170,12 +220,13 @@ def main():
     for p in files:
         if limit is not None and counts["всего"] >= limit:
             break
-        why, cmd, sha = migrate(p, apply=apply)
+        why, cmd, sha, old = migrate(p, apply=apply, refresh=refresh)
         counts["всего"] += 1
         counts[why] += 1
-        if not apply or why not in ("уже есть",):
-            print("%-12s %s | %s | %s" % (why, p.relative_to(ROOT),
-                                          cmd or "-", (sha or "")[:8]))
+        if why not in ("уже есть", "без изменений"):
+            tail = " <- " + old[:8] if old else ""
+            print("%-16s %s | %s | %s%s" % (why, p.relative_to(ROOT),
+                                            cmd or "-", (sha or "")[:8], tail))
     print("\n", dict(counts))
     if not apply:
         print("dry-run: добавь --apply, чтобы записать")
