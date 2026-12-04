@@ -32,7 +32,7 @@ share of words ending with that glyph.*
 
 ---
 
-## In plain words
+## Overview
 
 This work has not read the manuscript's meaning and has not proved it is a forgery. It
 did two things.
