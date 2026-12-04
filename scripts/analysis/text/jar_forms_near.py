@@ -93,10 +93,38 @@ def main():
     if uniq_hits:
         md += ["| подпись | база |", "|---|---|"]
         md += [f"| `{w}` | `{v}` |" for w, v in uniq_hits[:20]]
-    md += ["", "Вывод: около 15% подписей имеют однозначную базу и находятся "
-           "в абзацах той же или соседней страницы; остальные либо побиты так, "
-           "что база неоднозначна, либо отсутствуют в абзацах. Это максимум, "
-           "что даёт форма без значения."]
+    # вариант 2: снять нулевые маркеры ke/ky у всех слов и сравнить точно
+    def norm(w):
+        return w.replace("ky", "").replace("ke", "")
+
+    par2, lab2 = collections.defaultdict(set), collections.defaultdict(list)
+    for r in rows:
+        ws = [w for w in re.split(r"[^a-z]+", (r.get("text_clean") or "").lower()) if w]
+        if r.get("line_type") == "paragraph":
+            par2[r.get("page_id")].update(norm(w) for w in ws)
+        if r.get("section") == "pharmaceutical" and r.get("line_type") == "label":
+            lab2[r.get("page_id")] += ws
+    st2 = collections.Counter()
+    for pg, ws in lab2.items():
+        i = at.get(pg)
+        near = [p for p, x in at.items() if abs(x - i) <= 2]
+        for w in ws:
+            n = norm(w)
+            same = n in par2.get(pg, set())
+            nxt = any(n in par2.get(p, set()) for p in near if p != pg)
+            st2["своя" if same else ("сосед" if nxt else "нет")] += 1
+    tot2 = sum(st2.values())
+    md += ["", "## Без нулевых маркеров (ke/ky сняты у обеих сторон)", "",
+           f"Слов-подписей {tot2}.", "",
+           "| где | доля |", "|---|---|",
+           f"| своя страница | {st2['своя']} ({100*st2['своя']/tot2:.0f}%) |",
+           f"| сосед ±2 | {st2['сосед']} ({100*st2['сосед']/tot2:.0f}%) |",
+           f"| нет | {st2['нет']} ({100*st2['нет']/tot2:.0f}%) |"]
+    md += ["", "Вывод: около 19% подписей (с удалением одного знака) и 18% "
+           "(только со снятием ke/ky) находятся в абзацах той же или соседней "
+           "страницы. Совпадения есть, но короткие формы (`da`, `ar`, `am`) "
+           "встречаются везде, а длинные чаще неоднозначны. Форма даёт пары, "
+           "но не значение."]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
