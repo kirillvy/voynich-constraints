@@ -85,7 +85,7 @@ The manuscript can be described at the level of parts, not meaning:
   `ol`, `iin`, `ar`…) and **initial markers** (`qo`, `q` — 99.4% word-initial);
   a core can stand anywhere in the word and may be absent;
 - a constructor of *prefix + optional core + suffix* with ~24% missing cores,
-  6% rare extensions and 4% prefix drift reproduces the herbal section within
+  6% rare extensions and 4% prefix drift reproduces the herbal section
   within 6% on seven of eight measures (herbal volume: 3,839 / 70.5 / 5.18 /
   2.43 / 8.57 / 35.5 / 1.58 / 0.139 vs herbal 3,866 / 74.2 / 5.21 / 2.47 /
   7.87 / 34.8 / 1.65 / 0.14; continuations +9%);
