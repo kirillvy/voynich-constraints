@@ -86,9 +86,9 @@ The manuscript can be described at the level of parts, not meaning:
   a core can stand anywhere in the word and may be absent;
 - a constructor of *prefix + optional core + suffix* with ~24% missing cores,
   6% rare extensions and 4% prefix drift reproduces the herbal section within
-  4–8% on all eight measures (30,000-word variant: 7,052 / 64.7 / 5.31 / 2.41 /
-  8.06 / 36.5 / 1.57 / 0.062 vs canon 7,045 / 68.0 / 4.98 / 2.32 / 8.23 / 35.6 /
-  1.67 / 0.164);
+  within 6% on seven of eight measures (herbal volume: 3,839 / 70.5 / 5.18 /
+  2.43 / 8.57 / 35.5 / 1.58 / 0.139 vs herbal 3,866 / 74.2 / 5.21 / 2.47 /
+  7.87 / 34.8 / 1.65 / 0.14; continuations +9%);
 - **null cores** are the source of entropy and hapaxes: insertions raise both
   types and single-occurrence words.
 

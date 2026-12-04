@@ -373,14 +373,13 @@ Without markers the "prefix + suffix" constructor yields too few types. Adding
 null cores — an inserted unit that carries no meaning — raises both types and
 hapaxes. The final model (`results/mechanisms/constructor_null.md`): 24% of
 words have no core, 6% an attested unique extension, 4% an attested prefix. At
-the herbal volume it gives 4,071 / 72.4 / 5.44 / 2.42 / 8.00 / 36.1 / 1.56 /
-0.062 against the herbal section's 3,866 / 74.2 / 5.21 / 2.47 / 7.87 / 34.8 /
-1.65 / 0.14: types coincide, length and coherence differ by 4–8%.
+the herbal volume it gives 3,839 / 70.5 / 5.18 / 2.43 / 8.57 / 35.5 / 1.58 /
+0.139 against the herbal section's 3,866 / 74.2 / 5.21 / 2.47 / 7.87 / 34.8 /
+1.65 / 0.14: all measures within 6%, except continuations (+9%).
 
-At the full volume of 30,000 words: 7,052 / 64.7 / 5.31 / 2.41 / 8.06 / 36.5 /
-1.57 / 0.062 against the canon 7,045 / 68.0 / 4.98 / 2.32 / 8.23 / 35.6 / 1.67
-/ 0.164. That is, **the statistics are reproducible**; the question is not
-whether the profile is reachable, but how its parts are arranged.
+Full-volume values are in `results/mechanisms/constructor_null.md`. That is,
+**the statistics are reproducible**; the question is not whether the profile
+is reachable, but how its parts are arranged.
 
 ## 10. Two factors: vocabulary and mechanism
 
