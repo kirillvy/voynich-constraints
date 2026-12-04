@@ -149,25 +149,11 @@ Acceptance still goes by the core corridor (`CORE_BAND`), not by the average.
 
 ---
 
-## Why a “catalogue” rather than a “language” or a “cipher”
-
-- **Word order is nearly uninformative.** The mutual information of adjacent words is 1%
-  of their entropy; in Latin it is 10–30%. Removing the first and last word of a line
-  changes nothing.
-- **Line style is stronger than content.** The beginning of a line predicts the end
-  weaker than noise (0.006 bits vs 0.247 for Latin).
-- **Within one recipe words repeat more than chance, but across the whole corpus
-  less.** That is the signature of a catalogue: each recipe talks about two or three
-  substances (and repeats them), while different recipes introduce new names.
-- **Vocabulary is tied to the section** (U(section|word start) = 0.29), and this tie is
-  reproduced only if each section has its own list (a common list gives 0.10).
-
----
-
 ## What has been tested and rejected
 
 | hypothesis | what was done | verdict |
 |---|---|---|
+| first device (list + wheel + table) | text generated from the manuscript's own list and transition table | reproduces the eight numbers within 1.2–1.6%, but does not parse back; 0 of 837 held-out types; foreign text gives ordinary prose |
 | cipher (homophones, disc) | encoding Latin through a homophone disc, 4–12 variants per letter | association right, vocabulary collapses (1–5 thousand types instead of 7) |
 | cipher, 5 schemes | small syllabary, large, with homophones, with a junction table, λ-sweep | none collects 8 numbers: short codes give within 1.66 at 6 thousand types, long ones give the vocabulary but a 7.7-symbol word |
 | 14th–15th-century corpora | medieval-italian, medieval-latin (HTR), Martino, Frati, 1863 edition | within 0.52–0.80, top-10 14–16%, there is a numeric channel — the manuscript is outside the interval on three numbers |
