@@ -127,6 +127,13 @@
 механизме не работает: код перестраивает словарь (68% гапакса), а криба нет —
 повторы не дают периодичности (`results/structure/repeat_periodicity.md`).
 
+**Цена каталожности.** Чтобы конструктор попал в словарь травника, ему нужно
+вдвое больше одноразовых вставок, чем латыни: 0,10 против 0,04–0,08 по типам,
+и 0,20 против 0,00–0,10 по гапаксу. Только у рукописи эти два числа расходятся
+(0,10 и 0,20): на каждый тип приходится непропорционально много слов, встречающихся
+один раз. Стоит это дорого — внутри падает с 1,65 до 1,34 при 0,20
+(`results/mechanisms/constructor_rate.md`).
+
 **Предел без ключа.** Если рукопись — Decknamen (условные имена вместо названий),
 связь «слово ↔ значение» произвольна и статистикой не восстанавливается. Наши данные
 это допускают: подписи не повторяются в тексте (совпадений меток с зачинами ~10%,
@@ -237,6 +244,13 @@ from its own tables without a Latin source: the constructor describes, it does
 not explain. A dictionary attack on such a mechanism does not work: the code
 rebuilds the vocabulary (68% hapax) and there is no crib — repeats give no
 periodicity (`results/structure/repeat_periodicity.md`).
+
+**The price of being a catalogue.** For the constructor to hit the herbal
+vocabulary it needs twice as many one-off insertions as Latin: 0.10 vs 0.04–0.08
+for types and 0.20 vs 0.00–0.10 for hapax. Only in the manuscript do the two
+diverge (0.10 and 0.20): each type comes with disproportionately many
+once-only words. The cost is visible: within drops from 1.65 to 1.34 at 0.20
+(`results/mechanisms/constructor_rate.md`).
 
 **The limit without a key.** If the manuscript is Decknamen (cover names instead of
 plant names), the word–meaning link is arbitrary and cannot be recovered statistically.
