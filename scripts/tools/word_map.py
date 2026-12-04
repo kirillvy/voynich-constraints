@@ -70,9 +70,10 @@ def main():
         words[w][sec] = n
     data = [[w, [[s, n] for s, n in sorted(d.items())]]
             for w, d in sorted(words.items())]
+    js = {"sections": ORDER, "words": data}
+    (pathlib.Path(REPO) / "results" / "structure" / "word_map.json").write_text(
+        json.dumps(js, ensure_ascii=False), encoding="utf-8")
     page = (TEMPLATE
-            .replace("__DATA__", json.dumps(data, ensure_ascii=False))
-            .replace("__SECTIONS__", json.dumps(ORDER))
             .replace("__T__", json.dumps(T, ensure_ascii=False))
             .replace("__TITLE__", T["title"])
             .replace("__H1__", T["h1"])
@@ -116,20 +117,22 @@ a.lang{float:right;font-size:11px;color:#8a6a3a}
  </div>
 </div>
 <script>
-const SECTIONS = __SECTIONS__, L = __T__;
-const DATA = __DATA__;
+const L = __T__;
+let SECTIONS = [], DATA = [];
 const c = document.getElementById('cv'), ctx = c.getContext('2d');
 let W = 1400, H = 900, pts = [], hover = null, query = '';
 let view = {a:0, p:0.30, s:1, x:0, y:0};
-const SEC = {};
-SECTIONS.forEach(s=>SEC[s]={u:0,sh:0,tot:0});
-for (const d of DATA) for (const a of d[1]){
-  const st = SEC[a[0]]; if (!st) continue;
-  st.tot++;
-  if (d[1].length === 1) st.u++; else st.sh++;
+let SEC = {}, COL = {};
+function buildIndex(){
+  SEC = {}; SECTIONS.forEach(s=>SEC[s]={u:0,sh:0,tot:0});
+  for (const d of DATA) for (const a of d[1]){
+    const st = SEC[a[0]]; if (!st) continue;
+    st.tot++;
+    if (d[1].length === 1) st.u++; else st.sh++;
+  }
+  COL = {};
+  SECTIONS.forEach((s,i)=>{ COL[s] = 'hsl('+(i*45%360)+',55%,42%)'; });
 }
-const COL = {};
-SECTIONS.forEach((s,i)=>{ COL[s] = 'hsl('+(i*45%360)+',55%,42%)'; });
 const cloudCol = n=>'hsl('+(n*40%360)+',40%,55%)';
 
 function resize(){
@@ -223,6 +226,7 @@ function project(p){
 }
 
 function draw(){
+  if (!DATA.length) return;
   ctx.setTransform(1,0,0,1,0,0);
   ctx.clearRect(0,0,c.width,c.height);
   ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
@@ -320,21 +324,33 @@ c.addEventListener('click', e=>{
 document.getElementById('q').addEventListener('input', e=>{
   query = e.target.value.trim().toLowerCase(); draw();
 });
-const n1=DATA.filter(d=>d[1].length===1).length,
-      n2=DATA.filter(d=>d[1].length===2).length,
-      n3=DATA.filter(d=>d[1].length>=3).length;
-let rows = '';
-for (const s of SECTIONS){
-  rows += `<tr><td><span class="dot" style="background:${COL[s]}"></span>${L.names[s]}</td>`+
-          `<td align="right">${SEC[s].u}</td><td align="right">${SEC[s].sh}</td></tr>`;
+function finish(){
+  const n1=DATA.filter(d=>d[1].length===1).length,
+        n2=DATA.filter(d=>d[1].length===2).length,
+        n3=DATA.filter(d=>d[1].length>=3).length;
+  let rows = '';
+  for (const s of SECTIONS){
+    rows += `<tr><td><span class="dot" style="background:${COL[s]}"></span>${L.names[s]}</td>`+
+            `<td align="right">${SEC[s].u}</td><td align="right">${SEC[s].sh}</td></tr>`;
+  }
+  document.getElementById('legend').innerHTML =
+    `<hr><b>${L.total}: ${DATA.length}</b><br>${L.private}: ${n1}<br>`+
+    `${L.bridges}: ${n2}<br>${L.clouds}: ${n3}`+
+    `<hr><table style="width:100%;border-collapse:collapse;font-size:12px">`+
+    `<tr><th align="left"></th><th align="right">${L.uniq}</th><th align="right">${L.shared}</th></tr>`+
+    rows + `</table>`;
+  resize();
 }
-document.getElementById('legend').innerHTML =
-  `<hr><b>${L.total}: ${DATA.length}</b><br>${L.private}: ${n1}<br>`+
-  `${L.bridges}: ${n2}<br>${L.clouds}: ${n3}`+
-  `<hr><table style="width:100%;border-collapse:collapse;font-size:12px">`+
-  `<tr><th align="left"></th><th align="right">${L.uniq}</th><th align="right">${L.shared}</th></tr>`+
-  rows + `</table>`;
-resize();
+fetch('word_map.json').then(r=>r.json()).then(d=>{
+  SECTIONS = d.sections; DATA = d.words;
+  buildIndex(); finish();
+}).catch(err=>{
+  document.getElementById('card').innerHTML =
+    '<p style="color:#a33">Не удалось прочитать <code>word_map.json</code>.<br>' +
+    'Запустите из корня репозитория:<br><code>./run -m http.server</code><br>' +
+    'и откройте <code>http://127.0.0.1:8000/results/structure/word_map.html</code>.</p>';
+  console.error(err);
+});
 </script></html>
 """
 
