@@ -98,6 +98,8 @@ Corpora and their sizes (details and licences in `data/SOURCES.md`):
 | antidotarium | 13,565 | Latin antidotarium (stream of letters) | manual transcription, licence unclear |
 | Cato | 15,662 | *De agri cultura* | public domain |
 
+*How to reproduce.* `./run -m scripts.analysis.numbers.baseline` — the eight measures for every corpus at 30,000 words; corpus sizes and sources are in `data/SOURCES.md`.
+
 Normalisation is the same for all texts: lower case, `u/v` and `i/j` merged,
 symbols outside the EVA alphabet dropped. External texts are not published in
 the repository (see `.gitignore` and `data/SOURCES.md`); they are restored by
@@ -164,6 +166,8 @@ Manuscript canon (glyphs, 34,960 words):
 | top-10 | 35.6% | 34.2% |
 | within | 1.67 | 1.50 |
 | boundary | 0.164 | 0.174 |
+
+*How to reproduce.* The constants live in `scripts/lib/core/canon.py`; the projection is checked by `./run -m scripts.tools.canon_doc --check`.
 
 At 30,000 words the number of types is 6,298 — vocabulary density matches prose
 at equal volume.
@@ -248,6 +252,8 @@ Summary:
 | Rugg | table + grille | method demo, not a model |
 | Reddy & Knight | Zipf, closed ending | consistent |
 
+*How to reproduce.* Each row is its own record; the command is listed under the table in `docs/research/publications.md` (Timm — `scripts.mechanisms.generators.timm`, Montemurro — `scripts.experiments.probes.montemurro_section_mi`, Currier — `scripts.analysis.numbers.currier_ab`).
+
 **Reddy & Knight (2011).** A review. Zipf R² = 0.92 (slope 0.93), last-symbol
 entropy 2.49 bits against 3.37 for the middle and 3.21 for the first; 58.8% of
 words end in `y`, `d`, `n`. This agrees with our within 1.67 and with a “closed
@@ -276,6 +282,8 @@ get a second homophone. Five layouts per number of homophones:
 | continuations | 14.3 | 20.7 | 9.70 |
 | within | 0.75 | 0.76 | 1.50 |
 
+*How to reproduce.* `./run -m scripts.experiments.schemes.substitution_bounds`.
+
 Homophony drives every measure away from the manuscript; within barely changes
 (0.75 → 0.76). Therefore homophonic substitution with an alphabet of at most
 31 symbols cannot produce the manuscript's profile — with any natural language.
@@ -303,6 +311,8 @@ original frequencies; 32,607 words, glyphs:
 | hapax | 44% | 68% |
 | length | 5.46 | 4.46 |
 | boundary | 0.002 | 0.174 |
+
+*How to reproduce.* `./run -m scripts.experiments.probes.regimes_mixture`.
 
 Concentration is explained by lexical heterogeneity. The vocabulary, length and
 boundary are not: the mixture gives longer words, 1.5 times fewer hapax, and a
@@ -335,6 +345,8 @@ on the glyph ruler, 30,000 words.
 | Summa | 4.40 |
 | Meditazioni | 5.58 |
 | medical Latin | 7.17 |
+
+*How to reproduce.* `./run -m scripts.experiments.schemes.benchmark`.
 
 The nearest generator is at 1.71, the nearest prose at 3.70 — 23 times farther
 than the device. The manuscript is recognised as a separate source: its profile
