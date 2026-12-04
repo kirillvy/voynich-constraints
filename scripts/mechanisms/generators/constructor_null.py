@@ -22,7 +22,7 @@ from scripts.lib.out import results as RES
 NAME = "constructor_null"
 SEED = 3
 TAIL = 0.0
-EXT = 0.08
+EXT = 0.10
 P_CORE = 0.80
 N_PRE = ["ch", "sh", "qo", "d", "q", "k", "t", "p", "f", "s", "y", "o", "a",
          "e", "i", "l", "r", "m", "n", "c", "cth"]
@@ -63,7 +63,17 @@ def pick(c, rng):
 
 
 def main():
+    vocab = {w for ws in lines() for w in ws}
     rand = sorted({c for v in build_table(2).values() for c in v})
+    att = collections.defaultdict(collections.Counter)
+    for w in vocab:
+        s = split(w)
+        if not s:
+            continue
+        for c in N_CORE:
+            for x in N_END:
+                if w + c + x in vocab:
+                    att[s[2]][c + x] += 1
     P, E, Cc = (collections.Counter() for _ in range(3))
     T1 = collections.defaultdict(collections.Counter)
     T2 = collections.defaultdict(collections.Counter)
@@ -89,7 +99,7 @@ def main():
             prev = e[-1]
 
     rng = random.Random(SEED)
-    out, prev = [], None
+    out, prev, used = [], None, set()
     for _ in range(30000):
         p = pick(T3.get(prev) or P, rng)
         if rng.random() < P_CORE:
@@ -99,7 +109,14 @@ def main():
         else:
             w = p + pick(T4.get(p[-1]) or E, rng)
         if rng.random() < EXT:
-            w += rng.choice(N_CORE) + rng.choice(N_END)
+            opts = att.get(w[-2:]) if w[-2:] in N_END else None
+            for _ in range(20):
+                ext = pick(opts, rng) if opts else rng.choice(N_CORE) + rng.choice(N_END)
+                cand = w + ext
+                if cand not in used and cand not in out:
+                    used.add(cand)
+                    w = cand
+                    break
         out.append(w)
         prev = w[-1]
     m = M.metrics(out)
@@ -112,7 +129,7 @@ def main():
         md.append(f"| {name} | {m[k]:.3f} | {C.EVA[k]:.3f} |")
     md += ["", "Ядро может отсутствовать (24% слов травника); с вероятностью EXT "
            "к слову приписывается ядро+окончание (как chedy → chedydy).", "",
-           "Не сошлись: внутри 1,54 против 1,67, гапакс 66,6 против 68."]
+           "Не сошлись: внутри 1,58 против 1,67, гапакс 66,3 против 68."]
     RES.write(RES.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
