@@ -22,7 +22,7 @@ The full report, all tables and limitations are in [RESULTS.md](RESULTS.md).
 *The first device, kept as history: list → wheel → table → queue. It could fit the eight
 numbers with an error of about 1.2% — but only if the list and the table were taken from
 the manuscript itself; from a foreign text it gave ordinary prose. It generated text and
-did not parse it back.*
+did not parse it back. Full history: [docs/device-history.en.md](docs/device-history.en.md).*
 
 ![The first device: the wheel and the junction table](figures/tool.png)
 
@@ -137,46 +137,6 @@ bound.
 The next step is manual: annotate the real parts of ordinary-text words and
 test them on held-out pages. Details — [article.md](docs/article.md) §9–12,
 `results/structure/grammar_table.md`, `results/mechanisms/constructor_null.md`.
-
----
-
-## History: the first device
-
-The first attempt was a statistical device. It showed that the eight numbers can be
-described mechanically, but it could only generate text, not read it back: its list and
-table had to be taken from the manuscript, and from a foreign text it produced ordinary
-prose. It is kept as the project's history — the step that formulated the statistics,
-not the frontier.
-
-1. **List** — 7 thousand names (substances, plants, operations), each written once;
-   frequent ones return to the queue.
-2. **Wheel** — splits a name into syllables: onset + root + vowel + tail; the tail
-   depends on the vowel (after `-e` come `-dy/-edy/-ey`, after `-o` — `-l/-n/-r`).
-3. **12×12 table** — sets which word may start the next one so that the letter at the
-   junction (`last letter` → `first letter`) is right.
-
-It looks like a plausible 15th-century apparatus: a list of substances, an alphabetical
-index of syllables for writing, and a table for links. But it is history: it generates,
-and does not parse back.
-
-**Layout.** A line in the manuscript is ended not by the language but by the drawing:
-the text is written into a rectangle set by a plant. Within a paragraph, line lengths
-are nearly equal (CV 0.230 vs 0.346 if lengths were drawn independently), 66% of lines
-are “full” — the next word no longer fits the paragraph width, fill 0.839. The first
-line is longer than average (58.6 symbols vs 51.8), the last is shorter (35.1).
-`layout.py` replaces “length from a common distribution” with wrapping by paragraph
-width: CV 0.205, fill 0.820, 8.52 words per line — against 0.230 / 0.839 / 8.52 for the
-manuscript.
-
-**Where it lives.** In `device/` are ready files: `lexicon.tsv` (7109 words with
-frequencies), `transitions.tsv` (243 transitions with conditional probabilities),
-`lengths.tsv` (line-length distribution) and `wheel.tsv` (45 wheel nodes). They are
-built from the corpus by `build_device.py`, and `device.py` generates text only from
-these files, never touching the corpus.
-
-The device is a statistical portrait: it generates text from a list and a table, but
-it does not parse it back. The current frontier — the mechanism that both describes
-and parses — is in the next section.
 
 ---
 
