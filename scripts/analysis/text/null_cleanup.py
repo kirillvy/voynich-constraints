@@ -54,6 +54,8 @@ def main():
         md.append(row(f"без {g}", M.metrics(out), rem))
     out, rem = clean(ws, vocab, ("e", "i", "y"))
     md.append(row("без e+i+y", M.metrics(out), rem))
+    out, rem = clean(ws, vocab, ("ke", "ky", "e", "y"))
+    md.append(row("без ke+ky+e+y", M.metrics(out), rem))
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
