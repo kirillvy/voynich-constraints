@@ -45,11 +45,17 @@ def main():
                 res.append(A[(h(w, "t") + i) % len(A)])
             out.append("".join(res))
         m = M.metrics(out)
+        if q == 0.05:
+            m05 = m
         md.append(f"| {q} | {m['types']} | {m['hapax']:.1f} | {m['length']:.2f} | "
                   f"{m['h2']:.2f} | {m['succ']:.2f} | {m['top10']:.1f} | {m['within']:.2f} |")
+    target = {"types": 3324, "hapax": 68.7, "length": 4.77, "h2": 2.40,
+              "succ": 7.98, "top10": 35.66, "within": 1.60}
+    keys = ("types", "hapax", "length", "h2", "succ", "top10", "within")
+    ok = {k for k in keys if abs(m05[k] - target[k]) / target[k] <= 0.05}
     md += ["", "Травник рукописи: 3 324 / 68,7 / 4,77 / 2,40 / 7,98 / 35,66 / 1,60.",
-           "", "При q=0,05 попадает 6 мер из 7; не сходится только h2",
-           "(2,23 против 2,40). Алфавит 29 знаков — это 6×5 или 5×6.",
+           "", f"При q=0,05 в пределах 5% от травника {len(ok)} мер из 7 "
+           f"({', '.join(sorted(ok))}). Алфавит 29 знаков — это 6×5 или 5×6.",
            "Шифр при этом остаётся необратимым без ключа: знак не содержит слога."]
     R.write(R.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))

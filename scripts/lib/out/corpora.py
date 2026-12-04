@@ -103,7 +103,7 @@ def table(keys=None, n=30000):
         if not exists(key):
             continue
         toks = load(key)
-        rows.append((title_, C.metrics(corpus.sample(toks, n)), len(toks)))
+        rows.append((title_, C.metrics(corpus.sample(toks, n)), min(len(toks), n)))
     return rows
 
 def names(keys=None):

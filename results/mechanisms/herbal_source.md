@@ -12,8 +12,8 @@
 **Как воспроизвести таблицу.**
 
 ```bash
-./run -m scripts.experiments.cribs.herbal_source  # все строки вариантов
-./run -m scripts.analysis.numbers.herbal_target  # строки «травник» и «рукопись» (рукопись = canon.EVA)
+./run -m scripts.experiments.cribs.herbal_source  # все строки-варианты
+./run -m scripts.analysis.numbers.herbal_target  # цель «травник»
 ```
 
 
@@ -41,4 +41,3 @@ da,ckhy.ckhockhy.shy.dksheey.cthy.kotchody.dal
 Форма слов похожа: короткие блоки по 1–3 знака и длинные цепочки пар.
 Отличие — в рукописи больше одиночных знаков и точек-разделителей;
 наш код почти не даёт «пустых» слов из одного знака.
-

@@ -85,8 +85,8 @@ The manuscript can be described at the level of parts, not meaning:
   `ol`, `iin`, `ar`…) and **initial markers** (`qo`, `q` — 99.4% word-initial);
   a core can stand anywhere in the word and may be absent;
 - a constructor of *prefix + optional core + suffix* with ~24% missing cores,
-  6% rare extensions and 4% prefix drift reproduces the herbal section
-  within 4% on all eight measures (herbal volume: 3,324 / 69.1 / 4.88 /
+  3% rare extensions (`EXT`) and 5% prefix drift (`BOUND`) reproduces the herbal section
+  within 4.3% on all eight measures (herbal volume: 3,324 / 69.1 / 4.88 /
   2.41 / 8.32 / 35.57 / 1.59 / 0.119 vs herbal 3,324 / 68.7 / 4.77 / 2.40 / 7.98 /
   35.66 / 1.60 / 0.118; types coincide);
 
@@ -208,7 +208,7 @@ of the statistics, but it is not an explanation.**
 **Fitting.** The machine has four knobs: `C` (closed-class size), `r` (probability of a
 word returning to the queue), `eps` (share of choices bypassing the table), `share`
 (share of closed words). By search, all eight numbers are brought to the manuscript with
-a mean error of 1.2% ([results/device/tune.md](results/device/tune.md)). The point
+a mean error of 1.2–1.6% ([results/device/rot_layer.md](results/device/rot_layer.md), [results/device/tune.md](results/device/tune.md)). The point
 where this happens is not distinguished by anything — it is simply a spot in the
 four-dimensional grid where the metrics matched. The earlier claim that “the manuscript
 lies outside the curve” was a consequence of turning only `eps` while `C` and `share`
@@ -219,10 +219,10 @@ Cucina, Martino, Pliny — it produces ordinary prose:
 
 | source | within-word | h2 | continuations | top-10 | mean error |
 |---|---|---|---|---|---|
-| manuscript | 1.63 | 2.37 | 13.1 | 34.5% | **0.020** |
-| Cucina | 0.94 | 3.41 | 52.3 | 16.4% | 0.645 |
-| Martino | 1.03 | 3.23 | 43.0 | 18.1% | 0.569 |
-| Pliny | 0.85 | 3.38 | 59.8 | 17.7% | 0.789 |
+| manuscript (fitted device) | 1.65 | 2.33 | 8.1 | 35.2% | **0.016** |
+| Cucina | 0.84 | 3.45 | 16.1 | 14.8% | 0.365 |
+| Martino | 1.08 | 3.20 | 15.1 | 16.6% | 0.414 |
+| Pliny | 0.85 | 3.37 | 15.6 | 17.7% | 0.443 |
 
 No parameter tuning changes this: the manuscript's numbers are obtained only when its
 own dictionary and its own table are already built into the machine.
@@ -302,7 +302,7 @@ yields 734 recipes, median 39 words.
 | repeat share | 14.8% | 8.0% |
 
 So within a recipe words repeat **more** often than chance (ratio 0.927), while across
-the whole corpus — **less** (7,045 types against the expected 5,206, +35%). For Latin at
+the whole corpus — **less** (7,045 types against the expected 5,152, +37%). For Latin at
 the same sizes the ratio is 0.978 (Pliny) and 0.982 (Caesar) — almost no repetition
 above chance.
 

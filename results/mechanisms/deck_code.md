@@ -12,11 +12,10 @@
 **Как воспроизвести таблицу.**
 
 ```bash
-./run -m scripts.experiments.cribs.deck_code  # все строки вариантов
-./run -m scripts.analysis.numbers.herbal_target  # строки «травник» и «рукопись» (рукопись = canon.EVA)
+./run -m scripts.experiments.cribs.deck_code  # все строки-варианты
+./run -m scripts.analysis.numbers.herbal_target  # цель «травник»
 ```
 
 
 Колода даёт другую геометрию: короткие слова не повторяют карту, поэтому
 внутрисловная связь ниже, а словарь шире. Смотрим числа.
-

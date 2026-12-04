@@ -101,7 +101,7 @@ Corpora and their sizes (details and licences in `data/SOURCES.md`):
 **How to reproduce the table.**
 
 ```bash
-./run -m scripts.analysis.numbers.baseline          # eight measures per corpus, 30,000 words
+./run -m scripts.analysis.numbers.baseline          # eight measures per corpus (full volume)
 ```
 
 Normalisation is the same for all texts: lower case, `u/v` and `i/j` merged,
@@ -214,7 +214,8 @@ All publications are recounted on one ruler (`docs/research/publications.md`,
 `results/numbers/`). In brief:
 
 **Timm & Schinner (2019, 2020).** A self-citation generator. The official Java
-generator v1.0.1 is run as is (seed 19, 38,833 words) and gives 5,180 types,
+generator v1.0.1 is run as is (seed 19); of its 38,833 words the first 34,960 are
+taken, giving 5,180 types,
 53.5% hapax, length 4.16, h2 2.50, continuations 8.45, top-10 36.9%, within
 1.42, boundary **0.016**. It is in the core corridor on 5 of 7 measures; the
 boundary is 10 times below the manuscript. The Python port reproduces the jar
@@ -265,8 +266,11 @@ Summary:
 ```bash
 ./run -m scripts.mechanisms.generators.timm               # Timm & Schinner row
 ./run -m scripts.experiments.probes.montemurro_section_mi  # Montemurro & Zanette row
-./run -m scripts.analysis.numbers.currier_ab               # Currier row
+./run -m scripts.experiments.probes.currier_within_section  # Currier row (0 of 6)
 ```
+
+The remaining rows (Hauer, Cheshire, Rugg, Reddy) are records in
+`docs/research/publications.md`; their commands are listed under their tables.
 
 **Reddy & Knight (2011).** A review. Zipf R² = 0.92 (slope 0.93), last-symbol
 entropy 2.49 bits against 3.37 for the middle and 3.21 for the first; 58.8% of
@@ -410,10 +414,11 @@ Words are two-part — prefix and suffix — and the marker supplies entropy.
 Without markers the "prefix + suffix" constructor yields too few types. Adding
 null cores — an inserted unit that carries no meaning — raises both types and
 hapaxes. The final model (`results/mechanisms/constructor_null.md`): 24% of
-words have no core, 6% an attested unique extension, 4% an attested prefix. At
-the herbal volume it gives 3,839 / 70.5 / 5.18 / 2.43 / 8.57 / 35.5 / 1.58 /
+words have no core; `EXT=0.03` appends a core+ending, `BOUND=0.05` inserts an
+attested prefix. At
+the herbal volume it gives 3,324 / 69.1 / 4.88 / 2.41 / 8.32 / 35.57 / 1.59 /
 0.119 against the herbal section's 3,324 / 68.7 / 4.77 / 2.40 / 7.98 / 35.66 /
-1.60 / 0.118 (paragraphs only): all measures within 4%, types coincide.
+1.60 / 0.118 (paragraphs only): all measures within 4.3%, types coincide.
 Parameters (EXT=0.03, P_CORE=0.66, BOUND=0.05) are fitted to the current
 target.
 
@@ -443,15 +448,14 @@ how that compares with the manuscript's herbal section (records:
 ./run -m scripts.experiments.cribs.word_cipher              # “word cipher” row
 ./run -m scripts.experiments.cribs.word_cipher chain        # “+ 10% chain” row
 ./run -m scripts.mechanisms.generators.constructor_null     # “constructor with null cores” row
-./run -m scripts.analysis.numbers.herbal_target             # “herbal (target)” row
-./run -m scripts.tools.canon_doc --check                    # “manuscript (canon)” row
+./run -m scripts.analysis.numbers.herbal_target             # “herbal (target)” and “manuscript (canon)” rows
 ```
 
 What is missing is visible: a plain word code gives the right length and
 boundary (with chaining), but too rich a vocabulary (7,269 types against
 3,324) and too low a hapax; null cores restore types and hapax but lower
 within. The match in types (3,324) and the closeness of the other measures
-(within 4%) argue that the model captured the **composition** of the word, not
+(within 4.3%) argue that the model captured the **composition** of the word, not
 the language.
 
 
@@ -476,7 +480,7 @@ is also in the dictionary (`results/structure/null_cleanup.md`):
 ```
 
 `ke/ky/e/y` are not decoration: without them the boundary falls from 0.138 to
-0.107, i.e. more than half of the word-boundary association comes from null
+0.107; the gap of 0.031 is about a quarter of the original boundary 0.138 and comes from null
 signs.
 
 
@@ -606,7 +610,7 @@ h(w,s) + i + seed`, then `A[r mod 14]` for pairs and `S[r mod 11]` for the
 5% single-symbol layer, with a positional symbol appended after a word in
 40% of cases. On the Tractatus it gives 3,885 types, 74.3% hapax, length
 5.18, h2 2.18, continuations 6.96, top-10 pair share 34.8%, within-word
-1.71 — five of seven measures.
+1.71 — only top-10 is within 5% of the herbal section (one measure of seven).
 
 This is a **description, not a solution**: the key (table + seed) narrows a
 word to thousands of candidates, and only language picks one (81% on an
