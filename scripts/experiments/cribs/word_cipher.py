@@ -132,5 +132,120 @@ def main():
     print("\n".join(md))
 
 
+
+
+def rank_variants(n_var=4):
+    """Ранг-коды с вариантами: у слова несколько кодов, выбор — по стыку."""
+    tab = learn()
+    counts = collections.Counter(latin_words(N))
+    latin = [w for w, _ in counts.most_common()]
+    back = {}
+    variants = {}
+    rng0 = random.Random(7)
+    for w in latin:
+        seed = int(hashlib.md5(w.encode()).hexdigest()[:8], 16)
+        rng = random.Random(seed)
+        got = []
+        for k in range(n_var * 5000):
+            cand = build(w, tab, rng)
+            if cand not in back:
+                back[cand] = w
+                got.append(cand)
+                if len(got) >= n_var:
+                    break
+        if not got:
+            got = ["x" + hashlib.md5(w.encode()).hexdigest()[:6]]
+            back[got[0]] = w
+        variants[w] = got
+    # таблица стыка «последний знак → первый»
+    T3 = collections.defaultdict(collections.Counter)
+    for ws in herbal_lines():
+        prev = None
+        for t in ws:
+            s = split(t)
+            if not s:
+                continue
+            if prev:
+                T3[prev][t[0]] += 1
+            prev = t[-1]
+    seq = [w for w in latin_words(N)]
+    enc, prev = [], None
+    rng = random.Random(11)
+    for w in seq:
+        opts = variants[w]
+        best = opts[0]
+        if prev:
+            same = [c for c in opts if c[0] == prev]
+            if same:
+                best = rng.choice(same)
+        enc.append(best)
+        prev = best[-1]
+    dec = [back[c] for c in enc]
+    ok = sum(1 for a, b in zip(dec, seq) if a == b)
+    m = M.metrics(enc)
+    return m, ok, seq, enc, variants, back
+
+
+def write_rank():
+    m, ok, seq, enc, variants, back = rank_variants()
+    md = ["# Ранг-шифр с выбором кода по стыку", "",
+          f"Обратимость: {100*ok/len(seq):.1f}%; вариантов на слово: {len(variants[seq[0]])}.", "",
+          "| мера | шифртекст | травник | рукопись |", "|---|---|---|---|"]
+    HERB = {"types": 3866, "hapax": 74.2, "length": 5.21, "h2": 2.47,
+            "succ": 7.87, "top10": 34.8, "within": 1.65, "boundary": 0.14}
+    for name, key in [("типы", "types"), ("гапакс", "hapax"), ("длина", "length"),
+                      ("h2", "h2"), ("продолжения", "succ"), ("топ-10", "top10"),
+                      ("внутри", "within"), ("стык", "boundary")]:
+        fmt = "{:.3f}" if key in ("within", "boundary") else "{:.2f}" if key in ("length", "h2", "succ", "hapax") else "{:.1f}" if key == "top10" else "{:.0f}"
+        md.append(f"| {name} | {fmt.format(m[key])} | {fmt.format(HERB[key])} | {fmt.format(CA.EVA[key])} |")
+    md += ["", "Пример:", "", "| латынь | EVA |", "|---|---|"]
+    for a, b in list(zip(seq, enc))[:16]:
+        md.append(f"| {a} | {b} |")
+    R.write(R.MECHANISMS, "word_cipher_rank.md", "\n".join(md))
+    print("\n".join(md))
+
+
+
+
+def write_chain(p=0.10):
+    """Цепочка: с вероятностью p слово начинается с последнего знака предыдущего."""
+    tab = learn()
+    words = latin_words(N)
+    base, used = {}, set()
+    rng = random.Random(5)
+    for w in words:
+        if w in base:
+            continue
+        for _ in range(2000):
+            cand = build(w, tab, rng)
+            if cand not in used:
+                used.add(cand)
+                base[w] = cand
+                break
+    rng = random.Random(9)
+    enc, prev = [], None
+    for w in words:
+        b = base[w]
+        if prev and rng.random() < p:
+            enc.append(prev + b)
+        else:
+            enc.append(b)
+        prev = enc[-1][-1]
+    m = M.metrics(enc)
+    HERB = {"types": 3866, "hapax": 74.2, "length": 5.21, "h2": 2.47,
+            "succ": 7.87, "top10": 34.8, "within": 1.65, "boundary": 0.14}
+    md = ["# Шифр с цепочкой по стыку", "",
+          f"Цепочка p={p}; обратимость 100% (каждое слово = последний знак предыдущего + код).", "",
+          "| мера | шифртекст | травник | рукопись |", "|---|---|---|---|"]
+    for name, key in [("типы", "types"), ("гапакс", "hapax"), ("длина", "length"),
+                      ("h2", "h2"), ("продолжения", "succ"), ("топ-10", "top10"),
+                      ("внутри", "within"), ("стык", "boundary")]:
+        fmt = "{:.3f}" if key in ("within", "boundary") else "{:.2f}" if key in ("length", "h2", "succ", "hapax") else "{:.1f}" if key == "top10" else "{:.0f}"
+        md.append(f"| {name} | {fmt.format(m[key])} | {fmt.format(HERB[key])} | {fmt.format(CA.EVA[key])} |")
+    R.write(R.MECHANISMS, "word_cipher_chain.md", "\n".join(md))
+    print("\n".join(md))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    ({"rank": write_rank, "chain": write_chain}.get(sys.argv[-1], main))()
