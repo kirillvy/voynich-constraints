@@ -104,6 +104,8 @@
 `results/structure/headwords.md`. Опровергло бы: если на отложенных страницах регистр
 заголовков исчезает.
 
+
+
 **Словарные слои (гипотеза).** Восемь разделов делят 45 типов — это 20% всех токенов
 (ядро: `daiin`, `chedy`, `ol`, `chol`…); 7 197 типов (78% словаря) встречаются только
 в одном разделе и дают 22% текста; остальные 58% токенов — слова из 2–7 разделов.
@@ -116,16 +118,14 @@
 на отложенных страницах.
 
 
-**Конструктор (2026-12-04).** Простой конструктор «префикс + ядро +
-окончание», собранный из инвентарей травника рукописи, воспроизводит пять мер
-из восьми: длина 5,21, h2 2,35, продолжения 7,94, топ-10 36,3%, внутри 1,63
-(типы 5 373 и гапакс 54,8% ниже рукописи; стык 0,052 против 0,14 —
-`results/mechanisms/constructor_pcs.md`). Это значит, что статистику рукописи
-можно **породить** из её же таблиц, не имея латинского источника, — то есть
-конструктор описывает, а не объясняет. Словарная атака на таком механизме
-не работает: код перестраивает словарь (68% гапакса), а криба нет — повторы
-не дают периодичности (`results/structure/repeat_periodicity.md`), и внешнего
-ключа в данных нет.
+**Конструктор.** Простой вариант «префикс + ядро + окончание» из инвентарей
+травника воспроизводит пять мер из восьми (длина 5,21, h2 2,35, продолжения 7,94,
+топ-10 36,3%, внутри 1,63), а с пустым ядром, уникальными вставками и связью слов
+по последнему знаку — все восемь в пределах 8% (`constructor_null.md`). Это значит,
+что статистику рукописи можно **породить** из её же таблиц, не имея латинского
+источника: конструктор описывает, а не объясняет. Словарная атака на таком
+механизме не работает: код перестраивает словарь (68% гапакса), а криба нет —
+повторы не дают периодичности (`results/structure/repeat_periodicity.md`).
 
 **Предел без ключа.** Если рукопись — Decknamen (условные имена вместо названий),
 связь «слово ↔ значение» произвольна и статистикой не восстанавливается. Наши данные
@@ -228,17 +228,15 @@ supported. See `results/structure/section_vocab_overlap.md` and `core_vs_private
 It would be refuted if paragraph-initial private words stop differing from the rest
 on held-out pages.
 
-**A constructor (2026-12-04).** A simple "prefix + core + ending"
-constructor built from the herbal section's own inventories reproduces five of
-eight measures: length 5.21, h2 2.35, continuations 7.94, top-10 36.3%,
-within 1.63 (types 5,373 and hapax 54.8% are below the manuscript; boundary
-0.052 against 0.14 — `results/mechanisms/constructor_pcs.md`). So the
-manuscript's statistics can be **generated** from its own tables without a
-Latin source: the constructor describes rather than explains. A dictionary
-attack on such a mechanism does not work — the code reshapes the vocabulary
-(68% hapax), and there is no crib: repeats show no periodicity
-(`results/structure/repeat_periodicity.md`) and no external key exists in the
-data.
+**A constructor.** The simple "prefix + core + ending" version from the herbal
+inventories reproduces five of eight numbers (length 5.21, h2 2.35, continuations
+7.94, top-10 36.3%, within 1.63); with an empty core, unique insertions and
+word-to-word coupling by the last glyph it reproduces all eight within 8%
+(`constructor_null.md`). So the manuscript's statistics can be **generated**
+from its own tables without a Latin source: the constructor describes, it does
+not explain. A dictionary attack on such a mechanism does not work: the code
+rebuilds the vocabulary (68% hapax) and there is no crib — repeats give no
+periodicity (`results/structure/repeat_periodicity.md`).
 
 **The limit without a key.** If the manuscript is Decknamen (cover names instead of
 plant names), the word–meaning link is arbitrary and cannot be recovered statistically.
