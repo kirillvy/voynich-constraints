@@ -66,3 +66,6 @@
 | astronomical | 245 |
 | herbal, stars | 219 |
 | biological, stars | 138 |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.section_vocab_overlap` · *HEAD:* `aaf1c6a2f1913409fde9efc53a326052e996e21e` · *Восстановлено:* по git

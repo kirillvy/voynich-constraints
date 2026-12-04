@@ -14,3 +14,6 @@
 | `qo|k` | biological: `al`; cosmological: `al`; herbal: `y`; pharmaceutical: `ol`; stars: `al`; text_only: `ar` |
 | `sh` | astronomical: `dy`; biological: `ol`; cosmological: `ol`; herbal: `ol`; pharmaceutical: `ol`; stars: `ol`; text_only: `ol`; zodiac: `ol` |
 | `qo|k|a` | biological: `in`; cosmological: `iin`; herbal: `iin`; stars: `iin`; text_only: `iin` |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.stem_ending_sections` · *HEAD:* `859ae592ddf201dae4fca97fef6e8e18c9a2b6bb` · *Восстановлено:* по git

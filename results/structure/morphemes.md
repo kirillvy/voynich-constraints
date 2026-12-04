@@ -9,3 +9,6 @@
 
 Частые начала: рукопись — ch, qo, sh, da, ok; Cucina — e, co, di, de, po; Tractatus — et, co, in, qu, de; Meditazioni — ch, co, de, di, la.
 Частые концы: рукопись — dy, in, ey, ol, ar; Cucina — e, li, re, di, to; Tractatus — et, um, is, us, em; Meditazioni — to, te, la, re, io.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.morphemes` · *HEAD:* `76597e76b4b49e9ca49c76bd11497573cb49366b` · *Восстановлено:* по git

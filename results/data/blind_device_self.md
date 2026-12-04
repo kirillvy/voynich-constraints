@@ -16,3 +16,6 @@
   обучающая ошибка 14.1%, тестовая 21.6%
   медиана тестовой по всем конфигурациям 18.8%
   лучшая тестовая 13.1%
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.blind.blind_device` · *HEAD:* `34b50eadadbea8ef6aa5e49fdf1cb7d2ecfb24e7` · *Восстановлено:* по git

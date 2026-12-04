@@ -20,3 +20,6 @@
 `daiin` → d + a + iin; `chol` → ch + o + l.
 
 «Основа» из прошлого разбора распадается: `che` — это префикс `ch` + ядро `e`.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.experiments.cribs.vowel_core` · *HEAD:* `c1aad963375fc175d5b0f0db1f92de36a00106c6` · *Восстановлено:* по git

@@ -13,3 +13,6 @@
 
 Слог→знак: вне ядра 7 (hapax, length, h2, succ, top10, within, boundary); буква→знак: вне ядра 7 (hapax, length, h2, succ, top10, within, boundary).
 Проверка показала, что односимвольный слог с 25 знаками не даёт ни длины 4,98 (слово короче), ни словаря; буква→знак даёт длину, но 25 знаков на 30 000 слов не могут дать 7 045 типов.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.experiments.cribs.syllable_cipher` · *HEAD:* `0fd8fb8a46d24d8c369978efb7c2e7e4c2ead7a5` · *Восстановлено:* по git

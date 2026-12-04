@@ -22,3 +22,6 @@
 
 
 | цель (травник) | | 3 324 | 68,7 | 4,77 | 2,40 | 7,98 | 35,66 | 1,60 | 0,118 | 0 |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.experiments.cribs.catalog_code` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Восстановлено:* по git

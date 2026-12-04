@@ -18,3 +18,6 @@
 ```bash
 ./run -m scripts.mechanisms.nullable_cypher.constructor
 ```
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.constructor` · *HEAD:* `bb8cb4f03559358574cfb94c93b43aec4cef576b` · *Восстановлено:* по git

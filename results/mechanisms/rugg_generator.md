@@ -25,3 +25,6 @@
 
 Воспроизведение: `RUGG_DIR=/path/to/grs ./run -m
 scripts.experiments.probes.rugg_generator` (файлы Stolfi внешние, не в git).
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.experiments.probes.rugg_generator` · *HEAD:* `c1d0259a9f2fea591c4a8c0f04efe06bef8da0ae` · *Восстановлено:* по git

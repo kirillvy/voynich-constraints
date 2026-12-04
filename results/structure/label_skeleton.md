@@ -14,3 +14,6 @@
 Совпало 6 из 16.
 
 Пример правила: `sorory` → `oror` (срезаны `s` и `y`), `orchor` → `oror` (убрано `ch`). Но правило даёт и слабые пары (`orald` → `ral`), поэтому оно годится как генератор гипотез, а не как доказательство.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.label_skeleton` · *HEAD:* `6ff8ce1b0c4efacbd84bdf51e9e9c301364b1ec9` · *Восстановлено:* по git

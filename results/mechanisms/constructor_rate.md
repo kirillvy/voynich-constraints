@@ -62,3 +62,6 @@
 | 0.20 | 11489 | 64.2 | 5.31 | 0.55 |
 
 Типы совпадают при вставках ≈0.08; гапакс — при ≈0.00.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.experiments.cribs.constructor_rate` · *HEAD:* `d7b0f0c4c3ebfeae536f2e5ee12de8cc16935436` · *Восстановлено:* по git

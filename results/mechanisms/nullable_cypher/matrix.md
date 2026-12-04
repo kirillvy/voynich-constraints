@@ -19,3 +19,6 @@
 | 12.55 | letters | markov | none | 66.48 | 11.69 | 2.36 | 5.87 | 38.36 | 1.30 | 0.21 |
 | 12.92 | ligatures | table | drop | 68.77 | 11.30 | 2.15 | 5.89 | 47.35 | 1.31 | 0.19 |
 | 12.95 | letters | table | drop | 68.77 | 11.31 | 2.15 | 5.88 | 47.42 | 1.31 | 0.19 |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.matrix` · *HEAD:* `7d90369c0e0a4e9244292b16d81125b560d07fcf` · *Восстановлено:* по git

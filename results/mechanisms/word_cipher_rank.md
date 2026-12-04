@@ -33,3 +33,6 @@
 | est | qokol |
 | que | qolom |
 | talis | cthcthy |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.experiments.cribs.word_cipher` · *HEAD:* `c7168ba75d6adea46a5b4834f95e84079c2e106a` · *Восстановлено:* по git

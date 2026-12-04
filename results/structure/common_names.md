@@ -75,3 +75,6 @@
 - stafisagria — Stafisagria
 
 Общих названий мало — списки разных традиций; для криба этого мало, но это единственные пары, где мы знаем оба имени.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.common_names` · *HEAD:* `a9e99509a2d03760905ed87fbb0d21676253bc4d` · *Восстановлено:* по git
