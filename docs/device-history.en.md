@@ -81,5 +81,20 @@ Occitan, Latin, EMLAP) give within-word association 0.52–0.80 and top-10 14–
 against 1.67 and 36% for the manuscript — the gap is the same for all, so “a bad corpus”
 is excluded as an explanation (table in [RESULTS.md](../RESULTS.md), section 4).
 
+## Why a “catalogue” rather than a “language” or a “cipher”
+
+The device's output has the signature of a catalogue rather than a language or a cipher:
+
+- **Word order is nearly uninformative.** The mutual information of adjacent words is 1%
+  of their entropy; in Latin it is 10–30%. Removing the first and last word of a line
+  changes nothing.
+- **Line style is stronger than content.** The beginning of a line predicts the end
+  weaker than noise (0.006 bits vs 0.247 for Latin).
+- **Within one recipe words repeat more than chance, but across the whole corpus
+  less.** That is the signature of a catalogue: each recipe talks about two or three
+  substances (and repeats them), while different recipes introduce new names.
+- **Vocabulary is tied to the section** (U(section|word start) = 0.29), and this tie is
+  reproduced only if each section has its own list (a common list gives 0.10).
+
 The current frontier is the constructor with null cores: [README](../README.md),
 [article.en.md](article.en.md) §9.
