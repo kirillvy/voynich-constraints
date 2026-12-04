@@ -131,8 +131,8 @@ def main():
         freq[w] += 1
         prev = w[-1]
     m = M.metrics(out)
-    HERBAL = {"types": 3866, "hapax": 74.2, "length": 5.21, "h2": 2.47,
-              "succ": 7.87, "top10": 34.8, "within": 1.65, "boundary": 0.14}
+    HERBAL = {"types": 3324, "hapax": 68.7, "length": 4.77, "h2": 2.40,
+              "succ": 7.98, "top10": 35.66, "within": 1.60, "boundary": 0.118}
     md = ["# Конструктор с пустым ядром и редким хвостом", "",
           f"EXT={EXT}, BOUND={BOUND}, P_CORE={P_CORE}, seed={SEED}, объём травника ({n_words} слов).", "",
           "| мера | конструктор | травник | рукопись |", "|---|---|---|---|"]

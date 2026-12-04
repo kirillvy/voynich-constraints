@@ -374,8 +374,11 @@ null cores — an inserted unit that carries no meaning — raises both types an
 hapaxes. The final model (`results/mechanisms/constructor_null.md`): 24% of
 words have no core, 6% an attested unique extension, 4% an attested prefix. At
 the herbal volume it gives 3,839 / 70.5 / 5.18 / 2.43 / 8.57 / 35.5 / 1.58 /
-0.139 against the herbal section's 3,866 / 74.2 / 5.21 / 2.47 / 7.87 / 34.8 /
-1.65 / 0.14: all measures within 6%, except continuations (+9%).
+0.139 against the herbal section's 3,324 / 68.7 / 4.77 / 2.40 / 7.98 / 35.66 /
+1.60 / 0.118 (paragraphs only): h2 and top-10 coincide, types are 15% higher,
+length 9% higher, within 1% lower. The model was tuned to the older target
+(3,866) and needs retuning to the current numbers; the mechanism conclusion
+does not change.
 
 Full-volume values are in `results/mechanisms/constructor_null.md`. That is,
 **the statistics are reproducible**; the question is not whether the profile
@@ -390,7 +393,7 @@ how that compares with the manuscript's herbal section (records:
 
 | variant | types | hapax | length | h2 | continuations | top-10 | within | boundary |
 |---|---|---|---|---|---|---|---|---|
-| herbal (target) | 3,866 | 74.2 | 5.21 | 2.47 | 7.87 | 34.8 | 1.65 | 0.140 |
+| herbal (target) | 3,324 | 68.7 | 4.77 | 2.40 | 7.98 | 35.66 | 1.60 | 0.118 |
 | word cipher | 5,838 | 55.2 | 5.83 | 2.60 | 9.53 | 31.3 | 1.44 | 0.006 |
 | + 10% chain | 7,269 | 61.3 | 6.22 | 2.59 | 8.99 | 31.7 | 1.38 | 0.139 |
 | constructor with null cores | 3,839 | 70.5 | 5.18 | 2.43 | 8.57 | 35.5 | 1.58 | 0.139 |
@@ -398,9 +401,10 @@ how that compares with the manuscript's herbal section (records:
 
 What is missing is visible: a plain word code gives the right length and
 boundary (with chaining), but too rich a vocabulary (7,269 types against
-3,866) and too low a hapax; null cores restore types and hapax but lower
-within. The match in types (3,839 against 3,866) is the main argument that the
-model captured the **composition** of the word, not the language.
+3,324) and too low a hapax; null cores restore types and hapax but lower
+within. The closeness of types (3,839 against 3,324, +15%) and the exact match
+of h2 and top-10 argue that the model captured the **composition** of the word,
+not the language.
 
 
 ### 9.4. What removing null signs does

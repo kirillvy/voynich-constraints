@@ -122,7 +122,7 @@ def main():
                       ("внутри", "within"), ("стык", "boundary")]:
         fmt = "{:.3f}" if key in ("within", "boundary") else "{:.2f}" if key in ("length", "h2", "succ", "hapax") else "{:.1f}" if key == "top10" else "{:.0f}"
         md.append(f"| {name} | {fmt.format(m[key])} | "
-                  f"{fmt.format({'types': 3866, 'hapax': 74.2, 'length': 5.21, 'h2': 2.47, 'succ': 7.87, 'top10': 34.8, 'within': 1.65, 'boundary': 0.14}[key])} | "
+                  f"{fmt.format({'types': 3324, 'hapax': 68.7, 'length': 4.77, 'h2': 2.40, 'succ': 7.98, 'top10': 35.66, 'within': 1.60, 'boundary': 0.118}[key])} | "
                   f"{fmt.format(CA.EVA[key])} |")
     md += ["", "Пример:", "",
            "| латынь | EVA |", "|---|---|"]
@@ -191,8 +191,8 @@ def write_rank():
     md = ["# Ранг-шифр с выбором кода по стыку", "",
           f"Обратимость: {100*ok/len(seq):.1f}%; вариантов на слово: {len(variants[seq[0]])}.", "",
           "| мера | шифртекст | травник | рукопись |", "|---|---|---|---|"]
-    HERB = {"types": 3866, "hapax": 74.2, "length": 5.21, "h2": 2.47,
-            "succ": 7.87, "top10": 34.8, "within": 1.65, "boundary": 0.14}
+    HERB = {"types": 3324, "hapax": 68.7, "length": 4.77, "h2": 2.40,
+            "succ": 7.98, "top10": 35.66, "within": 1.60, "boundary": 0.118}
     for name, key in [("типы", "types"), ("гапакс", "hapax"), ("длина", "length"),
                       ("h2", "h2"), ("продолжения", "succ"), ("топ-10", "top10"),
                       ("внутри", "within"), ("стык", "boundary")]:
@@ -232,8 +232,8 @@ def write_chain(p=0.10):
             enc.append(b)
         prev = enc[-1][-1]
     m = M.metrics(enc)
-    HERB = {"types": 3866, "hapax": 74.2, "length": 5.21, "h2": 2.47,
-            "succ": 7.87, "top10": 34.8, "within": 1.65, "boundary": 0.14}
+    HERB = {"types": 3324, "hapax": 68.7, "length": 4.77, "h2": 2.40,
+            "succ": 7.98, "top10": 35.66, "within": 1.60, "boundary": 0.118}
     md = ["# Шифр с цепочкой по стыку", "",
           f"Цепочка p={p}; обратимость 100% (каждое слово = последний знак предыдущего + код).", "",
           "| мера | шифртекст | травник | рукопись |", "|---|---|---|---|"]
