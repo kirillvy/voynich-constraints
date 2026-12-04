@@ -15,12 +15,18 @@
     print(rec.render(r)) # таблица в консоль
 
 Схема (schema=1):
-    name, schema, generated_by, params, notes, columns[{key,title,fmt}], rows[{...}]
+    name, schema, generated_by, command, head, params, notes,
+    columns[{key,title,fmt}], rows[{...}]
+
+`command` и `head` — след запуска: чем и на каком коммите сделана запись.
+Они попадают и в json, и в `.md` (через results.write), поэтому запись
+объясняет себя без внешнего журнала.
 """
 import json
 import os
 import sys
 
+from scripts.lib.out import provenance as _P
 from scripts.lib.out import results as R
 from scripts.lib.out import tables as _T
 
@@ -40,6 +46,7 @@ def make(name, columns, rows, params=None, notes=None, source=None):
                              % (name, i, ", ".join(sorted(extra))))
     return {"schema": SCHEMA, "name": name,
                 "generated_by": source or _caller(),
+                "command": _P.command(), "head": _P.head(),
                 "params": params or {}, "notes": list(notes or []),
                 "columns": cols, "rows": rows}
 
@@ -131,12 +138,18 @@ def compare(a, b, keys=("types", "hapax", "length", "h2", "succ", "top10", "with
                 source="scripts/lib/record.py::compare")
 
 def write_md(rec, section=None, name=None):
-    """Записать markdown-версию записи (по умолчанию — рядом с json)."""
+    """Записать markdown-версию записи (по умолчанию — рядом с json).
+
+    След берётся из самой записи (`command`/`head`), а не из текущего процесса:
+    json и md должны говорить об одном запуске.
+    """
     name = name or rec["name"]
-    head = f"# {name}\n\n"
+    text = f"# {name}\n\n"
     if rec.get("params"):
-        head += ", ".join("{}: {}".format(*kv) for kv in rec["params"].items()) + "\n\n"
-    return R.write(section or R.DATA, name + ".md", head + render(rec) + "\n")
+        text += ", ".join("{}: {}".format(*kv) for kv in rec["params"].items()) + "\n\n"
+    prov = (rec.get("command"), rec.get("head"))
+    return R.write(section or R.DATA, name + ".md", text + render(rec) + "\n",
+                   provenance=prov)
 
 
 if __name__ == "__main__":

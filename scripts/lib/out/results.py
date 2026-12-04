@@ -100,13 +100,22 @@ def path(section, name):
     os.makedirs(os.path.dirname(p) or DIR, exist_ok=True)
     return p
 
-def write(section, name, text, note=True):
-    """Записать текстовую запись. Возвращает путь (для печати)."""
+def write(section, name, text, note=True, provenance=None):
+    """Записать текстовую запись. Возвращает путь (для печати).
+
+    В конец `.md` дописывается след: команда запуска и HEAD (см. `provenance`).
+    `provenance=(command, head)` передаёт след из типизированной записи, чтобы
+    md и json говорили об одном запуске; иначе берутся текущие значения.
+    """
     p = path(section, name)
     if note and not text.lstrip().startswith("#"):
         text = "# {}\n\n".format(name.replace(".md", "")) + text
     from scripts.lib.out import repro
     text = repro.insert(text, name)
+    if name.endswith(".md"):
+        from scripts.lib.out import provenance as _P
+        cmd, sha = provenance or (None, None)
+        text = _P.stamp(text, cmd, sha)
     with open(p, "w", encoding="utf-8") as f:
         f.write(text if text.endswith("\n") else text + "\n")
     return p
@@ -118,8 +127,12 @@ def raw(name, payload):
         with open(p, "w", encoding="utf-8") as f:
             json.dump(payload, f, ensure_ascii=False, indent=1)
     else:
+        text = str(payload)
+        if name.endswith(".md"):
+            from scripts.lib.out import provenance as _P
+            text = _P.stamp(text)
         with open(p, "w", encoding="utf-8") as f:
-            f.write(payload if str(payload).endswith("\n") else str(payload) + "\n")
+            f.write(text if text.endswith("\n") else text + "\n")
     return p
 
 def raw_path(name):
