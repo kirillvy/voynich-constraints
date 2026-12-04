@@ -17,18 +17,7 @@ profile is reproduced by a constructor of prefix + optional core + ending, and t
 tables parse its output back (see “One mechanism: the constructor with null cores”).**
 The full report, all tables and limitations are in [RESULTS.md](RESULTS.md).
 
-![The first device, kept as history: list → wheel → table → queue](figures/device.en.png)
-
-*The first device, kept as history: list → wheel → table → queue. It could fit the eight
-numbers with an error of about 1.2% — but only if the list and the table were taken from
-the manuscript itself; from a foreign text it gave ordinary prose. It generated text and
-did not parse it back. Full history: [docs/device-history.en.md](docs/device-history.en.md).*
-
-![The first device: the wheel and the junction table](figures/tool.png)
-
-*Left: the “letter → four syllables” volvelle (the historical encoder). Right: the
-device's junction table — P(next word's first glyph | last glyph), and on the right the
-share of words ending with that glyph.*
+The first device is kept as history: [docs/device-history.en.md](docs/device-history.en.md).
 
 ---
 
