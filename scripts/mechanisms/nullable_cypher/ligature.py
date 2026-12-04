@@ -1,4 +1,4 @@
-"""Лигатурный шифр: слог → пара, выбор по слову; нулевой слой 3%, без e.
+"""Лигатурный шифр: слог → пара по слову; ядро пропускается в 15% слов.
 
 Слог кодируется парой из набора лигатур; вариант пары зависит от слова
 (счётчик-семя слова), поэтому одинаковые слоги в разных словах пишутся
@@ -15,14 +15,19 @@ from scripts.mechanisms.nullable_cypher.null_core import NullCore
 PAIRS = ["ch", "sh", "qo", "da", "ai", "in", "ol", "or", "al", "ar",
          "ed", "ee", "eo", "ok", "ot", "dy", "cth", "ly"]
 N = 30000
+DROP = 0.12
 
 
-def encode(words):
+def encode(words, seed=3):
+    import random
+    rng = random.Random(seed)
     out = []
     for w in words:
         wh = sum(map(ord, w))
-        out.append("".join(PAIRS[(sum(map(ord, s)) + wh) % len(PAIRS)]
-                           for s in SY.syllabify(w)))
+        syl = SY.syllabify(w)
+        if len(syl) > 1 and rng.random() < DROP:
+            syl = syl[:1] + syl[2:]
+        out.append("".join(PAIRS[(sum(map(ord, s)) + wh) % len(PAIRS)] for s in syl))
     return out
 
 
