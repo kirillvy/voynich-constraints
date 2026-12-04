@@ -398,6 +398,17 @@ how that compares with the manuscript's herbal section (records:
 | constructor with null cores | 3,324 | 69.1 | 4.88 | 2.41 | 8.32 | 35.57 | 1.59 | 0.119 |
 | manuscript (canon) | 7,045 | 68.0 | 4.98 | 2.32 | 8.23 | 35.6 | 1.67 | 0.164 |
 
+
+*How to reproduce (by row).*
+
+- “word cipher” — `./run -m scripts.experiments.cribs.word_cipher`;
+- “+ 10% chain” — `./run -m scripts.experiments.cribs.word_cipher chain`;
+- “constructor with null cores” — `./run -m scripts.mechanisms.generators.constructor_null`
+  (or `./run -m scripts.mechanisms.nullable_cypher.constructor`);
+- “herbal (target)” — `./run -m scripts.analysis.numbers.herbal_target`;
+- “manuscript (canon)” — the constant in `scripts/lib/core/canon.py`
+  (`./run -m scripts.tools.canon_doc --check`).
+
 What is missing is visible: a plain word code gives the right length and
 boundary (with chaining), but too rich a vocabulary (7,269 types against
 3,324) and too low a hapax; null cores restore types and hapax but lower
@@ -419,6 +430,9 @@ is also in the dictionary (`results/structure/null_cleanup.md`):
 | without y | 2,910 | 68.0 | 4.49 | 2.45 | 7.85 | 37.48 | 1.618 | 0.118 | 2,868 |
 | without e+i+y | 2,288 | 68.6 | 4.03 | 2.53 | 7.83 | 37.24 | 1.501 | 0.116 | 8,220 |
 | without ke+ky+e+y | 2,344 | 68.4 | 4.16 | 2.42 | 7.82 | 39.96 | 1.624 | 0.107 | 6,004 |
+
+*How to reproduce.* One command fills every row:
+`./run -m scripts.analysis.text.null_cleanup`.
 
 `ke/ky/e/y` are not decoration: without them the boundary falls from 0.138 to
 0.107, i.e. more than half of the word-boundary association comes from null

@@ -20,6 +20,10 @@
 | +5 | 3849 | 70.4 | 4.86 | 2.22 | 7.85 | 35.7 | 1.68 |
 | травник | 3 324 | 68,7 | 4,77 | 2,40 | 7,98 | 35,66 | 1,60 |
 
+*Как воспроизвести.* `./run -m scripts.experiments.cribs.reset_period` заполняет все строки вариантов.
+Столбцы-цели «травник» и «рукопись» — `./run -m scripts.analysis.numbers.herbal_target`.
+
+
 Лучший сдвиг +2: типы 3 833 против 3 324, продолжения 7,92 против 7,98;
 длина 4,85 против 4,77 — структурная разница, не счётчик.
 
@@ -37,8 +41,3 @@ yteey.char.or.ochy.dcho.lkody.okodar.chody
 da,ckhy.ckhockhy.shy.dksheey.cthy.kotchody.dal
 ```
 
-## Как воспроизвести
-
-```bash
-./run -m scripts.experiments.cribs.reset_period
-```

@@ -42,8 +42,7 @@
 | gariofili | qokeeody |
 | nux | okol |
 
-## Как воспроизвести
+*Как воспроизвести.* `./run -m scripts.experiments.cribs.word_cipher` заполняет строку «шифртекст», все столбцы.
+Столбцы-цели «травник» и «рукопись» — `./run -m scripts.analysis.numbers.herbal_target`.
 
-```bash
-./run -m scripts.experiments.cribs.word_cipher
-```
+
