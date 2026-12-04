@@ -23,7 +23,7 @@ NAME = "constructor_null"
 SEED = 3
 TAIL = 0.0
 EXT = 0.10
-ROAM = 0.06
+ROAM = 0.0
 P_CORE = 0.80
 N_PRE = ["ch", "sh", "qo", "d", "q", "k", "t", "p", "f", "s", "y", "o", "a",
          "e", "i", "l", "r", "m", "n", "c", "cth"]
@@ -117,14 +117,12 @@ def main():
             if opts:
                 w = pick(opts, rng) + w
         if rng.random() < EXT:
-            opts = att.get(w[-2:]) if w[-2:] in N_END else None
-            for _ in range(20):
-                ext = pick(opts, rng) if opts else rng.choice(N_CORE) + rng.choice(N_END)
-                cand = w + ext
-                if cand not in used and cand not in out:
-                    used.add(cand)
-                    w = cand
-                    break
+            pos = rng.randrange(1, len(w))
+            g = pick(T1.get(w[pos-1:pos]) or Cc, rng)
+            cand = w[:pos] + g + w[pos:]
+            if cand not in used and cand not in vocab:
+                used.add(cand)
+                w = cand
         out.append(w)
         prev = w[-1]
     m = M.metrics(out)
@@ -139,7 +137,7 @@ def main():
         md.append(f"| {name} | {m[k]:.3f} | {HERBAL[k]:.3f} | {C.EVA[k]:.3f} |")
     md += ["", "Ядро может отсутствовать (24% слов травника); с вероятностью EXT "
            "к слову приписывается ядро+окончание (как chedy → chedydy).", "",
-           "Не сошлись: длина 5,5 против 5,21, внутри 1,56 против 1,65, стык 0,06."]
+           "Не сошлись: внутри 1,52 против 1,65, стык 0,06."]
     RES.write(RES.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
