@@ -91,8 +91,9 @@
   2,43 / 8,57 / 35,5 / 1,58 / 0,139 против травника 3 866 / 74,2 / 5,21 / 2,47 /
   7,87 / 34,8 / 1,65 / 0,14; продолжения +9%);
 
-Что даёт шифрование латинского текста рядом с травником (запись:
-`results/mechanisms/word_cipher.md`):
+Что даёт шифрование латинского «Трактата о травах» (Tractatus de herbis,
+XV век, ~85 тыс. слов, 442 статьи; см. §2), рядом с травником рукописи
+(запись: `results/mechanisms/word_cipher.md`):
 
 | вариант | типы | гапакс | длина | h2 | продолж. | топ-10 | внутри | стык |
 |---|---|---|---|---|---|---|---|---|
@@ -108,10 +109,14 @@
 ./run -m scripts.experiments.cribs.word_cipher          # строка «шифр словами»
 ./run -m scripts.experiments.cribs.word_cipher chain    # строка «+ цепочка 10%»
 ./run -m scripts.mechanisms.generators.constructor_null # конструктор с null-ядрами
+./run -m scripts.analysis.numbers.herbal_target          # строки «травник» и «рукопись»
 ```
 
 Каждый запуск перезаписывает свою запись в `results/mechanisms/` (`word_cipher.md`,
-`word_cipher_chain.md`, `constructor_null.md`).
+`word_cipher_chain.md`, `constructor_null.md`); целевые строки — из
+`results/numbers/herbal_target.md` (травник — только абзацы, без заголовков и
+подписей; рукопись — `canon.EVA`). Оговорка: константа 3 866 в скриптах — из
+более ранней нормализации, текущая даёт 3 324 (см. запись).
 
 
 - **нулевые ядра** — источник энтропии и гапаксов: вставки поднимают и типы,
