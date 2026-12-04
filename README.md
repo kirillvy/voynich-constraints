@@ -1,4 +1,4 @@
-# Voynich: the “list + wheel + table” device
+# Voynich: the constructor with null cores
 
 *Russian version: [README.ru.md](README.ru.md).*
 
@@ -8,26 +8,27 @@ Interactive vocabulary map: **https://kirillvy.github.io/voynich-constraints/** 
 A repository with a statistical analysis of the Voynich Manuscript text (Beinecke MS 408)
 and an attempt to reproduce its statistics with a generator available in the 15th century.
 
-The question the work answers: **can the Voynich text have been produced by a simple
-mechanical device — a list of names split into syllables and linked by a transition
-table — rather than being either a language in the ordinary sense or a cipher.**
+The question the work answers: **can the Voynich text have been produced by a mechanical
+constructor of prefix + optional core + ending — rather than being either a language in
+the ordinary sense or a cipher.**
 
 The short answer: **there is neither plain text nor a simple cipher; the manuscript's
 profile is reproduced by a constructor of prefix + optional core + ending, and the same
 tables parse its output back (see “One mechanism: the constructor with null cores”).**
 The full report, all tables and limitations are in [RESULTS.md](RESULTS.md).
 
-![The device end to end: list → wheel → table → queue](figures/device.en.png)
+![The first device, kept as history: list → wheel → table → queue](figures/device.en.png)
 
-*The device end to end: list → wheel → table → queue. The eight numbers are reproduced
-with an error of about 1.2% — but only if the list and the table are taken from the
-manuscript itself; from a foreign text the same machine gives ordinary prose.*
+*The first device, kept as history: list → wheel → table → queue. It could fit the eight
+numbers with an error of about 1.2% — but only if the list and the table were taken from
+the manuscript itself; from a foreign text it gave ordinary prose. It generated text and
+did not parse it back.*
 
-![The device: the wheel and the junction table](figures/tool.png)
+![The first device: the wheel and the junction table](figures/tool.png)
 
-*Left: the “letter → four syllables” volvelle (the encoder). Right: the device's
-junction table — P(next word's first glyph | last glyph), and on the right the share
-of words ending with that glyph.*
+*Left: the “letter → four syllables” volvelle (the historical encoder). Right: the
+device's junction table — P(next word's first glyph | last glyph), and on the right the
+share of words ending with that glyph.*
 
 ---
 
@@ -110,6 +111,7 @@ How to reproduce the table:
 ./run -m scripts.mechanisms.generators.constructor_null # constructor with null cores
 ./run -m scripts.analysis.numbers.herbal_target          # herbal row (manuscript row = canon.EVA)
 ./run -m scripts.mechanisms.nullable_cypher.constructor  # the same apparatus as a decoder
+./run -m scripts.experiments.cribs.parse_back             # 96.8% / 86.8% / 87.0% decoding rows
 ```
 
 The constructor is a cipher apparatus rather than a text generator: its output
@@ -138,7 +140,13 @@ test them on held-out pages. Details — [article.md](docs/article.md) §9–12,
 
 ---
 
-## The device
+## History: the first device
+
+The first attempt was a statistical device. It showed that the eight numbers can be
+described mechanically, but it could only generate text, not read it back: its list and
+table had to be taken from the manuscript, and from a foreign text it produced ordinary
+prose. It is kept as the project's history — the step that formulated the statistics,
+not the frontier.
 
 1. **List** — 7 thousand names (substances, plants, operations), each written once;
    frequent ones return to the queue.
@@ -147,8 +155,9 @@ test them on held-out pages. Details — [article.md](docs/article.md) §9–12,
 3. **12×12 table** — sets which word may start the next one so that the letter at the
    junction (`last letter` → `first letter`) is right.
 
-This is exactly the device an alchemist would have kept: a list of substances, an
-alphabetical index of syllables for writing, and a table for links.
+It looks like a plausible 15th-century apparatus: a list of substances, an alphabetical
+index of syllables for writing, and a table for links. But it is history: it generates,
+and does not parse back.
 
 **Layout.** A line in the manuscript is ended not by the language but by the drawing:
 the text is written into a rectangle set by a plant. Within a paragraph, line lengths
@@ -166,8 +175,8 @@ built from the corpus by `build_device.py`, and `device.py` generates text only 
 these files, never touching the corpus.
 
 The device is a statistical portrait: it generates text from a list and a table, but
-it does not parse it back. The mechanism that both describes and parses is in the
-next section.
+it does not parse it back. The current frontier — the mechanism that both describes
+and parses — is in the next section.
 
 ---
 
@@ -194,8 +203,8 @@ also gives the hapaxes.
 word to the next; the decoder sees only the surface and cannot always tell which rule
 fired. It recovers the units, not a meaning. The 97% is a full round-trip of the
 apparatus — the same tables in both directions — not a semantic translation. On the
-manuscript itself the same parser covers 86.8% of herbal tokens (84.9% of the whole
-corpus): labels, hapaxes and rare forms fall outside the learned tables. The 97% is the
+manuscript itself the same parser covers 86.8% of herbal tokens (87.0% of the paragraph
+tokens of the whole corpus): labels, hapaxes and rare forms fall outside the learned tables. The 97% is the
 invertibility of the mechanism, and that is what the result table calls “parses back
 97%”.
 

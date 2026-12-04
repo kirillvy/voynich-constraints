@@ -51,6 +51,10 @@ CMDS = {
         ("./run -m scripts.experiments.cribs.catalog_code", "все строки-варианты"),
         ("./run -m scripts.analysis.numbers.herbal_target", "цель «травник»"),
     ],
+    "parse_back.md": [
+        ("./run -m scripts.experiments.cribs.parse_back",
+         "все строки таблицы (порождённые, травник, корпус)"),
+    ],
     "table29.md": [
         ("./run -m scripts.experiments.cribs.table29", "все строки-варианты (q)"),
         ("./run -m scripts.analysis.numbers.herbal_target", "цель «травник»"),
