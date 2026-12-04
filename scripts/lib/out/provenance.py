@@ -54,6 +54,31 @@ def head():
         return "?"
 
 
+@lru_cache(maxsize=1)
+def script_sha():
+    """Коммит, который последним менял тело запущенного скрипта.
+
+    Тогда след не сдвигается от каждого нового коммита: меняется только когда
+    меняется сам скрипт. Если путь неизвестен — HEAD.
+    """
+    spec = getattr(sys.modules.get("__main__"), "__spec__", None)
+    origin = getattr(spec, "origin", None) if spec else None
+    if not origin:
+        return head()
+    try:
+        rel = os.path.relpath(origin, REPO)
+    except ValueError:
+        rel = origin
+    try:
+        out = subprocess.run(
+            ["git", "-C", REPO, "log", "-1", "--format=%H", "--", rel],
+            capture_output=True, text=True, check=True,
+        )
+        return out.stdout.strip() or head()
+    except (OSError, subprocess.CalledProcessError):
+        return head()
+
+
 @lru_cache(maxsize=64)
 def commit_date(sha=None):
     """Дата коммита (committer date, ISO 8601); `?`, если git недоступен."""
@@ -71,7 +96,7 @@ def commit_date(sha=None):
 
 
 def footer(cmd=None, sha=None):
-    sha = sha or head()
+    sha = sha or script_sha()
     return (MARK + "\n*Команда:* `{}` · *HEAD:* `{}` · *Дата:* `{}`".format(
         cmd or command(), sha, commit_date(sha)))
 

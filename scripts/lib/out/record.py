@@ -46,7 +46,7 @@ def make(name, columns, rows, params=None, notes=None, source=None):
                              % (name, i, ", ".join(sorted(extra))))
     return {"schema": SCHEMA, "name": name,
                 "generated_by": source or _caller(),
-                "command": _P.command(), "head": _P.head(),
+                "command": _P.command(), "head": _P.script_sha(),
                 "params": params or {}, "notes": list(notes or []),
                 "columns": cols, "rows": rows}
 
