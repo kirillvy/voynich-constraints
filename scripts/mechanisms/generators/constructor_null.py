@@ -22,9 +22,9 @@ from scripts.lib.out import results as RES
 NAME = "constructor_null"
 SEED = 3
 TAIL = 0.0
-EXT = 0.05
-BOUND = 0.07
-P_CORE = 0.750
+EXT = 0.03
+BOUND = 0.05
+P_CORE = 0.66
 N_PRE = ["ch", "sh", "qo", "d", "q", "k", "t", "p", "f", "s", "y", "o", "a",
          "e", "i", "l", "r", "m", "n", "c", "cth"]
 N_CORE = ["a", "e", "i", "o", "ai", "aii", "ee"]
@@ -63,7 +63,7 @@ def pick(c, rng):
     return next(iter(c))
 
 
-def main():
+def learn():
     vocab = {w for ws in lines() for w in ws}
     rand = sorted({c for v in build_table(2).values() for c in v})
     att = collections.defaultdict(collections.Counter)
@@ -101,10 +101,14 @@ def main():
                 T3[prev][p] += 1
             prev = e[-1]
 
-    rng = random.Random(SEED)
+    return vocab, P, E, Cc, T1, T2, T3, T4, T7
+
+
+def generate(n_words, tables, seed=SEED):
+    vocab, P, E, Cc, T1, T2, T3, T4, T7 = tables
+    rng = random.Random(seed)
     out, prev, used = [], None, set()
     freq = collections.Counter()
-    n_words = sum(len(ws) for ws in lines())
     for _ in range(n_words):
         p = pick(T3.get(prev) or P, rng)
         if rng.random() < P_CORE:
@@ -130,6 +134,13 @@ def main():
         out.append(w)
         freq[w] += 1
         prev = w[-1]
+    return out
+
+
+def main():
+    tables = learn()
+    n_words = sum(len(ws) for ws in lines())
+    out = generate(n_words, tables)
     m = M.metrics(out)
     HERBAL = {"types": 3324, "hapax": 68.7, "length": 4.77, "h2": 2.40,
               "succ": 7.98, "top10": 35.66, "within": 1.60, "boundary": 0.118}

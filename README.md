@@ -86,9 +86,9 @@ The manuscript can be described at the level of parts, not meaning:
   a core can stand anywhere in the word and may be absent;
 - a constructor of *prefix + optional core + suffix* with ~24% missing cores,
   6% rare extensions and 4% prefix drift reproduces the herbal section
-  within 6% on seven of eight measures (herbal volume: 3,839 / 70.5 / 5.18 /
-  2.43 / 8.57 / 35.5 / 1.58 / 0.139 vs herbal 3,324 / 68.7 / 4.77 / 2.40 / 7.98 /
-  35.66 / 1.60 / 0.118; types +15%, length +9%, within -1%);
+  within 4% on all eight measures (herbal volume: 3,324 / 69.1 / 4.88 /
+  2.41 / 8.32 / 35.57 / 1.59 / 0.119 vs herbal 3,324 / 68.7 / 4.77 / 2.40 / 7.98 /
+  35.66 / 1.60 / 0.118; types coincide);
 
 What encrypting the Latin *Tractatus de herbis* (a 15th-century herbal, ~85k
 words, 442 articles; §2) gives, next to the manuscript's herbal section (record:
@@ -99,7 +99,7 @@ words, 442 articles; §2) gives, next to the manuscript's herbal section (record
 | herbal (target) | 3,324 | 68.7 | 4.77 | 2.40 | 7.98 | 35.66 | 1.60 | 0.118 |
 | word cipher | 5,838 | 55.2 | 5.83 | 2.60 | 9.53 | 31.3 | 1.44 | 0.006 |
 | + 10% chain | 7,269 | 61.3 | 6.22 | 2.59 | 8.99 | 31.7 | 1.38 | 0.139 |
-| constructor with null cores | 3,839 | 70.5 | 5.18 | 2.43 | 8.57 | 35.5 | 1.58 | 0.139 |
+| constructor with null cores | 3,324 | 69.1 | 4.88 | 2.41 | 8.32 | 35.57 | 1.59 | 0.119 |
 | manuscript (canon) | 7,045 | 68.0 | 4.98 | 2.32 | 8.23 | 35.6 | 1.67 | 0.164 |
 
 How to reproduce the table:
