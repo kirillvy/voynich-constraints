@@ -77,3 +77,6 @@
 | `kol` | 40 |
 | `ckhy` | 39 |
 | `in` | 39 |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.word_parts` · *HEAD:* `7559efeaeb9f631f38894c33853c062cdfd7e19d` · *Восстановлено:* по git

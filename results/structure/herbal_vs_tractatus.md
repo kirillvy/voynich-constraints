@@ -23,3 +23,6 @@
 через `corpora.load("tractatus")`, срез по лекарственным формам — `article_cut.py`.
 Числа рукописи — по абзацам травника (`eva_lines.jsonl`, section=herbal,
 line_type=paragraph), метрики — `metrics.py`.
+
+<!-- provenance -->
+*Команда:* `не сохранилась` · *HEAD:* `a328b975bde144d9c8bd3258c3d511ec4f940d01` · *Восстановлено:* по git

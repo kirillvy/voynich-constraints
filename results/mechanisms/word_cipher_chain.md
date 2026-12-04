@@ -19,3 +19,6 @@
 ./run -m scripts.experiments.cribs.word_cipher chain  # столбец «шифртекст» (все строки-меры)
 ./run -m scripts.analysis.numbers.herbal_target  # столбцы «травник» и «рукопись» (рукопись = canon.EVA)
 ```
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.experiments.cribs.word_cipher chain` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Восстановлено:* по git

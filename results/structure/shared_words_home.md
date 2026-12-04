@@ -49,3 +49,6 @@
 | 5 | stars | 48 |
 | 5 | text_only | 1 |
 | 5 | zodiac | 2 |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.shared_words_home` · *HEAD:* `a0100e1c90465931b140e942a5d20f468e39cd56` · *Восстановлено:* по git

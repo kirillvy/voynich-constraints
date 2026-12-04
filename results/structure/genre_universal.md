@@ -40,3 +40,6 @@
 | звёзды (рукопись) | 2155 | 23 | `lkeeey`, `oteeey`, `chedam`, `lkchdy`, `qotched` |
 | текст (рукопись) | 364 | 17 | `pdaiin`, `chcphdy`, `fachys`, `ataiin`, `cthres` |
 | биология (рукопись) | 756 | 14 | `qoly`, `rshedy`, `loly`, `shckhedy`, `rchey` |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.genre_universal` · *HEAD:* `ef92365e49ad7673b354d824e9d89039a893c3a8` · *Восстановлено:* по git

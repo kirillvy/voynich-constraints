@@ -12,3 +12,6 @@
 | boundary | 0.046 | 0.140 | 0.009 | 0.208 | +0.094 | +0.199 | -0.037 |
 
 канон: types=7045.000 hapax=68.000 length=4.980 h2=2.320 succ=8.230 top10=35.600 within=1.670 boundary=0.164
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.ablation` · *HEAD:* `ac28ffc739f9f52d007959600b02f5c83cde398e` · *Восстановлено:* по git

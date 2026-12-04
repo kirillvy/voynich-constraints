@@ -46,3 +46,6 @@
 | `m` | 1031 | 39 | 96.4% |
 
 `iin`, `in`, `dy`, `am`, `om`, `im` — почти всегда конечные (93–99%); `al`, `ol` бывают и внутри.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.positional_grammar` · *HEAD:* `8939cc4b104f6432647fb6e966bc45ee01da651d` · *Восстановлено:* по git

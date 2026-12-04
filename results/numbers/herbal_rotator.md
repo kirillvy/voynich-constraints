@@ -24,3 +24,6 @@
 | стык | 0.01 | 0.14 |
 
 Вне коридора канона: подобрано — 3 из 7, без подбора — 6 из 7.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.experiments.cribs.herbal_rotator` · *HEAD:* `8deb449032bad2bf9a87215f80d9325ced0b7170` · *Восстановлено:* по git

@@ -12,3 +12,6 @@
 | лигатуры, 100 знаков | 9992 | 4222 | 3.73 | 0.94 | 0.203 |
 
 Эталон рукописи — canon.EVA (types/h2/within/boundary), см. tabs.ref_line().
+
+<!-- provenance -->
+*Команда:* `python3 voynich_shorthand.py` · *HEAD:* `e7b09ab75327b41b7447123eac61328e549edd7f` · *Восстановлено:* по git

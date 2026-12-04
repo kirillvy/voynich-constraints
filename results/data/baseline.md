@@ -20,3 +20,6 @@
 | Суржик | 14789 | 6135 | 70.7 | 5.59 | 3.52 | 16.31 | 14.4 | 0.62 | 0.021 |
 
   числа считает metrics.metrics(); эталон — canon.EVA
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.numbers.baseline` · *HEAD:* `6aae76a2ce7e2506af85bf857862449d8bd40060` · *Восстановлено:* по git

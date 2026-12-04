@@ -135,3 +135,6 @@
 слова, которые должны встречаться в любом разделе.
 Ограничения на пул уже проверены: частота+жанр оставляют 0–4
 кандидата (`results/structure/crib_pool.md`).
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.latin_pools` · *HEAD:* `a6ba56ccb11c8c295eeacf8dc0ac6c110635c249` · *Восстановлено:* по git

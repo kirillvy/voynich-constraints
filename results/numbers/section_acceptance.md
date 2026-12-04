@@ -66,3 +66,6 @@ stars, 3/7 у biological, 2/7 у text_only и 0/7 у pharmaceutical.
 гапакс 35–47% там, где рукопись даёт 56–71; рукопись расходует слова
 реже, чем замкнутый список позволяет. Это ещё один аргумент, что
 инвентарь рукописи не замкнут на 200 единиц.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.numbers.section_acceptance` · *HEAD:* `78d1d11cf1f9b28b8f44c8bea4df2edd89fc51d5` · *Восстановлено:* по git

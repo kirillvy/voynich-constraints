@@ -10,3 +10,6 @@
 | top10 | 30.984 | 35.600 |
 | within | 1.410 | 1.670 |
 | boundary | 0.192 | 0.164 |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.ligature` · *HEAD:* `b316dfb173e9700922bf45bb760ceea9ba58941c` · *Восстановлено:* по git

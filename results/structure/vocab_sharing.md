@@ -36,3 +36,6 @@
 
 Важно: 35,6% из canon — доля топ-10 пар знаков, а не слов;
 топ-10 слов у рукописи 10,8%.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.vocab_sharing` · *HEAD:* `7c7a0237152fa4580678cc3c58ef1ad7967e48da` · *Восстановлено:* по git

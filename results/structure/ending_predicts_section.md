@@ -16,3 +16,6 @@
 | biological | 2% |
 | stars | 58% |
 | text_only | 0% |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.ending_predicts_section` · *HEAD:* `234736c7f2a86a059331842a39ab34fa5ddd79f2` · *Восстановлено:* по git

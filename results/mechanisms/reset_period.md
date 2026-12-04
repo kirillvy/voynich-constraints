@@ -44,3 +44,6 @@ kchsy.chydaiin.ol.o,l,tchey.char.cfhar,am
 yteey.char.or.ochy.dcho.lkody.okodar.chody
 da,ckhy.ckhockhy.shy.dksheey.cthy.kotchody.dal
 ```
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.experiments.cribs.reset_period` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Восстановлено:* по git

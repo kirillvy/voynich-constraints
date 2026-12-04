@@ -97,3 +97,6 @@
 - `qokeedy` = `qo` + `ke` + `edy` (qo, ke — ядра);
 - `daiin` = `da` + `iin` (ядра нет; `da`+`i`+`iin` тоже возможно);
 - `oteol` = `ot` + `eol` (ядра нет).
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.grammar_table` · *HEAD:* `208059168440d91ae5b1caa3c286ec1eae6f2094` · *Восстановлено:* по git

@@ -36,3 +36,6 @@
 | herbal / text_only | 0.12 |
 
 Средний Jaccard между разделами 0.109 против 0.082 при независимом выборе того же объёма.
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.analysis.text.stems_sections` · *HEAD:* `8300a6aea73a1062268f42f439095696c87b884a` · *Восстановлено:* по git
