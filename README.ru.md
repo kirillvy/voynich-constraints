@@ -18,6 +18,7 @@
 ядрами»).** Полный отчёт, все таблицы и ограничения — в [RESULTS.ru.md](RESULTS.ru.md).
 
 Первое устройство оставлено как история: [docs/device-history.md](docs/device-history.md).
+Второе устройство — механизм «два колеса» — описано в [docs/second-device.md](docs/second-device.md).
 
 ---
 
@@ -248,7 +249,7 @@ RESULTS.md              полный отчёт (EN), RESULTS.ru.md — RU: фо
 SUMMARY.md              резюме на одну страницу (RU/EN)
 AUDIT.md                правила приёмки и реестр отозванного
 TESTING.md              как проверяются скрипты (тесты)
-MECHANISM.md            описание механизмов и их история
+docs/second-device.md   второе устройство: «два колеса» и его история
 docs/PROTOCOL.md        как проверять новую гипотезу (обязательный порядок шагов)
 scripts/README.md       карта скриптов по папкам
 scripts/lib/            общие модули: метрики, корпус, шифр, декодер, устройство
@@ -319,7 +320,7 @@ voynich_generated_sample.txt  образец сгенерированного т
 - Кеведо Винуэса С. *The Industrial Codex* (viXra, 2026) — «слова» как координаты
   механической волвеллы.
 
-**Механизм и чем он отличается от прежних подходов:** MECHANISM.md.
+**Второе устройство — «два колеса»:** [docs/second-device.md](docs/second-device.md).
 
 ## Лицензия
 

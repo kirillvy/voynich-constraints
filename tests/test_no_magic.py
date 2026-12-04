@@ -324,7 +324,7 @@ class TestCanonDoc(unittest.TestCase):
         import glob
         import os
         from scripts import REPO
-        names = ["README.md", "SUMMARY.md", "RESULTS.md", "MECHANISM.md",
+        names = ["README.md", "SUMMARY.md", "RESULTS.md", "docs/second-device.md",
                  "TESTING.md", "AGENTS.md", "AUDIT.md", "TODO.md"]
         paths = [os.path.join(REPO, n) for n in names]
         paths += glob.glob(os.path.join(REPO, "docs", "*.md"))
