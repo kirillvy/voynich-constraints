@@ -153,7 +153,8 @@ def main():
         md.append(f"| {name} | {m[k]:.3f} | {HERBAL[k]:.3f} | {C.EVA[k]:.3f} |")
     md += ["", "Ядро может отсутствовать (24% слов травника); с вероятностью EXT "
            "к слову приписывается ядро+окончание (как chedy → chedydy).", "",
-           "Не сошлись только внутри: 1,57 против 1,65; стык 0,13 при цели 0,14."]
+           f"Внутри {m['within']:.3f} против {HERBAL['within']:.3f} у травника; "
+           f"стык {m['boundary']:.3f} против {HERBAL['boundary']:.3f}."]
     RES.write(RES.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 

@@ -59,12 +59,12 @@ this is the control ruler, all structural claims are checked on it:
 
 Below in this report numbers are given in EVA (to match earlier records), but the check
 is run on glyphs: the conclusion does not change when the ruler is swapped — the gap
-with prose remains (within 1.50 vs 0.52–0.91; top-10 34.2% vs 13–18%).
+with prose remains (within 1.50 vs 0.52–0.91; top-10 34.2% vs 14.4–18.6%).
 
 **Comparison with corpora** — strictly 30,000 tokens; here the manuscript has 6,298
 types (`compare.py`, `results/numbers/compare.md`):
 
-| measure | manuscript | twelve corpora |
+| measure | manuscript | twelve corpora + synthetic control |
 |---|---|---|
 | types | 6,298 | 1,459–9,995 |
 | hapax | 68.0% | 7.7–70.8% |
@@ -78,7 +78,7 @@ types (`compare.py`, `results/numbers/compare.md`):
 **How to reproduce the table.**
 
 ```bash
-./run -m scripts.analysis.numbers.compare  # 30,000-token slice, twelve corpora
+./run -m scripts.analysis.numbers.compare  # 30,000-token slice, 12 corpora + synthetic
 ```
 
 **The corridor inside the manuscript itself** — sections, hands, A/B

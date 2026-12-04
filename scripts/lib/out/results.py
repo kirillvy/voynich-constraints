@@ -105,6 +105,8 @@ def write(section, name, text, note=True):
     p = path(section, name)
     if note and not text.lstrip().startswith("#"):
         text = "# {}\n\n".format(name.replace(".md", "")) + text
+    from scripts.lib.out import repro
+    text = repro.insert(text, name)
     with open(p, "w", encoding="utf-8") as f:
         f.write(text if text.endswith("\n") else text + "\n")
     return p

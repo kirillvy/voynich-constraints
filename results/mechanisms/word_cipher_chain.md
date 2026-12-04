@@ -16,8 +16,6 @@
 **Как воспроизвести таблицу.**
 
 ```bash
-./run -m scripts.experiments.cribs.word_cipher chain  # строку «шифртекст», все столбцы
-./run -m scripts.analysis.numbers.herbal_target  # строки «травник» и «рукопись» (рукопись = canon.EVA)
+./run -m scripts.experiments.cribs.word_cipher chain  # столбец «шифртекст» (все строки-меры)
+./run -m scripts.analysis.numbers.herbal_target  # столбцы «травник» и «рукопись» (рукопись = canon.EVA)
 ```
-
-

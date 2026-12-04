@@ -78,6 +78,7 @@
    | `out/corpus.py` | чужие тексты: `corpus.CUCINA`, `corpus.path()` | `L4h` |
    | `out/device.py` | файлы устройства: `device.path(device.LEXICON)` | — |
    | `out/results.py` | куда писать: `results.write(...)`, `results.raw(...)` | `L4k` |
+   | `out/repro.py` | блок «Как воспроизвести таблицу»: команда → что заполняет | `L4m` |
    | `text/regexes.py` | именованные регулярки с комментарием «зачем» | `L4i` |
    | `out/record.py` | типизированная запись: json → таблица (`results/data/`) | `L5` |
    | `out/outputs.py` | инвентарь того, что проект пишет (`results/`, `data/`, `device/`) | `L6` |

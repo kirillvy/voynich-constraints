@@ -13,6 +13,14 @@
 | внутри | 1.441 | 1.600 | 1.670 |
 | стык | 0.006 | 0.118 | 0.164 |
 
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.experiments.cribs.word_cipher  # столбец «шифртекст» (все строки-меры)
+./run -m scripts.analysis.numbers.herbal_target  # столбцы «травник» и «рукопись» (рукопись = canon.EVA)
+```
+
+
 Пример:
 
 | латынь | EVA |
@@ -41,12 +49,3 @@
 | ut | okodal |
 | gariofili | qokeeody |
 | nux | okol |
-
-**Как воспроизвести таблицу.**
-
-```bash
-./run -m scripts.experiments.cribs.word_cipher  # строку «шифртекст», все столбцы
-./run -m scripts.analysis.numbers.herbal_target  # строки «травник» и «рукопись» (рукопись = canon.EVA)
-```
-
-
