@@ -7,13 +7,14 @@ class NullCore:
 
     Параметры:
         p_null  — доля маркеров NULL (ядро отсутствует);
-        null    — сам маркер (строка);
+        null    — маркер внутри слова (ke);
+        null_edge — маркер в начале/конце (ky);
         p_e     — доля фонетических `e` перед окончанием;
         p_chain — доля слов, начинающихся с последнего знака предыдущего.
     """
 
-    def __init__(self, p_null=0.04, null="ky", p_e=0.015, p_chain=0.10, seed=3):
-        self.p_null, self.null = p_null, null
+    def __init__(self, p_null=0.04, null="ke", null_edge="ky", p_e=0.015, p_chain=0.10, seed=3):
+        self.p_null, self.null, self.null_edge = p_null, null, null_edge
         self.p_e, self.p_chain = p_e, p_chain
         self.rng = random.Random(seed)
 
@@ -24,7 +25,8 @@ class NullCore:
             for i, ch in enumerate(w):
                 parts.append(ch)
                 if self.rng.random() < self.p_null:
-                    parts.append(self.null)
+                    edge = (i == 0 or i == len(w) - 1)
+                    parts.append(self.null_edge if edge else self.null)
                 if self.rng.random() < self.p_e and i < len(w) - 1:
                     parts.append("e")
             b = "".join(parts)
