@@ -21,7 +21,8 @@ from scripts.lib.out import results as RES
 
 NAME = "constructor_null"
 SEED = 3
-TAIL = 0.10
+TAIL = 0.0
+EXT = 0.08
 P_CORE = 0.80
 N_PRE = ["ch", "sh", "qo", "d", "q", "k", "t", "p", "f", "s", "y", "o", "a",
          "e", "i", "l", "r", "m", "n", "c", "cth"]
@@ -90,30 +91,28 @@ def main():
     rng = random.Random(SEED)
     out, prev = [], None
     for _ in range(30000):
-        if rng.random() < TAIL:
-            w = pick(P, rng) + rng.choice(rand) + pick(E, rng)
+        p = pick(T3.get(prev) or P, rng)
+        if rng.random() < P_CORE:
+            c = pick(T1.get(p[-1]) or Cc, rng)
+            e = pick(T2.get(c[-1]) or E, rng)
+            w = p + c + e
         else:
-            p = pick(T3.get(prev) or P, rng)
-            if rng.random() < P_CORE:
-                c = pick(T1.get(p[-1]) or Cc, rng)
-                e = pick(T2.get(c[-1]) or E, rng)
-                w = p + c + e
-            else:
-                w = p + pick(T4.get(p[-1]) or E, rng)
+            w = p + pick(T4.get(p[-1]) or E, rng)
+        if rng.random() < EXT:
+            w += rng.choice(N_CORE) + rng.choice(N_END)
         out.append(w)
         prev = w[-1]
     m = M.metrics(out)
     md = ["# Конструктор с пустым ядром и редким хвостом", "",
-          f"TAIL={TAIL}, P_CORE={P_CORE}, seed={SEED}, 30 000 слов.", "",
+          f"EXT={EXT}, P_CORE={P_CORE}, seed={SEED}, 30 000 слов.", "",
           "| мера | конструктор | рукопись |", "|---|---|---|"]
     for k, name in (("types", "типы"), ("hapax", "гапакс"), ("length", "длина"),
                     ("h2", "h2"), ("succ", "продолжения"), ("top10", "топ-10"),
                     ("within", "внутри"), ("boundary", "стык")):
         md.append(f"| {name} | {m[k]:.3f} | {C.EVA[k]:.3f} |")
-    md += ["", "Ядро может отсутствовать (24% слов травника); хвост 10% — "
-           "случайное ядро из 84 кодов, иначе таблицы переходов.", "",
-           "Не сошлись: внутри 1,49 против 1,67 (хвост разрывает связь), "
-           "гапакс 62 против 68."]
+    md += ["", "Ядро может отсутствовать (24% слов травника); с вероятностью EXT "
+           "к слову приписывается ядро+окончание (как chedy → chedydy).", "",
+           "Не сошлись: внутри 1,54 против 1,67, гапакс 66,6 против 68."]
     RES.write(RES.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
