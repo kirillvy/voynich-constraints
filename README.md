@@ -17,8 +17,11 @@ profile is reproduced by a constructor of prefix + optional core + ending, and t
 tables parse its output back (see “One mechanism: the constructor with null cores”).**
 The full report, all tables and limitations are in [RESULTS.md](RESULTS.md).
 
-The first device is kept as history: [docs/device-history.en.md](docs/device-history.en.md).
-The second device — the two-wheel mechanism — is described in [docs/second-device.md](docs/second-device.md).
+We had two implementations. The first, naive one — list, wheel and table — is kept as
+history: [docs/device-history.en.md](docs/device-history.en.md). The second, scientific
+one — two wheels, built from assumptions in the literature — is here:
+[docs/second-device.md](docs/second-device.md). The current line is a synthesis of the
+strengths and weaknesses of both.
 
 ---
 
