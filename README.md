@@ -53,9 +53,7 @@ The manuscript can be described at the level of parts, not meaning:
   a core can stand anywhere in the word and may be absent;
 - a constructor of *prefix + optional core + suffix* with ~24% missing cores,
   3% rare extensions (`EXT`) and 5% prefix drift (`BOUND`) reproduces the herbal section
-  within 4.3% on all eight measures (herbal volume: 3,324 / 69.1 / 4.88 /
-  2.41 / 8.32 / 35.57 / 1.59 / 0.119 vs herbal 3,324 / 68.7 / 4.77 / 2.40 / 7.98 /
-  35.66 / 1.60 / 0.118; types coincide);
+  within 4.3% on all eight measures (table below; types coincide);
 
 What encrypting the Latin *Tractatus de herbis* (a 15th-century herbal, ~85k
 words, 442 articles; §2) gives, next to the manuscript's herbal section (record:
@@ -85,9 +83,9 @@ parses back into *prefix + core + ending* with the same tables (96.8% of words).
 Each run rewrites its record under `results/mechanisms/` (`word_cipher.md`,
 `word_cipher_chain.md`, `constructor_null.md`); the target rows come from
 `results/numbers/herbal_target.md` (herbal = paragraphs only, no headings or
-labels; manuscript = `canon.EVA`). Targets are rebased to the current normalisation: herbal = 3,324 / 68.7 /
-4.77 / 2.40 / 7.98 / 35.66 / 1.60 / 0.118 (paragraphs only); the older 3,866
-was the target the model was once tuned on and is no longer used.
+labels; manuscript = `canon.EVA`). Targets are rebased to the current normalisation:
+herbal = the `herbal (target)` row in the table above (paragraphs only); the older
+3,866 was the target the model was once tuned on and is no longer used.
 
 
 - **null cores** are the source of entropy and hapaxes: insertions raise both
@@ -114,9 +112,8 @@ one and the same: a word is *prefix + optional core + ending*, and the tables ar
 learned from the herbal section. A core may be absent (24% of herbal words); 3% rare
 extensions (`EXT`) and 5% prefix drift (`BOUND`) create new combinations.
 
-**Statistics.** The constructor gives 3,324 / 69.1 / 4.88 / 2.41 / 8.32 / 35.57 /
-1.59 / 0.119 against the herbal target 3,324 / 68.7 / 4.77 / 2.40 / 7.98 / 35.66 /
-1.60 / 0.118 — all eight measures within 4.3%.
+**Statistics.** See the `constructor with null cores` row in the table above: all
+eight measures are within 4.3% of the herbal target.
 
 **Decoding.** The inverse is closed-form, not a search. For a word, take the longest
 prefix, the longest ending, and the middle as the core; accept the parse if the core
