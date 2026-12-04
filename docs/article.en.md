@@ -403,6 +403,25 @@ within. The match in types (3,839 against 3,866) is the main argument that the
 model captured the **composition** of the word, not the language.
 
 
+### 9.4. What removing null signs does
+
+How the herbal section changes if a sign is removed whenever the word without it
+is also in the dictionary (`results/structure/null_cleanup.md`):
+
+| variant | types | hapax | length | h2 | continuations | top-10 | within | boundary | removed |
+|---|---|---|---|---|---|---|---|---|---|
+| as is | 3,362 | 68.6 | 4.74 | 2.40 | 7.91 | 35.61 | 1.596 | 0.138 | 0 |
+| without e | 2,784 | 68.3 | 4.53 | 2.39 | 7.88 | 37.90 | 1.593 | 0.138 | 2,453 |
+| without i | 3,213 | 68.1 | 4.54 | 2.48 | 7.91 | 34.27 | 1.491 | 0.137 | 2,350 |
+| without y | 2,910 | 68.0 | 4.49 | 2.45 | 7.85 | 37.48 | 1.618 | 0.118 | 2,868 |
+| without e+i+y | 2,288 | 68.6 | 4.03 | 2.53 | 7.83 | 37.24 | 1.501 | 0.116 | 8,220 |
+| without ke+ky+e+y | 2,344 | 68.4 | 4.16 | 2.42 | 7.82 | 39.96 | 1.624 | 0.107 | 6,004 |
+
+`ke/ky/e/y` are not decoration: without them the boundary falls from 0.138 to
+0.107, i.e. more than half of the word-boundary association comes from null
+signs.
+
+
 ## 10. Two factors: vocabulary and mechanism
 
 What follows depends on two things, and statistics determine neither.
