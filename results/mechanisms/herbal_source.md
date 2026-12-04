@@ -9,8 +9,12 @@
 | 0.15 | 4803 | 78.2 | 4.74 | 2.45 | 9.60 | 34.0 | 1.57 |
 | травник | 3 324 | 68,7 | 4,77 | 2,40 | 7,98 | 35,66 | 1,60 |
 
-*Как воспроизвести.* `./run -m scripts.experiments.cribs.herbal_source` заполняет все строки вариантов.
-Столбцы-цели «травник» и «рукопись» — `./run -m scripts.analysis.numbers.herbal_target`.
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.experiments.cribs.herbal_source  # все строки вариантов
+./run -m scripts.analysis.numbers.herbal_target  # строки «травник» и «рукопись» (рукопись = canon.EVA)
+```
 
 
 Вывод: травяная латынь лучше Трактата по продолжениям и стыку

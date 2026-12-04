@@ -20,8 +20,12 @@
 | +5 | 3849 | 70.4 | 4.86 | 2.22 | 7.85 | 35.7 | 1.68 |
 | травник | 3 324 | 68,7 | 4,77 | 2,40 | 7,98 | 35,66 | 1,60 |
 
-*Как воспроизвести.* `./run -m scripts.experiments.cribs.reset_period` заполняет все строки вариантов.
-Столбцы-цели «травник» и «рукопись» — `./run -m scripts.analysis.numbers.herbal_target`.
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.experiments.cribs.reset_period  # все строки вариантов
+./run -m scripts.analysis.numbers.herbal_target  # строки «травник» и «рукопись» (рукопись = canon.EVA)
+```
 
 
 Лучший сдвиг +2: типы 3 833 против 3 324, продолжения 7,92 против 7,98;
