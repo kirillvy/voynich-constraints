@@ -55,7 +55,7 @@ def main():
     md += ["", "Обратимость: **нет**. Пар 19+маркер < 2 500 слогов;",
            "однозначное кодирование слога требует ≥3 знаков (25³ = 15 625).",
            "Это описание статистики, не шифр."]
-    R.write(R.MECHANISMS, "syllable_fixed.md", "\n".join(md))
+    R.write(R.MECHANISMS, "nullable_cypher/syllable_fixed.md", "\n".join(md))
     print("\n".join(md))
 
 
