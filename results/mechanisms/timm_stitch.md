@@ -65,4 +65,4 @@
 одновременно — ни через переписывание, ни через выбор.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.schemes.timm_stitch` · *HEAD:* `17191a33b01b3ab81d8070149351d35b6a85bd5f` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.schemes.timm_stitch` · *HEAD:* `17191a33b01b3ab81d8070149351d35b6a85bd5f` · *Дата:* `2026-12-03T14:29:54+03:00` · *Восстановлено:* по git

@@ -39,4 +39,4 @@
 с разделами-темами, а не сборник жанров.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.genre_match` · *HEAD:* `cc1c3c130fce82d8317a077ada378d038b08e256` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.genre_match` · *HEAD:* `cc1c3c130fce82d8317a077ada378d038b08e256` · *Дата:* `2026-12-03T19:04:22+03:00` · *Восстановлено:* по git

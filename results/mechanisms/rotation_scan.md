@@ -27,4 +27,4 @@
 отвергнута по продолжениям.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.schemes.rotation_scan` · *HEAD:* `75d477c8c9b2a7d0241578aee65cfcc944944718` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.schemes.rotation_scan` · *HEAD:* `75d477c8c9b2a7d0241578aee65cfcc944944718` · *Дата:* `2026-12-03T12:12:41+03:00` · *Восстановлено:* по git

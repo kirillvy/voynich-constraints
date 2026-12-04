@@ -33,4 +33,4 @@
 Гипотеза «индекс = окончание из 16» не подтверждается.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.schemes.suffix_shift` · *HEAD:* `4a6ba2965818f55f3e550663eef2dadca2705b3d` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.schemes.suffix_shift` · *HEAD:* `4a6ba2965818f55f3e550663eef2dadca2705b3d` · *Дата:* `2026-12-03T13:00:53+03:00` · *Восстановлено:* по git

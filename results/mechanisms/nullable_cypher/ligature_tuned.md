@@ -12,4 +12,4 @@
 | boundary | 0.192 | 0.164 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.mechanisms.nullable_cypher.ligature` · *HEAD:* `b316dfb173e9700922bf45bb760ceea9ba58941c` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.ligature` · *HEAD:* `b316dfb173e9700922bf45bb760ceea9ba58941c` · *Дата:* `2026-12-04T09:43:20+03:00` · *Восстановлено:* по git

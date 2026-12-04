@@ -12,4 +12,4 @@
 | лигатуры | вкл | 7926 | 72.685 | 4.901 | 2.705 | 7.342 | 31.911 | 1.234 | 0.226 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.mechanisms.nullable_cypher.top3` · *HEAD:* `e96a149fe84bd64bb4a262f8fbc7d22876ec543f` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.top3` · *HEAD:* `e96a149fe84bd64bb4a262f8fbc7d22876ec543f` · *Дата:* `2026-12-04T09:37:32+03:00` · *Восстановлено:* по git

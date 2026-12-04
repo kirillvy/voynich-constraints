@@ -26,4 +26,4 @@ De arte conficiendi Aquam vitae (1532). 159 574 слова, 30 818 типов
 Все три содержательные величины уходят в стороны, противоположные рукописи.
 
 <!-- provenance -->
-*Команда:* `python3 voynich_tune_cucina.py` · *HEAD:* `99e5b7b1ac5145b906d2262cf7a31ec4abe99a08` · *Восстановлено:* по git
+*Команда:* `python3 voynich_tune_cucina.py` · *HEAD:* `99e5b7b1ac5145b906d2262cf7a31ec4abe99a08` · *Дата:* `2026-12-03T00:05:02+03:00` · *Восстановлено:* по git

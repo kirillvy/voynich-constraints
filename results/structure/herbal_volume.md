@@ -321,4 +321,4 @@
 с «от важного к тому, что влезет», но проверяется и без шифра.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.herbal_volume` · *HEAD:* `e573202700e2f9d709d7b813e3118838797863ce` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.herbal_volume` · *HEAD:* `e573202700e2f9d709d7b813e3118838797863ce` · *Дата:* `2026-12-03T16:34:02+03:00` · *Восстановлено:* по git

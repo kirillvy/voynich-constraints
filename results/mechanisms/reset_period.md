@@ -46,4 +46,4 @@ da,ckhy.ckhockhy.shy.dksheey.cthy.kotchody.dal
 ```
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.reset_period` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.reset_period` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Дата:* `2026-12-04T12:00:12+03:00` · *Восстановлено:* по git

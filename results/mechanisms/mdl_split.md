@@ -17,4 +17,4 @@ MDL кладёт `daiin` → `d + aii + n`, но для `qokeedy` даёт
 наборы префиксов/суффиксов (21 и 17), а не свободные строки.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.mdl_split` · *HEAD:* `183aa06d12ea1ab9a6fe13326135c749f42db2a0` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.mdl_split` · *HEAD:* `183aa06d12ea1ab9a6fe13326135c749f42db2a0` · *Дата:* `2026-12-04T00:00:53+03:00` · *Восстановлено:* по git

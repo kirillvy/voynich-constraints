@@ -35,4 +35,4 @@ N меток и N имён перемешаны независимо; перес
 а список имён нужно подтвердить внешне.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.crib_unknown` · *HEAD:* `da0709893e3dad2059de400d7c5c20bc4db94eaf` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.crib_unknown` · *HEAD:* `da0709893e3dad2059de400d7c5c20bc4db94eaf` · *Дата:* `2026-12-03T12:05:04+03:00` · *Восстановлено:* по git

@@ -56,4 +56,4 @@
 Длина основы: 4–6 глифов (пик 5). Глифы в основах: o 1223, h 1131, c 1083, e 773, a 550, k 548, d 456, t 447.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.stem_suffix` · *HEAD:* `f3d8e041ebd7098bf847913e0b1be0303ad374e3` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.stem_suffix` · *HEAD:* `f3d8e041ebd7098bf847913e0b1be0303ad374e3` · *Дата:* `2026-12-03T23:55:39+03:00` · *Восстановлено:* по git

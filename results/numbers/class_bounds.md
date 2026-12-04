@@ -69,4 +69,4 @@
 не дотягивает до 1,67.
 
 <!-- provenance -->
-*Команда:* `python3 voynich_class_bounds.py` · *HEAD:* `eb6ba6f82f62121f870db85877dbf90c1beb1ca1` · *Восстановлено:* по git
+*Команда:* `python3 voynich_class_bounds.py` · *HEAD:* `eb6ba6f82f62121f870db85877dbf90c1beb1ca1` · *Дата:* `2026-12-03T15:34:43+03:00` · *Восстановлено:* по git

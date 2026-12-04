@@ -30,4 +30,4 @@
 значит дело не в нижней границе, а в самом устройстве.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.numbers.core_acceptance` · *HEAD:* `86d0ae1d6d93d88278994548ef159c01bc2e24e4` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.numbers.core_acceptance` · *HEAD:* `86d0ae1d6d93d88278994548ef159c01bc2e24e4` · *Дата:* `2026-12-03T15:19:18+03:00` · *Восстановлено:* по git

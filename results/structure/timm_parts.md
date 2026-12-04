@@ -16,4 +16,4 @@
 Топ-10 начал покрывают 83% слов, топ-10 концов — 89% (по 2-граммам было 67% и 82%).
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.timm_parts` · *HEAD:* `1202f1485b356b20919faaeef09bc1e5d6e76a75` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.timm_parts` · *HEAD:* `1202f1485b356b20919faaeef09bc1e5d6e76a75` · *Дата:* `2026-12-03T17:59:52+03:00` · *Восстановлено:* по git

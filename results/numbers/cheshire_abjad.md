@@ -26,4 +26,4 @@
 транслитерацию; здесь проверено только следствие «без гласных».
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.cheshire_abjad` · *HEAD:* `0e8996e808298851e76bcd4cfa6c1763a110f801` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.cheshire_abjad` · *HEAD:* `0e8996e808298851e76bcd4cfa6c1763a110f801` · *Дата:* `2026-12-03T14:48:43+03:00` · *Восстановлено:* по git

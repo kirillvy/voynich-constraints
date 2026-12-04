@@ -61,4 +61,4 @@
 рукописи в среднем, а не для разделов.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.numbers.section_corridor` · *HEAD:* `5cf12feffcc80b6c23013ff5f3f93c8407ae9aed` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.numbers.section_corridor` · *HEAD:* `5cf12feffcc80b6c23013ff5f3f93c8407ae9aed` · *Дата:* `2026-12-03T12:39:37+03:00` · *Восстановлено:* по git

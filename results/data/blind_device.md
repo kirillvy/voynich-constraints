@@ -18,4 +18,4 @@
   лучшая тестовая 27.7%
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.blind.blind_device` · *HEAD:* `34b50eadadbea8ef6aa5e49fdf1cb7d2ecfb24e7` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.blind.blind_device` · *HEAD:* `34b50eadadbea8ef6aa5e49fdf1cb7d2ecfb24e7` · *Дата:* `2026-12-03T13:34:36+03:00` · *Восстановлено:* по git

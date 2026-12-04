@@ -26,4 +26,4 @@
 | Суржик | 14789 | 6135 | 70.7% | 5.59 | 3.52 | 16.31 | 14.4% | 0.62 | 0.021 | 5.8× |
 
 <!-- provenance -->
-*Команда:* `python3 scripts/analysis/glyph_rebase.py` · *HEAD:* `f58a368268a0e6e1b8a54d7b0d491289e1197652` · *Восстановлено:* по git
+*Команда:* `python3 scripts/analysis/glyph_rebase.py` · *HEAD:* `f58a368268a0e6e1b8a54d7b0d491289e1197652` · *Дата:* `2026-12-03T06:29:40+03:00` · *Восстановлено:* по git

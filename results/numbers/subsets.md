@@ -38,4 +38,4 @@
 | стык | 0.117 | 0.326 | 0.191 | 30% | 2.8× |
 
 <!-- provenance -->
-*Команда:* `python3 scripts/analysis/subset_matrix.py` · *HEAD:* `d5f660de1e4f5a0d14e9a6a0a0a9a01cdc604825` · *Восстановлено:* по git
+*Команда:* `python3 scripts/analysis/subset_matrix.py` · *HEAD:* `d5f660de1e4f5a0d14e9a6a0a0a9a01cdc604825` · *Дата:* `2026-12-03T06:15:32+03:00` · *Восстановлено:* по git

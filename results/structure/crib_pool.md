@@ -65,4 +65,4 @@ EMLAP/Summa — 0,60 и 31%. То есть допуск ±0,35 строже, ч�
 почти пустым — криб по частоте вырождается.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.crib_pool` · *HEAD:* `8cab2cb6a3a1f112addfb0f1d1bd460bd97cde5b` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.crib_pool` · *HEAD:* `8cab2cb6a3a1f112addfb0f1d1bd460bd97cde5b` · *Дата:* `2026-12-03T19:06:14+03:00` · *Восстановлено:* по git

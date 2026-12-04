@@ -68,4 +68,4 @@ stars, 3/7 у biological, 2/7 у text_only и 0/7 у pharmaceutical.
 инвентарь рукописи не замкнут на 200 единиц.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.numbers.section_acceptance` · *HEAD:* `78d1d11cf1f9b28b8f44c8bea4df2edd89fc51d5` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.numbers.section_acceptance` · *HEAD:* `78d1d11cf1f9b28b8f44c8bea4df2edd89fc51d5` · *Дата:* `2026-12-03T12:54:11+03:00` · *Восстановлено:* по git

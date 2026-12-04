@@ -11,4 +11,4 @@
   пересечение словаря банок и объектов: 2 из 42
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.annotations.class_test` · *HEAD:* `55ec175627138c776c851efdf33a8d7c7dfafee4` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.annotations.class_test` · *HEAD:* `55ec175627138c776c851efdf33a8d7c7dfafee4` · *Дата:* `2026-12-03T07:16:28+03:00` · *Восстановлено:* по git

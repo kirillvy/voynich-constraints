@@ -32,4 +32,4 @@
 кода длиной 5, но тогда словарь падает до числа кодов.
 
 <!-- provenance -->
-*Команда:* `python3 voynich_wordcipher.py` · *HEAD:* `a7c48fd4dee7025b8db6a73f947a725473d30c01` · *Восстановлено:* по git
+*Команда:* `python3 voynich_wordcipher.py` · *HEAD:* `a7c48fd4dee7025b8db6a73f947a725473d30c01` · *Дата:* `2026-12-03T13:13:41+03:00` · *Восстановлено:* по git

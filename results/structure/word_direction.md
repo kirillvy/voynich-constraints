@@ -28,4 +28,4 @@
 Положительное — раздел в основном источник; отрицательное — получатель.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.word_direction` · *HEAD:* `676587d5b2e0a971c7f5dda17329e74711423d22` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.word_direction` · *HEAD:* `676587d5b2e0a971c7f5dda17329e74711423d22` · *Дата:* `2026-12-03T18:48:05+03:00` · *Восстановлено:* по git

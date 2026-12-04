@@ -79,4 +79,4 @@
 | `in` | 39 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.word_parts` · *HEAD:* `7559efeaeb9f631f38894c33853c062cdfd7e19d` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.word_parts` · *HEAD:* `7559efeaeb9f631f38894c33853c062cdfd7e19d` · *Дата:* `2026-12-04T10:36:42+03:00` · *Восстановлено:* по git

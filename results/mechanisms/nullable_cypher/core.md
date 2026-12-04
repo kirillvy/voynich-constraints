@@ -8,4 +8,4 @@
 | rotate | 6638 | 67.972 | 4.435 | 2.504 | 7.843 | 29.495 | 1.530 | 0.002 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.mechanisms.nullable_cypher.core` · *HEAD:* `7ad4c1664e44cd1bf6cac3065fe8f3d07fa2954a` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.core` · *HEAD:* `7ad4c1664e44cd1bf6cac3065fe8f3d07fa2954a` · *Дата:* `2026-12-04T09:45:54+03:00` · *Восстановлено:* по git

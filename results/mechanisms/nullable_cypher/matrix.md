@@ -21,4 +21,4 @@
 | 12.95 | letters | table | drop | 68.77 | 11.31 | 2.15 | 5.88 | 47.42 | 1.31 | 0.19 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.mechanisms.nullable_cypher.matrix` · *HEAD:* `7d90369c0e0a4e9244292b16d81125b560d07fcf` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.matrix` · *HEAD:* `7d90369c0e0a4e9244292b16d81125b560d07fcf` · *Дата:* `2026-12-04T09:52:36+03:00` · *Восстановлено:* по git

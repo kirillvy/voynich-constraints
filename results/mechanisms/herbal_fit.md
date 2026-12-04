@@ -24,4 +24,4 @@
 | цель (травник) | | | 3 324 | 68,7 | 4,77 | 2,40 | 7,98 | 35,66 | 1,60 | 0,118 | 0 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.herbal_fit` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.herbal_fit` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Дата:* `2026-12-04T12:00:12+03:00` · *Восстановлено:* по git

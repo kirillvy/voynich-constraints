@@ -18,4 +18,4 @@
 переходов между словами и в длине слова.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.syllable_generator` · *HEAD:* `db2c6fe66ad73bdad1f4525b4efad604cb7dbe3b` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.syllable_generator` · *HEAD:* `db2c6fe66ad73bdad1f4525b4efad604cb7dbe3b` · *Дата:* `2026-12-03T16:46:20+03:00` · *Восстановлено:* по git

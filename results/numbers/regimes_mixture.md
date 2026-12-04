@@ -43,4 +43,4 @@
 бенчмарк, в котором смесь регистров соревнуется с генераторами.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.regimes_mixture` · *HEAD:* `94737ff9bfd76c05fc72a8d8ce6866b32654149c` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.regimes_mixture` · *HEAD:* `94737ff9bfd76c05fc72a8d8ce6866b32654149c` · *Дата:* `2026-12-03T14:49:13+03:00` · *Восстановлено:* по git
