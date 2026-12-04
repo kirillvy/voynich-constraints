@@ -99,7 +99,7 @@ words, 442 articles; §2) gives, next to the manuscript's herbal section (record
 | herbal (target) | 3,324 | 68.7 | 4.77 | 2.40 | 7.98 | 35.66 | 1.60 | 0.118 |
 | word cipher | 5,838 | 55.2 | 5.83 | 2.60 | 9.53 | 31.3 | 1.44 | 0.006 |
 | + 10% chain | 7,269 | 61.3 | 6.22 | 2.59 | 8.99 | 31.7 | 1.38 | 0.139 |
-| constructor with null cores | 3,324 | 69.1 | 4.88 | 2.41 | 8.32 | 35.57 | 1.59 | 0.119 |
+| constructor with null cores (decodes 97%) | 3,324 | 69.1 | 4.88 | 2.41 | 8.32 | 35.57 | 1.59 | 0.119 |
 | manuscript (canon) | 7,045 | 68.0 | 4.98 | 2.32 | 8.23 | 35.6 | 1.67 | 0.164 |
 
 How to reproduce the table:
@@ -109,8 +109,11 @@ How to reproduce the table:
 ./run -m scripts.experiments.cribs.word_cipher chain    # + 10% chain row
 ./run -m scripts.mechanisms.generators.constructor_null # constructor with null cores
 ./run -m scripts.analysis.numbers.herbal_target          # herbal and manuscript target rows
+./run -m scripts.mechanisms.nullable_cypher.constructor  # the same apparatus as a decoder
 ```
 
+The constructor is a cipher apparatus rather than a text generator: its output
+parses back into *prefix + core + ending* with the same tables (96.8% of words).
 Each run rewrites its record under `results/mechanisms/` (`word_cipher.md`,
 `word_cipher_chain.md`, `constructor_null.md`); the target rows come from
 `results/numbers/herbal_target.md` (herbal = paragraphs only, no headings or
