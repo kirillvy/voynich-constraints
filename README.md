@@ -18,6 +18,7 @@ tables parse its output back (see “One mechanism: the constructor with null co
 The full report, all tables and limitations are in [RESULTS.md](RESULTS.md).
 
 The first device is kept as history: [docs/device-history.en.md](docs/device-history.en.md).
+The second device — the two-wheel mechanism — is described in [docs/second-device.md](docs/second-device.md).
 
 ---
 
@@ -253,7 +254,7 @@ RESULTS.md              full report: background, ciphers, device, limitations
 SUMMARY.md              one-page summary (RU/EN)
 AUDIT.md                acceptance rules and the register of withdrawn claims
 TESTING.md              how the scripts are tested (tests)
-MECHANISM.md            description of the mechanisms and their history
+docs/second-device.md   the second device: two wheels and how it differs
 docs/PROTOCOL.md        how to test a new hypothesis (mandatory order of steps)
 scripts/README.md       map of scripts by folder
 scripts/lib/            shared modules: metrics, corpus, cipher, decoder, device
@@ -327,7 +328,7 @@ a record in `results/`.
 - Quevedo Vinuesa C. *The Industrial Codex* (viXra, 2026) — “words” as coordinates of
   a mechanical volvelle.
 
-**The mechanism and how it differs from earlier approaches:** MECHANISM.md.
+**The second device — two wheels:** [docs/second-device.md](docs/second-device.md).
 
 ## License
 

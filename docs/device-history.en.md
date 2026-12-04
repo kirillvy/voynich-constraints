@@ -96,5 +96,7 @@ The device's output has the signature of a catalogue rather than a language or a
 - **Vocabulary is tied to the section** (U(section|word start) = 0.29), and this tie is
   reproduced only if each section has its own list (a common list gives 0.10).
 
+The next device — two wheels: [second-device.md](second-device.md).
+
 The current frontier is the constructor with null cores: [README](../README.md),
 [article.en.md](article.en.md) §9.
