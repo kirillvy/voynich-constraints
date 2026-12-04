@@ -30,3 +30,21 @@
 | топ-10 | +19,4 | +0,4 |
 | внутри | +0,77 | +0,10 |
 | стык | −0,04 | +0,094 |
+
+## Под-модули (матрица)
+
+```
+glyphs/        как читаем: letters | ligatures | syllables
+cyphers/       шифровальный аппарат: table | rotate | markov | letters
+null_markers/  нулевые ядра: none | marker (ke/ky) | drop
+tunes/         подкрутки: none | chain
+combinations/  сборка render(words, unit, cipher, null, tune)
+matrix.py      перебор комбинаций и таблица расстояний до коридора
+```
+
+Прогон: `./run -m scripts.mechanisms.nullable_cypher.matrix`
+(пишет `results/mechanisms/nullable_cypher/matrix.md`, 15 лучших).
+
+Лучшая комбинация на 12 тыс. слов: `syllables × table × marker × chain` —
+гапакс 71,2 / длина 4,77 / h2 2,61 / продолжения 7,98 / топ-10 34,6 /
+внутри 1,36 / стык 0,21.
