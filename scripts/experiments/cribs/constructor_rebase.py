@@ -43,7 +43,7 @@ def learn(toks):
         Cc[c] += 1
         E[e] += 1
         T1[p][c] += 1
-        T2[c][e] += 1
+        T2[(p, c)][e] += 1
         if prev:
             T3[prev][p] += 1
         prev = e
@@ -60,17 +60,17 @@ def pick(cnt, rng):
     return next(iter(cnt))
 
 
-def generate(P, Cc, E, T1, T2, T3, n, rng):
+def generate(P, Cc, E, T1, T2, T3, n, rng, ext=0.0, bound=0.0):
     out, prev = [], None
     while len(out) < n:
         p = pick(T3.get(prev) or P, rng)
         c = pick(T1.get(p) or Cc, rng)
-        e = pick(T2.get(c) or E, rng)
+        e = pick(T2.get((p, c)) or T2.get((p, "")) or E, rng)
         w = p + c + e
-        if rng.random() < 0.06:
+        if rng.random() < ext:
             pos = rng.randrange(1, len(w))
             w = w[:pos] + pick(Cc, rng) + w[pos:]
-        if out and rng.random() < 0.06:
+        if out and rng.random() < bound:
             w = prev + w
         out.append(w)
         prev = e
@@ -82,21 +82,26 @@ def main():
     for name, key in KEYS:
         toks = words_of(key, N)
         src = M.metrics(toks)
-        gen = M.metrics(generate(*learn(toks), N, random.Random(SEED)))
-        rows.append((name, src, gen))
+        base = M.metrics(generate(*learn(toks), N, random.Random(SEED)))
+        full = M.metrics(generate(*learn(toks), N, random.Random(SEED), 0.06, 0.06))
+        rows.append((name, src, base, full))
     head = "| текст | " + " | ".join(FIELDS) + " |"
     sep = "|---" * (len(FIELDS) + 1) + "|"
     lines = ["# Конструктор на разных текстах", "",
-             f"Объём: {N} слов; 6% вставок, 6% связь слов по последнему знаку.", ""]
-    for name, src, gen in rows:
+             f"Объём: {N} слов; таблицы по точным контекстам (P→C→E); «база» — без вставок, «+вставки» — 6% вставок и 6% связи слов.", ""]
+    for name, src, base, full in rows:
         lines += [f"## {name}", "", head, sep]
         lines.append("| источник | " + " | ".join(
             f"{src[k]:.3f}" if k not in ("hapax", "length", "succ", "top10", "within") else
             f"{src[k]:.2f}" if k in ("length", "h2", "succ", "within") else f"{src[k]:.1f}"
             for k in FIELDS) + " |")
-        lines.append("| генерат | " + " | ".join(
-            f"{gen[k]:.3f}" if k not in ("hapax", "length", "succ", "top10", "within") else
-            f"{gen[k]:.2f}" if k in ("length", "h2", "succ", "within") else f"{gen[k]:.1f}"
+        lines.append("| база | " + " | ".join(
+            f"{base[k]:.3f}" if k not in ("hapax", "length", "succ", "top10", "within") else
+            f"{base[k]:.2f}" if k in ("length", "h2", "succ", "within") else f"{base[k]:.1f}"
+            for k in FIELDS) + " |")
+        lines.append("| +вставки | " + " | ".join(
+            f"{full[k]:.3f}" if k not in ("hapax", "length", "succ", "top10", "within") else
+            f"{full[k]:.2f}" if k in ("length", "h2", "succ", "within") else f"{full[k]:.1f}"
             for k in FIELDS) + " |")
         lines.append("")
     R.write(R.MECHANISMS, "constructor_rebase.md", "\n".join(lines))
