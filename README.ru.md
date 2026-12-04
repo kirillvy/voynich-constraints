@@ -102,6 +102,18 @@
 | конструктор с null-ядрами | 3 839 | 70,5 | 5,18 | 2,43 | 8,57 | 35,5 | 1,58 | 0,139 |
 | рукопись (канон) | 7 045 | 68,0 | 4,98 | 2,32 | 8,23 | 35,6 | 1,67 | 0,164 |
 
+Как воспроизвести таблицу:
+
+```bash
+./run -m scripts.experiments.cribs.word_cipher          # строка «шифр словами»
+./run -m scripts.experiments.cribs.word_cipher chain    # строка «+ цепочка 10%»
+./run -m scripts.mechanisms.generators.constructor_null # конструктор с null-ядрами
+```
+
+Каждый запуск перезаписывает свою запись в `results/mechanisms/` (`word_cipher.md`,
+`word_cipher_chain.md`, `constructor_null.md`).
+
+
 - **нулевые ядра** — источник энтропии и гапаксов: вставки поднимают и типы,
   и одноразовые слова.
 

@@ -101,6 +101,18 @@ What encrypting a Latin text gives, next to the herbal section (record:
 | constructor with null cores | 3,839 | 70.5 | 5.18 | 2.43 | 8.57 | 35.5 | 1.58 | 0.139 |
 | manuscript (canon) | 7,045 | 68.0 | 4.98 | 2.32 | 8.23 | 35.6 | 1.67 | 0.164 |
 
+How to reproduce the table:
+
+```bash
+./run -m scripts.experiments.cribs.word_cipher          # word cipher row
+./run -m scripts.experiments.cribs.word_cipher chain    # + 10% chain row
+./run -m scripts.mechanisms.generators.constructor_null # constructor with null cores
+```
+
+Each run rewrites its record under `results/mechanisms/` (`word_cipher.md`,
+`word_cipher_chain.md`, `constructor_null.md`).
+
+
 - **null cores** are the source of entropy and hapaxes: insertions raise both
   types and single-occurrence words.
 
