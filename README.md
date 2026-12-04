@@ -147,7 +147,7 @@ Acceptance still goes by the core corridor (`CORE_BAND`), not by the average.
 | hypothesis | what was done | verdict |
 |---|---|---|
 | first device (list + wheel + table) | text generated from the manuscript's own list and transition table | reproduces the eight numbers within 1.2–1.6%, but does not parse back; 0 of 837 held-out types; foreign text gives ordinary prose |
-| second device (two wheels) | syllabic counting + substitution wheel (14 codes × 3 homophones) + carrier, built from assumptions in the literature | statistics close on a foreign text (9–11% on the current ruler), but the carrier prediction is negative on the manuscript; key only 42 codes vs 1604 syllables; types inherited from the source |
+| second device (two wheels, not the letter-homophone disc) | syllabic counting + substitution wheel (14 codes × 3 homophones) + carrier, built from assumptions in the literature | statistics close on a foreign text (9–11% on the current ruler), but the carrier prediction is negative on the manuscript; key only 42 codes vs 1604 syllables; types inherited from the source |
 | cipher (letter homophones, disc) | encoding Latin through a homophone disc, 4–12 variants per letter | association right, vocabulary collapses (1–5 thousand types instead of 7) |
 | cipher, 5 schemes | small syllabary, large, with homophones, with a junction table, λ-sweep | none collects 8 numbers: short codes give within 1.66 at 6 thousand types, long ones give the vocabulary but a 7.7-symbol word |
 | 14th–15th-century corpora | medieval-italian, medieval-latin (HTR), Martino, Frati, 1863 edition | within 0.52–0.80, top-10 14–16%, there is a numeric channel — the manuscript is outside the interval on three numbers |
