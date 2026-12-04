@@ -42,7 +42,8 @@ KNOWN = {
                "wheel.tsv", "paragraph_lines.tsv", "README.md"},
     os.path.join("data", "annotations"): {"labels.tsv", "botanical_list.json",
                                        "jar_pairs.tsv", "word_parts.tsv",
-                                          "simon_names.tsv", "simon_items.txt", "simon_items.tsv", "simon_plants.txt", "README.md"},
+                                          "simon_names.tsv", "simon_items.txt", "simon_items.tsv", "simon_plants.txt", "README.md",
+                                          "vocabulary.tsv"},
     os.path.join("data", "corpora"): {"surzhyk.txt"},
     os.path.join("data", "notes"): {"summa_perfectionis.md"},
 }

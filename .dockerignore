@@ -1,0 +1,11 @@
+# Контекст сборки образа JupyterLab (ADR-0013): нужен только requirements.txt
+# и скрипт запуска. Всё остальное монтируется при запуске, а не копируется.
+.git
+.venv
+.uvpython
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+data/third_party
+results

@@ -82,16 +82,46 @@ def file(name, cut=True):
     )
     return [w for w in (norm(x) for x in t.split()) if w]
 
+def manuscript_records():
+    """Строки рукописи как записи: line_id, page_id, section, line_type, tokens.
+
+    Единственная разборка ZL на строки. Ею пользуются `manuscript()`,
+    `syllables.load_manuscript()` и IDE (ADR-0013), чтобы ноутбук показывал
+    ровно те же токены, что считает канон.
+    """
+    import json as _json
+    import re as _re
+
+    from scripts.lib.text.regexes import PUNCT, TAGS
+
+    out = []
+    with open(path(EVA_LINES), encoding="utf-8") as f:
+        for line in f:
+            r = _json.loads(line)
+            t = TAGS.sub(" ", r.get("text_clean") or "")
+            toks = [x.strip().lower() for x in PUNCT.split(t)]
+            out.append({
+                "line_id": r.get("line_id"),
+                "page_id": r.get("page_id"),
+                "section": r.get("section"),
+                "line_type": r.get("line_type"),
+                "tokens": [x for x in toks if x and _re.fullmatch(r"[a-z]+", x)],
+            })
+    return out
+
 def manuscript(lines=False):
     """Рукопись: абзацные строки из data/eva_lines.jsonl.
 
     lines=True — список строк (как в ZL); иначе плоский список токенов.
     Части слов, попавшие в line_type != paragraph (подписи и т.п.), сюда не входят.
     """
-    from scripts.lib.text import syllables as S
-    pages = S.load_manuscript()
+    pages = {}
+    for r in manuscript_records():
+        if r["line_type"] != "paragraph":
+            continue
+        pages.setdefault(r["page_id"], []).extend(r["tokens"])
     if lines:
-        return [p for p in pages.values()]
+        return list(pages.values())
     return [w for p in pages.values() for w in p]
 
 def sample(toks, n):

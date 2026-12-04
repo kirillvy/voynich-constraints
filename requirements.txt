@@ -6,3 +6,7 @@ pyarrow>=18
 # Необязательно: нейросетевые зонды (scripts/mechanisms/experiments/nn_probe.py),
 # только Apple Silicon. Не мешает остальному, если отсутствует.
 mlx>=0.20; sys_platform == "darwin" and platform_machine == "arm64"
+# Jupyter-среда (ADR-0013): ноутбуки для ручных этапов. Версии закреплены,
+# чтобы ноутбук открывался и исполнялся одинаково в Docker и локально.
+jupyterlab==4.6.7
+ipywidgets==8.1.9

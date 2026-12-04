@@ -1,0 +1,154 @@
+"""Jupyter-среда (ADR-0013): хелперы, сохранение словаря и исполнение ноутбука.
+
+Проверяет то, что легко сломать молча: запись TSV, согласие чисел с `scripts/lib`,
+и то, что `01_dictionary.ipynb` проходит `nbconvert --execute` без ошибок.
+"""
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import _boot  # noqa: F401  — корень репозитория в sys.path (tests/_boot.py)
+
+from jupyter import voynich as V
+from scripts.lib.out import corpora, corpus
+
+ROOT = Path(__file__).resolve().parent.parent
+NOTEBOOK = ROOT / "jupyter" / "01_dictionary.ipynb"
+JUPYTER = Path(sys.executable).with_name("jupyter")
+
+
+class TestVocabulary(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self.tmp.name) / "vocabulary.tsv"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_save_remove_roundtrip(self):
+        e = V.save_entry("qokaiin", "qo", "k", "aiin", "проба", "guess",
+                         "юнит-тест", path=self.path)
+        self.assertEqual(e["type"], "qokaiin")
+        self.assertTrue(e["pages"].startswith("f5r,f9v"))  # страницы для внешней сверки
+        voc = V.vocabulary(self.path)
+        self.assertEqual(voc["qokaiin"]["meaning"], "проба")
+        self.assertEqual(voc["qokaiin"]["confidence"], "guess")
+        self.assertTrue(V.remove_entry("qokaiin", path=self.path))
+        self.assertNotIn("qokaiin", V.vocabulary(self.path))
+
+    def test_empty_meaning_is_not_assigned(self):
+        V.save_entry("daiin", "d", "", "aiin", "", "guess", "", path=self.path)
+        voc = V.vocabulary(self.path)
+        self.assertEqual(voc["daiin"]["confidence"], "unknown")
+        cov = V.coverage(voc)
+        self.assertEqual(cov["types_assigned"], 0)
+        self.assertEqual(cov["tokens_covered"], 0)
+
+    def test_bad_word_and_confidence_rejected(self):
+        with self.assertRaises(ValueError):
+            V.save_entry("Daiin!", path=self.path)
+        with self.assertRaises(ValueError):
+            V.save_entry("daiin", confidence="уверен", path=self.path)
+
+    def test_split_suggestion_is_from_inventory(self):
+        self.assertEqual(V.split_suggestion("qokaiin"), ("qo", "k", "aiin"))
+        self.assertEqual(V.split_suggestion("chol"), ("ch", "", "ol"))
+
+
+class TestNumbersAgree(unittest.TestCase):
+    def test_coverage_totals_match_corpus(self):
+        man = corpus.manuscript()
+        cov = V.coverage(V.vocabulary())
+        self.assertEqual(cov["tokens_total"], len(man))
+        self.assertEqual(cov["types_total"], len(set(man)))
+
+    def test_gate_core_is_in_band(self):
+        """Коридор ядра на рукописи — не зависит от правок словаря."""
+        self.assertTrue(V.gate()["core"]["ok"])
+
+    def test_comparison_matches_library(self):
+        rows = V.comparison_rows(["cucina"], include_labels=False)
+        self.assertEqual(rows[0]["корпус"], "Рукопись Войнича")
+        ref = corpora.table(["cucina"], n=30000)[0]
+        got = rows[1]
+        self.assertEqual(got["корпус"], ref[0])
+        for key in ("types", "length", "h2", "top10", "within", "boundary"):
+            self.assertAlmostEqual(got[key], round(ref[1][key], 3), places=3)
+
+
+class TestGlyphSplit(unittest.TestCase):
+    def test_units(self):
+        self.assertEqual(V.glyph_units("chol"), ["ch", "o", "l"])
+        self.assertEqual(V.glyph_units("cthol"), ["cth", "o", "l"])
+        self.assertEqual(V.glyph_units("qokaiin"), list("qokaiin"))
+
+    def test_safe_split(self):
+        self.assertTrue(V.split_check("chol", "ch", "o", "l")["ok"])
+        self.assertTrue(V.split_check("olol", "ol", "", "ol")["ok"])
+
+    def test_cut_inside_glyph(self):
+        r = V.split_check("chol", "c", "hol", "")
+        self.assertFalse(r["ok"])
+        self.assertIn("ch", r["issues"][0])
+
+    def test_html(self):
+        h = V.split_check_html("chol", "ch", "o", "l")
+        self.assertIn("глифы", h)
+        self.assertIn("ok", h)
+        self.assertEqual(V.split_check_html(""), "")
+
+
+class TestLineTypes(unittest.TestCase):
+    """Подписи и проза разделены: ADR-0010, переключатель «строки»."""
+
+    def test_herbal_labels_are_separate(self):
+        par = sum(V.words("herbal").values())
+        lab = sum(V.words("herbal", line_type="label").values())
+        all_ = sum(V.words("herbal", line_type=None).values())
+        self.assertGreater(par, 0)
+        self.assertGreater(lab, 0)
+        self.assertEqual(par + lab, all_)
+
+    def test_top_words_follows_filter(self):
+        rows = V.top_words("herbal", 10, line_type="label")
+        self.assertTrue(rows)
+        total = sum(V.words("herbal", line_type="label").values())
+        self.assertLessEqual(sum(r["частота"] for r in rows), total)
+
+    def test_word_stats_follows_filter(self):
+        self.assertEqual(V.word_stats("daiin")["total"],
+                         V.words(line_type="paragraph")["daiin"])
+        self.assertEqual(V.word_stats("daiin", line_type="label")["total"],
+                         V.words(line_type="label")["daiin"])
+
+    def test_next_unassigned_respects_filter(self):
+        w = V.next_unassigned(line_type="label")
+        self.assertIsNotNone(w)
+        self.assertIn(w, V.words(line_type="label"))
+
+
+class TestNotebook(unittest.TestCase):
+    @unittest.skipUnless(JUPYTER.exists(), "jupyter не установлен: ./bootstrap.sh")
+    def test_dictionary_notebook_runs(self):
+        """ADR-0013: ноутбук исполняется без ошибок (дымовой прогон)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "executed.ipynb"
+            res = subprocess.run(
+                [str(JUPYTER), "nbconvert", "--to", "notebook", "--execute",
+                 "--output", str(out), str(NOTEBOOK),
+                 "--ExecutePreprocessor.timeout=600"],
+                cwd=ROOT, capture_output=True, text=True, timeout=900)
+            self.assertEqual(res.returncode, 0,
+                             "nbconvert упал:\n" + res.stderr[-4000:])
+            nb = json.loads(out.read_text(encoding="utf-8"))
+        errors = [o for cell in nb["cells"]
+                  for o in cell.get("outputs", []) if o.get("output_type") == "error"]
+        self.assertEqual(errors, [], f"ошибки в ячейках: {errors}")
+
+
+if __name__ == "__main__":
+    unittest.main()

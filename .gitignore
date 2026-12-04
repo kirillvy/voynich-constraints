@@ -9,3 +9,11 @@ data/third_party/*
 .venv/
 .uvpython/
 results/raw/
+
+# Jupyter и Docker: локальная шелуха, в репозиторий не идёт
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+.docker-config/
+.jupyter-test/
+jupyter/*.log
+Untitled*.ipynb

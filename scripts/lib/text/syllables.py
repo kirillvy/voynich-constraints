@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-import os as _os
 
 from scripts.lib.out import corpus  # пути к данным (data/third_party и т.д.)
 from scripts.lib.text import inventory as _inv  # единый инвентарь
@@ -16,7 +15,6 @@ dy, ly, ry — это C+V).
 """
 import collections
 import itertools
-import json
 import math
 import random
 import re
@@ -24,8 +22,6 @@ import statistics
 
 from scripts.lib.text.regexes import (  # именованные регулярки
     NOT_LOWER_PLUS,
-    PUNCT,
-    TAGS,
 )
 
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
@@ -61,18 +57,11 @@ def syllabify(w):
     return out
 
 def load_manuscript():
-    from scripts import REPO as _root  # корень репозитория
-    _p = _os.path.join(_root, "data", "third_party", "eva_lines.jsonl")
-    if not _os.path.exists(_p):
-        _p = _os.path.join(_root, "data", "eva_lines.jsonl")
-    recs = [json.loads(l) for l in open(_p, encoding="utf-8")]
     pages = collections.defaultdict(list)
-    for r in recs:
-        if r.get("line_type") != "paragraph": continue
-        t = TAGS.sub(" ", r.get("text_clean") or "")
-        for tok in re.split(PUNCT, t):
-            tok = tok.strip().lower()
-            if tok and re.fullmatch(r"[a-z]+", tok): pages[r["page_id"]].append(tok)
+    for r in corpus.manuscript_records():
+        if r["line_type"] != "paragraph":
+            continue
+        pages[r["page_id"]].extend(r["tokens"])
     return pages
 
 def load_latin(path=None):
