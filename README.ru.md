@@ -109,7 +109,7 @@ XV век, ~85 тыс. слов, 442 статьи; см. §2), рядом с т�
 ./run -m scripts.experiments.cribs.word_cipher          # строка «шифр словами»
 ./run -m scripts.experiments.cribs.word_cipher chain    # строка «+ цепочка 10%»
 ./run -m scripts.mechanisms.generators.constructor_null # конструктор с null-ядрами
-./run -m scripts.analysis.numbers.herbal_target          # строки «травник» и «рукопись»
+./run -m scripts.analysis.numbers.herbal_target          # строка «травник» (рукопись = canon.EVA)
 ./run -m scripts.mechanisms.nullable_cypher.constructor  # тот же аппарат в роли дешифратора
 ```
 

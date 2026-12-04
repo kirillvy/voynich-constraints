@@ -108,7 +108,7 @@ How to reproduce the table:
 ./run -m scripts.experiments.cribs.word_cipher          # word cipher row
 ./run -m scripts.experiments.cribs.word_cipher chain    # + 10% chain row
 ./run -m scripts.mechanisms.generators.constructor_null # constructor with null cores
-./run -m scripts.analysis.numbers.herbal_target          # herbal and manuscript target rows
+./run -m scripts.analysis.numbers.herbal_target          # herbal row (manuscript row = canon.EVA)
 ./run -m scripts.mechanisms.nullable_cypher.constructor  # the same apparatus as a decoder
 ```
 
