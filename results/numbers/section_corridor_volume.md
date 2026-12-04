@@ -53,4 +53,4 @@ h2 1,79–2,20, продолжения 5,30–6,72, топ-10 42,1–51,4%, вн
 а разделы в него не обязаны попадать.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.numbers.section_corridor_volume` · *HEAD:* `ce9b9ad29c819091c8bb80d25b96c20cf9308473` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.numbers.section_corridor_volume` · *HEAD:* `ce9b9ad29c819091c8bb80d25b96c20cf9308473` · *Дата:* `2026-12-03T12:41:00+03:00` · *Восстановлено:* по git

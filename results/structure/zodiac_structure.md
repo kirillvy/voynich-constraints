@@ -47,4 +47,4 @@
 30 позиций с 30 именами градусов.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.zodiac_structure` · *HEAD:* `570f5aec4c38a1c773b89d18c25e617c9c3859ab` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.zodiac_structure` · *HEAD:* `570f5aec4c38a1c773b89d18c25e617c9c3859ab` · *Дата:* `2026-12-03T12:44:45+03:00` · *Восстановлено:* по git

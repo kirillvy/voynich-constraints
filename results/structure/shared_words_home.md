@@ -51,4 +51,4 @@
 | 5 | zodiac | 2 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.shared_words_home` · *HEAD:* `a0100e1c90465931b140e942a5d20f468e39cd56` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.shared_words_home` · *HEAD:* `a0100e1c90465931b140e942a5d20f468e39cd56` · *Дата:* `2026-12-03T18:18:49+03:00` · *Восстановлено:* по git

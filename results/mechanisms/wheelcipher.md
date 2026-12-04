@@ -27,4 +27,4 @@
 предсказуемость, на которой держится связь внутри слова.
 
 <!-- provenance -->
-*Команда:* `python3 voynich_wheelcipher.py` · *HEAD:* `649e72112c9d698628c79e378affc39c8a45e3ec` · *Восстановлено:* по git
+*Команда:* `python3 voynich_wheelcipher.py` · *HEAD:* `e3562765d6f522fd86a50b4ae08cc7a407f3baf7` · *Дата:* `2026-12-02T21:51:20+03:00` · *Восстановлено:* по git

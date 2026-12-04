@@ -14,4 +14,4 @@
 Звёздный раздел рукописи — не журнал наблюдений.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.numbers.almagest_observations` · *HEAD:* `f6a528e0f53649be05b9a4ca68c35eb297ffe07e` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.numbers.almagest_observations` · *HEAD:* `f6a528e0f53649be05b9a4ca68c35eb297ffe07e` · *Дата:* `2026-12-03T20:00:23+03:00` · *Восстановлено:* по git

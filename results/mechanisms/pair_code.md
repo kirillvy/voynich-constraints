@@ -25,4 +25,4 @@
 смотреть, удержится ли h2/топ-10.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.catalog_code` · *HEAD:* `4f7d1f217e3e07e53a42fe8a87c589d62e02248d` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.catalog_code` · *HEAD:* `4f7d1f217e3e07e53a42fe8a87c589d62e02248d` · *Дата:* `2026-12-03T22:47:54+03:00` · *Восстановлено:* по git

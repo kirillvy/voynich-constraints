@@ -16,4 +16,4 @@
 это орфография; если расстояние ≥3 — это новые имена.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.hapax_origin` · *HEAD:* `e082d43ff15da2cf8f4703c4dadec2c83e69da13` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.hapax_origin` · *HEAD:* `e082d43ff15da2cf8f4703c4dadec2c83e69da13` · *Дата:* `2026-12-04T08:59:39+03:00` · *Восстановлено:* по git

@@ -14,4 +14,4 @@
 канон: types=7045.000 hapax=68.000 length=4.980 h2=2.320 succ=8.230 top10=35.600 within=1.670 boundary=0.164
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.mechanisms.nullable_cypher.ablation` · *HEAD:* `ac28ffc739f9f52d007959600b02f5c83cde398e` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.ablation` · *HEAD:* `a03f2a4e0e8c417b8e0461516600edec697fa4bd` · *Дата:* `2026-12-04T09:34:14+03:00` · *Восстановлено:* по git

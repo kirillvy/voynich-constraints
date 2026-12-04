@@ -70,4 +70,4 @@
 | кончается на m | 4.4% | 0.0% | 1.5% |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.core_vs_private` · *HEAD:* `36f7ea6c22d9a14e57f562a24d1f0f5eb0ea2111` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.core_vs_private` · *HEAD:* `36f7ea6c22d9a14e57f562a24d1f0f5eb0ea2111` · *Дата:* `2026-12-03T18:13:59+03:00` · *Восстановлено:* по git

@@ -22,4 +22,4 @@
   числа считает metrics.metrics(); эталон — canon.EVA
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.numbers.baseline` · *HEAD:* `6aae76a2ce7e2506af85bf857862449d8bd40060` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.numbers.baseline` · *HEAD:* `6aae76a2ce7e2506af85bf857862449d8bd40060` · *Дата:* `2026-12-03T07:23:27+03:00` · *Восстановлено:* по git

@@ -26,4 +26,4 @@ EXT=0.03, BOUND=0.05, P_CORE=0.66, seed=3, объём травника (11587 с
 Внутри 1.594 против 1.600 у травника; стык 0.119 против 0.118.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.mechanisms.generators.constructor_null` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.mechanisms.generators.constructor_null` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Дата:* `2026-12-04T12:00:12+03:00` · *Восстановлено:* по git

@@ -29,4 +29,4 @@
 источники, у которых числа совпали случайно.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.schemes.benchmark` · *HEAD:* `4b2b4f057714e36578b0d07ca9d85431b0a64767` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.schemes.benchmark` · *HEAD:* `4b2b4f057714e36578b0d07ca9d85431b0a64767` · *Дата:* `2026-12-03T15:12:03+03:00` · *Восстановлено:* по git

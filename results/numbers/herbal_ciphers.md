@@ -25,4 +25,4 @@
 зависит от конца предыдущего слова — это и есть наложение ротатора.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.herbal_ciphers` · *HEAD:* `0e9a847d545e928196989236c0ee6168c3ea7997` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.herbal_ciphers` · *HEAD:* `0e9a847d545e928196989236c0ee6168c3ea7997` · *Дата:* `2026-12-03T16:48:08+03:00` · *Восстановлено:* по git

@@ -42,4 +42,4 @@
 надо указывать всегда.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.numbers.boundary_metric` · *HEAD:* `c3c4ebe557ab1ff4c58050b37759c18d3cb9da52` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.numbers.boundary_metric` · *HEAD:* `c3c4ebe557ab1ff4c58050b37759c18d3cb9da52` · *Дата:* `2026-12-03T12:57:32+03:00` · *Восстановлено:* по git

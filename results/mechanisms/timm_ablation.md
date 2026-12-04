@@ -24,4 +24,4 @@
 она отсекает запрещённые сочетания, но не создаёт связь на стыке.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.schemes.timm_ablation` · *HEAD:* `af3072708ffcb64929498bfeb19ec8182973888a` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.schemes.timm_ablation` · *HEAD:* `af3072708ffcb64929498bfeb19ec8182973888a` · *Дата:* `2026-12-03T14:18:30+03:00` · *Восстановлено:* по git

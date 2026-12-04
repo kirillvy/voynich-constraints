@@ -15,4 +15,4 @@
 (знаки вне 14 пар) — это отдельный результат, см. `table_full.md`.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.decode31` · *HEAD:* `760f9e1204c402bb31a3d3f6021ac016435ccb2f` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.decode31` · *HEAD:* `760f9e1204c402bb31a3d3f6021ac016435ccb2f` · *Дата:* `2026-12-03T23:23:04+03:00` · *Восстановлено:* по git

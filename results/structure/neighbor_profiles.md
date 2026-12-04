@@ -21,4 +21,4 @@
 гипотезу каталога.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.neighbor_profiles` · *HEAD:* `a1b9b44cabb3364f51e19919770ce372b76f829c` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.neighbor_profiles` · *HEAD:* `a1b9b44cabb3364f51e19919770ce372b76f829c` · *Дата:* `2026-12-03T19:10:47+03:00` · *Восстановлено:* по git

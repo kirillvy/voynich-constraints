@@ -27,4 +27,4 @@
 модель «посимвольный код названия».
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.crib_labels` · *HEAD:* `86ee18d1bca309ec945262cdce976387f1171bf8` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.crib_labels` · *HEAD:* `86ee18d1bca309ec945262cdce976387f1171bf8` · *Дата:* `2026-12-03T12:06:07+03:00` · *Восстановлено:* по git

@@ -68,4 +68,4 @@
 | biological, stars | 138 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.section_vocab_overlap` · *HEAD:* `aaf1c6a2f1913409fde9efc53a326052e996e21e` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.section_vocab_overlap` · *HEAD:* `aaf1c6a2f1913409fde9efc53a326052e996e21e` · *Дата:* `2026-12-03T18:07:35+03:00` · *Восстановлено:* по git

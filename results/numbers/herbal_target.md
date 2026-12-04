@@ -19,4 +19,4 @@
 Константа «травник» в генераторах (3 866 / 74,2 / 5,21) — из более ранней нормализации; текущая даёт другие числа.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.numbers.herbal_target` · *HEAD:* `af0e899cd39ebe3edee7d419d5117643b5b46e99` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.numbers.herbal_target` · *HEAD:* `af0e899cd39ebe3edee7d419d5117643b5b46e99` · *Дата:* `2026-12-04T11:13:47+03:00` · *Восстановлено:* по git

@@ -68,4 +68,4 @@
 приёмку. Общий коридор остаётся описанием рукописи в среднем.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.section_transitions` · *HEAD:* `4b55f8b68e3fbf7f1ab809364e0cde463adef6a8` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.section_transitions` · *HEAD:* `4b55f8b68e3fbf7f1ab809364e0cde463adef6a8` · *Дата:* `2026-12-03T12:28:13+03:00` · *Восстановлено:* по git

@@ -29,4 +29,4 @@ n выровнено, нуль-модель вычтена.
 обрыве связи на границе строки.
 
 <!-- provenance -->
-*Команда:* `python3 voynich_within_profile.py` · *HEAD:* `649e72112c9d698628c79e378affc39c8a45e3ec` · *Восстановлено:* по git
+*Команда:* `python3 voynich_within_profile.py` · *HEAD:* `989a2c5d0c02c5cc97c65d991e868a9e99def759` · *Дата:* `2026-12-02T20:14:43+03:00` · *Восстановлено:* по git

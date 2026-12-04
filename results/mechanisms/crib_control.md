@@ -69,4 +69,4 @@
 без неё атаке нечего проверять.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.crib_control` · *HEAD:* `7df95da2a3c94b8c35f353d4638d45996ec28ffc` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.crib_control` · *HEAD:* `7df95da2a3c94b8c35f353d4638d45996ec28ffc` · *Дата:* `2026-12-03T11:59:26+03:00` · *Восстановлено:* по git

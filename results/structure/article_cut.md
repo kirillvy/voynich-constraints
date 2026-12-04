@@ -18,4 +18,4 @@
 явной рецептуры и в счёт не вошла.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.article_cut` · *HEAD:* `a2f70da010b40d520117e1013c29f541c01a162b` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.article_cut` · *HEAD:* `a2f70da010b40d520117e1013c29f541c01a162b` · *Дата:* `2026-12-03T16:41:50+03:00` · *Восстановлено:* по git

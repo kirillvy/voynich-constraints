@@ -22,4 +22,4 @@
 перед нами один список имён, и криб по позициям возможен.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.zodiac_labels` · *HEAD:* `d52815c0c30fce02528013830f026c5a91b72025` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.zodiac_labels` · *HEAD:* `d52815c0c30fce02528013830f026c5a91b72025` · *Дата:* `2026-12-03T11:55:20+03:00` · *Восстановлено:* по git

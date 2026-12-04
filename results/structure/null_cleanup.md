@@ -12,4 +12,4 @@
 | без ke+ky+e+y | 2344 | 68.387 | 4.163 | 2.421 | 7.822 | 39.963 | 1.624 | 0.107 | 6004 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.null_cleanup` · *HEAD:* `31a84a3e5354c56b794f396ac7af3d037c5fc5f2` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.null_cleanup` · *HEAD:* `31a84a3e5354c56b794f396ac7af3d037c5fc5f2` · *Дата:* `2026-12-04T09:57:05+03:00` · *Восстановлено:* по git

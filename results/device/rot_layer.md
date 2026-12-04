@@ -56,4 +56,4 @@
 же слове, а ротация их размазывает.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.schemes.rot_device` · *HEAD:* `b692a9c2f3dd77a7d3ecdda22f50a15d716dce14` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.schemes.rot_device` · *HEAD:* `b692a9c2f3dd77a7d3ecdda22f50a15d716dce14` · *Дата:* `2026-12-03T12:19:05+03:00` · *Восстановлено:* по git

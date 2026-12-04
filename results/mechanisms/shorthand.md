@@ -14,4 +14,4 @@
 Эталон рукописи — canon.EVA (types/h2/within/boundary), см. tabs.ref_line().
 
 <!-- provenance -->
-*Команда:* `python3 voynich_shorthand.py` · *HEAD:* `e7b09ab75327b41b7447123eac61328e549edd7f` · *Восстановлено:* по git
+*Команда:* `python3 voynich_shorthand.py` · *HEAD:* `e7b09ab75327b41b7447123eac61328e549edd7f` · *Дата:* `2026-12-03T09:47:29+03:00` · *Восстановлено:* по git

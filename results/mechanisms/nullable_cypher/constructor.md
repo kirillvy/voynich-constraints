@@ -20,4 +20,4 @@
 ```
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.mechanisms.nullable_cypher.constructor` · *HEAD:* `bb8cb4f03559358574cfb94c93b43aec4cef576b` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.mechanisms.nullable_cypher.constructor` · *HEAD:* `bb8cb4f03559358574cfb94c93b43aec4cef576b` · *Дата:* `2026-12-04T11:23:07+03:00` · *Восстановлено:* по git

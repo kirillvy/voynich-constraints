@@ -18,4 +18,4 @@
 Это описание статистики, не шифр.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.mechanisms.ciphers.syllable_fixed` · *HEAD:* `ac28ffc739f9f52d007959600b02f5c83cde398e` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.mechanisms.ciphers.syllable_fixed` · *HEAD:* `d36c02a3f4b000336f3cae1abcd36cd475de108f` · *Дата:* `2026-12-04T09:28:27+03:00` · *Восстановлено:* по git

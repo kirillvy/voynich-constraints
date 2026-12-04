@@ -23,4 +23,4 @@
 плотности (слов на статью), а не по статистике.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.numbers.almagest_cut` · *HEAD:* `a808ac7e7c67f8abf1e5facfb5de2f60f0ee4580` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.numbers.almagest_cut` · *HEAD:* `a808ac7e7c67f8abf1e5facfb5de2f60f0ee4580` · *Дата:* `2026-12-03T19:37:17+03:00` · *Восстановлено:* по git

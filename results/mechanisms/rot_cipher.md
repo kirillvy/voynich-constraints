@@ -37,4 +37,4 @@
 «свобода начала ↔ связь на стыке», что и устройство.
 
 <!-- provenance -->
-*Команда:* `python3 voynich_rot_cipher.py` · *HEAD:* `649e72112c9d698628c79e378affc39c8a45e3ec` · *Восстановлено:* по git
+*Команда:* `python3 voynich_rot_cipher.py` · *HEAD:* `dbaac938e122de0e50c246e974021caa09678b55` · *Дата:* `2026-12-02T23:11:27+03:00` · *Восстановлено:* по git

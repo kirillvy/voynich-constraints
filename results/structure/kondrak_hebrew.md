@@ -29,4 +29,4 @@
 На этих данных гипотеза Кондрака не подтверждается.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.kondrak_hebrew` · *HEAD:* `9a04e631ee9ef57854c7fcfec52c7ba9ae68ce8a` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.kondrak_hebrew` · *HEAD:* `9a04e631ee9ef57854c7fcfec52c7ba9ae68ce8a` · *Дата:* `2026-12-03T13:50:09+03:00` · *Восстановлено:* по git

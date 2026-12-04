@@ -7,4 +7,4 @@
 Связи нет: длина зачина не предсказывает имя, а пар одинаковой длины слишком мало для проверки замены. Список — разметка, а не криб.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.botanical_pages` · *HEAD:* `cc3bb28b01217b01ed9a4c3ae77c379c1072c724` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.botanical_pages` · *HEAD:* `cc3bb28b01217b01ed9a4c3ae77c379c1072c724` · *Дата:* `2026-12-03T17:52:18+03:00` · *Восстановлено:* по git
