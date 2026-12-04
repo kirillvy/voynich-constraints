@@ -13,9 +13,9 @@ mechanical device — a list of names split into syllables and linked by a trans
 table — rather than being either a language in the ordinary sense or a cipher.**
 
 The short answer: **there is neither plain text nor a simple cipher; the manuscript's
-profile is described by a two-level “list + table” device — but it is described by
-fitting, not generated (see “What this proves and what it does not”).** The full
-report, all tables and limitations are in [RESULTS.md](RESULTS.md).
+profile is reproduced by a constructor of prefix + optional core + ending, and the same
+tables parse its output back (see “One mechanism: the constructor with null cores”).**
+The full report, all tables and limitations are in [RESULTS.md](RESULTS.md).
 
 ![The device end to end: list → wheel → table → queue](figures/device.en.png)
 
@@ -33,28 +33,27 @@ of words ending with that glyph.*
 
 ## In plain words
 
-This work has not deciphered the manuscript and has not proved it is a forgery. It did
-two things.
+This work has not read the manuscript's meaning and has not proved it is a forgery. It
+did two things.
 
 First, it tested the usual explanations and showed that none of them passes in full:
 this is not Latin, not Italian, not a Venetian recipe book, not a simple substitution
 cipher, not abbreviated writing. Each explanation fits part of the numbers, but then
 another part breaks — and it breaks on real texts, not on invented ones.
 
-Second, it found how the manuscript is built: it behaves like a list of several thousand
-short units consumed by a simple transition rule. Such a machine can be built, and it
-will give exactly the same numbers — but only if its details are taken from the
-manuscript itself. Given a foreign text, the same machine produces ordinary prose.
-
-Hence the main thing to keep in mind: **we have a description, but not an explanation.**
-We know what the manuscript looks like statistically, and we do not know who made it so
-and why. The reproduced numbers prove neither alchemy, nor a cipher, nor a hoax — they
-are equally compatible with all three.
+Second, it found how the manuscript is built at the level of parts: a word is a prefix,
+an optional core and an ending, and a constructor with these tables reproduces the eight
+numbers and parses back 97% of the words it generates. The same tables on the manuscript
+cover 86.8% of herbal tokens. Hence the main thing to keep in mind: **we have a
+description of the apparatus, but not its meaning.** We know how the text is built and
+do not know what it says. The reproduced numbers prove neither alchemy, nor a cipher,
+nor a hoax — they are equally compatible with all three.
 
 ## Main result
 
-The eight numbers that distinguish the manuscript from everything else we tried. A
-device variant with fitted parameters (C=200, r=0.30, eps=0.10, share=0.35):
+The eight numbers that distinguish the manuscript from everything else we tried. For
+comparison, an earlier device variant with fitted parameters (C=200, r=0.30, eps=0.10,
+share=0.35):
 
 | metric | manuscript | device | deviation |
 |---|---|---|---|
@@ -67,8 +66,9 @@ device variant with fitted parameters (C=200, r=0.30, eps=0.10, share=0.35):
 | within-word association, bits | 1.67 | 1.66 | −0.6% |
 | adjacent-symbol association (h2), bits | 2.32 | 2.33 | +0.2% |
 
-Mean error 1.2%, maximum 3.9%. **But that alone proves nothing — see “What this proves
-and what it does not” below.**
+Mean error 1.2%, maximum 3.9%. **The numbers alone do not prove generation — the
+inverse parse is the additional check; see “One mechanism: the constructor with null
+cores”.**
 
 None of the tested “natural” explanations gives such a profile: neither a cipher, nor a
 neural network, nor n-grams. Five real 14th–15th-century corpora (Italian, Venetian,
@@ -99,7 +99,7 @@ words, 442 articles; §2) gives, next to the manuscript's herbal section (record
 | herbal (target) | 3,324 | 68.7 | 4.77 | 2.40 | 7.98 | 35.66 | 1.60 | 0.118 |
 | word cipher | 5,838 | 55.2 | 5.83 | 2.60 | 9.53 | 31.3 | 1.44 | 0.006 |
 | + 10% chain | 7,269 | 61.3 | 6.22 | 2.59 | 8.99 | 31.7 | 1.38 | 0.139 |
-| constructor with null cores (decodes 97%) | 3,324 | 69.1 | 4.88 | 2.41 | 8.32 | 35.57 | 1.59 | 0.119 |
+| constructor with null cores (parses back 97%) | 3,324 | 69.1 | 4.88 | 2.41 | 8.32 | 35.57 | 1.59 | 0.119 |
 | manuscript (canon) | 7,045 | 68.0 | 4.98 | 2.32 | 8.23 | 35.6 | 1.67 | 0.164 |
 
 How to reproduce the table:
@@ -138,8 +138,6 @@ test them on held-out pages. Details — [article.md](docs/article.md) §9–12,
 
 ---
 
----
-
 ## The device
 
 1. **List** — 7 thousand names (substances, plants, operations), each written once;
@@ -167,92 +165,45 @@ frequencies), `transitions.tsv` (243 transitions with conditional probabilities)
 built from the corpus by `build_device.py`, and `device.py` generates text only from
 these files, never touching the corpus.
 
-The honest status of the artefacts and of the fact that all eight numbers are not an
-independent check is in the next section.
+The device is a statistical portrait: it generates text from a list and a table, but
+it does not parse it back. The mechanism that both describes and parses is in the
+next section.
 
 ---
 
-## Two different machines — do not confuse them
+## One mechanism: the constructor with null cores
 
-We have built two things, and they solve different problems.
+The old division into an “encoder” and a “statistical device” is obsolete. The
+mechanism that reproduces the eight numbers and the mechanism that parses a word are
+one and the same: a word is *prefix + optional core + ending*, and the tables are
+learned from the herbal section. A core may be absent (24% of herbal words); 3% rare
+extensions (`EXT`) and 5% prefix drift (`BOUND`) create new combinations.
 
-**1. Encoder (`decode.py`).** 21 Latin letters → 84 syllabic codes (each letter has
-four homophones). It is honestly reversible: Latin text is encoded into syllabic
-tokens, then decoded back — 99.4% of letters, 95% of words when spaces are restored
-(`roundtrip.py`). This is a working tool; the volvelle drawing and the tables were made
-with it too.
+**Statistics.** The constructor gives 3,324 / 69.1 / 4.88 / 2.41 / 8.32 / 35.57 /
+1.59 / 0.119 against the herbal target 3,324 / 68.7 / 4.77 / 2.40 / 7.98 / 35.66 /
+1.60 / 0.118 — all eight measures within 4.3%.
 
-But its output **does not look like the manuscript**: within-word association 0.74
-(the manuscript has 1.67), top-10 17.5% (35.6%), boundary 0.019 (0.164) — because 84
-codes do not cover even a thousand Latin syllables, and words glue together.
+**Decoding.** The inverse is closed-form, not a search. For a word, take the longest
+prefix, the longest ending, and the middle as the core; accept the parse if the core
+is in the learned table or empty. Of 11,587 words produced by the constructor, 11,218
+(96.8%, 97% rounded) parse back unambiguously into prefix + core + ending. The other
+3.2% are the `EXT`/`BOUND` forms absent from the tables — the price of the entropy that
+also gives the hapaxes.
 
-**1a. Rotor cipher (`results/mechanisms/CIPHER.md`).** 21 letters → 4 syllabic
-homophones, shifted by the last two symbols of the previous word, reset at line start.
-It is built from a foreign text and reproduces five numbers: h2 2.33–2.35 on three
-different corpora, boundary 0.156–0.186, a break at the line boundary, density and
-hapax. It does not reproduce within-word association (1.4 vs 1.67) or the line profile.
-The manuscript does not read with this key (3.8% of words).
+**Why 97% and not 100%.** The encoder can add a rare extension or glue the previous
+word to the next; the decoder sees only the surface and cannot always tell which rule
+fired. It recovers the units, not a meaning. The 97% is a full round-trip of the
+apparatus — the same tables in both directions — not a semantic translation. On the
+manuscript itself the same parser covers 86.8% of herbal tokens (84.9% of the whole
+corpus): labels, hapaxes and rare forms fall outside the learned tables. The 97% is the
+invertibility of the mechanism, and that is what the result table calls “parses back
+97%”.
 
-**2. Device (`device/`, `device.py`).** This is NOT an encoder. It is a statistical
-model: a list of words with frequencies, a transition table “last letter → first letter
-of the next word” and a queue rule by which a word is consumed and returned. It encodes
-and decodes nothing — it **generates text with the required numbers**. Its input is the
-manuscript itself: the dictionary and the table are extracted from it, so the table in
-the “Device” section describes not a cipher but a statistical portrait.
-
-In short: **we have an encoder, but it is not the Voynich cipher; we have a description
-of the statistics, but it is not an explanation.**
-
-## What this proves and what it does not
-
-**Fitting.** The machine has four knobs: `C` (closed-class size), `r` (probability of a
-word returning to the queue), `eps` (share of choices bypassing the table), `share`
-(share of closed words). By search, all eight numbers are brought to the manuscript with
-a mean error of 1.2–1.6% ([results/device/rot_layer.md](results/device/rot_layer.md), [results/device/tune.md](results/device/tune.md)). The point
-where this happens is not distinguished by anything — it is simply a spot in the
-four-dimensional grid where the metrics matched. The earlier claim that “the manuscript
-lies outside the curve” was a consequence of turning only `eps` while `C` and `share`
-were frozen.
-
-**Source.** If the same machine is built not from the manuscript but from a real text —
-Cucina, Martino, Pliny — it produces ordinary prose:
-
-| source | within-word | h2 | continuations | top-10 | mean error |
-|---|---|---|---|---|---|
-| manuscript (fitted device) | 1.65 | 2.33 | 8.1 | 35.2% | **0.016** |
-| Cucina | 0.84 | 3.45 | 16.1 | 14.8% | 0.365 |
-| Martino | 1.08 | 3.20 | 15.1 | 16.6% | 0.414 |
-| Pliny | 0.85 | 3.37 | 15.6 | 17.7% | 0.443 |
-
-No parameter tuning changes this: the manuscript's numbers are obtained only when its
-own dictionary and its own table are already built into the machine.
-
-**Held-out pages.** A machine trained on 165 of 207 pages covers 86% of tokens on the
-remaining 42 with its dictionary, but of 837 unseen types it predicts **not a single
-one** ([results/device/holdout.md](results/device/holdout.md)). This is a property of
-the construction: the generator takes words only from the list and physically cannot
-produce a new one, and the wheel does not participate in the final machine.
-
-**Acceptance criterion.** The manuscript's average numbers are not a criterion: within
-the manuscript itself the spread is wider than the errors of many mechanisms. Acceptance
-goes by the **core corridor** — the spread between sections, hands and languages,
-without four extreme groups (biology, cosmology, hands 4 and 5). A mechanism is accepted
-only if it is inside the corridor on all seven “relational” measures — both in the
-fitted form, in a blind test, and when assembled from foreign texts. Formally —
-[docs/PROTOCOL.md](docs/PROTOCOL.md), step 2a; the corridor is `CORE_BAND` in
-`scripts/lib/core/canon.py`, the check is
-[results/numbers/acceptance.md](results/numbers/acceptance.md).
-
-```
-./run -m scripts.analysis.numbers.subset_matrix core     # corridor
-./run -m scripts.analysis.numbers.subset_matrix score X  # check text X
-```
-
-**Conclusion.** Eight matched numbers are a redescription, not a generation. They say
-“such a machine can describe the manuscript”, and they do not say “the manuscript was
-made by such a machine”. Only a prediction of something absent from the manuscript (a
-new word, a new page) could distinguish the two — and the device does not pass such a
-check.
+**What it does not prove.** The 97% is structural: prefix, core, ending — not
+meanings. The constructor cannot predict a word absent from its tables; the earlier
+device check showed that a machine assembled from Cucina, Martino or Pliny gives
+ordinary prose (mean error 37–44%), so the tables must come from the manuscript.
+Acceptance still goes by the core corridor (`CORE_BAND`), not by the average.
 
 ---
 
