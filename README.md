@@ -20,7 +20,7 @@ The full report, all tables and limitations are in [RESULTS.md](RESULTS.md).
 We had two implementations. The first, naive one — list, wheel and table — is kept as
 history: [docs/device-history.en.md](docs/device-history.en.md). The second, scientific
 one — two wheels, built from assumptions in the literature — is here:
-[docs/second-device.md](docs/second-device.md). The current line is a synthesis of the
+[docs/second-device.en.md](docs/second-device.en.md). The current line is a synthesis of the
 strengths and weaknesses of both.
 
 ---
@@ -258,7 +258,7 @@ RESULTS.md              full report: background, ciphers, device, limitations
 SUMMARY.md              one-page summary (RU/EN)
 AUDIT.md                acceptance rules and the register of withdrawn claims
 TESTING.md              how the scripts are tested (tests)
-docs/second-device.md   the second device: two wheels and how it differs
+docs/second-device.en.md   the second device: two wheels and how it differs
 docs/PROTOCOL.md        how to test a new hypothesis (mandatory order of steps)
 scripts/README.md       map of scripts by folder
 scripts/lib/            shared modules: metrics, corpus, cipher, decoder, device
@@ -332,7 +332,7 @@ a record in `results/`.
 - Quevedo Vinuesa C. *The Industrial Codex* (viXra, 2026) — “words” as coordinates of
   a mechanical volvelle.
 
-**The second device — two wheels:** [docs/second-device.md](docs/second-device.md).
+**The second device — two wheels:** [docs/second-device.en.md](docs/second-device.en.md).
 
 ## License
 
