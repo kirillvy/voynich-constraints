@@ -65,8 +65,7 @@ def main():
                 if base in word:
                     i = word.find(base)
                     add = word[:i] + word[i + len(base):]
-                    pos = ("после базы" if i + len(base) == len(word) and i > 0
-                           else ("перед базой" if i > 0 else "после базы"))
+                    pos = "перед базой" if i > 0 else "после базы"
                     frag[f"{add or '—'} ({pos})"] += 1
                 else:
                     frag["?"] += 1
