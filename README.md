@@ -90,7 +90,8 @@ The manuscript can be described at the level of parts, not meaning:
   2.43 / 8.57 / 35.5 / 1.58 / 0.139 vs herbal 3,866 / 74.2 / 5.21 / 2.47 /
   7.87 / 34.8 / 1.65 / 0.14; continuations +9%);
 
-What encrypting a Latin text gives, next to the herbal section (record:
+What encrypting the Latin *Tractatus de herbis* (a 15th-century herbal, ~85k
+words, 442 articles; §2) gives, next to the manuscript's herbal section (record:
 `results/mechanisms/word_cipher.md`):
 
 | variant | types | hapax | length | h2 | continuations | top-10 | within | boundary |
@@ -107,10 +108,14 @@ How to reproduce the table:
 ./run -m scripts.experiments.cribs.word_cipher          # word cipher row
 ./run -m scripts.experiments.cribs.word_cipher chain    # + 10% chain row
 ./run -m scripts.mechanisms.generators.constructor_null # constructor with null cores
+./run -m scripts.analysis.numbers.herbal_target          # herbal and manuscript target rows
 ```
 
 Each run rewrites its record under `results/mechanisms/` (`word_cipher.md`,
-`word_cipher_chain.md`, `constructor_null.md`).
+`word_cipher_chain.md`, `constructor_null.md`); the target rows come from
+`results/numbers/herbal_target.md` (herbal = paragraphs only, no headings or
+labels; manuscript = `canon.EVA`). Note: the hardcoded 3,866 target is from an
+older normalisation — the current one gives 3,324 (see the record).
 
 
 - **null cores** are the source of entropy and hapaxes: insertions raise both
