@@ -13,7 +13,7 @@ from scripts.lib.out import corpus as C, results as R
 from scripts.lib.core import metrics as M
 from scripts.lib.out import tables as T
 
-NAMES = ["types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"]
+FIELDS = ["types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"]
 KEYS = [("Cucina", C.CUCINA), ("Tractatus", C.TRACTATUS), ("Meditazioni", C.MEDIT)]
 N = 30000
 SEED = 3
@@ -84,8 +84,8 @@ def main():
         src = M.metrics(toks)
         gen = M.metrics(generate(*learn(toks), N, random.Random(SEED)))
         rows.append((name, src, gen))
-    head = "| текст | " + " | ".join(NAMES) + " |"
-    sep = "|---" * (len(NAMES) + 1) + "|"
+    head = "| текст | " + " | ".join(FIELDS) + " |"
+    sep = "|---" * (len(FIELDS) + 1) + "|"
     lines = ["# Конструктор на разных текстах", "",
              f"Объём: {N} слов; 6% вставок, 6% связь слов по последнему знаку.", ""]
     for name, src, gen in rows:
@@ -93,11 +93,11 @@ def main():
         lines.append("| источник | " + " | ".join(
             f"{src[k]:.3f}" if k not in ("hapax", "length", "succ", "top10", "within") else
             f"{src[k]:.2f}" if k in ("length", "h2", "succ", "within") else f"{src[k]:.1f}"
-            for k in NAMES) + " |")
+            for k in FIELDS) + " |")
         lines.append("| генерат | " + " | ".join(
             f"{gen[k]:.3f}" if k not in ("hapax", "length", "succ", "top10", "within") else
             f"{gen[k]:.2f}" if k in ("length", "h2", "succ", "within") else f"{gen[k]:.1f}"
-            for k in NAMES) + " |")
+            for k in FIELDS) + " |")
         lines.append("")
     R.write(R.MECHANISMS, "constructor_rebase.md", "\n".join(lines))
     print("\n".join(lines))
