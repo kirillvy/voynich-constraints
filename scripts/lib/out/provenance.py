@@ -5,8 +5,8 @@
 и HEAD, на котором она выполнялась, — иначе через месяц не отличить свежий прогон
 от старого, а числа «плавают» без причины.
 
-След не содержит даты и времени: пока код и коммит те же, файл не меняется.
-Это важно для диффов — запись переписывается, а не переформатируется каждый раз.
+След содержит дату коммита (committer date, ISO 8601) — она относится к HEAD,
+а не к моменту запуска, поэтому не меняется, пока не меняется коммит.
 
     from scripts.lib.out import provenance
     text = provenance.stamp(text, cmd=None, sha=None)  # None — взять текущие
@@ -54,9 +54,26 @@ def head():
         return "?"
 
 
+@lru_cache(maxsize=64)
+def commit_date(sha=None):
+    """Дата коммита (committer date, ISO 8601); `?`, если git недоступен."""
+    sha = sha or head()
+    if not sha or sha == "?":
+        return "?"
+    try:
+        out = subprocess.run(
+            ["git", "-C", REPO, "show", "-s", "--format=%cI", sha],
+            capture_output=True, text=True, check=True,
+        )
+        return out.stdout.strip() or "?"
+    except (OSError, subprocess.CalledProcessError):
+        return "?"
+
+
 def footer(cmd=None, sha=None):
-    return (MARK + "\n*Команда:* `{}` · *HEAD:* `{}`".format(
-        cmd or command(), sha or head()))
+    sha = sha or head()
+    return (MARK + "\n*Команда:* `{}` · *HEAD:* `{}` · *Дата:* `{}`".format(
+        cmd or command(), sha, commit_date(sha)))
 
 
 def stamp(text, cmd=None, sha=None):

@@ -12,6 +12,7 @@ class TestStamp(unittest.TestCase):
         self.assertIn(provenance.MARK, out)
         self.assertIn("`./run -m x`", out)
         self.assertIn("`abc1234`", out)
+        self.assertIn("*Дата:*", out)
 
     def test_stamp_replaces_old(self):
         once = provenance.stamp("# x\n", cmd="cmd-a", sha="1111111")
@@ -19,11 +20,13 @@ class TestStamp(unittest.TestCase):
         self.assertEqual(twice.count(provenance.MARK), 1)
         self.assertIn("`cmd-b`", twice)
         self.assertIn("`2222222`", twice)
+        self.assertIn("*Дата:*", twice)
         self.assertNotIn("`cmd-a`", twice)
 
     def test_current_shapes(self):
         self.assertTrue(provenance.command().startswith("./run "))
         self.assertRegex(provenance.head(), r"^([0-9a-f]{7,40}|\?)$")
+        self.assertRegex(provenance.commit_date(), r"^(\d{4}-\d\d-\d\dT|\?)")
 
 
 class TestWriteStamps(unittest.TestCase):
