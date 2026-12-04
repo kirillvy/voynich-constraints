@@ -415,10 +415,8 @@ Without markers the "prefix + suffix" constructor yields too few types. Adding
 null cores — an inserted unit that carries no meaning — raises both types and
 hapaxes. The final model (`results/mechanisms/constructor_null.md`): 24% of
 words have no core; `EXT=0.03` appends a core+ending, `BOUND=0.05` inserts an
-attested prefix. At
-the herbal volume it gives 3,324 / 69.1 / 4.88 / 2.41 / 8.32 / 35.57 / 1.59 /
-0.119 against the herbal section's 3,324 / 68.7 / 4.77 / 2.40 / 7.98 / 35.66 /
-1.60 / 0.118 (paragraphs only): all measures within 4.3%, types coincide.
+attested prefix. At the herbal volume its numbers are the `constructor with null
+cores` row in the table in §9.3 (paragraphs only): all measures within 4.3%, types coincide.
 Parameters (EXT=0.03, P_CORE=0.66, BOUND=0.05) are fitted to the current
 target.
 
