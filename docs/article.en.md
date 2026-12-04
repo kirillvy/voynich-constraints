@@ -30,7 +30,12 @@ single command.
 
 Together the constraints narrow the field to mechanisms that change the
 structure of the word, and show that the statistics of the manuscript yield no
-external key for reading. The formulation we do not strengthen: we have an
+external key for reading. A constructive result is added to the constraints (Section 9): the statistics
+are reproduced with a deviation of a few percent by a model of "two-part word +
+null cores anywhere in the word + rare layer". But this is form, not content:
+statistics choose neither the vocabulary (which units are real, which are null
+markers) nor the encryption mechanism, and the jar labels are mutated on
+purpose (Section 11). The formulation we do not strengthen: we have an
 accurate description, not an explanation.
 
 ## 1. Introduction
@@ -338,142 +343,129 @@ is not confused with prose or with a generator.
 **Consequence.** An explanation must be closer than the device on every measure
 at once, not “on average”. None of the tested models does that.
 
-## 9. The device as a description, not an explanation
+## 9. What is reproduced: grammar, null cores, hapaxes
 
-The device (`device/`) is a word list, a transition table, a queue and line
-widths. It reproduces 6–7 of 7 measures depending on the seed (hapax
-66.8–68.8% against the 67.4% bound), and the blind regime (Cucina + Martino)
-puts 7 of 7 measures outside the corridor. So the numbers hold as long as every
-detail is taken from the manuscript.
+The main result of the latest stage is not "the cipher is found" but that the
+manuscript's statistics can be reproduced with small deviations, and that this
+requires three things: a word grammar, entropy in the form of null cores, and a
+fixed vocabulary.
 
-Three tests show why this is not an explanation:
+### 9.1. Word grammar
 
-- **Symbol rotation.** A third “rotor” layer replaces each symbol with one of
-  several variants; which variant is taken is set by a counter that advances
-  on every symbol (“by position”) or is reset by the word's last letter (“by
-  last letter”). Such substitution destroys within (1.50 → 0.32–0.48) and h2
-  (2.50 → 4.35), while the boundary rises (0.163 → 0.43–0.53).
-- **Inventory limit.** A queue of 2 words raises within and top-10, but cuts
-  types by 28%.
-- **Transfer to a foreign text.** From Cucina the device yields prose, not the
-  manuscript.
+A word decomposes into three classes of units
+(`results/structure/grammar_table.md`):
 
-| variant | types | within | boundary | in core |
-|---|---|---|---|---|
-| base | 6,919 | 1.51 | 0.163 | 7/7 |
-| rotor “by word” | 14,000 | 0.48 | 0.52 | 6/7 outside |
-| queue of 2 words | 5,004 | 1.58 | 0.156 | 7/7 |
-| from Cucina+Martino | 3,810 | 0.91 | 0.079 | 0/7 |
+- **cores** — a consonant (`ch/sh/cth/ckh/cph` count as one) and optionally one
+  vowel: `ch`, `k`, `d`, `dy`, `t`, `sh`, `s`, `p`… 24 units, 43% of tokens;
+- **non-cores** — vowels and final forms: `o`, `y`, `e`, `a`, `ol`, `ee`,
+  `iin`, `ar`, `al`, `or`, `in`… 39 units, 53% of tokens;
+- **initial markers** — `qo` and `q`: 5,436 occurrences, 99.4% word-initial,
+  practically never word-medial.
 
-Hence the formulation: the device describes **which** associations exist in the
-text, but not **where** they come from. It is useful as a compact record of the
-profile and as proof that the profile is attainable.
+Parses: `qokeedy` = `qo` + `ke` + `edy`; `daiin` = `da` + `iin`;
+`oteol` = `ot` + `eol`. A core need not sit between syllables: it may stand
+at the beginning, in the middle or at the end and may wander through the word.
+Words are two-part — prefix and suffix — and the marker supplies entropy.
 
-## 10. A map of word classes
+### 9.2. Null cores produce hapaxes
 
-A separate result is not a translation but a description: words of the
-manuscript can be laid out in classes by three stable features. We tested each
-as a crib "anchor", and each time the outcome was the same: the feature is
-stable, but it does not yield meaning.
+Without markers the "prefix + suffix" constructor yields too few types. Adding
+null cores — an inserted unit that carries no meaning — raises both types and
+hapaxes. The final model (`results/mechanisms/constructor_null.md`): 24% of
+words have no core, 6% an attested unique extension, 4% an attested prefix. At
+the herbal volume it gives 4,071 / 72.4 / 5.44 / 2.42 / 8.00 / 36.1 / 1.56 /
+0.062 against the herbal section's 3,866 / 74.2 / 5.21 / 2.47 / 7.87 / 34.8 /
+1.65 / 0.14: types coincide, length and coherence differ by 4–8%.
 
-The first feature is **scope** (in how many sections a word occurs). Forty-five
-words occur in all eight sections and account for 20% of the text; 78% of types
-occur in one section only and account for 22% of the text; words in two or
-three sections form an intermediate layer.
+At the full volume of 30,000 words: 7,052 / 64.7 / 5.31 / 2.41 / 8.06 / 36.5 /
+1.57 / 0.062 against the canon 7,045 / 68.0 / 4.98 / 2.32 / 8.23 / 35.6 / 1.67
+/ 0.164. That is, **the statistics are reproducible**; the question is not
+whether the profile is reachable, but how its parts are arranged.
 
-The second is **position in the line**. The share of occurrences at the start of
-a line is stable between corpus halves (r = 0.80), while the expected share is
-13.8%. Some frequent words lean to the start (`daiin` 19%, `dar` 13%,
-`qokeey` 10%), others to the end (`aiin` 0%, `chedy` 1.2%, `ol` 5.7%). In Latin
-the classes differ: function words never start an article (0%), while `de`
-does — 76%.
+## 10. Two factors: vocabulary and mechanism
 
-The third is **neighbourhood**. The right-neighbour profile is stable but
-weakly discriminative: a word recognises itself in the other half in only 21%
-of cases, against 77% in Latin. Neighbourhood works as a consistency check, not
-as a translation.
+What follows depends on two things, and statistics determine neither.
 
-The intersection of the three features yields a class table: "word of three to
-seven sections in the body" (135 words, `shedy`, `qokeedy`, `qokain`), "word of
-all sections in the opening" (3 words, `saiin`, `dair`, `sal`), "word of three to
-seven sections at the end" (13, `cthy`, `dam`, `oly`). Unique and two-section
-words hardly enter the classes: only 213 words of 9,945 pass the threshold of 25
-occurrences (counted over the whole markup, labels and headings included; in
-the body proper there are 7,045 types).
+**Vocabulary.** The constructor reproduces the shape, not the words. Reading
+the manuscript requires a vocabulary matching its real units: which of them are
+prefixes and suffixes, which are null markers, which are whole words. There is
+no single understanding here, and the vocabulary is not selected
+statistically or algorithmically: it is manual work with the text and external
+sources.
 
-This result must be read literally: we have a map of classes, not a dictionary.
-A class says "this word stands in the opening and occurs in three sections", not
-"this is a plant name". That is the sense in which the manuscript is described
-but not explained.
+**Mechanism.** We roughly understand which steps are needed to reproduce the
+statistics (two-part words, null cores, a rare layer, link by the last sign),
+but statistics do not choose the mechanism itself. Several mechanisms give
+close numbers with small deviations: the composition constructor (8 measures
+close), a syllable code from ligatures (5 of 7 in the corridor), the rotation
+cipher (5 of 6, but it hits the continuation measure). All of them are
+descriptions, not proofs of origin.
 
-## 11. What this does and does not prove
+## 11. Crib from jars: mutated names
 
-Proved:
+A crib from jar labels can be built only with allowance for the fact that the
+names are **deliberately mutated**. Mutations are of two kinds:
 
-- homophonic substitution with at most 31 symbols does not give the profile;
-- a mixture of sections does not give the vocabulary or the boundary;
-- the manuscript is separable from 8 sources over 7 measures;
-- 7 publications are recounted, 4 of them do not reproduce as anomalies.
+1. **null cores** — a unit carrying no meaning is inserted: `orchor` = `oror`
+   + `ch`, `chokam` = `cham` + `o` + `k`;
+2. **prefix or suffix mutation** — 0–2 changes at the edges: `sorory` = `s` +
+   `oror` + `y` (label) while `orchor` = `oror` + `ch` (paragraph word);
+   `cpheor` is a variant of `cheor`.
 
-Not proved:
-
-- that the manuscript is not a cipher (the bounds hold only for the classes we
-  parameterised);
-- that the manuscript is nonsense (a negative result does not distinguish
-  “nonsense” from “a mechanism outside the class”);
-- that 6–7/7 of the device is a sufficient condition for an explanation.
-
-What could refute the constraints: a mechanism with at most 31 symbols that
-gives within 1.50 (this would refute Constraint I); a mixture of registers
-giving boundary 0.17 (Constraint II); a generator or corpus closer than 0.5
-half-widths (Constraint III). We know no such examples, but we state them as
-testable rather than as belief.
-
-Limitations: eight measures are not a complete description of a text; the core
-corridor was built on the device and may be biased; equal volume of 30,000
-words is unavailable for short corpora; distances are a heuristic, not a
-probability.
-
-
-### Why the absence of a crib does not identify a mechanism
-
-The rarity of repeats (68% hapax) is often read as "words do not repeat
-— therefore rotation is at work". The check does not support this. If
-rotation blurred repeats, identical words would be periodic: the share
-of pairs "word = word k words apart" would peak at the period. In the
-herbal section (11 587 words) this share exceeds the independence
-expectation (0.45%) by 1.3–2.2× at **every** lag 1–30 and shows no peak
-at 13 or any other period (`results/structure/repeat_periodicity.md`).
-This is page-level clustering, not rotation.
-
-The P/C/S constructor with no rotation produces the same profile: five
-of eight measures in the band, hapax 54–61%
-(`results/mechanisms/constructor_pcs.md`). The absence of a crib is thus
-a property of the vocabulary, not a signature of a particular mechanism:
-the data do not distinguish rotation from any other rare-repeat generator.
+Two consequences. First, such a crib cannot be selected mathematically: the
+rule "strip up to two signs + remove `ch/ke/ky`" yields 31% matches (78 of 250
+labels) — an upper bound, not a solution. Second, once the vocabulary from §10
+is known, mutations can be localised: label and paragraph word share a base,
+and the edge differences and insertions show where the marker was applied.
 
 ## 12. Conclusion
 
-The statistics of the manuscript give no key to reading: all internal crib
-routes (Simon's names, degrees, label prefixes) are closed by negative results,
-and the external “label ↔ name” pair is absent from the data. But they give
-constraints: classes that cannot produce the profile, and the only model that
-does produce it — the device, which remains a description.
+The manuscript's statistics are reproduced with deviations of a few percent,
+and three ingredients suffice: two-part words, null cores (entropy anywhere in
+the word) and a rare layer. But this speaks about the **shape of the text**,
+not its content.
 
-The next step is not a new mechanism but a test of what is left: syllabic codes
-that change the structure of the word, and external data that could provide a
-crib.
+What matters most and remains open is the vocabulary of the ordinary text:
+which units are real prefixes and suffixes, which are null markers, and which
+are whole words. Without it one can neither choose a mechanism (several give
+close numbers) nor build a crib (the labels are mutated). This is manual work,
+not a matter of statistics.
 
-### What would be needed to continue
+### What could refute this
 
-Continuing makes sense only if an external key of one of three kinds appears:
-a parallel text (a bilingual version of the same content), labelled pages
-(an image with known names or numbers that can be aligned with the labels),
-or a historical “symbol ↔ known word” pair with verifiable provenance.
-Without such a key the space of mechanisms is unconstrained: parameters can be
-fitted to any of them, and there is no way to distinguish fitting from
-explanation. The internal crib routes (names, degrees, label prefixes) are
-already closed by negative results; repeating them without new data is pointless.
+- a mechanism with ≤ 31 signs giving within 1.50 (would refute constraint I);
+- a mixture of registers giving a boundary of 0.17 (constraint II);
+- a generator or corpus closer than 0.5 half-widths to the canon (constraint
+  III);
+- a vocabulary at which the two-part grammar stops holding on held-out pages.
+
+Limits of the method: eight measures are not a complete description of a text;
+the core corridor was built around the device and may be shifted; an equal
+volume of 30,000 words is unavailable for short corpora; distances are a
+heuristic, not a probability.
+
+### Why the absence of a crib does not identify a mechanism
+
+The rarity of repeats (hapax 68%) is often read as "words do not repeat, so
+rotation is at work". The check does not support this. If rotation blurred
+repeats, identical words would show periodicity: the share of pairs "word =
+word after k words" would peak at the period. In the herbal section (11,587
+words) the share of such pairs exceeds the independent expectation (0.45%) by
+1.3–2.2 times at all lags 1–30 and has no peak at 13 or any other period
+(`results/structure/repeat_periodicity.md`). This is clustering within pages,
+not rotation.
+
+The same profile is produced by a P/C/S constructor with no rotation at all:
+five of eight measures in range, hapax 54–61%
+(`results/mechanisms/constructor_pcs.md`). Hence the absence of a crib is a
+property of the vocabulary, not a signature of a particular mechanism: the
+data do not distinguish rotation from any other generator with rare repeats.
+
+### What is needed to continue
+
+Not a new mechanism but a vocabulary: manual annotation of word units into
+real prefixes/suffixes and null markers, tested on held-out pages. After that
+mechanisms can be compared and mutations in labels can be searched for.
 
 ## 13. Reproduction
 

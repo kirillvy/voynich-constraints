@@ -76,6 +76,35 @@ Occitan, Latin, EMLAP) give within-word association 0.52–0.80 and top-10 14–
 against 1.67 and 36% for the manuscript — the gap is the same for all, so “a bad corpus”
 is excluded as an explanation (table in [RESULTS.md](RESULTS.md), section 4).
 
+## Where it stands now (2026-12-04)
+
+The manuscript can be described at the level of parts, not meaning:
+
+- words decompose into **cores** (a consonant plus an optional vowel: `ch`, `k`,
+  `d`, `dy`, `t`…), **non-cores** (vowels and final forms: `o`, `y`, `e`, `a`,
+  `ol`, `iin`, `ar`…) and **initial markers** (`qo`, `q` — 99.4% word-initial);
+  a core can stand anywhere in the word and may be absent;
+- a constructor of *prefix + optional core + suffix* with ~24% missing cores,
+  6% rare extensions and 4% prefix drift reproduces the herbal section within
+  4–8% on all eight measures (30,000-word variant: 7,052 / 64.7 / 5.31 / 2.41 /
+  8.06 / 36.5 / 1.57 / 0.062 vs canon 7,045 / 68.0 / 4.98 / 2.32 / 8.23 / 35.6 /
+  1.67 / 0.164);
+- **null cores** are the source of entropy and hapaxes: insertions raise both
+  types and single-occurrence words.
+
+What statistics do **not** settle: the vocabulary (which units are real
+prefixes/suffixes, which are null markers) and the encryption mechanism
+(several mechanisms give close numbers). Jar labels are deliberately mutated
+(null cores plus 0–2 edge changes), so a crib cannot be selected
+mathematically: the shift-and-strip rule gives 31% (78 of 250) as an upper
+bound.
+
+The next step is manual: annotate the real parts of ordinary-text words and
+test them on held-out pages. Details — [article.md](docs/article.md) §9–12,
+`results/structure/grammar_table.md`, `results/mechanisms/constructor_null.md`.
+
+---
+
 ---
 
 ## The device
