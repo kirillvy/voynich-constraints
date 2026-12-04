@@ -13,7 +13,11 @@
 | внутри | 1.383 | 1.600 | 1.670 |
 | стык | 0.139 | 0.118 | 0.164 |
 
-*Как воспроизвести.* `./run -m scripts.experiments.cribs.word_cipher chain` заполняет строку «шифртекст», все столбцы.
-Столбцы-цели «травник» и «рукопись» — `./run -m scripts.analysis.numbers.herbal_target`.
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.experiments.cribs.word_cipher chain  # строку «шифртекст», все столбцы
+./run -m scripts.analysis.numbers.herbal_target  # строки «травник» и «рукопись» (рукопись = canon.EVA)
+```
 
 

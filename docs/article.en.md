@@ -98,7 +98,11 @@ Corpora and their sizes (details and licences in `data/SOURCES.md`):
 | antidotarium | 13,565 | Latin antidotarium (stream of letters) | manual transcription, licence unclear |
 | Cato | 15,662 | *De agri cultura* | public domain |
 
-*How to reproduce.* `./run -m scripts.analysis.numbers.baseline` — the eight measures for every corpus at 30,000 words; corpus sizes and sources are in `data/SOURCES.md`.
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.analysis.numbers.baseline          # eight measures per corpus, 30,000 words
+```
 
 Normalisation is the same for all texts: lower case, `u/v` and `i/j` merged,
 symbols outside the EVA alphabet dropped. External texts are not published in
@@ -167,7 +171,11 @@ Manuscript canon (glyphs, 34,960 words):
 | within | 1.67 | 1.50 |
 | boundary | 0.164 | 0.174 |
 
-*How to reproduce.* The constants live in `scripts/lib/core/canon.py`; the projection is checked by `./run -m scripts.tools.canon_doc --check`.
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.tools.canon_doc --check            # canon table vs scripts/lib/core/canon.py
+```
 
 At 30,000 words the number of types is 6,298 — vocabulary density matches prose
 at equal volume.
@@ -252,7 +260,13 @@ Summary:
 | Rugg | table + grille | method demo, not a model |
 | Reddy & Knight | Zipf, closed ending | consistent |
 
-*How to reproduce.* Each row is its own record; the command is listed under the table in `docs/research/publications.md` (Timm — `scripts.mechanisms.generators.timm`, Montemurro — `scripts.experiments.probes.montemurro_section_mi`, Currier — `scripts.analysis.numbers.currier_ab`).
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.mechanisms.generators.timm               # Timm & Schinner row
+./run -m scripts.experiments.probes.montemurro_section_mi  # Montemurro & Zanette row
+./run -m scripts.analysis.numbers.currier_ab               # Currier row
+```
 
 **Reddy & Knight (2011).** A review. Zipf R² = 0.92 (slope 0.93), last-symbol
 entropy 2.49 bits against 3.37 for the middle and 3.21 for the first; 58.8% of
@@ -282,7 +296,11 @@ get a second homophone. Five layouts per number of homophones:
 | continuations | 14.3 | 20.7 | 9.70 |
 | within | 0.75 | 0.76 | 1.50 |
 
-*How to reproduce.* `./run -m scripts.experiments.schemes.substitution_bounds`.
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.experiments.schemes.substitution_bounds  # all rows (homophony <= 31 symbols)
+```
 
 Homophony drives every measure away from the manuscript; within barely changes
 (0.75 → 0.76). Therefore homophonic substitution with an alphabet of at most
@@ -312,7 +330,11 @@ original frequencies; 32,607 words, glyphs:
 | length | 5.46 | 4.46 |
 | boundary | 0.002 | 0.174 |
 
-*How to reproduce.* `./run -m scripts.experiments.probes.regimes_mixture`.
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.experiments.probes.regimes_mixture       # the register-mixture rows
+```
 
 Concentration is explained by lexical heterogeneity. The vocabulary, length and
 boundary are not: the mixture gives longer words, 1.5 times fewer hapax, and a
@@ -346,7 +368,11 @@ on the glyph ruler, 30,000 words.
 | Meditazioni | 5.58 |
 | medical Latin | 7.17 |
 
-*How to reproduce.* `./run -m scripts.experiments.schemes.benchmark`.
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.experiments.schemes.benchmark           # distance by source, the "device" row
+```
 
 The nearest generator is at 1.71, the nearest prose at 3.70 — 23 times farther
 than the device. The manuscript is recognised as a separate source: its profile
@@ -411,15 +437,15 @@ how that compares with the manuscript's herbal section (records:
 | manuscript (canon) | 7,045 | 68.0 | 4.98 | 2.32 | 8.23 | 35.6 | 1.67 | 0.164 |
 
 
-*How to reproduce (by row).*
+**How to reproduce the table.**
 
-- “word cipher” — `./run -m scripts.experiments.cribs.word_cipher`;
-- “+ 10% chain” — `./run -m scripts.experiments.cribs.word_cipher chain`;
-- “constructor with null cores” — `./run -m scripts.mechanisms.generators.constructor_null`
-  (or `./run -m scripts.mechanisms.nullable_cypher.constructor`);
-- “herbal (target)” — `./run -m scripts.analysis.numbers.herbal_target`;
-- “manuscript (canon)” — the constant in `scripts/lib/core/canon.py`
-  (`./run -m scripts.tools.canon_doc --check`).
+```bash
+./run -m scripts.experiments.cribs.word_cipher              # “word cipher” row
+./run -m scripts.experiments.cribs.word_cipher chain        # “+ 10% chain” row
+./run -m scripts.mechanisms.generators.constructor_null     # “constructor with null cores” row
+./run -m scripts.analysis.numbers.herbal_target             # “herbal (target)” row
+./run -m scripts.tools.canon_doc --check                    # “manuscript (canon)” row
+```
 
 What is missing is visible: a plain word code gives the right length and
 boundary (with chaining), but too rich a vocabulary (7,269 types against
@@ -443,8 +469,11 @@ is also in the dictionary (`results/structure/null_cleanup.md`):
 | without e+i+y | 2,288 | 68.6 | 4.03 | 2.53 | 7.83 | 37.24 | 1.501 | 0.116 | 8,220 |
 | without ke+ky+e+y | 2,344 | 68.4 | 4.16 | 2.42 | 7.82 | 39.96 | 1.624 | 0.107 | 6,004 |
 
-*How to reproduce.* One command fills every row:
-`./run -m scripts.analysis.text.null_cleanup`.
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.analysis.text.null_cleanup                 # every row
+```
 
 `ke/ky/e/y` are not decoration: without them the boundary falls from 0.138 to
 0.107, i.e. more than half of the word-boundary association comes from null

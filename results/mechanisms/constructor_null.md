@@ -13,8 +13,12 @@ EXT=0.03, BOUND=0.05, P_CORE=0.66, seed=3, объём травника (11587 с
 | внутри | 1.594 | 1.600 | 1.670 |
 | стык | 0.119 | 0.118 | 0.164 |
 
-*Как воспроизвести.* `./run -m scripts.mechanisms.generators.constructor_null` заполняет строку «конструктор», все столбцы.
-Столбцы-цели «травник» и «рукопись» — `./run -m scripts.analysis.numbers.herbal_target`.
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.mechanisms.generators.constructor_null  # строку «конструктор», все столбцы
+./run -m scripts.analysis.numbers.herbal_target  # строки «травник» и «рукопись» (рукопись = canon.EVA)
+```
 
 
 Ядро может отсутствовать (24% слов травника); с вероятностью EXT к слову приписывается ядро+окончание (как chedy → chedydy).

@@ -33,7 +33,11 @@ reproduce these numbers. The order of checking is in `docs/PROTOCOL.md`.
 | within a word | 1.67 |
 | boundary | 0.164 |
 
-*Reproduce.* `./run -m scripts.analysis.numbers.baseline` (full manuscript, EVA).
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.analysis.numbers.baseline  # full manuscript, EVA
+```
 
 **The same on glyphs** (`ch/sh/cth/ckh/cfh/cph` = one symbol; `glyph_rebase.py`) —
 this is the control ruler, all structural claims are checked on it:
@@ -47,7 +51,11 @@ this is the control ruler, all structural claims are checked on it:
 | within a word | 1.50 |
 | boundary | 0.174 |
 
-*Reproduce.* `./run -m scripts.analysis.numbers.glyph_rebase`.
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.analysis.numbers.glyph_rebase  # same measures on glyphs
+```
 
 Below in this report numbers are given in EVA (to match earlier records), but the check
 is run on glyphs: the conclusion does not change when the ruler is swapped — the gap
@@ -67,7 +75,11 @@ types (`compare.py`, `results/numbers/compare.md`):
 | within | 1.66 | 0.52–0.80 |
 | boundary | 0.156 | 0.021–0.106 |
 
-*Reproduce.* `./run -m scripts.analysis.numbers.compare` (30,000-token slice, twelve corpora).
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.analysis.numbers.compare  # 30,000-token slice, twelve corpora
+```
 
 **The corridor inside the manuscript itself** — sections, hands, A/B
 (`subset_matrix.py`). The core and full-spread numbers are in `CORE_BAND`/`SPREAD` in
@@ -125,7 +137,13 @@ was an error of comparing different volumes.
 | reading order (permutation) | length and within are invariants; best h2 3.31 with < 2.5 required (`reading_order.md`) | — |
 | geometry as a key | R² of width from word length 0.04, from frequency 0.005 (`geometry_key.md`) | — |
 
-*Reproduce.* Each row is an archived experiment; the command and the record are listed under the corresponding table in its `results/` file (`results/INDEX.md`), e.g. `./run -m scripts.experiments.schemes.substitution_bounds` for the substitution row.
+**How to reproduce the table.**
+
+```bash
+./run -m scripts.experiments.schemes.substitution_bounds  # “simple substitution” row
+```
+
+Every other row is an archived experiment; the command is listed under its table in the corresponding `results/` file (`results/INDEX.md`).
 
 No mechanism gives simultaneously top-10 near 35% and within-word association 1.67 (on
 glyphs — 34.2% and 1.50; the ratio is the same). This pair is the main divide.

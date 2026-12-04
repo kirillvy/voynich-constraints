@@ -95,7 +95,11 @@ herbis, Summa, Плиний, антидотарий, Катон. Часть ко
 | антидотарий | 13 565 | латинский антидотарий (поток букв) | ручная транскрипция, лицензия неясна |
 | Катон | 15 662 | «De agri cultura» | public domain |
 
-*Как воспроизвести.* `./run -m scripts.analysis.numbers.baseline` — восемь мер по каждому корпусу на 30 000 слов; объёмы и источники текстов — `data/SOURCES.md`.
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.analysis.numbers.baseline          # восемь мер по каждому корпусу, 30 000 слов
+```
 
 Нормализация одна для всех: нижний регистр, `u/v` и `i/j` сведены, знаки вне
 EVA-алфавита отброшены. Чужие тексты в репозитории не публикуются (см.
@@ -162,7 +166,11 @@ $$I = \sum p(a,b) \log_2 \frac{p(a,b)}{p(a)\,p(b)}.$$
 | внутри | 1,67 | 1,50 |
 | стык | 0,164 | 0,174 |
 
-*Как воспроизвести.* Константы — `scripts/lib/core/canon.py`; проверка проекции — `./run -m scripts.tools.canon_doc --check`.
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.tools.canon_doc --check            # сверка таблицы канона с scripts/lib/core/canon.py
+```
 
 На 30 000 словах число типов равно 6 298 — плотность словаря соответствует
 прозе при равном объёме.
@@ -244,7 +252,13 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 | Rugg | таблица + решётка | демонстрация метода, не модель |
 | Reddy & Knight | Zipf, закрытая концовка | согласуется |
 
-*Как воспроизвести.* Каждая строка — своя запись; команда указана под таблицей в `docs/research/publications.md` (Timm — `scripts.mechanisms.generators.timm`, Montemurro — `scripts.experiments.probes.montemurro_section_mi`, Currier — `scripts.analysis.numbers.currier_ab`).
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.mechanisms.generators.timm               # строка Timm & Schinner
+./run -m scripts.experiments.probes.montemurro_section_mi  # строка Montemurro & Zanette
+./run -m scripts.analysis.numbers.currier_ab               # строка Currier
+```
 
 **Reddy & Knight (2011).** Обзор. Zipf R² = 0,92 (наклон 0,93), энтропия
 последнего знака 2,49 бита против 3,37 у среднего и 3,21 у первого, 58,8%
@@ -273,7 +287,11 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 | продолжения | 14,3 | 20,7 | 9,70 |
 | внутри | 0,75 | 0,76 | 1,50 |
 
-*Как воспроизвести.* `./run -m scripts.experiments.schemes.substitution_bounds`.
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.experiments.schemes.substitution_bounds  # все строки (омофония ≤31 знака)
+```
 
 Омофония уводит все меры в сторону, противоположную рукописи; внутри почти не меняется (0,75 → 0,76). Следовательно, омофоническая замена с
 алфавитом ≤ 31 знаком не может дать профиль рукописи — ни с каким
@@ -302,7 +320,11 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 | длина | 5,46 | 4,46 |
 | стык | 0,002 | 0,174 |
 
-*Как воспроизвести.* `./run -m scripts.experiments.probes.regimes_mixture`.
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.experiments.probes.regimes_mixture       # строки «смесь регистров»
+```
 
 Концентрация объясняется лексической неоднородностью. Словарь, длина и стык —
 нет: смесь даёт более длинные слова, в 1,5 раза меньше гапакса и стык на два
@@ -334,7 +356,11 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 | Meditazioni | 5,58 |
 | медицинская латынь | 7,17 |
 
-*Как воспроизвести.* `./run -m scripts.experiments.schemes.benchmark`.
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.experiments.schemes.benchmark           # расстояние по источникам, строка «устройство»
+```
 
 Ближайший генератор — на 1,71, ближайшая проза — на 3,70, то есть в 23 раза
 дальше устройства. Рукопись опознаётся как отдельный источник: её профиль не
@@ -400,14 +426,15 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 | рукопись (канон) | 7 045 | 68,0 | 4,98 | 2,32 | 8,23 | 35,6 | 1,67 | 0,164 |
 
 
-*Как воспроизвести (по строкам).*
+**Как воспроизвести таблицу.**
 
-- «шифр словами» — `./run -m scripts.experiments.cribs.word_cipher`;
-- «+ цепочка 10%» — `./run -m scripts.experiments.cribs.word_cipher chain`;
-- «конструктор с null-ядрами» — `./run -m scripts.mechanisms.generators.constructor_null`
-  (или `./run -m scripts.mechanisms.nullable_cypher.constructor`);
-- «травник (цель)» — `./run -m scripts.analysis.numbers.herbal_target`;
-- «рукопись (канон)» — константа `scripts/lib/core/canon.py` (`./run -m scripts.tools.canon_doc --check`).
+```bash
+./run -m scripts.experiments.cribs.word_cipher              # строка «шифр словами»
+./run -m scripts.experiments.cribs.word_cipher chain        # строка «+ цепочка 10%»
+./run -m scripts.mechanisms.generators.constructor_null     # строка «конструктор с null-ядрами»
+./run -m scripts.analysis.numbers.herbal_target             # строка «травник (цель)»
+./run -m scripts.tools.canon_doc --check                    # строка «рукопись (канон)»
+```
 
 Видно, чего не хватает: простой словарный код даёт правильную длину и
 стык (с цепочкой), но слишком богатый словарь (7 269 типов против 3 324) и
@@ -430,8 +457,11 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 | без e+i+y | 2 288 | 68,6 | 4,03 | 2,53 | 7,83 | 37,24 | 1,501 | 0,116 | 8 220 |
 | без ke+ky+e+y | 2 344 | 68,4 | 4,16 | 2,42 | 7,82 | 39,96 | 1,624 | 0,107 | 6 004 |
 
-*Как воспроизвести.* Одна команда заполняет все строки таблицы:
-`./run -m scripts.analysis.text.null_cleanup`.
+**Как воспроизвести таблицу.**
+
+```bash
+./run -m scripts.analysis.text.null_cleanup                 # все строки таблицы
+```
 
 Видно, что `ke/ky/e/y` — не украшение: без них стык падает с 0,138 до
 0,107, то есть больше половины связи на границе дают именно нулевые знаки.
