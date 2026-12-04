@@ -38,7 +38,7 @@ def main():
           "|---|---|---|---|---|"]
     for i, name in enumerate(("префикс", "ядро", "суффикс")):
         only = [u for u in ph[i] if u not in ot[i]]
-        rec = sum(any(u[:k] + u[k + 1:] in ot[i] for k in range(len(u))) for u in only)
+        rec = sum(any(u[:k] + u[k + 1:] in ot[i] for k in range(len(u)) if u[:k] + u[k + 1:]) for u in only)
         md.append(f"| {name} | {len(ph[i])} | {len(ot[i])} | {len(only)} | {rec} "
                   f"({100*rec/max(1,len(only)):.0f}%) |")
     md += ["", "Вывод: банки не вводят новых ядер (те же 11), но добавляют "
