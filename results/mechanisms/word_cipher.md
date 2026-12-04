@@ -49,3 +49,6 @@
 | ut | okodal |
 | gariofili | qokeeody |
 | nux | okol |
+
+<!-- provenance -->
+*Команда:* `./run -m scripts.experiments.cribs.word_cipher` · *HEAD:* `6fed4cea7c26e14058edbfb72b1fd29f287de5bb`
