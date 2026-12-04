@@ -119,7 +119,7 @@ Each run rewrites its record under `results/mechanisms/` (`word_cipher.md`,
 `results/numbers/herbal_target.md` (herbal = paragraphs only, no headings or
 labels; manuscript = `canon.EVA`). Targets are rebased to the current normalisation: herbal = 3,324 / 68.7 /
 4.77 / 2.40 / 7.98 / 35.66 / 1.60 / 0.118 (paragraphs only); the older 3,866
-is kept in the article only as the target the model was tuned on.
+was the target the model was once tuned on and is no longer used.
 
 
 - **null cores** are the source of entropy and hapaxes: insertions raise both
