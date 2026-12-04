@@ -46,7 +46,7 @@ def main():
         md.append(f"| {k} | {v1:.3f} | {v2:.3f} | {v3:.3f} | {v4:.3f} | "
                   f"{dl:+.3f} | {dl2:+.3f} | {dc:+.3f} |")
     md += ["", f"канон: " + " ".join(f"{k}={C.EVA[k]:.3f}" for k in KEYS)]
-    R.write(R.MECHANISMS, "nullable_cypher_ablation.md", "\n".join(md))
+    R.write(R.MECHANISMS, "nullable_cypher/ablation.md", "\n".join(md))
     print("\n".join(md))
 
 
