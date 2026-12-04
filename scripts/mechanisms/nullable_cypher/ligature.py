@@ -27,7 +27,12 @@ def encode(words, seed=3):
         syl = SY.syllabify(w)
         if len(syl) > 1 and rng.random() < DROP:
             syl = syl[:1] + syl[2:]
-        out.append("".join(PAIRS[(sum(map(ord, s)) + wh) % len(PAIRS)] for s in syl))
+        parts, prev = [], 0
+        for s in syl:
+            code = PAIRS[(sum(map(ord, s)) + wh + 13 * prev) % len(PAIRS)]
+            parts.append(code)
+            prev = ord(code[0])
+        out.append("".join(parts))
     return out
 
 
