@@ -56,5 +56,30 @@ not a single new type (0 of 837, [results/device/holdout.md](../results/device/h
 and from a foreign text it produced ordinary prose (mean error 37–44%). It is therefore
 a statistical portrait, not a reading mechanism.
 
+## The device's main result
+
+The eight numbers of the manuscript and of the fitted device variant (C=200, r=0.30,
+eps=0.10, share=0.35):
+
+| metric | manuscript | device | deviation |
+|---|---|---|---|
+| distinct words (types) | 7045 | 6919 | −1.8% |
+| share of words seen once | 68.0% | 68.5% | +0.7% |
+| mean word length | 4.98 | 4.99 | +0.2% |
+| continuations per glyph (2^H) | 8.23 | 7.91 | −3.9% |
+| share of top-10 bigrams | 35.6% | 35.4% | −0.7% |
+| word-boundary association, bits | 0.164 | 0.162 | −1.2% |
+| within-word association, bits | 1.67 | 1.66 | −0.6% |
+| adjacent-symbol association (h2), bits | 2.32 | 2.33 | +0.2% |
+
+Mean error 1.2%, maximum 3.9%. **The numbers alone do not prove generation — the
+inverse parse is the additional check; see [article.en.md](article.en.md) §9.**
+
+None of the tested “natural” explanations gives such a profile: neither a cipher, nor a
+neural network, nor n-grams. Five real 14th–15th-century corpora (Italian, Venetian,
+Occitan, Latin, EMLAP) give within-word association 0.52–0.80 and top-10 14–19%
+against 1.67 and 36% for the manuscript — the gap is the same for all, so “a bad corpus”
+is excluded as an explanation (table in [RESULTS.md](../RESULTS.md), section 4).
+
 The current frontier is the constructor with null cores: [README](../README.md),
-[docs/article.en.md](article.en.md) §9.
+[article.en.md](article.en.md) §9.
