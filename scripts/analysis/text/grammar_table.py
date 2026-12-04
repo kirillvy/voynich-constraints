@@ -25,7 +25,12 @@ def parts(w):
     return out
 
 
+INITIAL = {"qo", "q"}
+
+
 def is_core(u):
+    if u in INITIAL:
+        return False
     for c in CONS:
         if u.startswith(c):
             rest = u[len(c):]
@@ -46,12 +51,21 @@ def main():
           "Слово — цепочка единиц Тима. **Ядро** — согласная (`ch/sh/cth/ckh/cph` считаются "
           "одной) и необязательная одна гласная. Остальное — не-ядра: гласные и конечные формы.",
           "",
+          "Начальные маркеры (`qo`,`q`) сюда не входят: у них позиция — часть формы.", "",
           f"Всего единиц {tot}; ядра {len(core)} ({100*sum(core.values())/tot:.0f}% токенов), "
-          f"не-ядра {len(other)} ({100*sum(other.values())/tot:.0f}%).", "",
+          f"не-ядра {len(other)-sum(units[u] for u in INITIAL)} "
+          f"({100*(sum(other.values())-sum(units[u] for u in INITIAL))/tot:.0f}%), "
+          f"начальные маркеры {sum(units[u] for u in INITIAL)}.", "",
           "## Ядра", "", "| единица | вхождений |", "|---|---|"]
     md += [f"| `{k}` | {n} |" for k, n in sorted(core.items(), key=lambda x: -x[1])]
     md += ["", "## Не-ядра", "", "| единица | вхождений |", "|---|---|"]
-    md += [f"| `{k}` | {n} |" for k, n in sorted(other.items(), key=lambda x: -x[1])]
+    md += [f"| `{k}` | {n} |" for k, n in sorted(other.items(), key=lambda x: -x[1])
+           if k not in INITIAL]
+    md += ["", "## Начальные маркеры", "", "| единица | вхождений | доля начала |", "|---|---|---|"]
+    for u in sorted(INITIAL):
+        ini = sum(1 for w in words if w.startswith(u))
+        med = sum(1 for w in words if u in w[1:])
+        md.append(f"| `{u}` | {units[u]} | {100*ini/max(1,ini+med):.1f}% |")
     md += ["", "## Позиционные классы", "",
            "- `qo`, `q` — только в начале слова (99,4%);",
            "- `iin`, `in`, `dy`, `am`, `om`, `im` — почти только в конце (93–99%);",
