@@ -104,6 +104,13 @@
 `results/structure/headwords.md`. Опровергло бы: если на отложенных страницах регистр
 заголовков исчезает.
 
+**Набивка букв в банках (наблюдение).** В фармацевтике 106 префиксов и 79
+суффиксов встречаются только там; около 70% из них — общая форма плюс одна
+буква (`qool` → `qol`, `foyl` → `fol`). Ядра (те же 11) не набиваются. Слой
+тонкий: 81% токенов всей рукописи имеют неизуродованные P/S, в банках
+побитых 21,6% против 18,8% вне банков — `results/structure/ps_clean.md`,
+`results/structure/nulled_ps.md`, `results/structure/jar_units.md`.
+
 
 
 **Словарные слои (гипотеза).** Восемь разделов делят 45 типов — это 20% всех токенов
@@ -251,6 +258,12 @@ for types and 0.20 vs 0.00–0.10 for hapax. Only in the manuscript do the two
 diverge (0.10 and 0.20): each type comes with disproportionately many
 once-only words. The cost is visible: within drops from 1.65 to 1.34 at 0.20
 (`results/mechanisms/constructor_rate.md`).
+
+**Letter padding in the jars (observation).** 106 prefixes and 79 suffixes occur
+only in the pharmaceutical section; about 70% of them are a common form plus one
+letter (`qool` → `qol`, `foyl` → `fol`). The 11 vowel cores are never padded.
+The layer is thin: 81% of all tokens have unaltered P/S; in the jars padded
+forms are 21.6% against 18.8% elsewhere — `results/structure/ps_clean.md`.
 
 **The limit without a key.** If the manuscript is Decknamen (cover names instead of
 plant names), the word–meaning link is arbitrary and cannot be recovered statistically.
