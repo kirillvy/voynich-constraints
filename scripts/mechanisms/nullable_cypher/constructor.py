@@ -19,13 +19,32 @@ def encode(words):
     return generate(len(words), learn())
 
 
+def decode(word, tables):
+    """Обратный разбор: префикс + [ядро] + окончание по тем же таблицам."""
+    vocab, P, E, Cc, T1, T2, T3, T4, T7 = tables
+    for p in sorted(P, key=len, reverse=True):
+        if not word.startswith(p) or len(word) == len(p):
+            continue
+        rest = word[len(p):]
+        for e in sorted(E, key=len, reverse=True):
+            if not rest.endswith(e):
+                continue
+            core = rest[:-len(e)]
+            if core in Cc or core == "":
+                return p, core, e
+    return None
+
+
 def main():
     words = [w for ws in lines() for w in ws]
-    out = encode(words)
+    tables = learn()
+    out = generate(len(words), tables)
+    ok = sum(1 for w in out if decode(w, tables))
     m = M.metrics(out)
     target = {"types": 3324, "hapax": 68.7, "length": 4.77, "h2": 2.40,
               "succ": 7.98, "top10": 35.66, "within": 1.60, "boundary": 0.118}
     md = ["# Нулевой конструктор как механизм семейства", "",
+          f"Обратный разбор (префикс + [ядро] + окончание): {100*ok/len(out):.1f}% слов.", "",
           "| мера | конструктор | травник | рукопись |", "|---|---|---|---|"]
     for k, name in (("types", "типы"), ("hapax", "гапакс"), ("length", "длина"),
                     ("h2", "h2"), ("succ", "продолжения"), ("top10", "топ-10"),
