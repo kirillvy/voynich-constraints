@@ -45,7 +45,8 @@ def main():
         words += [w for w in re.split(r"[^a-z]+", (r.get("text_clean") or "").lower()) if w]
     units = collections.Counter(p for w in words for p in parts(w))
     core = {u: n for u, n in units.items() if is_core(u)}
-    other = {u: n for u, n in units.items() if not is_core(u)}
+    other = {u: n for u, n in units.items() if not is_core(u) and u not in INITIAL}
+    init = {u: units[u] for u in INITIAL if u in units}
     tot = sum(units.values())
     md = ["# Грамматика слова (табличка)", "",
           "Слово — цепочка единиц Тима. **Ядро** — согласная (`ch/sh/cth/ckh/cph` считаются "
@@ -53,19 +54,18 @@ def main():
           "",
           "Начальные маркеры (`qo`,`q`) сюда не входят: у них позиция — часть формы.", "",
           f"Всего единиц {tot}; ядра {len(core)} ({100*sum(core.values())/tot:.0f}% токенов), "
-          f"не-ядра {len(other)-sum(units[u] for u in INITIAL)} "
-          f"({100*(sum(other.values())-sum(units[u] for u in INITIAL))/tot:.0f}%), "
-          f"начальные маркеры {sum(units[u] for u in INITIAL)}.", "",
+          f"не-ядра {len(other)} ({100*sum(other.values())/tot:.0f}%), "
+          f"начальные маркеры {sum(init.values())}.", "",
           "## Ядра", "", "| единица | вхождений |", "|---|---|"]
     md += [f"| `{k}` | {n} |" for k, n in sorted(core.items(), key=lambda x: -x[1])]
     md += ["", "## Не-ядра", "", "| единица | вхождений |", "|---|---|"]
     md += [f"| `{k}` | {n} |" for k, n in sorted(other.items(), key=lambda x: -x[1])
            if k not in INITIAL]
     md += ["", "## Начальные маркеры", "", "| единица | вхождений | доля начала |", "|---|---|---|"]
-    for u in sorted(INITIAL):
+    for u in sorted(init):
         ini = sum(1 for w in words if w.startswith(u))
         med = sum(1 for w in words if u in w[1:])
-        md.append(f"| `{u}` | {units[u]} | {100*ini/max(1,ini+med):.1f}% |")
+        md.append(f"| `{u}` | {init[u]} | {100*ini/max(1,ini+med):.1f}% |")
     md += ["", "## Позиционные классы", "",
            "- `qo`, `q` — только в начале слова (99,4%);",
            "- `iin`, `in`, `dy`, `am`, `om`, `im` — почти только в конце (93–99%);",
