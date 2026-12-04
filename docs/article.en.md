@@ -381,6 +381,28 @@ Full-volume values are in `results/mechanisms/constructor_null.md`. That is,
 **the statistics are reproducible**; the question is not whether the profile
 is reachable, but how its parts are arranged.
 
+### 9.3. Encrypting the Tractatus against the herbal section
+
+Summary: what happens if a Latin text is encoded with a word-level code, and
+how that compares with the manuscript's herbal section (records:
+`results/mechanisms/word_cipher.md`, `word_cipher_chain.md`,
+`constructor_null.md`).
+
+| variant | types | hapax | length | h2 | continuations | top-10 | within | boundary |
+|---|---|---|---|---|---|---|---|---|
+| herbal (target) | 3,866 | 74.2 | 5.21 | 2.47 | 7.87 | 34.8 | 1.65 | 0.140 |
+| word cipher | 5,838 | 55.2 | 5.83 | 2.60 | 9.53 | 31.3 | 1.44 | 0.006 |
+| + 10% chain | 7,269 | 61.3 | 6.22 | 2.59 | 8.99 | 31.7 | 1.38 | 0.139 |
+| constructor with null cores | 3,839 | 70.5 | 5.18 | 2.43 | 8.57 | 35.5 | 1.58 | 0.139 |
+| manuscript (canon) | 7,045 | 68.0 | 4.98 | 2.32 | 8.23 | 35.6 | 1.67 | 0.164 |
+
+What is missing is visible: a plain word code gives the right length and
+boundary (with chaining), but too rich a vocabulary (7,269 types against
+3,866) and too low a hapax; null cores restore types and hapax but lower
+within. The match in types (3,839 against 3,866) is the main argument that the
+model captured the **composition** of the word, not the language.
+
+
 ## 10. Two factors: vocabulary and mechanism
 
 What follows depends on two things, and statistics determine neither.
