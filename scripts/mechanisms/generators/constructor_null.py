@@ -23,7 +23,7 @@ NAME = "constructor_null"
 SEED = 3
 TAIL = 0.0
 EXT = 0.10
-ROAM = 0.0
+BOUND = 0.06
 P_CORE = 0.80
 N_PRE = ["ch", "sh", "qo", "d", "q", "k", "t", "p", "f", "s", "y", "o", "a",
          "e", "i", "l", "r", "m", "n", "c", "cth"]
@@ -123,13 +123,15 @@ def main():
             if cand not in used and cand not in vocab:
                 used.add(cand)
                 w = cand
+        if out and prev and rng.random() < BOUND:
+            w = prev + w
         out.append(w)
         prev = w[-1]
     m = M.metrics(out)
     HERBAL = {"types": 3866, "hapax": 74.2, "length": 5.21, "h2": 2.47,
               "succ": 7.87, "top10": 34.8, "within": 1.65, "boundary": 0.14}
     md = ["# Конструктор с пустым ядром и редким хвостом", "",
-          f"EXT={EXT}, ROAM={ROAM}, P_CORE={P_CORE}, seed={SEED}, объём травника ({n_words} слов).", "",
+          f"EXT={EXT}, BOUND={BOUND}, P_CORE={P_CORE}, seed={SEED}, объём травника ({n_words} слов).", "",
           "| мера | конструктор | травник | рукопись |", "|---|---|---|---|"]
     for k, name in (("types", "типы"), ("hapax", "гапакс"), ("length", "длина"),
                     ("h2", "h2"), ("succ", "продолжения"), ("top10", "топ-10"),
