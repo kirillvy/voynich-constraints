@@ -132,37 +132,41 @@ def reweighted(seg, freq, cross, uni, n, seed=1):
 def foreign(keys, write=False):
     from scripts.lib.out import corpora
     man = learned_units()
-    att = J.learn_units(collections.Counter(corpus.manuscript()), attested=True)
+    att = set(J.learn_units(collections.Counter(corpus.manuscript()), attested=True))
+    letters = set("abcdefghijklmnopqrstuvwxyz")
     rows = []
     for key in keys:
         toks = corpora.load(key)
         real = M.metrics([T.to_glyphs(w) for w in toks])["boundary"]
-        for name, units in (("ручные", man), ("attested", att)):
-            seg = seg_all(collections.Counter(toks), units)
-            covered = [t for t in toks if t in seg]
-            if not covered:
-                continue
-            freq = collections.Counter(covered)
-            cross = collections.defaultdict(collections.Counter)
-            prev = None
-            for t in covered:
-                if prev is not None:
-                    cross[seg[prev][-1]][seg[t][0]] += 1
-                prev = t
-            uni = collections.Counter()
-            for t, parts in seg.items():
-                for u in parts:
-                    uni[u] += freq[t]
-            out = reweighted(seg, freq, cross, uni, min(len(covered), COUNT))
-            gm = M.metrics([T.to_glyphs(w) for w in out])["boundary"]
-            rows.append((key, name, len(covered) / len(toks), real, gm, gm - real))
-            print(f"{key:8s} {name:9s} покрытие {len(covered)/len(toks):5.1%} "
-                  f"real {real:.3f} gen {gm:.3f} Δ {gm-real:+.3f}")
+        for base_name, base_units in (("ручные", man), ("attested", att)):
+            for full, units in ((False, base_units), (True, base_units | letters)):
+                seg = seg_all(collections.Counter(toks), units)
+                covered = [t for t in toks if t in seg]
+                if not covered:
+                    continue
+                freq = collections.Counter(covered)
+                cross = collections.defaultdict(collections.Counter)
+                prev = None
+                for t in covered:
+                    if prev is not None:
+                        cross[seg[prev][-1]][seg[t][0]] += 1
+                    prev = t
+                uni = collections.Counter()
+                for t, parts in seg.items():
+                    for u in parts:
+                        uni[u] += freq[t]
+                out = reweighted(seg, freq, cross, uni, min(len(covered), COUNT))
+                gm = M.metrics([T.to_glyphs(w) for w in out])["boundary"]
+                name = base_name + ("+буквы" if full else "")
+                rows.append((key, name, len(covered) / len(toks), real, gm, gm - real))
+                print(f"{key:8s} {name:14s} покрытие {len(covered)/len(toks):5.1%} "
+                      f"real {real:.3f} gen {gm:.3f} Δ {gm-real:+.3f}")
     if write:
         md = ["# Стык на слоговой таблице: чужие корпуса (ADR-0024)", "",
               "Слова — настоящие типы корпуса, первые слоги перевешены таблицей переходов;",
-              "меры — глифы. Покрытие — доля токенов, разобранных инвентарём рукописи.", "",
-              "| корпус | инвентарь | покрытие | рукопись-стык | генерация | Δ |",
+              "меры — глифы. «+буквы» — к инвентарю добавлены все латинские буквы,",
+              "иначе слова с отсутствующими в инвентаре буквами не разбираются.", "",
+              "| корпус | инвентарь | покрытие | стык корпуса | генерация | Δ |",
               "|---|---|---:|---:|---:|---:|"]
         for key, name, cov, real, gm, d in rows:
             md.append(f"| {key} | {name} | {cov:.0%} | {real:.3f} | {gm:.3f} | {d:+.3f} |")
