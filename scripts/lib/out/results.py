@@ -121,6 +121,7 @@ THEMES = {
     "mdl_split": "generators", "morpheme": "generators",
     "rugg_generator": "generators", "stem_suffix": "generators",
     "suffix_index": "generators", "syllable_null": "generators",
+    "syllable_paradigm": "generators",
     "syllable_units": "generators", "timm_ablation": "generators",
     "timm_code": "generators", "timm_seeds": "generators",
     "timm_selfcitation": "generators", "timm_stitch": "generators",
@@ -204,7 +205,7 @@ def themed(name):
     """Подставить подкаталог темы, если передано только имя записи."""
     if "/" in name:
         return name
-    key = name.removesuffix(".md")
+    key = name.rsplit(".", 1)[0] if "." in name else name
     theme = THEMES.get(key) or THEMES.get(name)
     return f"{theme}/{name}" if theme else name
 

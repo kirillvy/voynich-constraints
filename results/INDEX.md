@@ -313,6 +313,9 @@
 | `generators/suffix_index.md` | индекс = класс окончания: стык 0,106 при 0,158 у последнего знака | итог |
 | `generators/syllable_null.md` | слоговый генератор без криба: 1 мера из 7, потолок 4 из 7, контроль не хуже | итог |
 | `generators/syllable_units.md` | свои слоги: MDL-деление не восстанавливает ручные (recall 0,281; soft 0,707) | наблюдение |
+| `generators/syllable_paradigm.md` | единицы по чередованию: recall 0,48 — ручные слоги не выводятся | итог |
+| `generators/syllable_paradigm.tsv` | инвентарь 270 единиц: очки, число типов, длина | итог |
+| `generators/syllable_paradigm_words.tsv` | разбор всех 7045 типов единицами чередования | итог |
 | `generators/timm_ablation.md` | Timm: абляции порта | наблюдение |
 | `generators/timm_code.md` | Сегментация по частям Тимма: таблица из 16 пар + позиционный слой | наблюдение |
 | `generators/timm_seeds.md` | Timm: устойчивость к seed | наблюдение |
