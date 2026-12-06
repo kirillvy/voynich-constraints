@@ -32,7 +32,7 @@ def split(word: str) -> int:
 
 def learn(words: dict[str, list[str]]) -> dict[str, float]:
     cnt: collections.Counter[str] = collections.Counter()
-    for w, syll in words.items():
+    for syll in words.values():
         cnt.update(syll)
     keep = {u: c for u, c in cnt.items() if c >= MIN_COUNT}
     total = float(sum(keep.values()))
