@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Разметка «подпись → объект» для страниц с банками (фармацевтический раздел).

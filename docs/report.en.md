@@ -137,7 +137,7 @@ not confirmed and not rejected, because testing it also needs an external anchor
 From the repository root (Python 3.15 in `.venv`; run `./bootstrap.sh` once):
 
 ```bash
-./run tests/run_all.py                     # 35 tests
+./run -m tests.run_all                     # 35 tests
 ./run -m scripts.analysis.numbers.baseline # eight numbers across corpora
 ./run -m scripts.analysis.numbers.glyph_rebase
 ./run -m scripts.analysis.numbers.claims   # re-check stated numbers

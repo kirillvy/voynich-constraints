@@ -1,4 +1,3 @@
-#!/usr/bin/env ./run
 """Три проверки из voynich-toolkit (Gatta, 2026) на наших данных.
 
 Все три утверждения взяты из их `rugg_test.py` и `currier_line_test`:

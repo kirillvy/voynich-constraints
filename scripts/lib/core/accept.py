@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
 """Совместимость: приёмка переехала в `target.py` (единый источник чисел).
 
     from scripts.lib.core.accept import check      # работает как раньше
-    python3 scripts/lib/accept.py файл.txt
+    ./run -m scripts.lib.core.accept файл.txt
 """
 import os
 import sys

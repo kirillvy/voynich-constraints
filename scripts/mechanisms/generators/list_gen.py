@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Двухуровневое устройство: список слов (номенклатура) + табличка переходов."""

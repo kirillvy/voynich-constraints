@@ -1,11 +1,10 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Собирает файлы устройства из корпуса: список слов, таблицу переходов,
 распределение длин строк и инвентарь колеса.
 
 Выход: device/lexicon.tsv, device/transitions.tsv, device/lengths.tsv, device/wheel.tsv
-Запуск: python3 build_device.py
+Запуск: ./run -m scripts.corpora.build_device
 """
 import collections
 import itertools

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Матрица восьми чисел по подмножествам рукописи: раздел, рука, язык Курье.
 
 Зачем: у «рукописи в целом» есть одно значение каждой мерки, но она состоит из
@@ -7,8 +6,8 @@
 коридор — его отличие значимо; если нет — это обычный разброс между тетрадями.
 
 Запуск:
-    python3 scripts/analysis/subset_matrix.py              # таблица + запись results/
-    python3 scripts/analysis/subset_matrix.py score <файл> # сравнить текст с матрицей
+    ./run -m scripts.analysis.numbers.subset_matrix              # таблица + запись results/
+    ./run -m scripts.analysis.numbers.subset_matrix score <файл> # сравнить текст с матрицей
 """
 import json
 import re

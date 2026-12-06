@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Взлом своего шифра v2: частотная инициализация + отжиг + словарный бонус."""

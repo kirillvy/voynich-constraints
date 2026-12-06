@@ -1,11 +1,6 @@
 """L2: порт Timm воспроизводит джар (детерминизм и побайтовое совпадение)."""
 import os
-import sys
 import unittest
-
-_here = os.path.dirname(os.path.abspath(__file__))
-_repo = os.path.dirname(_here)
-sys.path.insert(0, _repo)
 
 from scripts.mechanisms.generators import timm
 

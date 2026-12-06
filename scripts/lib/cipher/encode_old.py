@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Шифр «диск с омофонами»: латинский текст -> текст в духе Войнича.
@@ -15,7 +14,7 @@ from scripts.lib.out import corpus
 Проверяем: получается ли из настоящего текста статистика рукописи —
 h2, связь внутри слова, связь через пробел, доля гапаксов.
 
-Запуск: python3 encode_old.py
+Запуск: ./run -m scripts.lib.cipher.encode_old
 """
 import collections
 import json

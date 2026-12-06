@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 
 from scripts.lib.out import corpus  # пути к данным (data/third_party и т.д.)
 from scripts.lib.text import inventory as _inv  # единый инвентарь
@@ -11,7 +10,7 @@ from scripts.lib.text import layout as _m_layout
 относятся к следующему слогу. Гласные EVA: a e i o y (y ведёт себя как гласная:
 dy, ly, ry — это C+V).
 
-Запуск: python3 syllables.py
+Запуск: ./run -m scripts.lib.text.syllables
 """
 import collections
 import itertools

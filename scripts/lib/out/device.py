@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import os as _os
 
 """Генерация только из файлов устройства (device/), без обращения к корпусу.
@@ -11,7 +10,7 @@ import os as _os
 reset=True — на первом слове строки таблица не применяется (слово берётся
 свободно): так рукопись ведёт себя на границе строк (см. results/device/reset.md).
 
-Запуск: python3 device.py [seed]
+Запуск: ./run -m scripts.lib.out.device [seed]
 """
 import collections
 import random

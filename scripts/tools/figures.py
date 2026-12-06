@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Рисунок устройства для README: список → колесо → табличка → очередь.
 
 Запуск из корня: ./run -m scripts.tools.figures

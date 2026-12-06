@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Профиль связи ВНУТРИ строки по позициям: как слово k предсказывает k+1.

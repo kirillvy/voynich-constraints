@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Слепой тест механизма по протоколу docs/PROTOCOL.md.
 
 Идея: настраивать механизм разрешено только на четырёх числах
@@ -9,7 +8,7 @@
 Механизм морфемного кода строится из чужого текста (Cucina + Martino),
 затем применяется к другим корпусам.
 
-Запуск из корня: python3 scripts/analysis/blind_morpheme.py
+Запуск из корня: ./run -m scripts.analysis.blind.blind_morpheme
 """
 
 import itertools

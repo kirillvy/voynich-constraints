@@ -1,5 +1,5 @@
 """Прогон любого корпуса той же батареей, что и рукопись.
-Использование: python3 corpus_check.py data/файл.txt [...]
+Использование: ./run -m scripts.analysis.numbers.corpus_check data/файл.txt [...]
 Печатает семь чисел + слоговой профиль + орфографические флажки эпохи."""
 import collections
 import sys

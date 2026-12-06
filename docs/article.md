@@ -566,7 +566,7 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 ./run -m scripts.experiments.probes.regimes_mixture
 ./run -m scripts.experiments.schemes.benchmark
 ./run -m scripts.tools.canon_doc --check
-./run tests/run_all.py
+./run -m tests.run_all
 ```
 
 ## Литература

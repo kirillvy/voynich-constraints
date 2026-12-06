@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Приёмка устройства по коридору ядра: где проходит, где нет.
 
 Критерий — `CORE_BAND` из `scripts/lib/core/canon.py` (PROTOCOL.md, шаг 2а).

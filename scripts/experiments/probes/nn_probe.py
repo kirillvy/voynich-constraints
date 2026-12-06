@@ -10,7 +10,7 @@ from scripts.lib.out import corpus
     рукописи не богаче синтетической.
 
 Запуск:
-  PYTHONPATH=.pylibs /opt/homebrew/bin/python3.12 nn_probe.py
+  ./run -m scripts.experiments.probes.nn_probe
 """
 import collections
 import json

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Взлом СВОЕГО шифра без ключа: инвентарь кодов известен, буквы — нет.

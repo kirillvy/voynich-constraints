@@ -1,9 +1,9 @@
 """Смоук: все запускаемые скрипты — параллельно, с таймаутом и списком падений.
 
-    ./run tests/smoke.py                 # быстрый набор (долгие пропускаются)
-    ./run tests/smoke.py --all           # включая долгие
-    ./run tests/smoke.py --jobs 8
-    ./run tests/smoke.py --only device   # только модули, где в пути есть «device»
+    ./run -m tests.smoke                 # быстрый набор (долгие пропускаются)
+    ./run -m tests.smoke --all           # включая долгие
+    ./run -m tests.smoke --jobs 8
+    ./run -m tests.smoke --only device   # только модули, где в пути есть «device»
 """
 import argparse
 import concurrent.futures as cf
@@ -13,8 +13,6 @@ import sys
 import time
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if _REPO not in sys.path:
-    sys.path.insert(0, _REPO)
 
 SLOW = {
     # долгие прогоны: десятки минут или требуют внешних файлов

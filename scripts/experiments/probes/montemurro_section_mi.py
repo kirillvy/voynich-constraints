@@ -1,4 +1,3 @@
-#!/usr/bin/env ./run
 """Montemurro & Zanette (2013): несут ли слова информацию о разделе.
 
 Внешний toolkit (`antenore/voynich-toolkit`, `montemurro_test.py`) сообщает

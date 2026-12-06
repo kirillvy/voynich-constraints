@@ -2,7 +2,7 @@ from scripts.lib.out import corpus
 
 """Одна выгрузка: четыре уцелевших утверждения о рукописи против контролей.
 A adjMI  B внутрисловная/стыковая MI  C новизна словаря  D числовой слой
-Запуск из корня репозитория: python3 claims.py
+Запуск из корня репозитория: ./run -m scripts.analysis.numbers.claims
 """
 import collections
 import itertools

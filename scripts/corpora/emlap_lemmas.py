@@ -1,6 +1,6 @@
 """Лемматизация EMLAP: частоты лемм по POS и словарь содержательных слов.
 
-    PYTHONPATH=../.pylibs /opt/homebrew/bin/python3.12 emlap_lemmas.py ../corpora/EMLAP_ETL
+    ./run -m scripts.corpora.emlap_lemmas ../corpora/EMLAP_ETL
 Пишет results/raw/emlap_lemmas.tsv (лемма, POS, частота) и печатает сводку.
 """
 import os

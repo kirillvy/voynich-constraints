@@ -5,7 +5,7 @@ from scripts.lib.out import corpus
 Сам корпус в репозиторий не кладётся (37 МБ текста). Клонировать:
     git clone --depth 1 https://github.com/CCS-ZCU/EMLAP_ETL ../corpora/EMLAP_ETL
 Затем:
-    python3 build_emlap.py ../corpora/EMLAP_ETL
+    ./run -m scripts.corpora.build_emlap ../corpora/EMLAP_ETL
 """
 import glob
 import os

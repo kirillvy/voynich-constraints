@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Типизированная запись результата: сначала json, потом человекочитаемая таблица.
 
 Зачем: диффы. Скрипт пишет `results/data/<имя>.json` с фиксированной схемой,
@@ -155,8 +154,8 @@ def write_md(rec, section=None, name=None):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     if not args:
-        print("использование: python3 -m scripts.lib.record <имя> [--md]")
-        print("             : python3 -m scripts.lib.record <a> --compare <b>")
+        print("использование: ./run -m scripts.lib.record <имя> [--md]")
+        print("             : ./run -m scripts.lib.record <a> --compare <b>")
         print("записи:", ", ".join(sorted(R.RECORDS)))
         raise SystemExit(2)
     if "--compare" in sys.argv:

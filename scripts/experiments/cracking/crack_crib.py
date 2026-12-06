@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Криб-атака на СВОЙ шифр: сколько нужно известных слов, чтобы прочитать остальное."""

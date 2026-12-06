@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Слепой тест устройства «список + таблица» по протоколу docs/PROTOCOL.md.
 
 Используется настоящее устройство (scripts/lib/device.py): словарь,
@@ -10,7 +9,7 @@ share, reset. Настройка только на четырёх числах (
   self  — устройство собрано из рукописи (описание);
   blind — устройство собрано из Cucina+Martino (порождение).
 
-Запуск из корня: python3 scripts/analysis/blind_device.py [self|blind]
+Запуск из корня: ./run -m scripts.analysis.blind.blind_device [self|blind]
 """
 
 import collections

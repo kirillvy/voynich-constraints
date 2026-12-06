@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Словарный дешифратор: сколько в тексте разных «имён» и замыкается ли список.
@@ -10,7 +9,7 @@ from scripts.lib.out import corpus
 Если рукопись — закрытый перечень веществ, словарь должен насыщаться: при
 удвоении текста новых типов почти не будет. Если это запись речи/поток — не будет.
 
-Запуск: python3 lexicon.py
+Запуск: ./run -m scripts.analysis.text.lexicon
 """
 import collections
 import json

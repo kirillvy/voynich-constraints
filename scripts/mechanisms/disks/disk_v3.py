@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Диск с неравномерной раздачей омофонов: подбор таблицы под словарь рукописи."""

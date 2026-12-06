@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
 """Пересчёт восьми чисел на глифах: ch/sh/cth/ckh/cfh/cph = один знак.
 
 Печатает таблицу «рукопись (EVA) / рукопись (глифы) / устройство / корпуса»
 и пишет results/numbers/glyph_rebase.md.
-Запуск из корня репозитория: python3 scripts/analysis/glyph_rebase.py
+Запуск из корня репозитория: ./run -m scripts.analysis.numbers.glyph_rebase
 """
 import os as _os
 

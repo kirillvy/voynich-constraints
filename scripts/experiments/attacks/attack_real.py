@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Атака на настоящую рукопись — сначала как есть, потом с улучшениями.
 
 Тут нет правильного ответа (ключа нет), поэтому мерим не точность, а
@@ -8,7 +7,7 @@
 
 FIT(text) = средний лог-шанс буквы по биграммам итальянского (рецептарий).
 
-Запуск: python3 attack_real.py
+Запуск: ./run -m scripts.experiments.attacks.attack_real
 """
 import collections
 import itertools

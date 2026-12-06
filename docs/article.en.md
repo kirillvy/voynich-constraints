@@ -578,7 +578,7 @@ mechanisms can be compared and mutations in labels can be searched for.
 ./run -m scripts.experiments.probes.regimes_mixture
 ./run -m scripts.experiments.schemes.benchmark
 ./run -m scripts.tools.canon_doc --check
-./run tests/run_all.py
+./run -m tests.run_all
 ```
 
 ## References

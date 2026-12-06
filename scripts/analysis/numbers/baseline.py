@@ -1,7 +1,6 @@
-#!/usr/bin/env python3
 """Единая батарея: одна выгрузка рукописи, одна функция метрик, все корпуса.
 Печатает таблицу, по которой сравниваются устройство и фоны.
-Запуск: python3 baseline.py"""
+Запуск: ./run -m scripts.analysis.numbers.baseline"""
 from scripts.lib.core import metrics as C
 from scripts.lib.out import corpus
 

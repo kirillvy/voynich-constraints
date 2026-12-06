@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Колесо + таблица переходов: генератор в духе XV века и проверка на семи числах.
 
 Устройство:
@@ -10,8 +9,8 @@
 Цель: подобрать такие настройки, при которых все семь чисел совпадают
 с рукописью одновременно (а не по одному).
 
-Запуск: python3 wheel_table.py            # подбор + отчёт
-        python3 wheel_table.py --gen 200   # сгенерировать строки
+Запуск: ./run -m scripts.mechanisms.wheels.wheel_table            # подбор + отчёт
+        ./run -m scripts.mechanisms.wheels.wheel_table --gen 200   # сгенерировать строки
 """
 import collections
 import itertools

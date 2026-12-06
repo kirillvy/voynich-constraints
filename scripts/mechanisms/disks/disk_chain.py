@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Диск с цепным выбором омофона: индекс сдвигается от буквы к букве (ротор с трещоткой)."""

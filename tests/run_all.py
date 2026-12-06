@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""Запуск всех тестов: python3 tests/run_all.py
+"""Запуск всех тестов: ./run -m tests.run_all
 
 Уровни (см. TESTING.md):
   L1 — метрики на синтетике с известным ответом;
@@ -14,7 +13,6 @@ import unittest
 
 _here = os.path.dirname(os.path.abspath(__file__))
 _repo = os.path.dirname(_here)
-sys.path.insert(0, _repo)
 
 
 class TestNoHardcodedDataPaths(unittest.TestCase):

@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Скачивает латинский текст Tractatus de herbis (Egerton 747) с ancientlibrary.net.
 
 Источник: https://ancientlibrary.net/anonymous-tractatus-de-herbis/1/ … /6/

@@ -1,10 +1,9 @@
-#!/usr/bin/env python3
 """Скачать/собрать чужие корпуса в data/third_party/.
 
 В git их нет (см. data/SOURCES.md): лицензии разные. Скрипт качает то, что качается
 автоматически, и печатает список того, что нужно положить руками.
 
-Запуск: python3 scripts/corpora/fetch_all.py [имя ...]
+Запуск: ./run -m scripts.corpora.fetch_all [имя ...]
 """
 import html
 import os

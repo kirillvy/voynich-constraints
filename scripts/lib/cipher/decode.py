@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Обратный ход: текст в духе Войнича -> латинские буквы.
@@ -17,7 +16,7 @@ from scripts.lib.out import corpus
 Границы слов при этом НЕ восстанавливаются: шифр их не хранит. Это
 отдельная задача (см. report()).
 
-Запуск: python3 decode.py
+Запуск: ./run -m scripts.lib.cipher.decode
 """
 import random
 

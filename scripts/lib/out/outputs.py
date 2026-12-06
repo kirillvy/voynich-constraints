@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Инвентарь всего, что проект ПИШЕТ: results/ и data/.
 
 Входные чужие тексты — не здесь (это `corpus.py`), файлы устройства читает
@@ -6,7 +5,7 @@
 куда какая запись идёт и кто её производит.
 
     from scripts.lib.out.outputs import DIRS, KNOWN
-    python3 -m scripts.lib.outputs        # что где лежит и что не зарегистрировано
+    ./run -m scripts.lib.outputs        # что где лежит и что не зарегистрировано
 """
 import fnmatch
 import os

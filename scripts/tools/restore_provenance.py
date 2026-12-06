@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Восстановить/поправить след генерации в `results/**/*.md`.
 
 У файлов без `<!-- provenance -->` находит коммит, команду (json-запись,
@@ -85,7 +84,7 @@ def module_cmd(rel):
     if rel.startswith("scripts/") and re.search(
             r'if\s+__name__\s*==\s*["\']__main__["\']', txt):
         return "./run -m " + ".".join(Path(rel).with_suffix("").parts)
-    return "python3 " + rel
+    return "./run " + rel
 
 
 def hist_cmd(sha, path):

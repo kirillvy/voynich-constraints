@@ -133,7 +133,7 @@
 Из корня репозитория (Python 3.15 в `.venv`, `./bootstrap.sh` один раз):
 
 ```bash
-./run tests/run_all.py                     # 35 тестов
+./run -m tests.run_all                     # 35 тестов
 ./run -m scripts.analysis.numbers.baseline # восемь чисел по корпусам
 ./run -m scripts.analysis.numbers.glyph_rebase
 ./run -m scripts.analysis.numbers.claims   # перепроверка заявленных чисел

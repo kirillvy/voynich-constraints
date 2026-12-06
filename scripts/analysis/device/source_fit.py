@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Строит устройство (список+таблица) из ЧУЖОГО текста и сравнивает выход с рукописью."""
 import collections
 import itertools

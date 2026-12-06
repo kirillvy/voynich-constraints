@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Фонотактика: какие начала и хвосты слогов легальны и похоже ли это на язык.
@@ -10,7 +9,7 @@ from scripts.lib.out import corpus
 3. переходы: доля возможных пар слогов, которые реально встречаются, и
    предсказуемость пары на отложенных страницах.
 
-Запуск: python3 phonotactics.py
+Запуск: ./run -m scripts.analysis.text.phonotactics
 """
 import collections
 import itertools

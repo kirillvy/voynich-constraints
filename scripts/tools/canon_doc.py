@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Таблица канонических чисел — проекция `canon.py` в документацию.
 
 Единственный источник чисел — `scripts/lib/core/canon.py`. В `docs/INDEX.md`

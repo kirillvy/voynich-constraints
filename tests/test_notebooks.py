@@ -3,16 +3,12 @@
 Проверяет то, что легко сломать молча: запись TSV, согласие чисел с `scripts/lib`,
 и то, что `01_dictionary.ipynb` проходит `nbconvert --execute` без ошибок.
 """
-import json
-import os
-import signal
-import subprocess
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-import _boot  # noqa: F401  — корень репозитория в sys.path (tests/_boot.py)
+import nbformat
+from nbclient import NotebookClient
 
 from notebooks import helpers as V
 from scripts.lib.out import corpora, corpus
@@ -20,26 +16,18 @@ from scripts.lib.out import corpora, corpus
 ROOT = Path(__file__).resolve().parent.parent
 NOTEBOOK = ROOT / "notebooks" / "01_dictionary.ipynb"
 AMBIGUITY = ROOT / "notebooks" / "01b_ambiguity.ipynb"
-JUPYTER = Path(sys.executable).with_name("jupyter")
-NBCONVERT = Path(sys.executable).with_name("jupyter-nbconvert")
 
 
 def run_notebook(notebook, out):
-    """nbconvert с отдельной группой процессов: таймаут не оставляет кернел."""
-    args = [str(NBCONVERT), "--to", "notebook", "--execute",
-            "--output", str(out), str(notebook),
-            "--ExecutePreprocessor.timeout=90"]
-    proc = subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE, text=True,
-                            start_new_session=True)
-    try:
-        stdout, stderr = proc.communicate(timeout=120)
-    except subprocess.TimeoutExpired:
-        os.killpg(proc.pid, signal.SIGKILL)
-        stdout, stderr = proc.communicate()
-        raise AssertionError(
-            "nbconvert не уложился в 120 с; кернел убит:\n" + stderr[-4000:])
-    return subprocess.CompletedProcess(args, proc.returncode, stdout, stderr)
+    """Исполнить ноутбук в этом процессе и записать результат."""
+    nb = nbformat.read(notebook, as_version=4)
+    client = NotebookClient(
+        nb, timeout=10, startup_timeout=10, kernel_name="python3",
+        shutdown_kernel="immediate",
+        resources={"metadata": {"path": str(ROOT)}})
+    client.execute()
+    nbformat.write(nb, out)
+    return nb
 
 
 class TestVocabulary(unittest.TestCase):
@@ -326,16 +314,12 @@ class TestLineTypes(unittest.TestCase):
 
 
 class TestNotebook(unittest.TestCase):
-    @unittest.skipUnless(NBCONVERT.exists(), "jupyter не установлен: ./bootstrap.sh")
     def test_dictionary_notebook_runs(self):
         """ADR-0013: ноутбук исполняется без ошибок (дымовой прогон)."""
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "executed.ipynb"
-            res = run_notebook(NOTEBOOK, out)
-            self.assertEqual(res.returncode, 0,
-                             "nbconvert упал:\n" + res.stderr[-4000:])
-            nb = json.loads(out.read_text(encoding="utf-8"))
-        errors = [o for cell in nb["cells"]
+            nb = run_notebook(NOTEBOOK, out)
+        errors = [o for cell in nb.cells
                   for o in cell.get("outputs", []) if o.get("output_type") == "error"]
         self.assertEqual(errors, [], f"ошибки в ячейках: {errors}")
 
@@ -369,15 +353,11 @@ class TestTypos(unittest.TestCase):
 
 
 class TestAmbiguityNotebook(unittest.TestCase):
-    @unittest.skipUnless(NBCONVERT.exists(), "jupyter не установлен: ./bootstrap.sh")
     def test_ambiguity_notebook_runs(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "executed.ipynb"
-            res = run_notebook(AMBIGUITY, out)
-            self.assertEqual(res.returncode, 0,
-                             "nbconvert упал:\n" + res.stderr[-4000:])
-            nb = json.loads(out.read_text(encoding="utf-8"))
-        errors = [o for cell in nb["cells"]
+            nb = run_notebook(AMBIGUITY, out)
+        errors = [o for cell in nb.cells
                   for o in cell.get("outputs", []) if o.get("output_type") == "error"]
         self.assertEqual(errors, [], f"ошибки в ячейках: {errors}")
 

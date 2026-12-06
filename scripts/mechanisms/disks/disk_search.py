@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Поиск таблицы омофонов, при которой диск воспроизводит словарь рукописи."""

@@ -1,14 +1,9 @@
-#!/usr/bin/env python3
 """Единичные тесты метрик: синтетические тексты с известным ответом.
 
 Смысл: проверить, что metrics() считает то, что мы думаем, а не то, что получилось.
 Каждый тест строит крошечный текст, для которого ответ известен из теории.
 """
-import os as _os
 import unittest
-
-_d = _os.path.dirname(_os.path.abspath(__file__))
-import _boot  # noqa: F401  — корень репозитория и пути
 
 from scripts.lib.core import metrics as C
 

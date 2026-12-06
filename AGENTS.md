@@ -145,7 +145,7 @@ results/             архив опытов, по разделам; INDEX.md �
 ./run -m scripts.analysis.numbers.glyph_rebase      # то же на глифах
 ./run -m scripts.analysis.numbers.claims            # проверка заявленных чисел
 ./run -m scripts.analysis.device.tune_foreign       # устройство из чужого корпуса
-./run tests/smoke.py                                # смоук всех скриптов, параллельно
+./run -m tests.smoke                                # смоук всех скриптов, параллельно
 ```
 
 Скрипты с parquet (`corpora/emlap_lemmas.py`) требуют pandas — он в `.venv`:

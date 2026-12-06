@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 from scripts.lib.out import corpus
 
 """Раскладка: строка кончается не по распределению длин, а по ширине абзаца.
@@ -8,7 +7,7 @@ from scripts.lib.out import corpus
 поэтому ширина строки гуляет вокруг ширины абзаца; последняя строка абзаца
 короткая (в среднем 35 знаков против 52).
 
-Запуск: python3 layout.py [seed]
+Запуск: ./run -m scripts.lib.text.layout [seed]
 """
 import collections
 import json

@@ -1,11 +1,10 @@
-#!/usr/bin/env python3
 """Сравнение рукописи с корпусами при равном объёме (30 000 токенов).
 
 Единственная точка, где строится таблица сравнения: загрузка через lib/corpus.py,
 нормализация и метрики через lib/metrics.py. Раньше такие таблицы собирались
 вручную и расходились по типам на 29%.
 
-Запуск: python3 scripts/analysis/numbers/compare.py [N]
+Запуск: ./run -m scripts.analysis.numbers.compare [N]
 """
 import sys
 
