@@ -1,0 +1,27 @@
+cipher	translit	note
+o	o	значения o/w/a/u
+g	b	значения b/p
+8	d	значения d/th
+a	a	значения a/e
+9	e	значения e/ei/i
+f	f	значения f/v
+4	g	только перед o
+e	ʒ	значения gh/g/h/ʒ/ch
+c	i	значения i/j/y
+k	k	значения k/c/q/g
+1	l	значения l
+cc	m	значения m/n/(kn)
+N	n	значения m/n/(ng)
+3	R	значения r/wr
+y	r	значения r
+s	s	значения s/sh/c/z
+h	t	значения t
+i	u	значения u
+ii	w	значения w/v
+7	sd	начало и середина
+*	rd	конец для 7; начало rd/rth/rt
+p	pl	значения pl/bl
+F	fl	лигатура f+l
+G	fl	лигатура f+l/v+l
+H	kl	лигатура k+l/c+l
+K	kl	лигатура k+l/g+l
