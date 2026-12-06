@@ -5,7 +5,7 @@
 запись, и нет «пути на память».
 
     from scripts.lib.out import results
-    results.write(results.NUMBERS, results.SUBSETS, md)   # results/numbers/subsets.md
+    results.write(results.NUMBERS, results.SUBSETS, md)   # results/numbers/baseline/subsets.md
     results.raw("tune.json", payload)                     # results/raw/tune.json
 
 Разделы: numbers, device, structure, mechanisms, archive, raw.
@@ -27,6 +27,115 @@ RAW = "raw"                # сырые выгрузки json/txt/tsv
 DATA = "data"              # типизированные записи результатов (json), из них строятся таблицы
 
 SECTIONS = (NUMBERS, DEVICE, STRUCTURE, MECHANISMS, ARCHIVE, RAW, DATA)
+
+# --- темы: имя записи -> подкаталог (третий уровень) ----------------
+THEMES = {
+    # structure
+    "article_cut": "sections", "boundary_sections": "sections",
+    "botanical_pages": "titles", "catalog_density": "sections",
+    "catalog_model": "sections", "currier_split": "sections",
+    "currier_within_section": "sections", "ending_predicts_section": "sections",
+    "onset_ending_predicts_section": "sections",
+    "stem_ending_sections": "sections", "stems_sections": "sections",
+    "frame_words": "titles", "genre_match": "genres",
+    "genre_universal": "genres", "genre_words": "genres",
+    "headword_dupes": "titles", "headwords": "titles",
+    "herbal_titles": "titles", "herbal_volume": "titles",
+    "herbal_vs_tractatus": "titles", "pharma_qualifiers": "titles",
+    "section_inventory": "sections", "section_morphemes": "sections",
+    "section_transitions": "sections", "section_vocab_overlap": "sections",
+    "stars_vs_herbal_pages": "genres", "zodiac_prefix_sets": "zodiac",
+    "zodiac_structure": "zodiac",
+    "crib_jars": "labels", "crib_pool": "labels",
+    "crib_search_space": "labels", "crib_three_pools": "labels",
+    "jar_base_all": "labels", "jar_forms_near": "labels",
+    "jar_marker_variants": "labels", "jar_units": "labels",
+    "label_matches": "labels", "label_shapes": "labels",
+    "label_skeleton": "labels", "labelese_model": "labels",
+    "zodiac_labels": "labels",
+    "alpha_test": "lexicon", "carrier_test": "lexicon", "common_names": "lexicon",
+    "core_vs_private": "lexicon", "core_vs_tail": "lexicon",
+    "ending_positions": "grammar", "grammar_table": "grammar",
+    "hapax_origin": "lexicon", "internal_pairs": "lexicon",
+    "kondrak_hebrew": "hypotheses", "latin_pools": "hypotheses", "morphemes": "grammar",
+    "neighbor_profiles": "lexicon", "null_cleanup": "hypotheses",
+    "nulled_ps": "hypotheses", "pairs": "lexicon", "position_mi": "grammar",
+    "position_profiles": "grammar", "positional_grammar": "grammar",
+    "private_words": "lexicon", "ps_clean": "hypotheses",
+    "repeat_periodicity": "grammar", "shared_words_home": "lexicon",
+    "syllables": "grammar", "telegraph_style": "lexicon", "timm_parts": "grammar",
+    "universal_words": "lexicon", "variant_rate": "lexicon",
+    "vocab_position": "lexicon", "vocab_sharing": "lexicon",
+    "word_classes": "grammar", "word_direction": "grammar",
+    "word_parts": "grammar",
+    "fragments": "layout", "line_width": "layout", "reading_order": "layout",
+    "soft_space": "layout", "geometry_key": "layout",
+    "word_map.html": "figures", "word_map.en.html": "figures",
+    "word_map.json": "figures",
+    # numbers
+    "unified_baseline": "baseline", "compare": "baseline",
+    "benchmark": "baseline", "subsets": "baseline",
+    "toolkit_checks": "baseline", "within_profile": "baseline",
+    "conversions": "baseline",
+    "glyph_rebase": "rebase", "rebase": "rebase",
+    "translit_compare": "rebase", "translit_readings": "rebase",
+    "one_glyph": "rebase", "v101_map": "rebase",
+    "acceptance": "acceptance", "section_acceptance": "acceptance",
+    "section_corridor": "acceptance", "section_corridor_volume": "acceptance",
+    "class_bounds": "acceptance", "class_bounds_compute": "acceptance",
+    "boundary_metric": "acceptance",
+    "kt_null": "nulls", "qok_null": "nulls", "null_sections": "nulls",
+    "okot_reparse": "nulls", "liaison": "nulls",
+    "gallows_collapse": "nulls",
+    "herbal_ciphers": "ciphers", "herbal_rotator": "ciphers",
+    "herbal_target": "ciphers", "herbal_wide": "ciphers",
+    "headword_cipher": "ciphers", "schema_cipher": "ciphers",
+    "syllable_cipher": "ciphers", "syllable_generator": "ciphers",
+    "mapping_search": "ciphers",
+    "reddy_knight_claims": "claims", "montemurro_section_mi": "claims",
+    "regimes_mixture": "claims", "cheshire_abjad": "claims",
+    "almagest_cut": "claims", "almagest_observations": "claims",
+    "crib_holdout": "claims", "crib_pilot": "claims",
+    # mechanisms
+    "boundary_spare": "boundary", "boundary_structure": "boundary",
+    "boundary_transfer": "boundary",
+    "CIPHER": "ciphers", "ending_rotor": "ciphers", "key_size": "ciphers",
+    "position_key": "ciphers", "reset_period": "ciphers",
+    "rot_cipher": "ciphers", "rot_density": "ciphers",
+    "rot_hybrid": "ciphers", "rot_index_test": "ciphers",
+    "rot_lines": "ciphers", "rotation_scan": "ciphers",
+    "stateful_cipher": "ciphers", "three_wheels": "ciphers",
+    "type_ceiling": "ciphers", "vowel_core": "ciphers",
+    "wheelcipher": "ciphers",
+    "catalog_code": "codes", "code_family": "codes", "deck_code": "codes",
+    "map_search_text": "codes", "mixed_code": "codes",
+    "mixed_code2": "codes", "mixed_code3": "codes", "mixed_code4": "codes",
+    "pair_code": "codes", "pcs_code": "codes", "seed_code": "codes",
+    "shorthand": "codes", "singletons": "codes", "table14": "codes",
+    "table29": "codes", "table_full": "codes", "tight_csp": "codes",
+    "word_cipher": "codes", "word_cipher_chain": "codes",
+    "word_cipher_rank": "codes", "wordcipher": "codes",
+    "writing_schemes": "codes", "suffix_shift": "codes", "hybrid": "codes",
+    "constructor_null": "generators", "constructor_pcs": "generators",
+    "constructor_rate": "generators", "constructor_rebase": "generators",
+    "mdl_split": "generators", "morpheme": "generators",
+    "rugg_generator": "generators", "stem_suffix": "generators",
+    "suffix_index": "generators", "syllable_null": "generators",
+    "syllable_units": "generators", "timm_ablation": "generators",
+    "timm_code": "generators", "timm_seeds": "generators",
+    "timm_selfcitation": "generators", "timm_stitch": "generators",
+    "twocol": "generators", "twolevel": "generators",
+    "twowheel": "generators", "within_nulls": "generators",
+    "within_transfer": "generators",
+    "crib_control": "cribs", "crib_degrees": "cribs",
+    "crib_labels": "cribs", "crib_unknown": "cribs", "decode31": "cribs",
+    "decode_attempt": "cribs", "decode_check": "cribs",
+    "dictionary_attack": "cribs", "encode_summa": "cribs",
+    "parse_back": "cribs",
+    "connectives": "foreign", "herbal_fit": "foreign",
+    "herbal_source": "foreign", "long_lines": "foreign",
+    "medit_full_battery": "foreign",
+}
 
 # --- известные записи: понятное имя -> файл --------------------------------
 BASELINE = "unified_baseline.md"
@@ -91,10 +200,19 @@ def records():
     """Что за типизированные записи мы пишем."""
     return dict(RECORDS)
 
+def themed(name):
+    """Подставить подкаталог темы, если передано только имя записи."""
+    if "/" in name:
+        return name
+    key = name.removesuffix(".md")
+    theme = THEMES.get(key) or THEMES.get(name)
+    return f"{theme}/{name}" if theme else name
+
 def path(section, name):
     """Путь к записи; каталог создаётся. Падает, если раздел не из списка."""
     if section not in SECTIONS:
         raise ValueError("неизвестный раздел results/{} (есть: {})".format(section, ", ".join(SECTIONS)))
+    name = themed(name)
     p = os.path.join(DIR, section, name)
     os.makedirs(os.path.dirname(p) or DIR, exist_ok=True)
     return p

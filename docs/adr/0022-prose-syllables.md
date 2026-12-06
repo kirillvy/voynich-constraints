@@ -76,7 +76,7 @@
 ## Результат
 
 Прогон 2026-12-06, `./run -m scripts.experiments.syllables.learn_units`,
-запись [results/mechanisms/syllable_units.md](../../results/mechanisms/syllable_units.md).
+запись [results/mechanisms/generators/syllable_units.md](../../results/mechanisms/generators/syllable_units.md).
 30 000 токенов на корпус.
 
 | корпус | K (MDL) | букв/единица | soft K=63, букв/единица |

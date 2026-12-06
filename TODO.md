@@ -21,7 +21,7 @@
 
 - [x] Конструктор P/C/S (2026-12-04): пять мер из восьми, стык 0,052;
       ротация позицией проверена и отвергнута; повторы не дают периодичности;
-      запись `results/mechanisms/constructor_pcs.md`.
+      запись `results/mechanisms/generators/constructor_pcs.md`.
 
 
 - [x] `fetch_all.py` не скачивает рукопись: требование вынесено в README
@@ -32,7 +32,7 @@
       `section_corridor_volume`, `section_acceptance` перезапущены — записи
       воспроизводятся байт в байт (git не показал диффа).
 - [x] Пер-раздельная приёмка делается: порог — 5–95% окна раздела на 800 токенов,
-      решение записано в `results/numbers/section_acceptance.md`; устройство даёт
+      решение записано в `results/numbers/acceptance/section_acceptance.md`; устройство даёт
       0–5 из 7 по разделам.
 - [x] Свести `wheel_final.load_voynich` к `corpus.manuscript(lines=True)` — сделано
       2026-12-03; но `twowheel`/`twolevel` всё равно не воспроизводят записанные
@@ -64,5 +64,5 @@
   генерируется `scripts/tools/canon_doc.py`; дубликаты коридора удалены из
   PROTOCOL, INDEX, README и скилла, `target.check()` переведён на ядро.
   Побочно: устройство из рукописи проходит ядро 6–7 мер из 7 в зависимости от
-  зерна, из чужого текста — 0 (`results/numbers/acceptance.md`).
+  зерна, из чужого текста — 0 (`results/numbers/acceptance/acceptance.md`).
 - 2026-12-03 — `TODO.md` переведён в ADR по семи линиям.

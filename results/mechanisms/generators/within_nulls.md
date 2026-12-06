@@ -3,7 +3,7 @@
 **Статус:** итог · **Дата:** 2026-12-06
 **Команда:** `./run -m scripts.experiments.nulls.within_nulls`
 **Скрипт:** [`scripts/experiments/nulls/within_nulls.py`](../../scripts/experiments/nulls/within_nulls.py)
-**ADR:** [0020](../../docs/adr/0020-nulls-for-within.md) · **Опирается на:** [0019](../../docs/adr/0019-boundary-first-order.md)
+**ADR:** [0020](../../../docs/adr/0020-nulls-for-within.md) · **Опирается на:** [0019](../../../docs/adr/0019-boundary-first-order.md)
 
 ## Вопрос
 

@@ -97,8 +97,8 @@ the heterogeneity of the manuscript itself (sections, hands, A/B), not a criteri
 comparing with "one number of the manuscript" is not allowed — half of the spread is
 the difference between its own parts.
 
-Comparison at equal volume (30 000 tokens) — [`../results/numbers/compare.md`](../results/numbers/compare.md).
-Corpora and mechanisms — [`../results/numbers/glyph_rebase.md`](../results/numbers/glyph_rebase.md),
+Comparison at equal volume (30 000 tokens) — [`../results/numbers/baseline/compare.md`](../results/numbers/baseline/compare.md).
+Corpora and mechanisms — [`../results/numbers/rebase/glyph_rebase.md`](../results/numbers/rebase/glyph_rebase.md),
 the reference battery — `scripts/analysis/numbers/baseline.py`.
 
 ---
@@ -124,6 +124,6 @@ Rules:
 | question | state |
 |---|---|
 | can the mechanism be reproduced from a foreign text (blind test) | [`../results/device/blind_morpheme.md`](../results/device/blind_morpheme.md) — the morpheme code is rejected |
-| does the front hold after recalculation on glyphs | [`../results/numbers/glyph_rebase.md`](../results/numbers/glyph_rebase.md) — it holds |
+| does the front hold after recalculation on glyphs | [`../results/numbers/rebase/glyph_rebase.md`](../results/numbers/rebase/glyph_rebase.md) — it holds |
 | external anchor: label ↔ drawing | no coordinate data, annotation needed |
 | content (what is named) | not read |

@@ -68,7 +68,7 @@ def main():
             m = M.metrics(layer.apply(raw))
             md.append(f"| {name} | {'вкл' if layer.p_null else 'выкл'} | " +
                       " | ".join(f"{m[k]:.3f}" if k != "types" else f"{m[k]}" for k in KEYS) + " |")
-    R.write(R.MECHANISMS, "nullable_cypher/top3.md", "\n".join(md))
+    R.write(R.MECHANISMS, "generators/nullable_cypher/top3.md", "\n".join(md))
     print("\n".join(md))
 
 

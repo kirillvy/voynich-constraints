@@ -23,13 +23,13 @@ The device has three parts.
 
 The device key: a 14-row "syllable → code" table plus the carrier rule. Nothing from the manuscript's vocabulary is built into the device.
 
-The result on a foreign text (Cucina, 27 thousand words) is in `../results/mechanisms/twowheel.md`. The numbers in that record are on the old ruler (continuations 12.78 vs the current canon 8.23), so the average error of 3.7% does not reproduce on the current ruler; on the current ruler the error is 9–11% (Cucina 10.5, medit 9.4, Martino 9.2), and almost all of it is in the number of types: their count is inherited from the source vocabulary.
+The result on a foreign text (Cucina, 27 thousand words) is in `../results/mechanisms/generators/twowheel.md`. The numbers in that record are on the old ruler (continuations 12.78 vs the current canon 8.23), so the average error of 3.7% does not reproduce on the current ruler; on the current ruler the error is 9–11% (Cucina 10.5, medit 9.4, Martino 9.2), and almost all of it is in the number of types: their count is inherited from the source vocabulary.
 
 ## 2. How it differs from the three earlier lines
 
 **Line 1 — cipher (`encode_old.py`, `decode.py`).** 21 letters → 84 syllables, reversible in both directions (99.4% of letters round-trip). But its output does not look like the manuscript: length 12.4 vs 4.98, within-word association 0.5–0.9 vs 1.67, boundary 0. The cipher exploits the form of the notation but not its statistics.
 
-**Line 2 — the `data/device_v1/` device (word list + transition table + queue).** Reproduces the eight numbers almost perfectly, but only if the list and table are taken from the manuscript itself; from any foreign text the same machine gives ordinary prose (average error 37–44%, up to 96% on individual measures). This is a redescription of the manuscript, not a generative model.
+**Line 2 — the `data/device/` device (word list + transition table + queue).** Reproduces the eight numbers almost perfectly, but only if the list and table are taken from the manuscript itself; from any foreign text the same machine gives ordinary prose (average error 37–44%, up to 96% on individual measures). This is a redescription of the manuscript, not a generative model.
 
 **Line 3 — imitators.** A word as a composition of codes. The first variant (84 two-sign codes) hit the types but gave length 3.5 and within 0.57. A wheel with a vowel marker hit length and within but gave boundary 0.006. The carrier letter gave boundary 1.5 and killed within. The current variant is the first in which no number falls out.
 
@@ -49,7 +49,7 @@ The question used to be "language or cipher". Now it is different: **the manuscr
 
 Model prediction: if 27% of words begin with a noise carrier, then the first link of a word is weaker than the internal ones, and removing the first sign raises the within-word association. Measured (32,607 words): within-word MI as is 1.700; without the first sign 1.582 (it fell); MI of the first link 1.651 vs 1.582 for the internal ones.
 
-The first link is STRONGER than the internal ones, i.e. the first sign is the most predictable, not noise. The carrier is our invention; it is not in the manuscript (`../../results/structure/carrier_test.md`).
+The first link is STRONGER than the internal ones, i.e. the first sign is the most predictable, not noise. The carrier is our invention; it is not in the manuscript (`../../results/structure/lexicon/carrier_test.md`).
 
 ## 4. What this does not prove
 

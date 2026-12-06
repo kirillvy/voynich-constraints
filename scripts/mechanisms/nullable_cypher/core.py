@@ -73,7 +73,7 @@ def main():
         m = M.metrics(cls().encode(words))
         md.append(f"| {name} | " + " | ".join(
             f"{m[k]:.3f}" if k != "types" else f"{m[k]}" for k in KEYS) + " |")
-    R.write(R.MECHANISMS, "nullable_cypher/core.md", "\n".join(md))
+    R.write(R.MECHANISMS, "generators/nullable_cypher/core.md", "\n".join(md))
     print("\n".join(md))
 
 

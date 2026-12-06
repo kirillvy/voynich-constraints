@@ -26,7 +26,7 @@ follow a given one), concentration of the ten most frequent pairs, coupling insi
 a word, and coupling across the word boundary. The last is mutual information
 between the last glyph of a word and the first glyph of the next, minus a
 null-correction; the earlier formula (3.04) was not that quantity and has been
-removed (`results/numbers/boundary_metric.md`).
+removed (`results/numbers/acceptance/boundary_metric.md`).
 
 Comparison is against 12 real corpora: Venetian and Latin recipe books, Latin
 alchemy, manuscript Latin, Dante, an Occitan collection, and others. All

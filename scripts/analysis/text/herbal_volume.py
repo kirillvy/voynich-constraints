@@ -15,7 +15,7 @@
 доля новых слов должна падать от начала статьи к концу, доля частых слов — расти.
 
 Запуск: ./run -m scripts.analysis.text.herbal_volume
-Пишет: results/structure/herbal_volume.md
+Пишет: results/structure/titles/herbal_volume.md
 """
 
 import collections

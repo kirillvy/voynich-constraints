@@ -15,7 +15,7 @@
 длиной ≥3 у 234 заголовков при случайных словах почти не будет.
 
 Запуск: ./run -m scripts.analysis.text.headwords
-Пишет: results/structure/headwords.md
+Пишет: results/structure/titles/headwords.md
 """
 
 import collections

@@ -4,7 +4,7 @@
 
 | файл | что делает |
 |---|---|
-| `build_device.py` | собрать data/device_v1/*.tsv из рукописи (список, таблица, длины, ширины) |
+| `build_device.py` | собрать data/device/*.tsv из рукописи (список, таблица, длины, ширины) |
 | `build_emlap.py` | parquet EMLAP → data/emlap.txt (тяжёлый, нужен python 3.15 из `.venv` + pyarrow) |
 | `build_words_xlsx.py` | словоформы и аффиксы рукописи → voynich_words.xlsx |
 | `emlap_lemmas.py` | леммы и части речи EMLAP → results/raw/emlap_lemmas.tsv (нужен pandas) |

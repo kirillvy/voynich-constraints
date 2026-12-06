@@ -348,7 +348,7 @@ fetch('word_map.json').then(r=>r.json()).then(d=>{
   document.getElementById('card').innerHTML =
     '<p style="color:#a33">Не удалось прочитать <code>word_map.json</code>.<br>' +
     'Запустите из корня репозитория:<br><code>./run -m http.server</code><br>' +
-    'и откройте <code>http://127.0.0.1:8000/results/structure/word_map.html</code>.</p>';
+    'и откройте <code>http://127.0.0.1:8000/results/structure/figures/word_map.html</code>.</p>';
   console.error(err);
 });
 </script></html>

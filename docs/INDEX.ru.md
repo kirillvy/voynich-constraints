@@ -95,8 +95,8 @@ English version — [`INDEX.md`](INDEX.md).
 с «одним числом рукописи» нельзя — половина разброса это разница между её
 собственными частями.
 
-Сравнение на равном объёме (30 000 токенов) — [`../results/numbers/compare.md`](../results/numbers/compare.md).
-Корпуса и механизмы — [`../results/numbers/glyph_rebase.md`](../results/numbers/glyph_rebase.md),
+Сравнение на равном объёме (30 000 токенов) — [`../results/numbers/baseline/compare.md`](../results/numbers/baseline/compare.md).
+Корпуса и механизмы — [`../results/numbers/rebase/glyph_rebase.md`](../results/numbers/rebase/glyph_rebase.md),
 эталонная батарея — `scripts/analysis/numbers/baseline.py`.
 
 ---
@@ -121,6 +121,6 @@ English version — [`INDEX.md`](INDEX.md).
 | вопрос | состояние |
 |---|---|
 | воспроизводится ли механизм из чужого текста (слепой тест) | [`../results/device/blind_morpheme.md`](../results/device/blind_morpheme.md) — морфемный код отвергнут |
-| держится ли фронт после пересчёта на глифах | [`../results/numbers/glyph_rebase.md`](../results/numbers/glyph_rebase.md) — держится |
+| держится ли фронт после пересчёта на глифах | [`../results/numbers/rebase/glyph_rebase.md`](../results/numbers/rebase/glyph_rebase.md) — держится |
 | внешний якорь: подпись ↔ рисунок | координатных данных нет, нужна разметка |
 | содержание (что названо) | не прочитано |

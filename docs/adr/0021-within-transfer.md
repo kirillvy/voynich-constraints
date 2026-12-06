@@ -35,7 +35,7 @@ MedLat): слова в глифах, автоматическое деление
 ## Результат
 
 Прогон 2026-12-06 (глифы, равные объёмы; запись —
-[`results/mechanisms/within_transfer.md`](../../results/mechanisms/within_transfer.md)):
+[`results/mechanisms/generators/within_transfer.md`](../../results/mechanisms/generators/within_transfer.md)):
 биграмма недобирает `внутри` у всех корпусов.
 
 | корпус | внутри | биграмма | Δ |

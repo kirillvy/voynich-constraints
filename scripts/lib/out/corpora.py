@@ -60,7 +60,7 @@ CORPORA = {
                        "note": "заполнитель"},
 }
 
-# канонический порядок таблиц сравнения (как в results/numbers/compare.md)
+# канонический порядок таблиц сравнения (как в results/numbers/baseline/compare.md)
 ORDER = ("martino", "frati", "dante", "occit", "cucina", "summa", "latin",
          "tractatus", "medit", "medlat", "pliny", "emlap", "surzhyk")
 

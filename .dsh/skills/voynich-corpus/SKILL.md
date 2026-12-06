@@ -79,7 +79,7 @@ grep -n "data/<name>.txt" scripts/analysis/numbers/baseline.py scripts/analysis/
 команда сборки и прогона, число токенов, таблица восьми чисел, статус, раздел
 «что это опровергнет». Затем строка в `results/INDEX.md`. Канонические числа
 не переписывай из одного прогона: новый корпус остаётся `опыт`, пока его не
-сверили с `docs/INDEX.md` и `results/numbers/compare.md`.
+сверили с `docs/INDEX.md` и `results/numbers/baseline/compare.md`.
 
 ## Проверка
 ```bash

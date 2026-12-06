@@ -57,7 +57,7 @@ The manuscript can be described at the level of parts, not meaning:
 
 What encrypting the Latin *Tractatus de herbis* (a 15th-century herbal, ~85k
 words, 442 articles; §2) gives, next to the manuscript's herbal section (record:
-`results/mechanisms/word_cipher.md`):
+`results/mechanisms/codes/word_cipher.md`):
 
 | variant | types | hapax | length | h2 | continuations | top-10 | within | boundary |
 |---|---|---|---|---|---|---|---|---|
@@ -82,7 +82,7 @@ The constructor is a cipher apparatus rather than a text generator: its output
 parses back into *prefix + core + ending* with the same tables (96.8% of words).
 Each run rewrites its record under `results/mechanisms/` (`word_cipher.md`,
 `word_cipher_chain.md`, `constructor_null.md`); the target rows come from
-`results/numbers/herbal_target.md` (herbal = paragraphs only, no headings or
+`results/numbers/ciphers/herbal_target.md` (herbal = paragraphs only, no headings or
 labels; manuscript = `canon.EVA`). Targets are rebased to the current normalisation:
 herbal = the `herbal (target)` row in the table above (paragraphs only); the older
 3,866 was the target the model was once tuned on and is no longer used.
@@ -100,7 +100,7 @@ bound.
 
 The next step is manual: annotate the real parts of ordinary-text words and
 test them on held-out pages. Details — [article.md](docs/papers/article.md) §9–12,
-`results/structure/grammar_table.md`, `results/mechanisms/constructor_null.md`.
+`results/structure/grammar/grammar_table.md`, `results/mechanisms/generators/constructor_null.md`.
 
 ---
 
@@ -266,13 +266,13 @@ docs/research/          literature review and PDFs (not in git)
 scripts/README.md       map of scripts by folder
 scripts/lib/            shared modules: metrics, corpus, cipher, decoder, device
 scripts/analysis/       measurements and checks
-  numbers/ data/device_v1/ blind/ text/
+  numbers/ data/device/ blind/ text/
 scripts/mechanisms/     generators and ciphers
   wheels/ paths/ disks/ ciphers/ generators/
 scripts/corpora/        corpus building
 scripts/experiments/    one-off runs
   attacks/ cracking/ cribs/ schemes/ probes/
-data/                   corpora, annotations (images/, words/), device_v1/, external/
+data/                   corpora, annotations (images/, words/), device/, external/
 results/                summary numbers and tables
 voynich_words.xlsx      word and affix table
 pater_encoded.txt       “Our Father” encoded through the homophone disc
@@ -284,7 +284,7 @@ All scripts run from the repository root, for example:
 ```
 ./run -m scripts.analysis.numbers.baseline     # eight numbers across all corpora
 ./run -m scripts.analysis.numbers.glyph_rebase         # the same on glyphs
-./run -m scripts.corpora.build_device          # build data/device_v1/
+./run -m scripts.corpora.build_device          # build data/device/
 ./run -m scripts.lib.out.device        # run the device
 ```
 

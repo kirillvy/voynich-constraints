@@ -41,7 +41,7 @@ def main():
     for d, u, c, n, m in rows[:15]:
         md.append(f"| {d:.2f} | {u} | {c} | {n} | " +
                   " | ".join(f"{m[k]:.2f}" for k in KEYS) + " |")
-    R.write(R.MECHANISMS, "nullable_cypher/matrix.md", "\n".join(md))
+    R.write(R.MECHANISMS, "generators/nullable_cypher/matrix.md", "\n".join(md))
     print("\n".join(md))
 
 

@@ -26,7 +26,7 @@
    это была ошибка сравнения разных объёмов. При 30 000 токенов у рукописи
    6 298 типов (0,210 на токен), у Данте 6 428 (0,214), у medit 7 163 (0,239):
    рукопись не плотнее письменных корпусов, а реже некоторых. Таблица —
-   `results/numbers/compare.md`, числа — `docs/INDEX.md`.
+   `results/numbers/baseline/compare.md`, числа — `docs/INDEX.md`.
 2. **Связь букв внутри слова в 2–3 раза выше.** 1,67 против 0,52–0,91 у всех
    проверенных корпусов. Слово предсказуемо изнутри, но не предсказывает
    соседнее. На настоящих слогах рукописи её воспроизводит слоговая биграмма
@@ -51,8 +51,8 @@
 по строкам) различия сохраняются: продолжения 5,3–6,7, топ-10 42–51%. Значит, это
 разные режимы, а не эффект размера. Следствие: у каждого раздела свой инвентарь и своя
 таблица переходов, и проверять раздел общим коридором нельзя — общий коридор описывает
-среднее по рукописи, а не её части. Записи: `results/numbers/section_corridor.md`,
-`results/numbers/section_corridor_volume.md`, `results/structure/section_transitions.md`.
+среднее по рукописи, а не её части. Записи: `results/numbers/acceptance/section_corridor.md`,
+`results/numbers/acceptance/section_corridor_volume.md`, `results/structure/sections/section_transitions.md`.
 
 **Чего не хватает.** Все классы подстановки закрыты арифметикой: слоговой — нехваткой
 односложных итальянских слов (1 003 против 429), буквенный и словесный — тем, что
@@ -62,11 +62,11 @@
 якорь: пара «написанное слово ↔ известное название».
 
 **Внутренние маршруты криба закрыты.** Имена Симона по фармацевтическим подписям —
-0 решений (`results/mechanisms/crib_labels.md`); градусы по опубликованным спискам —
+0 решений (`results/mechanisms/cribs/crib_labels.md`); градусы по опубликованным спискам —
 все классы отвергнуты, замкнутого списка 20–25 имён на страницу нет
-(`results/mechanisms/crib_degrees.md`, `docs/research/degree_lists_survey.md`);
+(`results/mechanisms/cribs/crib_degrees.md`, `docs/research/degree_lists_survey.md`);
 префиксы подписей не привязаны к знаку (0,24 внутри знака против 0,24 между,
-`results/structure/zodiac_prefix_sets.md`). Значит, внешнего ключа нет, и получить
+`results/structure/zodiac/zodiac_prefix_sets.md`). Значит, внешнего ключа нет, и получить
 его из статистики самой рукописи нельзя — нужен независимый источник.
 
 **Аудит старых опытов.** Записи, которые когда-то давали совпадение по продолжениям,
@@ -101,20 +101,20 @@
 новые слова добавляются до конца (1 040 новых типов в последней пятой части).
 Плотность каталога совпадает с сокращённым: статья травника — 97 слов против 192
 у Трактата (27% статей и 14% текста), а рецепты не перенесены в фармацевтику
-(2,6 тыс. слов на 234 подписи), а отброшены — `results/structure/catalog_density.md`.
+(2,6 тыс. слов на 234 подписи), а отброшены — `results/structure/sections/catalog_density.md`.
 Записи начинаются с отдельного регистра имён: первое слово абзаца новее и длиннее
 (длина 6,07 против 4,96, гапакс 94% против 68%, на `o` 6,9% против 20,6%).
 Общей словообразовательной основы у имён нет: общие начала — свойство всего словаря EVA.
-Это описывает устройство текста, а не шифр; проверка — `results/structure/vocab_position.md`,
-`results/structure/headwords.md`. Опровергло бы: если на отложенных страницах регистр
+Это описывает устройство текста, а не шифр; проверка — `results/structure/lexicon/vocab_position.md`,
+`results/structure/titles/headwords.md`. Опровергло бы: если на отложенных страницах регистр
 заголовков исчезает.
 
 **Набивка букв в банках (наблюдение).** В фармацевтике 106 префиксов и 79
 суффиксов встречаются только там; около 70% из них — общая форма плюс одна
 буква (`qool` → `qol`, `foyl` → `fol`). Ядра (те же 11) не набиваются. Слой
 тонкий: 81% токенов всей рукописи имеют неизуродованные P/S, в банках
-побитых 21,6% против 18,8% вне банков — `results/structure/ps_clean.md`,
-`results/structure/nulled_ps.md`, `results/structure/jar_units.md`.
+побитых 21,6% против 18,8% вне банков — `results/structure/hypotheses/ps_clean.md`,
+`results/structure/hypotheses/nulled_ps.md`, `results/structure/labels/jar_units.md`.
 
 
 
@@ -125,7 +125,7 @@
 чаще стоят на краях строки и открывают абзацы (1,9% против 0,0%), ядро — короткий
 клей середины строки. Чёткой границы между слоями нет — роль меняется плавно;
 «отдельных словарей разделов» как дискретных наборов гипотеза не подтверждает.
-Проверка — `results/structure/section_vocab_overlap.md`, `core_vs_private.md`.
+Проверка — `results/structure/sections/section_vocab_overlap.md`, `core_vs_private.md`.
 Опровергло бы: приватные слова, начинающие абзац, не отличаются от прочих
 на отложенных страницах.
 
@@ -137,19 +137,19 @@
 что статистику рукописи можно **породить** из её же таблиц, не имея латинского
 источника: конструктор описывает, а не объясняет. Словарная атака на таком
 механизме не работает: код перестраивает словарь (68% гапакса), а криба нет —
-повторы не дают периодичности (`results/structure/repeat_periodicity.md`).
+повторы не дают периодичности (`results/structure/grammar/repeat_periodicity.md`).
 
 **Цена каталожности.** Чтобы конструктор попал в словарь травника, ему нужно
 вдвое больше одноразовых вставок, чем латыни: 0,10 против 0,04–0,08 по типам,
 и 0,20 против 0,00–0,10 по гапаксу. Только у рукописи эти два числа расходятся
 (0,10 и 0,20): на каждый тип приходится непропорционально много слов, встречающихся
 один раз. Стоит это дорого — внутри падает с 1,65 до 1,34 при 0,20
-(`results/mechanisms/constructor_rate.md`).
+(`results/mechanisms/generators/constructor_rate.md`).
 
 **Предел без ключа.** Если рукопись — Decknamen (условные имена вместо названий),
 связь «слово ↔ значение» произвольна и статистикой не восстанавливается. Наши данные
 это допускают: подписи не повторяются в тексте (совпадений меток с зачинами ~10%,
-`results/structure/internal_pairs.md`), имена переиспользуются между разделами, и ни
+`results/structure/lexicon/internal_pairs.md`), имена переиспользуются между разделами, и ни
 одной пары с известным значением нет. Отличить Decknamen от шифра без внешнего ключа
 статистика не может; вывод «описание, а не объяснение» верен в обоих случаях.
 
@@ -193,8 +193,8 @@ on top-10 it barely does (32–40%), and on boundary only at its edge. Equal-vol
 (800 tokens, cut along lines) keep the differences, so they are regimes, not a size
 effect. Consequently each section has its own inventory and transition table, and a
 section cannot be accepted by the common corridor: that corridor describes the manuscript
-on average, not its parts. Records: `results/numbers/section_corridor.md`,
-`results/numbers/section_corridor_volume.md`, `results/structure/section_transitions.md`.
+on average, not its parts. Records: `results/numbers/acceptance/section_corridor.md`,
+`results/numbers/acceptance/section_corridor_volume.md`, `results/structure/sections/section_transitions.md`.
 
 **Why this is not an explanation.** The eight numbers can be reproduced by a "word list
 + transition table" device, but only when its parts are taken from the manuscript
@@ -207,11 +207,11 @@ compatible with an alchemical catalogue, a cipher, and an imitation; telling the
 requires an external key (label-to-image or label-to-name).
 
 **Internal crib routes are closed.** Simon's names against the pharmaceutical labels —
-0 solutions (`results/mechanisms/crib_labels.md`); degrees against published lists — every
+0 solutions (`results/mechanisms/cribs/crib_labels.md`); degrees against published lists — every
 class rejected, and no closed list of 20–25 names per page exists
-(`results/mechanisms/crib_degrees.md`, `docs/research/degree_lists_survey.md`); label
+(`results/mechanisms/cribs/crib_degrees.md`, `docs/research/degree_lists_survey.md`); label
 prefixes are not tied to the sign (0.24 within a sign vs 0.24 between,
-`results/structure/zodiac_prefix_sets.md`). So there is no external key, and statistics
+`results/structure/zodiac/zodiac_prefix_sets.md`). So there is no external key, and statistics
 of the manuscript itself cannot supply one.
 
 **Audit of old experiments.** Records that once matched on continuations were recomputed
@@ -228,12 +228,12 @@ new words keep appearing to the end (1,040 new types in the last fifth). The cat
 density matches an abridged copy: a herbal entry is 97 words against 192 in the
 Tractatus (27% of articles, 14% of the text), and the recipes were dropped rather
 than moved to the pharmaceutical section (2.6k words over 234 labels) —
-`results/structure/catalog_density.md`. Entries open
+`results/structure/sections/catalog_density.md`. Entries open
 with a separate name register: the first word of a paragraph is newer and longer
 (length 6.07 vs 4.96, hapax 94% vs 68%, initial `o` 6.9% vs 20.6%). The names share no
 word-forming root: shared onsets are a property of the whole EVA lexicon. This describes
-how the text is organised, not how it was encoded; see `results/structure/vocab_position.md`
-and `results/structure/headwords.md`. It would be refuted if the head-word register
+how the text is organised, not how it was encoded; see `results/structure/lexicon/vocab_position.md`
+and `results/structure/titles/headwords.md`. It would be refuted if the head-word register
 disappears on held-out pages.
 
 **Vocabulary layers (hypothesis).** The eight sections share 45 types — 20% of all
@@ -243,7 +243,7 @@ words from 2–7 sections. The layers differ in line structure: private words ar
 (7.0 vs 4.0), three times as often at line edges, and they open paragraphs (1.9% vs
 0.0%); the core is the short glue of the line middle. There is no sharp boundary — the
 role changes gradually; separate section dictionaries as discrete sets are not
-supported. See `results/structure/section_vocab_overlap.md` and `core_vs_private.md`.
+supported. See `results/structure/sections/section_vocab_overlap.md` and `core_vs_private.md`.
 It would be refuted if paragraph-initial private words stop differing from the rest
 on held-out pages.
 
@@ -255,25 +255,25 @@ word-to-word coupling by the last glyph it reproduces all eight within 8%
 from its own tables without a Latin source: the constructor describes, it does
 not explain. A dictionary attack on such a mechanism does not work: the code
 rebuilds the vocabulary (68% hapax) and there is no crib — repeats give no
-periodicity (`results/structure/repeat_periodicity.md`).
+periodicity (`results/structure/grammar/repeat_periodicity.md`).
 
 **The price of being a catalogue.** For the constructor to hit the herbal
 vocabulary it needs twice as many one-off insertions as Latin: 0.10 vs 0.04–0.08
 for types and 0.20 vs 0.00–0.10 for hapax. Only in the manuscript do the two
 diverge (0.10 and 0.20): each type comes with disproportionately many
 once-only words. The cost is visible: within drops from 1.65 to 1.34 at 0.20
-(`results/mechanisms/constructor_rate.md`).
+(`results/mechanisms/generators/constructor_rate.md`).
 
 **Letter padding in the jars (observation).** 106 prefixes and 79 suffixes occur
 only in the pharmaceutical section; about 70% of them are a common form plus one
 letter (`qool` → `qol`, `foyl` → `fol`). The 11 vowel cores are never padded.
 The layer is thin: 81% of all tokens have unaltered P/S; in the jars padded
-forms are 21.6% against 18.8% elsewhere — `results/structure/ps_clean.md`.
+forms are 21.6% against 18.8% elsewhere — `results/structure/hypotheses/ps_clean.md`.
 
 **The limit without a key.** If the manuscript is Decknamen (cover names instead of
 plant names), the word–meaning link is arbitrary and cannot be recovered statistically.
 Our data are consistent with this: labels do not recur in the text (label–headword
-overlap about 10%, `results/structure/internal_pairs.md`), names are reused across
+overlap about 10%, `results/structure/lexicon/internal_pairs.md`), names are reused across
 sections, and there is no pair with a known meaning. Statistics cannot distinguish
 Decknamen from a cipher without an external key; the conclusion "a description, not an
 explanation" holds in both cases.

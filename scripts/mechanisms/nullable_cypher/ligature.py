@@ -44,7 +44,7 @@ def main():
           "| мера | шифр | канон |", "|---|---|---|"]
     for k in ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"):
         md.append(f"| {k} | {m[k]:.3f} | {C.EVA[k]:.3f} |")
-    R.write(R.MECHANISMS, "nullable_cypher/ligature_tuned.md", "\n".join(md))
+    R.write(R.MECHANISMS, "generators/nullable_cypher/ligature_tuned.md", "\n".join(md))
     print("\n".join(md))
 
 

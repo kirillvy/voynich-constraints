@@ -58,7 +58,7 @@
 
 Что даёт шифрование латинского «Трактата о травах» (Tractatus de herbis,
 XV век, ~85 тыс. слов, 442 статьи; см. §2), рядом с травником рукописи
-(запись: `results/mechanisms/word_cipher.md`):
+(запись: `results/mechanisms/codes/word_cipher.md`):
 
 | вариант | типы | гапакс | длина | h2 | продолж. | топ-10 | внутри | стык |
 |---|---|---|---|---|---|---|---|---|
@@ -83,7 +83,7 @@ XV век, ~85 тыс. слов, 442 статьи; см. §2), рядом с т�
 разбирается обратно на *префикс + ядро + окончание* по тем же таблицам
 (96,8% слов). Каждый запуск перезаписывает свою запись в `results/mechanisms/` (`word_cipher.md`,
 `word_cipher_chain.md`, `constructor_null.md`); целевые строки — из
-`results/numbers/herbal_target.md` (травник — только абзацы, без заголовков и
+`results/numbers/ciphers/herbal_target.md` (травник — только абзацы, без заголовков и
 подписей; рукопись — `canon.EVA`). Константы пересобраны на текущую нормализацию:
 травник = строка «травник (цель)» в таблице выше (только абзацы); старое 3 866
 было целью, на которую модель настраивалась, и больше не используется.
@@ -100,8 +100,8 @@ XV век, ~85 тыс. слов, 442 статьи; см. §2), рядом с т�
 
 Следующий шаг — ручной: разметить настоящие части слов обычного текста и
 проверить их на отложенных страницах. Подробности — [article.md](docs/papers/article.md)
-§9–12, `results/structure/grammar_table.md`,
-`results/mechanisms/constructor_null.md`.
+§9–12, `results/structure/grammar/grammar_table.md`,
+`results/mechanisms/generators/constructor_null.md`.
 
 ---
 
@@ -261,13 +261,13 @@ docs/research/          обзор литературы и PDF (не в git)
 scripts/README.md       карта скриптов по папкам
 scripts/lib/            общие модули: метрики, корпус, шифр, декодер, устройство
 scripts/analysis/       измерения и проверки
-  numbers/ data/device_v1/ blind/ text/
+  numbers/ data/device/ blind/ text/
 scripts/mechanisms/     генераторы и шифры
   wheels/ paths/ disks/ ciphers/ generators/
 scripts/corpora/        сборка корпусов
 scripts/experiments/    разовые прогоны
   attacks/ cracking/ cribs/ schemes/ probes/
-data/                   корпуса, разметка (images/, words/), device_v1/, external/
+data/                   корпуса, разметка (images/, words/), device/, external/
 results/                сводные числа и таблицы
 voynich_words.xlsx      таблица слов и аффиксов
 pater_encoded.txt       «Отче наш», закодированный через диск омофонов
@@ -279,7 +279,7 @@ voynich_generated_sample.txt  образец сгенерированного т
 ```
 ./run -m scripts.analysis.numbers.baseline     # восемь чисел по всем корпусам
 ./run -m scripts.analysis.numbers.glyph_rebase         # то же на глифах
-./run -m scripts.corpora.build_device          # собрать data/device_v1/
+./run -m scripts.corpora.build_device          # собрать data/device/
 ./run -m scripts.lib.out.device        # прогнать устройство
 ```
 

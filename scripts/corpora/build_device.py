@@ -3,7 +3,7 @@ from scripts.lib.out import corpus
 """Собирает файлы устройства из корпуса: список слов, таблицу переходов,
 распределение длин строк и инвентарь колеса.
 
-Выход: data/device_v1/lexicon.tsv, data/device_v1/transitions.tsv, data/device_v1/lengths.tsv, data/device_v1/wheel.tsv
+Выход: data/device/lexicon.tsv, data/device/transitions.tsv, data/device/lengths.tsv, data/device/wheel.tsv
 Запуск: ./run -m scripts.corpora.build_device
 """
 import collections
@@ -35,7 +35,7 @@ for r in recs:
         lines.append(l)
         for w in l: sec_of[w][r.get("section")] += 1
 
-os.makedirs("data/device_v1", exist_ok=True)
+os.makedirs("data/device", exist_ok=True)
 
 freq = collections.Counter(w for l in lines for w in l)
 with open(_DEV.path(_DEV.LEXICON), "w", encoding="utf-8") as f:

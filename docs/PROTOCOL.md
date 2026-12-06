@@ -33,7 +33,7 @@
 (единственный источник); таблица для чтения — `docs/INDEX.md`. Здесь числа
 не дублируются: дубликат — это и есть будущий дрейф.
 
-Эталонные значения корпусов — `results/numbers/glyph_rebase.md` и `scripts/analysis/numbers/baseline.py`.
+Эталонные значения корпусов — `results/numbers/rebase/glyph_rebase.md` и `scripts/analysis/numbers/baseline.py`.
 
 ## 2. Порядок проверки
 
@@ -67,7 +67,7 @@
 
 **Ядро** — группы (раздел, рука, язык), которые находятся не дальше 2,5 MAD
 от медианы хотя бы по одной мерке. Выброшены четыре группы (они записаны
-в `results/numbers/subsets.md`): `cosmological`, `biological`, `рука 4`, `рука 5`.
+в `results/numbers/baseline/subsets.md`): `cosmological`, `biological`, `рука 4`, `рука 5`.
 
 Значения коридора — `CORE_BAND` в `scripts/lib/core/canon.py`; таблица — `docs/INDEX.md`.
 Посмотреть и пересчитать:
@@ -103,7 +103,7 @@ eps=0,10, share=0,35) садится в ядро по шести мерам из
 внутри 1,00). Отсюда два правила: вердикт выносят по нескольким зёрнам, а не по
 одному, и слепой режим обязателен — иначе подогнанное устройство выглядит принятым.
 
-Запись: [`results/numbers/acceptance.md`](../results/numbers/acceptance.md).
+Запись: [`results/numbers/acceptance/acceptance.md`](../results/numbers/acceptance/acceptance.md).
 
 ### Шаг 3. Перенос на чужие корпуса
 

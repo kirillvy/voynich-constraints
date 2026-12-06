@@ -8,7 +8,7 @@ when-to-use: Когда нужно прогнать скрипт репозит�
 
 ## 1. Корень и окружение
 
-Все скрипты читают `data/...` (включая `data/device_v1/`) и пишут в `results/...` относительно
+Все скрипты читают `data/...` (включая `data/device/`) и пишут в `results/...` относительно
 текущего каталога. Сначала встань в корень:
 
 ```bash
@@ -64,8 +64,8 @@ echo "exit=${PIPESTATUS[0]}"
 - `results/raw/*.txt|json|tsv` пишут скрипты `decisive.py`, `holdout.py`, `tune_*.py`,
   `anneal.py`, `subset_matrix.py`, `emlap_lemmas.py`.
 - Три скрипта **перезаписывают** markdown: `glyph_rebase.py` →
-  `results/numbers/glyph_rebase.md`, `subset_matrix.py` без аргументов →
-  `results/numbers/subsets.md`, `shorthand.py` → `results/mechanisms/shorthand.md`.
+  `results/numbers/rebase/glyph_rebase.md`, `subset_matrix.py` без аргументов →
+  `results/numbers/baseline/subsets.md`, `shorthand.py` → `results/mechanisms/codes/shorthand.md`.
   Перед запуском проверь `git status --short`, чтобы не потерять ручную правку.
 - Остальные ничего не записывают: результат оформляй по `voynich-result`.
 

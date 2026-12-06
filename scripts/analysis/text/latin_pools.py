@@ -53,7 +53,7 @@ def main():
            "Кандидаты — слова из пула с подходящей частотой; общий пул —",
            "слова, которые должны встречаться в любом разделе.",
            "Ограничения на пул уже проверены: частота+жанр оставляют 0–4",
-           "кандидата (`results/structure/crib_pool.md`)."]
+           "кандидата (`results/structure/labels/crib_pool.md`)."]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md[:16]))
 

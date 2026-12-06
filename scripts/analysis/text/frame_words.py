@@ -12,7 +12,7 @@
 свойство жанра, а не шифра.
 
 Запуск: ./run -m scripts.analysis.text.frame_words
-Пишет: results/structure/frame_words.md
+Пишет: results/structure/titles/frame_words.md
 """
 
 import collections

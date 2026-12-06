@@ -126,7 +126,7 @@ def main() -> None:
         "",
     ]
     results.write("numbers", "v101_map.md", "\n".join(lines))
-    print(f"units={len(rows)} wrote results/numbers/v101_map.md")
+    print(f"units={len(rows)} wrote results/numbers/rebase/v101_map.md")
 
 
 if __name__ == "__main__":

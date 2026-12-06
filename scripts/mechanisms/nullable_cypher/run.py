@@ -31,7 +31,7 @@ def main():
     lines.append("")
     lines.append("Вердикт: " + ("в коридоре ядра" if r["ok"] else
                                 "вне ядра: " + ", ".join(r["failed"])))
-    R.write(R.MECHANISMS, "nullable_cypher/example.md", "\n".join(lines))
+    R.write(R.MECHANISMS, "generators/nullable_cypher/example.md", "\n".join(lines))
     print("\n".join(lines))
 
 

@@ -49,4 +49,4 @@ words = timm.generate_words(lines=4300, seed=19)
 ## Проверка
 
 - `tests/test_timm.py`: детерминизм и совпадение первых строк с выводом джара.
-- Запись эксперимента: `results/mechanisms/timm_selfcitation.md`.
+- Запись эксперимента: `results/mechanisms/generators/timm_selfcitation.md`.

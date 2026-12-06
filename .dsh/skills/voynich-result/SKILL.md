@@ -10,13 +10,13 @@ when-to-use: Когда опыт закончен и его числа нужн�
 
 | раздел | что туда |
 |---|---|
-| `results/numbers/` | числа, методика, сравнение корпусов |
+| `results/numbers/` | числа, методика, сравнение корпусов (внутри — темы: `baseline/`, `rebase/`, `acceptance/`, `nulls/`, `ciphers/`, `claims/`) |
 | `results/device/` | устройство, подгонка, слепые тесты |
-| `results/structure/` | структура текста |
-| `results/mechanisms/` | механизмы и шифры |
+| `results/structure/` | структура текста (`sections/`, `labels/`, `words/`, `layout/`, `figures/`) |
+| `results/mechanisms/` | механизмы и шифры (`boundary/`, `ciphers/`, `codes/`, `generators/`, `cribs/`, `foreign/`) |
 | `results/archive/` | устаревшее, с причиной |
 
-Имя — латиницей, строчными, через `_`: `results/numbers/corpus_medit.md`.
+Имя — латиницей, строчными, через `_`, тема — подкаталог: `results/numbers/baseline/corpus_medit.md`.
 Новый опыт — новый файл; старый не перезаписывай, а помечай устаревшим.
 
 ## 2. Обязательные поля
@@ -75,7 +75,7 @@ when-to-use: Когда опыт закончен и его числа нужн�
 тоже. Коммить их вместе, с префиксом `results:`:
 
 ```bash
-git add results/numbers/<файл>.md scripts/analysis/numbers/<скрипт>.py
+git add results/numbers/<тема>/<файл>.md scripts/analysis/numbers/<скрипт>.py
 git commit -m "results: <что проверено>"
 ```
 

@@ -82,7 +82,7 @@
    | `out/provenance.py` | след генерации: команда запуска, HEAD и дата коммита в `.md` | `L4n` |
    | `text/regexes.py` | именованные регулярки с комментарием «зачем» | `L4i` |
    | `out/record.py` | типизированная запись: json → таблица (`results/data/`) | `L5` |
-   | `out/outputs.py` | инвентарь того, что проект пишет (`results/`, `data/`, `data/device_v1/`) | `L6` |
+   | `out/outputs.py` | инвентарь того, что проект пишет (`results/`, `data/`, `data/device/`) | `L6` |
 
 10. **Число в тексте — только со ссылкой на файл.** Источник канонических чисел
    один — `scripts/lib/core/canon.py`; таблица в `docs/INDEX.md` генерируется из него
@@ -114,7 +114,7 @@ scripts/             код, по папкам (lib, analysis, mechanisms, exper
                      lib/ разбит на core/ text/ out/ cipher/
 data/                данные: third_party/ (чужие тексты, не в git), corpora/ (наши),
                      images/ и words/ (разметка), external/ (внешние списки),
-                     device_v1/ (устройство), notes/; правила — data/README.md
+                     device/ (устройство), notes/; правила — data/README.md
 results/             архив опытов, по разделам; INDEX.md — что где
 .dsh/skills/         переиспользуемые процедуры (см. ниже)
 .dsh/agents/         роли субагентов (см. ниже)

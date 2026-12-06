@@ -74,7 +74,7 @@ def main():
            "Это содержательные слова, общие для тем (растение, свойство, место).", "",
            "Криб требует внешней привязки (параллельный текст или",
            "двуязычная разметка), а не частотного профиля — как и в",
-           "`results/numbers/crib_control.md`."]
+           "`results/mechanisms/cribs/crib_control.md`."]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md[:14]))
 

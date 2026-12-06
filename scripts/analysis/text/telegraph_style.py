@@ -12,7 +12,7 @@
 стоять в статье на своём месте (начало/середина), а не ровно по всей статье.
 
 Запуск: ./run -m scripts.analysis.text.telegraph_style
-Пишет: results/structure/telegraph_style.md
+Пишет: results/structure/lexicon/telegraph_style.md
 """
 
 import collections

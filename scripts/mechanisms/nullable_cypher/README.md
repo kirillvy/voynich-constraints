@@ -15,7 +15,7 @@
 ## Кто какую меру двигает (абляция)
 
 Прогон: `./run -m scripts.mechanisms.nullable_cypher.ablation`
-(запись `results/mechanisms/nullable_cypher_ablation.md`).
+(запись `results/mechanisms/generators/nullable_cypher/ablation.md`).
 
 **Шифратор** задаёт структуру: h2, продолжения, внутри, топ-10.
 **Нулевой слой** задаёт разнообразие и стык: типы, гапакс, стык (и +0,5 длины).
@@ -43,7 +43,7 @@ matrix.py      перебор комбинаций и таблица расст�
 ```
 
 Прогон: `./run -m scripts.mechanisms.nullable_cypher.matrix`
-(пишет `results/mechanisms/nullable_cypher/matrix.md`, 15 лучших).
+(пишет `results/mechanisms/generators/nullable_cypher/matrix.md`, 15 лучших).
 
 Лучшая комбинация на 12 тыс. слов: `syllables × table × marker × chain` —
 гапакс 71,2 / длина 4,77 / h2 2,61 / продолжения 7,98 / топ-10 34,6 /

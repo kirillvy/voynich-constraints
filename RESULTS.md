@@ -62,7 +62,7 @@ is run on glyphs: the conclusion does not change when the ruler is swapped — t
 with prose remains (within 1.50 vs 0.52–0.91; top-10 34.2% vs 14.4–18.6%).
 
 **Comparison with corpora** — strictly 30,000 tokens; here the manuscript has 6,298
-types (`compare.py`, `results/numbers/compare.md`):
+types (`compare.py`, `results/numbers/baseline/compare.md`):
 
 | measure | manuscript | twelve corpora + synthetic control |
 |---|---|---|
@@ -93,8 +93,8 @@ boundary 0.07–0.13. At equal volume (windows of 800 tokens, by lines) the diff
 remain, and for continuations the spread even narrows (1.84 → 1.41): size does not
 explain them. Hence the sections have different inventories and transition tables, and
 the common corridor describes the manuscript's average, not its parts. Records:
-`results/numbers/section_corridor.md`, `results/numbers/section_corridor_volume.md`,
-`results/structure/section_transitions.md`.
+`results/numbers/acceptance/section_corridor.md`, `results/numbers/acceptance/section_corridor_volume.md`,
+`results/structure/sections/section_transitions.md`.
 
 ## 3. How the manuscript differs from all corpora
 
@@ -155,7 +155,7 @@ glyphs — 34.2% and 1.50; the ratio is the same). This pair is the main divide.
 
 ## 5. The device
 
-A device “word list + transition table + queue + line widths” was built (`data/device_v1/`,
+A device “word list + transition table + queue + line widths” was built (`data/device/`,
 `scripts/analysis/device/`). It reproduces the eight numbers with an error of about
 1.2% — but only if the list and the table are taken from the manuscript itself. Given a
 foreign text, the same machine produces ordinary prose: mean error 37–44%, up to 96% on

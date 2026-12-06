@@ -8,7 +8,7 @@
 до последней страницы.
 
 Запуск: ./run -m scripts.analysis.text.vocab_end
-Пишет: results/structure/vocab_position.md
+Пишет: results/structure/lexicon/vocab_position.md
 """
 
 import collections

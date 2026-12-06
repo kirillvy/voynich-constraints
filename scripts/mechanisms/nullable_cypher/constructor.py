@@ -52,7 +52,7 @@ def main():
         md.append(f"| {name} | {m[k]:.3f} | {target[k]:.3f} | {C.EVA[k]:.3f} |")
     md += ["", "## Как воспроизвести", "",
            "```bash", "./run -m scripts.mechanisms.nullable_cypher.constructor", "```"]
-    R.write(R.MECHANISMS, f"nullable_cypher/{NAME}.md", "\n".join(md))
+    R.write(R.MECHANISMS, f"generators/nullable_cypher/{NAME}.md", "\n".join(md))
     print("\n".join(md))
 
 

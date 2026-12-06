@@ -41,13 +41,13 @@ MedLat, шум оценки на коротком объёме, обучение
 | Martino | 5 241 | 0,105 | 0,137 | +0,032 |
 | Pliny | 9 992 | 0,024 | 0,047 | +0,023 |
 
-Запись: [`results/mechanisms/boundary_transfer.md`](../../results/mechanisms/boundary_transfer.md).
+Запись: [`results/mechanisms/boundary/boundary_transfer.md`](../../results/mechanisms/boundary/boundary_transfer.md).
 
 Запасные корпуса (тот же скрипт с `--keys`, по 30 000 токенов): Dante Δ +0,010,
 Medit +0,004, MedLat +0,007, EMLAP +0,003 — все в допуске 0,02.
-Запись: [`results/mechanisms/boundary_spare.md`](../../results/mechanisms/boundary_spare.md).
+Запись: [`results/mechanisms/boundary/boundary_spare.md`](../../results/mechanisms/boundary/boundary_spare.md).
 
-Структура стыка: [`results/mechanisms/boundary_structure.md`](../../results/mechanisms/boundary_structure.md).
+Структура стыка: [`results/mechanisms/boundary/boundary_structure.md`](../../results/mechanisms/boundary/boundary_structure.md).
 
 ## Что это значит
 

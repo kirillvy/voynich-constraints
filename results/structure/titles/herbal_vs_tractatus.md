@@ -18,7 +18,7 @@
 Слова: доля слов ≤2 знаков 11,0% против 15,0%; рамка (`daiin` 84% статей)
 против латинских `et` 100%, `in` 93%, `est` 92%.
 
-Рукопись: `results/structure/herbal_volume.md`, `frame_words.md`,
+Рукопись: `results/structure/titles/herbal_volume.md`, `frame_words.md`,
 `telegraph_style.md`, `article_cut.md`. Tractatus: `data/third_party/tractatus.txt`
 через `corpora.load("tractatus")`, срез по лекарственным формам — `article_cut.py`.
 Числа рукописи — по абзацам травника (`eva_lines.jsonl`, section=herbal,

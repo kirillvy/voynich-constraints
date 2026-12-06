@@ -1,7 +1,7 @@
 """Пересчёт восьми чисел на глифах: ch/sh/cth/ckh/cfh/cph = один знак.
 
 Печатает таблицу «рукопись (EVA) / рукопись (глифы) / устройство / корпуса»
-и пишет results/numbers/glyph_rebase.md.
+и пишет results/numbers/rebase/glyph_rebase.md.
 Запуск из корня репозитория: ./run -m scripts.analysis.numbers.glyph_rebase
 """
 import os as _os
@@ -51,4 +51,4 @@ if __name__ == "__main__":
            + head + "\n" + table + "\n")
     _os.makedirs("results", exist_ok=True)
     R.write(R.NUMBERS, R.GLYPH, out)
-    rep.note("\nзаписано results/numbers/glyph_rebase.md")
+    rep.note("\nзаписано results/numbers/rebase/glyph_rebase.md")

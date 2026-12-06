@@ -34,4 +34,4 @@
 Полный каталог — 283 строки (140 raw-знаков); в файл внесены только основные знаки,
 нужные для слогов словаря (`ch → 1`, `sh → 2`, `iin → m`, `qo → 4o`). Редкие
 варианты одного знака не нужны: они различают почерк, а не слог. Сборка слогов —
-`scripts/analysis/annotations/v101_map.py` → `results/numbers/v101_map.md`.
+`scripts/analysis/annotations/v101_map.py` → `results/numbers/rebase/v101_map.md`.

@@ -12,7 +12,7 @@
 
     ./run -m scripts.experiments.nulls.within_nulls
 
-Запись: results/mechanisms/within_nulls.md.
+Запись: results/mechanisms/generators/within_nulls.md.
 """
 import collections
 import itertools

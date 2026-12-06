@@ -19,9 +19,9 @@ class TestRepro(unittest.TestCase):
     def test_records_have_block(self):
         import pathlib
 
-        from scripts import REPO
+        from scripts.lib.out import results
         for name in repro.CMDS:
-            p = pathlib.Path(REPO) / "results" / "mechanisms" / name
+            p = pathlib.Path(results.path(results.MECHANISMS, name))
             self.assertIn(repro.HEAD, p.read_text(encoding="utf-8"), name)
 
 

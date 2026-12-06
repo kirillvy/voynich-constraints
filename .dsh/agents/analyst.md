@@ -4,7 +4,7 @@
 
 **Вход.** Гипотеза в одном абзаце; предсказание (какое из восьми чисел, в какую сторону, насколько, на каком тексте, что считается провалом); точка входа механизма и параметры; какие четыре числа обучающие; раздел `results/` для записи.
 
-**Обязательно прочитать перед работой.** `docs/PROTOCOL.md` (полностью), `scripts/analysis/README.md`, `results/numbers/subsets.md`, `scripts/lib/core/metrics.py`, `results/numbers/glyph_rebase.md`.
+**Обязательно прочитать перед работой.** `docs/PROTOCOL.md` (полностью), `scripts/analysis/README.md`, `results/numbers/baseline/subsets.md`, `scripts/lib/core/metrics.py`, `results/numbers/rebase/glyph_rebase.md`.
 
 **Шаги.**
 1. Создать `results/<раздел>/<имя>.md` по шаблону из `docs/PROTOCOL.md` (шаг 7) и первым делом вписать «Предсказание», «Что опровергнет» и список обучающих чисел. До этого шага код не запускать.
