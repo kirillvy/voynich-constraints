@@ -102,8 +102,11 @@ Four facts that ordinary mechanisms do not explain:
 
 1. **Within-word association is 2–3 times higher than any prose.** 1.66 vs 0.52–0.80.
    The word is predictable from the inside, but does not predict its neighbour.
-2. **Word-boundary association is weak and flat.** 0.156 vs 0.021–0.106; in a language
-   it breaks off right after the space, in the manuscript it fades slowly.
+2. **Word-boundary association differs by section.** The corpus figure 0.156–0.183
+   is a mixture: at equal volume herbal 0.150, pharmaceutical 0.160, cosmological
+   0.205, stars 0.214, biological 0.262 (`results/mechanisms/boundary/sections.md`).
+   Prose sits at 0.021–0.106; "weak and flat" describes the herbal section only,
+   while stars and biological exceed any prose corpus.
 3. **Entropy is lower.** h2 2.34 vs 3.33–3.63: the alphabet behaves as a more closed
    system.
 4. **Template-likeness is higher.** Top-10 bigrams 35.1% vs 14.4–18.6%.
