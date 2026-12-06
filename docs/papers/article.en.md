@@ -407,7 +407,10 @@ function-word layer.
 The closest ME register is the cookery roll *The Forme of Cury* (1390): at equal
 3,000 words, within 1.33 vs 1.43 in the manuscript, but h2 3.20 vs 2.61, and its
 head is `and` 13.5%, `take` 7.3%, `hem` 6.9% - a function-word layer the manuscript
-does not have. Only the within measure moves toward the manuscript.
+does not have. Only the within measure moves toward the manuscript. At the full 30,000-word volume (two 15th-century cookery books, ed. Austin)
+within is 1.17, boundary 0.221, h2 3.37, length 3.99: the register moves within
+and boundary toward the manuscript, but h2, length and hapax do not, and the head
+is again function words (`and` 8.4%, `a` 3.8%, `take` 2.7%).
 
 What holds: Vatne's names are real words in v101 (49.1% match their own folio
 exactly, 31% are the first token of a line); his "unknown alphabet" agrees with
