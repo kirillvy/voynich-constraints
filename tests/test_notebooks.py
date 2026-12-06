@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 NOTEBOOK = ROOT / "notebooks" / "01_dictionary.ipynb"
 AMBIGUITY = ROOT / "notebooks" / "01b_ambiguity.ipynb"
 JARS = ROOT / "notebooks" / "02_jars.ipynb"
+ROOTS = ROOT / "notebooks" / "03_roots.ipynb"
 
 
 def run_notebook(notebook, out):
@@ -483,6 +484,43 @@ class TestAmbiguityNotebook(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "executed.ipynb"
             nb = run_notebook(AMBIGUITY, out)
+        errors = [o for cell in nb.cells
+                  for o in cell.get("outputs", []) if o.get("output_type") == "error"]
+        self.assertEqual(errors, [], f"ошибки в ячейках: {errors}")
+
+
+class TestRoots(unittest.TestCase):
+    def test_images_are_available(self):
+        images = V.image_files()
+        self.assertGreaterEqual(len(images), 200)
+        self.assertIn("001.jpg", images)
+        self.assertIn("yale-1037112.jpg", images)
+
+    def test_prefilled_yale_box(self):
+        box = V.jar_box("otorchety")
+        self.assertEqual(box["image"], "yale-1037112.jpg")
+        self.assertAlmostEqual(float(box["x"]), 21.59, places=1)
+        self.assertEqual(V.image_for_page("f88r"), "yale-1037112.jpg")
+        self.assertIn("yale-pages/yale-1037112.jpg", V.image_src("yale-1037112.jpg"))
+
+    def test_overlay_draws_red_box(self):
+        html = V.overlay_html("001.jpg", {"x": "10", "y": "20", "w": "30", "h": "5"})
+        self.assertIn("/files/data/third_party/voynich-images/001.jpg", html)
+        self.assertIn("border:3px solid #d62728", html)
+        self.assertIn("left:10.00%", html)
+
+    def test_candidate_bases_and_pages(self):
+        bases = V.candidate_bases("otorchety")
+        self.assertIn("otor+chety", bases)
+        pages = V.candidate_pages("otor")
+        self.assertTrue(pages)
+        self.assertIn("page", pages[0])
+
+class TestRootsNotebook(unittest.TestCase):
+    def test_roots_notebook_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "executed.ipynb"
+            nb = run_notebook(ROOTS, out)
         errors = [o for cell in nb.cells
                   for o in cell.get("outputs", []) if o.get("output_type") == "error"]
         self.assertEqual(errors, [], f"ошибки в ячейках: {errors}")

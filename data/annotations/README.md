@@ -85,6 +85,15 @@ source, pages, updated`. Пишется ноутбуком `notebooks/01_diction
 описывает ровно одну допустимую операцию (ADR-0011), например `−префикс ol`
 или `−суффикс y`.
 
+## Корни банок (`image_pages.tsv`, `jar_boxes.tsv`, `root_matches.tsv`)
+
+`image_pages.tsv`: `page, image, note, updated` — какая страница рукописи
+какому файлу скана соответствует. `jar_boxes.tsv`: `label, image, x, y, w, h,
+note, updated` — красная рамка подписи в процентах от картинки. `root_matches.tsv`:
+`label, base, page, verdict, note, updated` — ручной вердикт «похоже / не похоже».
+Пишет `notebooks/03_roots.ipynb`; координаты в опубликованных данных не
+публикуются, поэтому это разметка, а не готовый слой.
+
 ## Алфавит v101 (`v101_alphabet.tsv`)
 
 `v101, eva, raw, family, note` — соответствия транслитерации Glen Claston
