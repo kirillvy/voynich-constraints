@@ -421,6 +421,23 @@ class TestJars(unittest.TestCase):
         self.assertTrue(comps)
         self.assertEqual((comps[0]["left"], comps[0]["right"]), ("otor", "chety"))
 
+    def test_two_edit_candidate_for_unmatched(self):
+        rows = V.two_edit_candidates("okoraldy")
+        self.assertTrue(rows)
+        self.assertIn("okaldy", [r["base"] for r in rows])
+        self.assertEqual(rows[0]["edits"], 2)
+        self.assertTrue(rows[0]["operation"].startswith("2 правки"))
+
+    def test_alternatives_prefer_compound_then_two_edits(self):
+        rows = V.alternatives("otorchety")
+        self.assertTrue(rows)
+        self.assertEqual(rows[0]["kind"], "compound")
+
+    def test_alternatives_keep_single_mutation(self):
+        rows = V.alternatives("oldar")
+        self.assertTrue(rows)
+        self.assertEqual(rows[0]["base"], "dar")
+
     def test_compound_candidate_can_be_saved(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "jar_interpretations.tsv"

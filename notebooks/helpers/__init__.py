@@ -45,6 +45,7 @@ from notebooks.helpers.display import (
 )
 from notebooks.helpers.gate import coverage, gate, gate_html
 from notebooks.helpers.jars import (
+    alternatives,
     compound_candidates,
     compound_splits,
     ensure_interpretations,
@@ -56,6 +57,7 @@ from notebooks.helpers.jars import (
     readings,
     remove_interpretation,
     save_interpretation,
+    two_edit_candidates,
 )
 from notebooks.helpers.progress import (
     decomposition_stats,
@@ -130,6 +132,7 @@ __all__ = [
     "VOCAB",
     "VOCAB_PATH",
     "all_decompositions",
+    "alternatives",
     "ambiguity_rows",
     "ambiguity_stats",
     "available_corpora",
@@ -196,6 +199,7 @@ __all__ = [
     "split_text",
     "status",
     "top_words",
+    "two_edit_candidates",
     "type_meta",
     "unassigned",
     "undefer_entry",

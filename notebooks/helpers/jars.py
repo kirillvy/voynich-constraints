@@ -233,6 +233,113 @@ def compound_candidates(label: str, limit: int = 3) -> list[dict]:
     return out
 
 
+def _lev_ops(a: str, b: str, max_edits: int = 2) -> tuple[str, ...] | None:
+    """Вернуть операции превращения `a` в `b` или None, если правок больше."""
+    if abs(len(a) - len(b)) > max_edits:
+        return None
+    n, m = len(a), len(b)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = i
+    for j in range(m + 1):
+        dp[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            dp[i][j] = min(
+                dp[i - 1][j] + 1,
+                dp[i][j - 1] + 1,
+                dp[i - 1][j - 1] + (a[i - 1] != b[j - 1]),
+            )
+    if dp[n][m] > max_edits:
+        return None
+    ops: list[str] = []
+    i, j = n, m
+    while i or j:
+        if i and j and a[i - 1] == b[j - 1] and dp[i][j] == dp[i - 1][j - 1]:
+            i, j = i - 1, j - 1
+        elif i and j and dp[i][j] == dp[i - 1][j - 1] + 1:
+            ops.append(f"{a[i - 1]}→{b[j - 1]}")
+            i, j = i - 1, j - 1
+        elif i and dp[i][j] == dp[i - 1][j] + 1:
+            ops.append(f"−{a[i - 1]}")
+            i -= 1
+        elif j and dp[i][j] == dp[i][j - 1] + 1:
+            ops.append(f"+{b[j - 1]}")
+            j -= 1
+        else:
+            return None
+    return tuple(reversed(ops))
+
+
+def reliability(frequency: int, sections: int, pages: int = 0) -> str:
+    """Грубая оценка опоры; не заменяет решение человека."""
+    if frequency >= 20 and sections >= 3:
+        return "сильная"
+    if frequency >= 5 and sections >= 2:
+        return "средняя"
+    if frequency >= 2:
+        return "слабая"
+    return "очень слабая"
+
+
+def two_edit_candidates(label: str, limit: int = 5, pool: set[str] | None = None) -> list[dict]:
+    """Слова корпуса, отличающиеся от подписи ровно двумя правками.
+
+    Это расширение ADR-0011 для подписей без однооперационного кандидата.
+    Две правки — уже не «мутация» в смысле ADR; строки помечаются `kind=mutation2`.
+    """
+    counts = words()
+    if pool is None:
+        pool = set(counts)
+    out: list[dict] = []
+    for base in pool:
+        if len(base) < 2:
+            continue
+        ops = _lev_ops(label, base, 2)
+        if ops is None or len(ops) != 2:
+            continue
+        sections, pages = _entry_sections(base)
+        out.append({
+            "label": label,
+            "base": base,
+            "operation": "2 правки: " + ", ".join(ops),
+            "kind": "mutation2",
+            "edits": 2,
+            "frequency": counts.get(base, 0),
+            "sections": sections,
+            "pages": pages,
+            "readings": readings(base),
+            "label_frequency": counts.get(label, 0),
+            "reliability": reliability(counts.get(base, 0), sections, pages),
+        })
+    out.sort(key=lambda r: (-r["frequency"], -r["sections"], len(r["base"]), r["base"]))
+    return out[:limit]
+
+
+def alternatives(label: str, limit: int = 8) -> list[dict]:
+    """Все альтернативы подписи: одна правка, состав или две правки.
+
+    Для подписей с однооперационным кандидатом двухправковые не ищем: это
+    размывает выбор. Для остальных сначала показываем составные чтения, затем
+    две правки.
+    """
+    one = match_label(label, limit=limit)
+    if one:
+        real = [r for r in one if r["operation"] != "="] or one
+        rows = [{**r, "kind": "mutation", "edits": 1,
+                 "reliability": reliability(r["frequency"], r["sections"], r["pages"])}
+                for r in real]
+        rows.sort(key=lambda r: (r["rank"], -r["frequency"], len(r["base"])))
+        return rows
+    rows = []
+    for c in compound_candidates(label, limit=3):
+        rows.append({**c, "edits": 0,
+                     "reliability": "средняя" if c["frequency"] >= 10 else "слабая"})
+    rows.extend(two_edit_candidates(label, limit=limit))
+    rows.sort(key=lambda r: (0 if r["kind"] == "compound" else 1, -r["frequency"]))
+    return rows[:limit]
+
+
 def jar_stats() -> dict:
     labels = jar_labels()
     matched = 0
