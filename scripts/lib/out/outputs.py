@@ -8,6 +8,7 @@
     from scripts.lib.out.outputs import DIRS, KNOWN
     python3 -m scripts.lib.outputs        # что где лежит и что не зарегистрировано
 """
+import fnmatch
 import os
 
 from scripts import REPO as ROOT  # корень репозитория
@@ -43,7 +44,7 @@ KNOWN = {
     os.path.join("data", "annotations"): {"labels.tsv", "botanical_list.json",
                                        "jar_pairs.tsv", "word_parts.tsv",
                                           "simon_names.tsv", "simon_items.txt", "simon_items.tsv", "simon_plants.txt", "README.md",
-                                          "vocabulary.tsv"},
+                                          "vocabulary.tsv", "deferred.tsv"},
     os.path.join("data", "corpora"): {"surzhyk.txt"},
     os.path.join("data", "notes"): {"summa_perfectionis.md"},
 }
@@ -64,8 +65,11 @@ def audit():
         for f in sorted(os.listdir(full)):
             if f.startswith(".") or f == "README.md":
                 continue
-            if f not in KNOWN.get(d, ()):
-                unknown.append(os.path.join(d, f))
+            if f in KNOWN.get(d, ()):
+                continue
+            if any(fnmatch.fnmatch(f, pat) for pat in KNOWN_PATTERNS.get(d, ())):
+                continue
+            unknown.append(os.path.join(d, f))
     return unknown
 
 def show():

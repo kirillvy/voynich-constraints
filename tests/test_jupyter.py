@@ -55,8 +55,105 @@ class TestVocabulary(unittest.TestCase):
             V.save_entry("daiin", confidence="уверен", path=self.path)
 
     def test_split_suggestion_is_from_inventory(self):
-        self.assertEqual(V.split_suggestion("qokaiin"), ("qo", "k", "aiin"))
-        self.assertEqual(V.split_suggestion("chol"), ("ch", "", "ol"))
+        # пустой словарь: подсказка только из колеса, как раньше
+        self.assertEqual(V.split_suggestion("qokaiin", voc={}), ("qo", "k", "aiin"))
+        self.assertEqual(V.split_suggestion("chol", voc={}), ("ch", "", "ol"))
+
+    def test_ensure_new_vocabulary_has_header(self):
+        self.assertTrue(V.ensure_vocabulary(self.path))
+        lines = self.path.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(lines[0].split("\t"), list(V.COLUMNS))
+
+
+class TestLearnedSyllables(unittest.TestCase):
+    """Слоги из решений человека: `da·iin`, жадный `iin` и полное разложение."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self.tmp.name) / "vocabulary.tsv"
+        V.save_entry("daiin", "da", "", "iin", path=self.path)
+        V.save_entry("qokaiin", "qo", "ka", "iin", path=self.path)
+        V.save_entry("ol", "", "ol", "", path=self.path)
+        self.voc = V.vocabulary(self.path)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_suggestion_uses_learned_units(self):
+        self.assertEqual(V.split_suggestion("daiin", voc=self.voc), ("da", "", "iin"))
+        self.assertEqual(V.split_suggestion("daiiin", voc=self.voc), ("da", "i", "iin"))
+        self.assertEqual(V.split_suggestion("ol", voc=self.voc), ("", "ol", ""))
+
+    def test_decompose_is_greedy_and_complete(self):
+        units = V.learned_units(self.voc)
+        self.assertEqual(V.decompose("daiin", units), ["da", "iin"])
+        self.assertIsNone(V.decompose("daiiin", units))
+        self.assertIn("da", V.learned_parts(self.voc))
+
+    def test_long_ending_is_highlighted(self):
+        r = V.split_check("daiiin", "da", "ii", "in", voc=self.voc)
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["suggested"], ("da", "i", "iin"))
+        self.assertIn("iin", r["hint"])
+
+    def test_glyph_check_still_works(self):
+        self.assertTrue(V.split_check("chol", "ch", "", "ol")["ok"])
+        self.assertTrue(V.split_check("ol", "", "ol", "")["ok"])
+        self.assertFalse(V.split_check("chol", "c", "hol", "")["ok"])
+
+
+class TestPriorityAndDeferred(unittest.TestCase):
+    """Поток: сначала слова во всех разделах, затем частые; отложенные скрыты."""
+
+    def test_priority_sorts_by_sections_then_frequency(self):
+        rows = V.priority_words(limit=50)
+        self.assertTrue(rows)
+        keys = [(-r["разделов"], -r["частота"]) for r in rows]
+        self.assertEqual(keys, sorted(keys))
+        self.assertEqual(rows[0]["разделов"], max(r["разделов"] for r in rows))
+
+    def test_all_sections_filter(self):
+        n = len(V.sections_with_text("paragraph"))
+        self.assertGreaterEqual(n, 3)
+        rows = V.priority_words(min_sections=n, limit=20)
+        self.assertTrue(rows)
+        self.assertTrue(all(r["разделов"] >= n for r in rows))
+
+    def test_defer_hides_and_returns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            path, dpath = tmp / "vocabulary.tsv", tmp / "deferred.tsv"
+            V.defer_entry("aiin", path=dpath)
+            self.assertIn("aiin", V.deferred_words(dpath))
+            self.assertNotEqual(V.next_unsplit(path=path, deferred_path=dpath), "aiin")
+            self.assertTrue(V.undefer_entry("aiin", path=dpath))
+            self.assertNotIn("aiin", V.deferred_words(dpath))
+
+
+class TestProgress(unittest.TestCase):
+    """Сколько разобрано/назначено/разлагается и сколько осталось."""
+
+    def test_empty_vocabulary(self):
+        pr = V.progress(voc={})
+        self.assertEqual(pr["types_split"], 0)
+        self.assertEqual(pr["types_done"], 0)
+        self.assertEqual(pr["decomposition"]["types_full"], 0)
+        self.assertGreater(pr["remaining_split"], 0)
+
+    def test_split_counts_as_split_not_assigned(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "vocabulary.tsv"
+            V.save_entry("daiin", "da", "", "iin", path=path)
+            pr = V.progress(path=path)
+            self.assertGreaterEqual(pr["types_split"], 1)
+            self.assertEqual(pr["types_done"], 0)
+            self.assertGreater(pr["decomposition"]["types_full"], 0)
+
+    def test_html_has_numbers(self):
+        h = V.progress_html(V.progress())
+        for word in ("Прогресс", "разбор", "полное разложение"):
+            self.assertIn(word, h)
+        self.assertIn(".v-bar", h)
 
 
 class TestNumbersAgree(unittest.TestCase):
