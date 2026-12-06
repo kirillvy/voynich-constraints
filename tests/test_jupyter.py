@@ -155,6 +155,12 @@ class TestProgress(unittest.TestCase):
             self.assertIn(word, h)
         self.assertIn(".v-bar", h)
 
+    def test_missing_list_is_top_frequency(self):
+        counts = V.words()
+        d = V.decomposition_stats(voc={})
+        expected = sorted(counts.values(), reverse=True)[:12]
+        self.assertEqual([n for _, n in d["missing"]], expected)
+
 
 class TestNumbersAgree(unittest.TestCase):
     def test_coverage_totals_match_corpus(self):

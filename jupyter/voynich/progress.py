@@ -29,11 +29,12 @@ def decomposition_stats(voc=None, line_type="paragraph"):
         if seg is not None:
             full_types += 1
             full_tokens += n
-        elif len(missing) < 12:
+        else:
             missing.append((w, n))
     total_types = len(cnt)
     total_tokens = sum(cnt.values())
     missing.sort(key=lambda x: -x[1])
+    missing = missing[:12]
     return {
         "types_full": full_types,
         "types_total": total_types,
