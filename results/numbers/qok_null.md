@@ -25,4 +25,4 @@
 - Это не доказательство нуля: JSD по разделам грубая; нужен пословный контекст (соседи, позиция в строке).
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.qok_null` · *HEAD:* `30b19b877e5fdf3dfbdc0ee2c611f61c57c90b02` · *Дата:* `2026-12-06T17:01:32+03:00`
+*Команда:* `./run -m scripts.experiments.probes.qok_null` · *HEAD:* `a63ed6f172b4ca83e4d2d191cbc4e47a92b493e9` · *Дата:* `2026-12-06T17:02:01+03:00`
