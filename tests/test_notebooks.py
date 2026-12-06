@@ -531,6 +531,10 @@ class TestRoots(unittest.TestCase):
         self.assertIn("border:3px solid #d62728", html)
         self.assertIn("v-lens", html)
 
+    def test_one_image_has_several_page_bindings(self):
+        self.assertEqual(V.pages_for_image("yale-1006251.jpg"), ["f102r1", "f102r2"])
+        self.assertEqual(V.pages_for_image("yale-1006233.jpg"), ["f88v", "f89r1", "f89r2"])
+
     def test_approx_box_is_yellow_and_captioned(self):
         box = V.jar_box("korainy")
         self.assertTrue(box)

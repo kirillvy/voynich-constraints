@@ -74,6 +74,11 @@ def page_images() -> dict[str, str]:
     return {row["page"]: row["image"] for row in _read(IMAGE_PAGES) if row.get("page") and row.get("image")}
 
 
+def pages_for_image(image: str) -> list[str]:
+    """Все фолио, привязанные к одному скану (у фолдаута их несколько)."""
+    return sorted(page for page, name in page_images().items() if name == image)
+
+
 def image_order() -> dict[str, str]:
     """Фолио/разворот → номер скана Astrid64 (001.jpg … 208.jpg)."""
     return {row["page"]: row["image"] for row in _read(IMAGE_ORDER) if row.get("page") and row.get("image")}
