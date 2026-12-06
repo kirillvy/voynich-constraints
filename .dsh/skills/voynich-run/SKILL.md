@@ -65,7 +65,7 @@ echo "exit=${PIPESTATUS[0]}"
   `anneal.py`, `subset_matrix.py`, `emlap_lemmas.py`.
 - Три скрипта **перезаписывают** markdown: `glyph_rebase.py` →
   `results/numbers/rebase/glyph_rebase.md`, `subset_matrix.py` без аргументов →
-  `results/numbers/baseline/subsets.md`, `shorthand.py` → `results/mechanisms/codes/shorthand.md`.
+  `results/numbers/baseline/subsets.md`, `shorthand.py` → `results/mechanisms/codes/word_cipher/shorthand.md`.
   Перед запуском проверь `git status --short`, чтобы не потерять ручную правку.
 - Остальные ничего не записывают: результат оформляй по `voynich-result`.
 

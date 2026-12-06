@@ -131,7 +131,7 @@ CLI печатает образец и паспорт, а меры — толь�
 
 ## Результат
 
-Прогон записан в [`results/mechanisms/generators/syllable_null.md`](../../results/mechanisms/generators/syllable_null.md)
+Прогон записан в [`results/mechanisms/generators/syllables/syllable_null.md`](../../results/mechanisms/generators/syllables/syllable_null.md)
 (`./run -m scripts.mechanisms.generators.syllable_null`). Меры на глифах,
 30 000 слов, зерно 1:
 
@@ -173,7 +173,7 @@ CLI печатает образец и паспорт, а меры — толь�
 
 | задача | итог |
 |---|---|
-| Записать прогон генератора в `results/` | закрыто: `results/mechanisms/generators/syllable_null.md`, 1 мера из 7 |
+| Записать прогон генератора в `results/` | закрыто: `results/mechanisms/generators/syllables/syllable_null.md`, 1 мера из 7 |
 | Слепой прогон по страницам | снято: у `decompositions.tsv` нет разметки по страницам |
 | Перенос на Cucina/Martino/Summa | снято: механизм не прошёл первый режим |
 | Сравнить с конструктором P/C/S | закрыто: конструктор держит стык и гапакс за счёт словаря и таблицы `T3`, слоговый генератор — нет |

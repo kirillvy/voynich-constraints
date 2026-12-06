@@ -162,8 +162,8 @@ def main(argv=None):
         md.append(f"| {k} | {ms[k]:.3f} | [{lo}, {hi}] | "
                   f"{'да' if lo <= ms[k] <= hi else 'нет'} |")
     md += ["", "Пример: `" + " ".join(gen[:12]) + "`"]
-    R.write(R.MECHANISMS, "generators/syllable_units_generator.md", "\n".join(md))
-    print("записано results/mechanisms/generators/syllable_units_generator.md")
+    R.write(R.MECHANISMS, "generators/syllables/syllable_units_generator.md", "\n".join(md))
+    print("записано results/mechanisms/generators/syllables/syllable_units_generator.md")
 
 
 if __name__ == "__main__":

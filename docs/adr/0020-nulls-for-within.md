@@ -43,7 +43,7 @@
 ## Результат
 
 Прогон 2026-12-06, глифы, 30 000 слов, seed 1; запись —
-[`results/mechanisms/generators/within_nulls.md`](../../results/mechanisms/generators/within_nulls.md):
+[`results/mechanisms/generators/syllables/within_nulls.md`](../../results/mechanisms/generators/syllables/within_nulls.md):
 
 | контроль | внутри | в коридоре ядра |
 |---|---|---|

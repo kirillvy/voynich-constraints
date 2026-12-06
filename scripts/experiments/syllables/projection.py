@@ -133,14 +133,14 @@ def main(argv=None):
         *[f"| `{t}` | {f} |" for t, f in sorted(failed, key=lambda x: -x[1])[:20]],
     ]
     name = "syllable_projection_attested.md" if attested else "syllable_projection.md"
-    R.write(R.MECHANISMS, f"generators/{name}", "\n".join(md))
+    R.write(R.MECHANISMS, f"generators/syllables/{name}", "\n".join(md))
     rows = ["type\tdecomposition\ttokens\tn_units"]
     for t, parts in sorted(segments.items()):
         rows.append(f"{t}\t{'·'.join(parts)}\t{freq[t]}\t{len(parts)}")
     for t, f in sorted(failed):
         rows.append(f"{t}\t—\t{f}\t0")
     tsv = "syllable_projection_attested.tsv" if attested else "syllable_projection.tsv"
-    path = R.path(R.MECHANISMS, f"generators/{tsv}")
+    path = R.path(R.MECHANISMS, f"generators/syllables/{tsv}")
     from pathlib import Path
     Path(path).write_text("\n".join(rows) + "\n", encoding="utf-8")
     print(f"записано results/mechanisms/generators/{name} и {tsv}")

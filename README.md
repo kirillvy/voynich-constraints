@@ -57,7 +57,7 @@ The manuscript can be described at the level of parts, not meaning:
 
 What encrypting the Latin *Tractatus de herbis* (a 15th-century herbal, ~85k
 words, 442 articles; §2) gives, next to the manuscript's herbal section (record:
-`results/mechanisms/codes/word_cipher.md`):
+`results/mechanisms/codes/word_cipher/word_cipher.md`):
 
 | variant | types | hapax | length | h2 | continuations | top-10 | within | boundary |
 |---|---|---|---|---|---|---|---|---|
@@ -100,7 +100,7 @@ bound.
 
 The next step is manual: annotate the real parts of ordinary-text words and
 test them on held-out pages. Details — [article.md](docs/papers/article.md) §9–12,
-`results/structure/grammar/grammar_table.md`, `results/mechanisms/generators/constructor_null.md`.
+`results/structure/grammar/grammar_table.md`, `results/mechanisms/generators/constructors/constructor_null.md`.
 
 ---
 

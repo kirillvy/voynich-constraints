@@ -90,7 +90,7 @@ ADR-0022 показал: деление по повторяющимся куск
 Набор извлечён из 7 045 типов рукописи без ручной разметки; ручные 237 разборов —
 только контроль. Числа на глифах, все типы; команда
 `./run -m scripts.experiments.syllables.paradigm`; запись
-[`syllable_paradigm.md`](../../results/mechanisms/generators/syllable_paradigm.md).
+[`syllable_paradigm.md`](../../results/mechanisms/generators/syllables/syllable_paradigm.md).
 
 | величина | набор | контроль 126 |
 |---|---|---|
@@ -109,8 +109,8 @@ ADR-0022 показал: деление по повторяющимся куск
 описанием ручной разметки.
 
 Инвентарь и разбор всех типов —
-[`syllable_paradigm.tsv`](../../results/mechanisms/generators/syllable_paradigm.tsv)
-и [`syllable_paradigm_words.tsv`](../../results/mechanisms/generators/syllable_paradigm_words.tsv).
+[`syllable_paradigm.tsv`](../../results/mechanisms/generators/syllables/syllable_paradigm.tsv)
+и [`syllable_paradigm_words.tsv`](../../results/mechanisms/generators/syllables/syllable_paradigm_words.tsv).
 
 ## Вариант: набор из не-гапаксов, гапаксы — length-first
 
@@ -119,7 +119,7 @@ ADR-0022 показал: деление по повторяющимся куск
 (231 из 237 ручных разборов — как раз они), а гапаксы делятся жадно, от
 длинной единицы к короткой. Команда
 `./run -m scripts.experiments.syllables.paradigm_hapax`, запись
-[`syllable_paradigm_hapax.md`](../../results/mechanisms/generators/syllable_paradigm_hapax.md).
+[`syllable_paradigm_hapax.md`](../../results/mechanisms/generators/syllables/syllable_paradigm_hapax.md).
 
 | величина | значение |
 |---|---|
@@ -138,7 +138,7 @@ precision/точное совпадение деления. Ни length-first (�
 
 Тот же набор накладывается на все 7 045 типов (length-first, при провале —
 ДП): `./run -m scripts.experiments.syllables.projection --write`, запись
-[`syllable_projection.md`](../../results/mechanisms/generators/syllable_projection.md).
+[`syllable_projection.md`](../../results/mechanisms/generators/syllables/syllable_projection.md).
 
 | величина | значение |
 |---|---|
@@ -159,7 +159,7 @@ precision/точное совпадение деления. Ни length-first (�
 Если дописать слоги, засвидетельствованные в ручном инвентаре, но не выученные
 (`in`, `ir`, `im`, `am`, `an`, `iin`, `m` — все на `n`/`m`; команда
 `--attested`, запись
-[`syllable_projection_attested.md`](../../results/mechanisms/generators/syllable_projection_attested.md)):
+[`syllable_projection_attested.md`](../../results/mechanisms/generators/syllables/syllable_projection_attested.md)):
 261 единица, покрытие **98,2%**, неразобранных **1,8%** — `прочее` 1,24%
 (`cfh`/`ct`/`ck`-кластеры, `b`/`f`, одиночные `g`), `g` 0,33%, повтор `iii`
 0,17%, `m` 0,07%. Это уже бюджет 1–2% дефектов, и остаток — именно
@@ -169,7 +169,7 @@ precision/точное совпадение деления. Ни length-first (�
 ### within и генератор на выученных слогах
 
 Прогон: `./run -m scripts.experiments.syllables.within_units --write`, запись
-[`syllable_units_generator.md`](../../results/mechanisms/generators/syllable_units_generator.md).
+[`syllable_units_generator.md`](../../results/mechanisms/generators/syllables/syllable_units_generator.md).
 
 `within` по парам единиц внутри слова (MI минус перемешанный null):
 
@@ -212,6 +212,6 @@ precision/точное совпадение деления. Ни length-first (�
 слоги) и [ADR-0021](0021-within-transfer.md) (что именно нужно перенести).
 Опирается на [ADR-0020](0020-nulls-for-within.md) (биграмма ручных слогов
 воспроизводит `within`) и [ADR-0018](0018-generator-on-syllables.md) (инвентарь
-рукописных слогов). Отказ подтверждён: [результат](../../results/mechanisms/generators/syllable_paradigm.md) —
+рукописных слогов). Отказ подтверждён: [результат](../../results/mechanisms/generators/syllables/syllable_paradigm.md) —
 линия «слоги прозы» закрыта с итогом «ручной слог — конвенция, а не
 автоматически выводимая единица».

@@ -243,7 +243,7 @@ Cucina, Meditazioni and Dante gives within 0.40–0.52 and boundary 0.02–0.05 
 the abjad does not approach the manuscript. Refuted.
 
 **Rugg (2004).** Table and grille. Stolfi's script is reproduced in Python
-(all 31,200 words match word for word; `results/mechanisms/generators/rugg_generator.md`),
+(all 31,200 words match word for word; `results/mechanisms/generators/devices/rugg_generator.md`),
 but its table is the Vietnamese Pentateuch, i.e. a demonstration of the method.
 On 31,200 words: 7,760 types, 41% hapax, within 1.86, boundary 0.024 — only
 length is in the core. The table is a free parameter; if it is assembled from
@@ -413,14 +413,14 @@ Words are two-part — prefix and suffix — and the marker supplies entropy.
 
 Without markers the "prefix + suffix" constructor yields too few types. Adding
 null cores — an inserted unit that carries no meaning — raises both types and
-hapaxes. The final model (`results/mechanisms/generators/constructor_null.md`): 24% of
+hapaxes. The final model (`results/mechanisms/generators/constructors/constructor_null.md`): 24% of
 words have no core; `EXT=0.03` appends a core+ending, `BOUND=0.05` inserts an
 attested prefix. At the herbal volume its numbers are the `constructor with null
 cores` row in the table in §9.3 (paragraphs only): all measures within 4.3%, types coincide.
 Parameters (EXT=0.03, P_CORE=0.66, BOUND=0.05) are fitted to the current
 target.
 
-Full-volume values are in `results/mechanisms/generators/constructor_null.md`. That is,
+Full-volume values are in `results/mechanisms/generators/constructors/constructor_null.md`. That is,
 **the statistics are reproducible**; the question is not whether the profile
 is reachable, but how its parts are arranged.
 
@@ -428,7 +428,7 @@ is reachable, but how its parts are arranged.
 
 Summary: what happens if a Latin text is encoded with a word-level code, and
 how that compares with the manuscript's herbal section (records:
-`results/mechanisms/codes/word_cipher.md`, `word_cipher_chain.md`,
+`results/mechanisms/codes/word_cipher/word_cipher.md`, `word_cipher_chain.md`,
 `constructor_null.md`).
 
 | variant | types | hapax | length | h2 | continuations | top-10 | within | boundary |
@@ -557,7 +557,7 @@ not rotation.
 
 The same profile is produced by a P/C/S constructor with no rotation at all:
 five of eight measures in range, hapax 54–61%
-(`results/mechanisms/generators/constructor_pcs.md`). Hence the absence of a crib is a
+(`results/mechanisms/generators/constructors/constructor_pcs.md`). Hence the absence of a crib is a
 property of the vocabulary, not a signature of a particular mechanism: the
 data do not distinguish rotation from any other generator with rare repeats.
 

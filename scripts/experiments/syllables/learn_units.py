@@ -233,7 +233,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     import argparse
 
     ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
-    ap.add_argument("--write", action="store_true", help="записать results/mechanisms/generators/syllable_units.md")
+    ap.add_argument("--write", action="store_true", help="записать results/mechanisms/generators/syllables/syllable_units.md")
     ns = ap.parse_args(argv)
     rows = []
     manuscript_probs: dict[str, float] | None = None

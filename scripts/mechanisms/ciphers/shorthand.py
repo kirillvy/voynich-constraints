@@ -6,7 +6,7 @@ from scripts.lib.out import corpus
 2. Порча обычными сокращениями по уровням L0..L4.
 3. Лигатуры: частая триграмма заменяется одним знаком (20/50/100 знаков).
 
-Печатает таблицу и сохраняет results/mechanisms/codes/shorthand.md.
+Печатает таблицу и сохраняет results/mechanisms/codes/word_cipher/shorthand.md.
 """
 import collections
 import glob

@@ -21,7 +21,7 @@
 
 - [x] Конструктор P/C/S (2026-12-04): пять мер из восьми, стык 0,052;
       ротация позицией проверена и отвергнута; повторы не дают периодичности;
-      запись `results/mechanisms/generators/constructor_pcs.md`.
+      запись `results/mechanisms/generators/constructors/constructor_pcs.md`.
 
 
 - [x] `fetch_all.py` не скачивает рукопись: требование вынесено в README

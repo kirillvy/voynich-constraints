@@ -145,7 +145,7 @@
 и 0,20 против 0,00–0,10 по гапаксу. Только у рукописи эти два числа расходятся
 (0,10 и 0,20): на каждый тип приходится непропорционально много слов, встречающихся
 один раз. Стоит это дорого — внутри падает с 1,65 до 1,34 при 0,20
-(`results/mechanisms/generators/constructor_rate.md`).
+(`results/mechanisms/generators/constructors/constructor_rate.md`).
 
 **Предел без ключа.** Если рукопись — Decknamen (условные имена вместо названий),
 связь «слово ↔ значение» произвольна и статистикой не восстанавливается. Наши данные
@@ -263,7 +263,7 @@ vocabulary it needs twice as many one-off insertions as Latin: 0.10 vs 0.04–0.
 for types and 0.20 vs 0.00–0.10 for hapax. Only in the manuscript do the two
 diverge (0.10 and 0.20): each type comes with disproportionately many
 once-only words. The cost is visible: within drops from 1.65 to 1.34 at 0.20
-(`results/mechanisms/generators/constructor_rate.md`).
+(`results/mechanisms/generators/constructors/constructor_rate.md`).
 
 **Letter padding in the jars (observation).** 106 prefixes and 79 suffixes occur
 only in the pharmaceutical section; about 70% of them are a common form plus one

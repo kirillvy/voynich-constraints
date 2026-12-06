@@ -40,7 +40,7 @@ MedLat): слова в глифах, автоматическое деление
 Перепроверка возможна только на новых единицах (ADR-0023).
 
 Прогон 2026-12-06 (глифы, равные объёмы; запись —
-[`results/mechanisms/generators/within_transfer.md`](../../results/mechanisms/generators/within_transfer.md)):
+[`results/mechanisms/generators/syllables/within_transfer.md`](../../results/mechanisms/generators/syllables/within_transfer.md)):
 биграмма недобирает `внутри` у всех корпусов.
 
 | корпус | внутри | биграмма | Δ |

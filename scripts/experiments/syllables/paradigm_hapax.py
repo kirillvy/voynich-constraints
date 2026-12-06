@@ -134,8 +134,8 @@ def main(argv=None):
         "|---|---|",
         *[f"| `{u}` | {s} |" for u, s in sorted(units.items(), key=lambda kv: -kv[1])[:20]],
     ]
-    R.write(R.MECHANISMS, "generators/syllable_paradigm_hapax.md", "\n".join(md))
-    print("записано results/mechanisms/generators/syllable_paradigm_hapax.md")
+    R.write(R.MECHANISMS, "generators/syllables/syllable_paradigm_hapax.md", "\n".join(md))
+    print("записано results/mechanisms/generators/syllables/syllable_paradigm_hapax.md")
 
 
 if __name__ == "__main__":

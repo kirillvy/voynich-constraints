@@ -58,7 +58,7 @@
 
 Что даёт шифрование латинского «Трактата о травах» (Tractatus de herbis,
 XV век, ~85 тыс. слов, 442 статьи; см. §2), рядом с травником рукописи
-(запись: `results/mechanisms/codes/word_cipher.md`):
+(запись: `results/mechanisms/codes/word_cipher/word_cipher.md`):
 
 | вариант | типы | гапакс | длина | h2 | продолж. | топ-10 | внутри | стык |
 |---|---|---|---|---|---|---|---|---|
@@ -101,7 +101,7 @@ XV век, ~85 тыс. слов, 442 статьи; см. §2), рядом с т�
 Следующий шаг — ручной: разметить настоящие части слов обычного текста и
 проверить их на отложенных страницах. Подробности — [article.md](docs/papers/article.md)
 §9–12, `results/structure/grammar/grammar_table.md`,
-`results/mechanisms/generators/constructor_null.md`.
+`results/mechanisms/generators/constructors/constructor_null.md`.
 
 ---
 

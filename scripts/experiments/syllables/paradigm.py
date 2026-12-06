@@ -161,14 +161,14 @@ def expressible(units):
 
 def write_tsv(units, types, freq, toks):
     """Инвентарь и разбор всех типов — в tsv, как ручные разборы."""
-    common = pathlib.Path(R.path(R.MECHANISMS, "generators/syllable_paradigm.tsv"))
+    common = pathlib.Path(R.path(R.MECHANISMS, "generators/syllables/syllable_paradigm.tsv"))
     rows = ["unit\tscore\ttypes\tlength"]
     for u, score in sorted(units.items(), key=lambda kv: (-kv[1], kv[0])):
         seen = sum(1 for t in types if u in t)
         rows.append(f"{u}\t{score}\t{seen}\t{len(u)}")
     common.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
-    words = pathlib.Path(R.path(R.MECHANISMS, "generators/syllable_paradigm_words.tsv"))
+    words = pathlib.Path(R.path(R.MECHANISMS, "generators/syllables/syllable_paradigm_words.tsv"))
     rows = ["type\tdecomposition\tunits\tnote"]
     for t in types:
         parts = segment(t, units)
@@ -178,7 +178,7 @@ def write_tsv(units, types, freq, toks):
             rows.append(f"{t}\t{'.'.join(parts)}\t{len(parts)}\t")
     words.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
-    long_ = pathlib.Path(R.path(R.MECHANISMS, "generators/syllable_paradigm_long.tsv"))
+    long_ = pathlib.Path(R.path(R.MECHANISMS, "generators/syllables/syllable_paradigm_long.tsv"))
     rows = ["type\tdecomposition\tunits\tnote"]
     many = [t for t in types if (segment(t, units) or []) and len(segment(t, units)) > 3]
     for t in sorted(many, key=lambda t: (-len(segment(t, units)), t)):
@@ -267,7 +267,7 @@ def main(argv=None):
     ]
     R.write(R.MECHANISMS, "syllable_paradigm.md", "\n".join(md))
     write_tsv(units, types, freq, toks)
-    print("записано results/mechanisms/generators/syllable_paradigm.md и .tsv")
+    print("записано results/mechanisms/generators/syllables/syllable_paradigm.md и .tsv")
 
 
 if __name__ == "__main__":

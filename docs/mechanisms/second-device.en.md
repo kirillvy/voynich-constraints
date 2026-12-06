@@ -23,7 +23,7 @@ The device has three parts.
 
 The device key: a 14-row "syllable → code" table plus the carrier rule. Nothing from the manuscript's vocabulary is built into the device.
 
-The result on a foreign text (Cucina, 27 thousand words) is in `../results/mechanisms/generators/twowheel.md`. The numbers in that record are on the old ruler (continuations 12.78 vs the current canon 8.23), so the average error of 3.7% does not reproduce on the current ruler; on the current ruler the error is 9–11% (Cucina 10.5, medit 9.4, Martino 9.2), and almost all of it is in the number of types: their count is inherited from the source vocabulary.
+The result on a foreign text (Cucina, 27 thousand words) is in `../results/mechanisms/generators/devices/twowheel.md`. The numbers in that record are on the old ruler (continuations 12.78 vs the current canon 8.23), so the average error of 3.7% does not reproduce on the current ruler; on the current ruler the error is 9–11% (Cucina 10.5, medit 9.4, Martino 9.2), and almost all of it is in the number of types: their count is inherited from the source vocabulary.
 
 ## 2. How it differs from the three earlier lines
 
