@@ -1,0 +1,4 @@
+# Только для локальной разработки; в Docker-образ не ставится.
+# Установка: uv pip install -r requirements-dev.txt
+-r requirements.txt
+ruff==0.17.6

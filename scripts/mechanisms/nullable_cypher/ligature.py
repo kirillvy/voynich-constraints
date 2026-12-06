@@ -6,10 +6,11 @@
 
 Запуск: ./run -m scripts.mechanisms.nullable_cypher.ligature
 """
-from scripts.lib.core import canon as C, metrics as M
+from scripts.experiments.cribs.word_cipher import latin_words
+from scripts.lib.core import canon as C
+from scripts.lib.core import metrics as M
 from scripts.lib.out import results as R
 from scripts.lib.text import syllables as SY
-from scripts.experiments.cribs.word_cipher import latin_words
 from scripts.mechanisms.nullable_cypher.null_core import NullCore
 
 PAIRS = ["ch", "sh", "qo", "da", "ai", "in", "ol", "or", "al", "ar",

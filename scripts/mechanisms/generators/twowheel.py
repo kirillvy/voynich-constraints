@@ -13,7 +13,6 @@
 Запуск из корня репозитория:
     ./run -m scripts.mechanisms.generators.twowheel
 """
-import collections
 import random
 
 from scripts.lib.core import canon

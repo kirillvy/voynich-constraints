@@ -1,5 +1,4 @@
 """Интерфейс шифратора: чёрный ящик «слово → EVA-слово»."""
-import random
 
 from scripts.lib.text import syllables as SY
 

@@ -11,19 +11,17 @@
 B даст длину ~5, но словарь схлопнется, если знаков мало.
 Запуск: ./run -m scripts.experiments.cribs.syllable_cipher
 """
-import collections
 import re
 
 from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T
 from scripts.lib.core.canon import EVA
-from scripts.lib.out import corpora, corpus, record as Rec, results as R
+from scripts.lib.out import corpora, corpus
+from scripts.lib.out import record as Rec
+from scripts.lib.out import results as R
 
 NAME = "syllable_cipher"
-STOP = set("""et in est sunt cum que qui quae quod uel vel ex ad eius non sed aut per pro
-si ut enim autem de a ab ac atque nec neque quo qua quibus cui cuius pars parte partes
-usque etiam tum tamen ergo ideo ita sic super sub inter intra post ante circa contra sine
-apud ob propter quam quando ubi unde qua his haec hoc huius huic hos has""".split())
+STOP = set(["et", "in", "est", "sunt", "cum", "que", "qui", "quae", "quod", "uel", "vel", "ex", "ad", "eius", "non", "sed", "aut", "per", "pro", "si", "ut", "enim", "autem", "de", "a", "ab", "ac", "atque", "nec", "neque", "quo", "qua", "quibus", "cui", "cuius", "pars", "parte", "partes", "usque", "etiam", "tum", "tamen", "ergo", "ideo", "ita", "sic", "super", "sub", "inter", "intra", "post", "ante", "circa", "contra", "sine", "apud", "ob", "propter", "quam", "quando", "ubi", "unde", "qua", "his", "haec", "hoc", "huius", "huic", "hos", "has"])
 
 
 def eight(tokens):

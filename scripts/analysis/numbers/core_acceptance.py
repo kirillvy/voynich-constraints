@@ -13,11 +13,12 @@ import sys
 
 from scripts.lib.core import metrics as C
 from scripts.lib.core.canon import CORE_BAND
-from scripts.lib.core.target import check, to_glyphs
+from scripts.lib.core.target import to_glyphs
 from scripts.lib.out import device as D
 from scripts.lib.out import record as rec
 from scripts.lib.out import results as R
-from scripts.lib.out.tables import FMT, HEAD as NAMES, METRICS
+from scripts.lib.out.tables import FMT, METRICS
+from scripts.lib.out.tables import HEAD as NAMES
 
 SEEDS = (1, 2, 3, 4, 5, 6)
 PARAMS = "C=200 r=0.30 eps=0.10 share=0.35"

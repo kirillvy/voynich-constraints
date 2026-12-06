@@ -9,10 +9,10 @@ from __future__ import annotations
 import csv
 import os
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
-from notebooks.helpers.config import (COLUMNS, CONFIDENCE, DEFERRED_PATH, VOCAB_PATH)
+from notebooks.helpers.config import COLUMNS, CONFIDENCE, DEFERRED_PATH, VOCAB_PATH
 
 
 def vocabulary(path=VOCAB_PATH):
@@ -65,7 +65,9 @@ def ensure_vocabulary(path=VOCAB_PATH):
 def save_entry(word, prefix="", core="", ending="", meaning="",
                confidence="unknown", source="", path=VOCAB_PATH):
     """Сохранить (или обновить) статью. Возвращает записанную строку."""
-    from notebooks.helpers.records import pages_of  # локально: records импортирует storage
+    from notebooks.helpers.records import (
+        pages_of,  # локально: records импортирует storage
+    )
 
     word = (word or "").strip().lower()
     if not word or not all("a" <= c <= "z" for c in word):
@@ -84,7 +86,7 @@ def save_entry(word, prefix="", core="", ending="", meaning="",
         "confidence": confidence,
         "source": (source or "").strip(),
         "pages": ",".join(pages_of(word)),
-        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     _write_vocabulary(voc, path)
     return voc[word]
@@ -146,7 +148,7 @@ def defer_entry(word, note="", path=DEFERRED_PATH):
         raise ValueError(f"слово должно быть из строчных латинских букв: {word!r}")
     items = deferred(path)
     items[word] = {"type": word, "note": (note or "").strip(),
-                   "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+                   "updated": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")}
     _write_deferred(items, path)
     return items[word]
 

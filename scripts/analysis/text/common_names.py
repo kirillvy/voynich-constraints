@@ -10,7 +10,9 @@ j→i, снятие латинских окончаний; совпадение�
 import csv
 import re
 
-from scripts.lib.out import corpora, corpus as C, results as R
+from scripts.lib.out import corpora
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "common_names"
 END = ("us", "um", "is", "es", "ae", "en", "o", "a", "i", "ix", "ex", "on", "os")

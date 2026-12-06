@@ -312,6 +312,7 @@ class TestCanonDoc(unittest.TestCase):
 
     def test_acceptance_uses_core_band(self):
         from unittest import mock
+
         from scripts.lib.core import canon, metrics, target
         m = dict(canon.GLYPH)
         m["hapax"] = 81.7   # внутри полного разброса (66,4–83,4), вне ядра (67,4–72,4)
@@ -323,6 +324,7 @@ class TestCanonDoc(unittest.TestCase):
     def test_no_stale_corridor(self):
         import glob
         import os
+
         from scripts import REPO
         names = ["README.md", "SUMMARY.md", "RESULTS.md", "docs/second-device.md",
                  "TESTING.md", "AGENTS.md", "AUDIT.md", "TODO.md"]

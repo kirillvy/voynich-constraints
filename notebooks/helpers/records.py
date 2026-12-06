@@ -8,10 +8,14 @@ from __future__ import annotations
 import collections
 from functools import lru_cache
 
-from scripts.lib.out import corpus
-
-from notebooks.helpers.config import DEFERRED_PATH, SECTION_ORDER, SECTION_TITLES, VOCAB_PATH
+from notebooks.helpers.config import (
+    DEFERRED_PATH,
+    SECTION_ORDER,
+    SECTION_TITLES,
+    VOCAB_PATH,
+)
 from notebooks.helpers.storage import deferred_words, vocabulary
+from scripts.lib.out import corpus
 
 
 @lru_cache(maxsize=1)

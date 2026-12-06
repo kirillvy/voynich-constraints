@@ -10,9 +10,11 @@ import csv
 import json
 import re
 
-from scripts.lib.out import corpora, corpus as C, results as R
 from scripts.analysis.text import herbal_volume as hv
 from scripts.analysis.text.common_names import norm
+from scripts.lib.out import corpora
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "variant_rate"
 

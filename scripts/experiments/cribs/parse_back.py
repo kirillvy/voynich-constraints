@@ -6,7 +6,6 @@
 
 Запуск: ./run -m scripts.experiments.cribs.parse_back
 """
-from scripts import REPO
 from scripts.lib.out import corpus as C
 from scripts.lib.out import results as R
 from scripts.mechanisms.generators import constructor_null as CN

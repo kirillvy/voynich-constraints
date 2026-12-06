@@ -7,8 +7,9 @@
 """
 import json
 
-from scripts.lib.out import corpus as C, results as R
 from scripts.lib.core import metrics as M
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "almagest_observations"
 KEYS = ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary")

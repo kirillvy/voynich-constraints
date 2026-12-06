@@ -8,9 +8,9 @@
 """
 import collections
 import json
-import math
 
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "neighbor_profiles"
 MIN = 40

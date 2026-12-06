@@ -49,7 +49,7 @@ def main():
     head = "| омофонов | " + " | ".join(tables.HEAD[k] for k in tables.METRICS) + " |"
     lines = ["", head, "|" + "---|" * (len(tables.METRICS) + 1)]
     ranges = {}
-    for extra in range(0, 11):
+    for extra in range(11):
         vals = [metrics(encode(clean, extra, random.Random(s))) for s in SEEDS]
         lo = {k: min(v[k] for v in vals) for k in tables.METRICS}
         hi = {k: max(v[k] for v in vals) for k in tables.METRICS}

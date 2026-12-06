@@ -15,18 +15,16 @@ import re
 
 from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T
-from scripts.lib.core.canon import EVA
-from scripts.lib.out import corpora, corpus, record as Rec, results as R
+from scripts.lib.out import corpora, corpus
+from scripts.lib.out import record as Rec
+from scripts.lib.out import results as R
 from scripts.lib.text import inventory as _inv
 
 NAME = "syllable_generator"
 ONS = _inv.ONS_CIPHER                      # 13 начал, включая пустое
 VOW = _inv.VOW                          # 4 гласные
 COD = _inv.COD                          # 7 хвостов
-STOP = set("""et in est sunt cum que qui quae quod uel vel ex ad eius non sed aut per pro
-si ut enim autem de a ab ac atque nec neque quo qua quibus cui cuius pars parte partes
-usque etiam tum tamen ergo ideo ita sic super sub inter intra post ante circa contra sine
-apud ob propter quam quando ubi unde qua his haec hoc huius huic hos has""".split())
+STOP = set(["et", "in", "est", "sunt", "cum", "que", "qui", "quae", "quod", "uel", "vel", "ex", "ad", "eius", "non", "sed", "aut", "per", "pro", "si", "ut", "enim", "autem", "de", "a", "ab", "ac", "atque", "nec", "neque", "quo", "qua", "quibus", "cui", "cuius", "pars", "parte", "partes", "usque", "etiam", "tum", "tamen", "ergo", "ideo", "ita", "sic", "super", "sub", "inter", "intra", "post", "ante", "circa", "contra", "sine", "apud", "ob", "propter", "quam", "quando", "ubi", "unde", "qua", "his", "haec", "hoc", "huius", "huic", "hos", "has"])
 
 
 def eight(tokens):
@@ -38,7 +36,7 @@ def main():
                 encoding="utf-8", errors="ignore").read()
     # оптимизированный вход: только описания статьи (до лечебного хвоста), без служебных слов
     KEY = re.compile(r"\b(puluis|puluer|pulver|potio|potus|bibenda|sucus|emplastr|"
-                     r"unguent|decoct|dosis|cataplasm|oximel|syrup)\w*", re.I)
+                     r"unguent|decoct|dosis|cataplasm|oximel|syrup)\w*", re.IGNORECASE)
     raw = []
     for part in re.split(r"\bDE\s+[A-Z]{3,}", text)[1:]:
         wsz = [w.lower() for w in re.findall(r"[A-Za-z]+", part)]
@@ -95,9 +93,10 @@ def main():
     m = eight(out)
     m11 = eight(out[:11614])
     # рукопись: только абзацы травника
-    import json
-    from scripts.lib.out import corpus as _c
     import importlib
+    import json
+
+    from scripts.lib.out import corpus as _c
     hv = importlib.import_module("scripts.analysis.text.herbal_volume")
     toks = []
     for r in map(json.loads, open(_c.path(_c.EVA_LINES))):

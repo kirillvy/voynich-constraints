@@ -19,8 +19,7 @@ from __future__ import annotations
 import math
 from collections import Counter
 
-from scripts.lib.core import canon
-from scripts.lib.out import corpus, results, tables
+from scripts.lib.out import corpus, results
 
 
 def zipf_fit(counts):

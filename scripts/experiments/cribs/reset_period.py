@@ -6,10 +6,11 @@ import hashlib
 import json
 import re
 
-from scripts.lib.core import metrics as M
-from scripts.lib.out import corpus as C, results as R
-from scripts.lib.text import syllables as SY
 from scripts.experiments.cribs.mixed_code2 import norm
+from scripts.lib.core import metrics as M
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
+from scripts.lib.text import syllables as SY
 
 NAME = "reset_period"
 A = ["ch", "dy", "ol", "qo", "sh", "ee", "ar", "al", "or", "in", "am", "ir", "om", "im"]

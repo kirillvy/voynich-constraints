@@ -35,6 +35,10 @@ echo "venv: $here/.venv"
 
 # 3. зависимости
 "$UV" pip install --python .venv/bin/python -r requirements.txt
+# 3a. инструменты разработки (линтер); в Docker не нужны
+if [ -f requirements-dev.txt ]; then
+  "$UV" pip install --python .venv/bin/python -r requirements-dev.txt
+fi
 
 # 4. проверка
 ./run -m scripts.tools.doctor

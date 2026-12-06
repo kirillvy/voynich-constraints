@@ -12,10 +12,9 @@ from __future__ import annotations
 
 import collections
 
+from notebooks.helpers.storage import vocabulary
 from scripts.lib.core import target
 from scripts.lib.text import inventory
-
-from notebooks.helpers.storage import vocabulary
 
 
 def learned_parts(voc=None):

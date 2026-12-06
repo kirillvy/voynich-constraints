@@ -9,8 +9,9 @@
 """
 import hashlib
 
-from scripts.lib.out import corpus as C, results as R
 from scripts.lib.core import metrics as M
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 from scripts.lib.text import syllables as SY
 from scripts.lib.text.inventory import EVA_ALPHABET as AL
 

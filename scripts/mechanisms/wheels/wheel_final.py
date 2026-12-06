@@ -12,7 +12,6 @@
 Запуск: python3 wheel_final.py
 """
 import collections
-import json
 import math
 import random
 import statistics as st

@@ -19,11 +19,9 @@ import collections
 import json
 
 from scripts.analysis.text.section_transitions import table
-from scripts.lib.core import canon
 from scripts.lib.core import metrics as C
 from scripts.lib.core.target import to_glyphs
-from scripts.lib.out import corpus
-from scripts.lib.out import device
+from scripts.lib.out import corpus, device
 from scripts.lib.out import results as R
 
 BEST = dict(c=200, eps=0.10, share=0.35)

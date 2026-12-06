@@ -20,8 +20,7 @@ from scripts.lib.core.target import to_glyphs
 from scripts.lib.out import results as R
 from scripts.lib.out import tables as T
 from scripts.mechanisms.generators import timm
-from scripts.mechanisms.generators.timm import canfollow
-from scripts.mechanisms.generators.timm import morph
+from scripts.mechanisms.generators.timm import canfollow, morph
 
 LINES = 4300
 TAKE = 34960

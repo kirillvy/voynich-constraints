@@ -10,7 +10,8 @@ import collections
 import json
 import re
 
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 CORES = ["a", "e", "i", "o", "ai", "aii", "ee", "t", "d", "p", "k", "s", "y"]
 

@@ -6,16 +6,17 @@
 
 Запуск: ./run -m scripts.experiments.cribs.one_glyph
 """
-import collections
 import csv
 import json
 import re
 import statistics
 
-from scripts.lib.out import corpora, corpus as C, results as R
 from scripts.analysis.text import herbal_volume as hv
 from scripts.analysis.text.common_names import norm
 from scripts.corpora import emlap_lemmas  # noqa: F401  (общий вход данных)
+from scripts.lib.out import corpora
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "one_glyph"
 

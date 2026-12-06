@@ -16,6 +16,7 @@ from notebooks.helpers.records import (
     word_stats,
 )
 from notebooks.helpers.storage import vocabulary
+from notebooks.helpers.styles import STYLE as _STYLE
 from notebooks.helpers.syllables import (
     decompose,
     glyphs,
@@ -23,9 +24,6 @@ from notebooks.helpers.syllables import (
     split_check,
     split_text,
 )
-
-from notebooks.helpers.styles import STYLE as _STYLE
-
 
 
 def split_html(entry):

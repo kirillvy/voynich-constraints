@@ -9,10 +9,10 @@
 """
 import random
 
-from scripts.lib.core import metrics as M
-from scripts.lib.out import corpus as C, results as R
-from scripts.lib.text import syllables as SY
 from scripts.experiments.cribs.word_cipher import latin_words
+from scripts.lib.core import metrics as M
+from scripts.lib.out import results as R
+from scripts.lib.text import syllables as SY
 
 PAIRS = ["ch", "sh", "qo", "da", "ai", "in", "ol", "or", "al", "ar",
          "ed", "ee", "eo", "ok", "ot", "dy", "cth", "ly", "ehy"]

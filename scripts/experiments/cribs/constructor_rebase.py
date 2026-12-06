@@ -9,9 +9,9 @@
 import collections
 import random
 
-from scripts.lib.out import corpus as C, results as R
 from scripts.lib.core import metrics as M
-from scripts.lib.out import tables as T
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 FIELDS = ["types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"]
 KEYS = [("Cucina", C.CUCINA), ("Tractatus", C.TRACTATUS), ("Meditazioni", C.MEDIT)]

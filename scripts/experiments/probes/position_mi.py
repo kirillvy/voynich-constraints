@@ -20,7 +20,6 @@ import random
 from scripts.lib.core.target import to_glyphs
 from scripts.lib.out import corpus
 from scripts.lib.out import results as R
-from scripts.lib.out import tables as T
 
 N = 30000
 SHUFFLES = 100

@@ -9,8 +9,10 @@ Tractatus: 441 статья оглавления, 84 785 слов, 1500 стро
 import json
 import re
 
-from scripts.lib.out import corpora, corpus as C, results as R
 from scripts.analysis.text import herbal_volume as hv
+from scripts.lib.out import corpora
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "catalog_density"
 

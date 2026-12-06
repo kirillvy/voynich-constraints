@@ -18,9 +18,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data" / "third_party" / "tanach_hebrew.txt"
 BASE = "https://raw.githubusercontent.com/openscriptures/morphhb/master/wlc/{}.xml"
-BOOKS = ("Gen Exod Lev Num Deut Josh Judg 1Sam 2Sam 1Kgs 2Kgs Isa Jer Ezek Hos Joel "
-         "Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Ps Prov Job Song Ruth Lam "
-         "Eccl Esth Dan Ezra Neh 1Chr 2Chr").split()
+BOOKS = ["Gen", "Exod", "Lev", "Num", "Deut", "Josh", "Judg", "1Sam", "2Sam", "1Kgs", "2Kgs", "Isa", "Jer", "Ezek", "Hos", "Joel", "Amos", "Obad", "Jonah", "Mic", "Nah", "Hab", "Zeph", "Hag", "Zech", "Mal", "Ps", "Prov", "Job", "Song", "Ruth", "Lam", "Eccl", "Esth", "Dan", "Ezra", "Neh", "1Chr", "2Chr"]
 FINALS = {"ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ"}
 NS = "{http://www.bibletechnologies.net/2003/OSIS/namespace}"
 

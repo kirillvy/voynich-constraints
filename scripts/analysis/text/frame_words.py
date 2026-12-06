@@ -19,7 +19,8 @@
 import collections
 import re
 
-from scripts.lib.out import corpora, corpus, results as R
+from scripts.lib.out import corpora, corpus
+from scripts.lib.out import results as R
 from scripts.lib.text.regexes import BRACKETS, NOT_LETTER_DOT, TAGS
 
 

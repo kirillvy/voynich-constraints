@@ -10,7 +10,8 @@ import collections
 import json
 import re
 
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "repeat_periodicity"
 MAX_LAG = 30
@@ -29,7 +30,7 @@ def main():
         obs = sum(1 for i in range(n - k) if toks[i] == toks[i + k]) / (n - k)
         rows.append((k, obs, exp, obs / exp))
     best = max(rows, key=lambda r: r[3])
-    md = [f"# Повторы слов по расстоянию", "",
+    md = ["# Повторы слов по расстоянию", "",
           f"Травник, {n} слов. Ожидание при независимости — "
           f"{100*exp:.2f}%.", "",
           "| лаг | наблюдается | ожидание | отношение |", "|---|---|---|---|"]

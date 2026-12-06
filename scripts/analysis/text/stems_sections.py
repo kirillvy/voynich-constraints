@@ -9,7 +9,9 @@
 import collections
 import json
 
-from scripts.lib.out import corpus as C, results as R, corpora
+from scripts.lib.out import corpora
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "stems_sections"
 

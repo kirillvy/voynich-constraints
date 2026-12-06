@@ -3,10 +3,9 @@ from __future__ import annotations
 
 import csv
 
+from notebooks.helpers.config import LABELS_PATH
 from scripts.lib.core import metrics as C
 from scripts.lib.out import corpora, corpus
-
-from notebooks.helpers.config import LABELS_PATH
 
 
 def available_corpora():

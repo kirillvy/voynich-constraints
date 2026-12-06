@@ -16,14 +16,16 @@ import json
 import random
 import re
 
+from scripts.analysis.text import herbal_volume as hv
 from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T
-from scripts.lib.out import corpora, corpus as C, results as R
+from scripts.lib.out import corpora
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 from scripts.lib.text import inventory as _inv
-from scripts.analysis.text import herbal_volume as hv
 
 NAME = "catalog_model"
-PREP = set("sub super in intra inter ad ab ex de cum pro per ante post contra circa sine".split())
+PREP = set(["sub", "super", "in", "intra", "inter", "ad", "ab", "ex", "de", "cum", "pro", "per", "ante", "post", "contra", "circa", "sine"])
 ONSET = _inv.ONS_CIPHER
 VOWEL = _inv.VOW
 CODA = [""] + _inv.COD
@@ -55,7 +57,7 @@ def main():
         if len(wsz) < 50:
             continue
         m = re.compile(r"\b(puluis|puluer|pulver|potio|potus|bibenda|sucus|emplastr|"
-                       r"unguent|decoct|dosis|cataplasm|oximel|syrup)\w*", re.I).search(part)
+                       r"unguent|decoct|dosis|cataplasm|oximel|syrup)\w*", re.IGNORECASE).search(part)
         raw += wsz[:len(tokens(part[:m.start()]))] if m else wsz
     words = [w for w in raw if len(w) > 1]
     prep_share = sum(1 for w in words if w in PREP) / max(1, len(words))
@@ -98,7 +100,7 @@ def main():
                "| мера | модель | раздел |", "|---|---|---|"]
         md += [f"| {names[k]} | {model[k]:.2f} | {man[k]:.2f} |" for k in keys]
         md += ["", f"Модель вне коридора по: {', '.join(bad)}.", ""]
-    md += [f"Модель: " + ", ".join(f"{k} {model[k]:.2f}" for k in keys), "",
+    md += ["Модель: " + ", ".join(f"{k} {model[k]:.2f}" for k in keys), "",
            "Перенос не держится: травник модель воспроизводит в пределах шума, "
            "а звёзды (длина 5,20) и биология (топ-10 45,5, внутри 1,91) расходятся "
            "с моделью сильнее, чем шум. Значит, единых правил на все разделы нет — "

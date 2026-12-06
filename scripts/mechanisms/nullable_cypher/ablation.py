@@ -5,9 +5,10 @@
 
 Запуск: ./run -m scripts.mechanisms.nullable_cypher.ablation
 """
-from scripts.lib.core import canon as C, metrics as M
-from scripts.lib.out import results as R
 from scripts.experiments.cribs.word_cipher import latin_words
+from scripts.lib.core import canon as C
+from scripts.lib.core import metrics as M
+from scripts.lib.out import results as R
 from scripts.mechanisms.nullable_cypher.cipher_base import Identity, SyllablePairs
 from scripts.mechanisms.nullable_cypher.null_core import NullCore
 
@@ -45,7 +46,7 @@ def main():
     for k, v1, v2, v3, v4, dl, dl2, dc in rows:
         md.append(f"| {k} | {v1:.3f} | {v2:.3f} | {v3:.3f} | {v4:.3f} | "
                   f"{dl:+.3f} | {dl2:+.3f} | {dc:+.3f} |")
-    md += ["", f"канон: " + " ".join(f"{k}={C.EVA[k]:.3f}" for k in KEYS)]
+    md += ["", "канон: " + " ".join(f"{k}={C.EVA[k]:.3f}" for k in KEYS)]
     R.write(R.MECHANISMS, "nullable_cypher/ablation.md", "\n".join(md))
     print("\n".join(md))
 

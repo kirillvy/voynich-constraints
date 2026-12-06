@@ -18,6 +18,7 @@ class TestRepro(unittest.TestCase):
 
     def test_records_have_block(self):
         import pathlib
+
         from scripts import REPO
         for name in repro.CMDS:
             p = pathlib.Path(REPO) / "results" / "mechanisms" / name

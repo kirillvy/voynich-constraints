@@ -14,12 +14,13 @@
 """
 import collections
 
-from scripts.lib.out import corpus as C, results as R
 from scripts.lib.core import metrics as M
 from scripts.lib.core.canon import EVA
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 from scripts.lib.text import syllables as SY
-
 from scripts.lib.text.inventory import EVA_ALPHABET as AL
+
 VOW = "aeiouy"
 KEYS = ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary")
 TITLES = ("типы", "гапакс %", "длина", "h2", "продолж.", "топ-10 %", "внутри", "стык")

@@ -6,11 +6,11 @@ Tractatus: заголовок «De X» (1 слово), 17% статей — «X 
 
 Запуск: ./run -m scripts.analysis.text.label_shapes
 """
-import collections
 import json
 
-from scripts.lib.out import corpus as C, results as R
 from scripts.analysis.text import herbal_volume as hv
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "label_shapes"
 
@@ -32,7 +32,7 @@ def main():
           f"Фармацевтика: {len(ph)} подписей, из них двухсловных {sum(len(t) == 2 for t in ph)}, "
           f"трёхсловных {sum(len(t) == 3 for t in ph)}.", "",
           "| раздел | подписей | однословных | двухсловных |", "|---|---|---|---|",
-          f"| Tractatus (оглавление) | 441 | 365 (83%) | 76 (17%) |",
+          "| Tractatus (оглавление) | 441 | 365 (83%) | 76 (17%) |",
           f"| травник (зачины) | {tot_h} | все | 0 |",
           f"| фармацевтика (подписи) | {len(ph)} | {sum(len(t) == 1 for t in ph)} "
           f"({100 * sum(len(t) == 1 for t in ph) / len(ph):.0f}%) | {len(multi)} "

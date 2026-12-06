@@ -11,7 +11,8 @@ import collections
 import itertools
 import json
 
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "section_vocab_overlap"
 ORDER = ["herbal", "pharmaceutical", "astronomical", "zodiac",

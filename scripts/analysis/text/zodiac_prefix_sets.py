@@ -36,7 +36,7 @@ def load():
 
 def prefix(word):
     g = to_glyphs(word)
-    g = g[1:] if g.startswith("o") else g
+    g = g.removeprefix("o")
     return g[:2]
 
 

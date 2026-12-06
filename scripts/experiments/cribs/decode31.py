@@ -13,9 +13,10 @@ import hashlib
 import os
 
 from scripts import REPO
-from scripts.lib.out import corpus as C, results as R
-from scripts.lib.text import syllables as SY
 from scripts.experiments.cribs.mixed_code2 import norm
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
+from scripts.lib.text import syllables as SY
 
 NAME = "decode31"
 A = ["ch", "dy", "ol", "qo", "sh", "ee", "ar", "al", "or", "in", "am", "ir", "om", "im"]

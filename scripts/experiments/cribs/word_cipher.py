@@ -13,10 +13,10 @@ import json
 import random
 import re
 
-from scripts.lib.out import corpus as C, results as R
-from scripts.lib.core import metrics as M
 from scripts.lib.core import canon as CA
-from scripts.lib.out import tables as T
+from scripts.lib.core import metrics as M
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 P = ["ch", "sh", "qo", "d", "q", "k", "t", "p", "f", "s", "y", "o", "a", "e", "i", "l", "r", "m", "n", "c", "cth"]
 E = ["dy", "in", "ol", "or", "ar", "al", "am", "n", "r", "l", "y", "m", "s", "ky", "ly", "ed", "es"]

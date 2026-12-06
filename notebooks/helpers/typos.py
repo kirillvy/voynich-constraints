@@ -10,7 +10,7 @@ import csv
 import os
 import re
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from notebooks.helpers.config import COLUMNS, VOCAB_PATH
@@ -61,7 +61,9 @@ def entry_issues(word, entry):
 
 def vocabulary_issues(path=VOCAB_PATH):
     """Все статьи, которые нельзя использовать как разбор."""
-    from notebooks.helpers.records import type_meta  # локально: records импортирует storage
+    from notebooks.helpers.records import (
+        type_meta,  # локально: records импортирует storage
+    )
     known = set(type_meta(None))
     out = []
     for word, entry in vocabulary(path).items():
@@ -83,7 +85,7 @@ def repair_entry(word, path=VOCAB_PATH):
         return None
     row = dict(voc[word])
     row.update(info["suggestion"])
-    row["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    row["updated"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     voc[word] = row
     _write_in_order(voc, path)
     return row
@@ -97,7 +99,7 @@ def repair_all(path=VOCAB_PATH):
         info = entry_issues(word, entry)
         if info["suggestion"]:
             entry.update(info["suggestion"])
-            entry["updated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            entry["updated"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
             changed += 1
     if changed:
         _write_in_order(voc, path)

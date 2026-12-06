@@ -16,13 +16,13 @@ from __future__ import annotations
 import csv
 import os
 import tempfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from notebooks.helpers.config import DECISION_COLUMNS, DECOMPOSITIONS_PATH, VOCAB_PATH
 from notebooks.helpers.records import type_meta, words
-from notebooks.helpers.syllables import learned_units
 from notebooks.helpers.storage import vocabulary
+from notebooks.helpers.syllables import learned_units
 
 
 def _label(segments):
@@ -133,7 +133,7 @@ def save_decision(word, segments, note="", path=DECOMPOSITIONS_PATH):
         "type": word,
         "decomposition": _label(segments),
         "note": (note or "").strip(),
-        "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     _write_decisions(items, path)
     return items[word]

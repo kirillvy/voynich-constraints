@@ -13,10 +13,12 @@ import json
 import re
 import statistics
 
-from scripts.lib.out import corpora, corpus as C, results as R
-from scripts.lib.cipher import decode as D
-from scripts.mechanisms.ciphers import rot_cipher as RC
 from scripts.analysis.text import herbal_volume as hv
+from scripts.lib.cipher import decode as D
+from scripts.lib.out import corpora
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
+from scripts.mechanisms.ciphers import rot_cipher as RC
 
 NAME = "headword_cipher"
 

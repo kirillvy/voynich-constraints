@@ -4,9 +4,11 @@
 """
 import sys
 
-from scripts.lib.core import canon as C, metrics as M, target as T
-from scripts.lib.out import results as R
 from scripts.experiments.cribs.word_cipher import latin_words
+from scripts.lib.core import canon as C
+from scripts.lib.core import metrics as M
+from scripts.lib.core import target as T
+from scripts.lib.out import results as R
 from scripts.mechanisms.nullable_cypher.cipher_base import CIPHERS
 from scripts.mechanisms.nullable_cypher.null_core import NullCore
 

@@ -1,9 +1,9 @@
 """Позиционная грамматика слова: начальные префиксы и конечные суффиксы."""
-import collections
 import json
 import re
 
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "positional_grammar"
 PREFIXES = ["qo", "q", "sh", "ot", "ch", "ok", "d", "k", "t", "y", "s", "cth", "p", "ol", "or"]

@@ -7,7 +7,9 @@
 """
 import sys
 
-from scripts.lib.core import canon as C, metrics as M, target as T
+from scripts.lib.core import canon as C
+from scripts.lib.core import metrics as M
+from scripts.lib.core import target as T
 
 
 def main():

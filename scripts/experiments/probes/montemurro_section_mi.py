@@ -21,8 +21,8 @@ import random
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from scripts.lib.out import corpus, results
 from scripts import REPO
+from scripts.lib.out import corpus, results
 
 N_PERM = 200
 SEED = 42

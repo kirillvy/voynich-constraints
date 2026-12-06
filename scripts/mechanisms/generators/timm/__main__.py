@@ -13,7 +13,7 @@ from scripts.lib.out import corpus
 from scripts.lib.out import report as rep
 from scripts.lib.out import tables as T
 
-from .constants import INITIAL_LINES, LINES_TO_CREATE, RANDOM_SEED
+from .constants import LINES_TO_CREATE, RANDOM_SEED
 from .generator import generate_words
 
 

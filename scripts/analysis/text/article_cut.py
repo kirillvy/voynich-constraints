@@ -10,11 +10,12 @@
 import re
 import statistics
 
-from scripts.lib.out import corpora, corpus, report as rep, results as R
+from scripts.lib.out import corpora, corpus
+from scripts.lib.out import results as R
 
 NAME = "article_cut"
 KEY = re.compile(r"\b(puluis|puluer|pulver|potio|potus|bibenda|sucus|emplastr|"
-                 r"unguent|decoct|dosis|cataplasm|oximel|syrup)\w*", re.I)
+                 r"unguent|decoct|dosis|cataplasm|oximel|syrup)\w*", re.IGNORECASE)
 
 
 def main():

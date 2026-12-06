@@ -10,11 +10,10 @@
 """
 from __future__ import annotations
 
-from notebooks.helpers.config import GATE, VOCAB_PATH
-from notebooks.helpers.styles import STYLE
-from notebooks.helpers.config import DEFERRED_PATH
-from notebooks.helpers.records import type_meta, words
+from notebooks.helpers.config import DEFERRED_PATH, GATE, VOCAB_PATH
+from notebooks.helpers.records import words
 from notebooks.helpers.storage import deferred_words, vocabulary
+from notebooks.helpers.styles import STYLE
 from notebooks.helpers.syllables import decompose, learned_units
 
 

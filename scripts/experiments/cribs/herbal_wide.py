@@ -14,7 +14,8 @@ import random
 
 from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T
-from scripts.lib.out import corpus as C, record as Rec, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "herbal_wide"
 CONNECT = ["s", "d", "y", "o"]

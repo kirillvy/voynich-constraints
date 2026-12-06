@@ -10,8 +10,9 @@ import json
 import random
 import re
 
-from scripts.lib.out import corpus as C, results as R
 from scripts.lib.core import metrics as M
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 SEED = 3
 EXTS = (0.0, 0.04, 0.08, 0.10, 0.15, 0.20)

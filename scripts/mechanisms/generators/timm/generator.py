@@ -1,17 +1,22 @@
 """Главный цикл SelfCitationTextGenerator и публичные функции."""
-from .constants import (COMBINED_DISMISS_PROBABILITY, CURRIER, INITIAL_LINES,
-                            LINES_PER_PAGE, LINES_TO_CREATE, MAX_LINE_LENGTH,
-                            MAX_REPEAT_COUNT, MIN_LINE_LENGTH, RANDOM_SEED)
-from .java import JavaRandom
-from .glyph import replace_line_final_glyph, search_shorter_glyph
 from .canfollow import CurveLineCanFollow
-from .statistics import Statistics
-
-from .constants import *  # noqa: F401,F403
-from .glyph import GlyphGroup
-from .java import JavaMap
-from .source import PageSourceGroupChooser
+from .constants import *
+from .constants import (
+    COMBINED_DISMISS_PROBABILITY,
+    CURRIER,
+    INITIAL_LINES,
+    LINES_PER_PAGE,
+    LINES_TO_CREATE,
+    MAX_LINE_LENGTH,
+    MAX_REPEAT_COUNT,
+    MIN_LINE_LENGTH,
+    RANDOM_SEED,
+)
+from .glyph import GlyphGroup, replace_line_final_glyph, search_shorter_glyph
+from .java import JavaRandom
 from .morph import SlimGroupMorpher
+from .source import PageSourceGroupChooser
+from .statistics import Statistics
 
 
 class SelfCitationTextGenerator:
@@ -100,8 +105,7 @@ class SelfCitationTextGenerator:
         max_line_length = MAX_LINE_LENGTH
         if is_paragraph_final:
             max_line_length = self.rng.rand(max_line_length)
-            if max_line_length < MIN_LINE_LENGTH:
-                max_line_length = MIN_LINE_LENGTH
+            max_line_length = max(max_line_length, MIN_LINE_LENGTH)
 
         count = 0
         tries = 0
@@ -132,9 +136,7 @@ class SelfCitationTextGenerator:
 
             if COMBINED_DISMISS_PROBABILITY > 0 and use_source:
                 if source[0].generate_type == "COMBINE":
-                    if source[1].generate_type == "COMBINE":
-                        use_source = False
-                    elif self.rng.rand(100) < COMBINED_DISMISS_PROBABILITY:
+                    if source[1].generate_type == "COMBINE" or self.rng.rand(100) < COMBINED_DISMISS_PROBABILITY:
                         use_source = False
 
             force_usage = False

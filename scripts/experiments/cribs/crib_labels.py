@@ -26,15 +26,14 @@
 Запуск: ./run -m scripts.experiments.cribs.crib_labels
 """
 
-import collections
 import random
 import re
-from pathlib import Path
 import statistics
 import sys
+from pathlib import Path
 
-from scripts.lib.out import results as R
 from scripts import REPO
+from scripts.lib.out import results as R
 
 LABELS = Path(REPO) / "data/annotations/labels.tsv"
 NAMES = Path(REPO) / "data/annotations/simon_names.tsv"

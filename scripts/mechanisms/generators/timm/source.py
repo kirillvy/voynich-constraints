@@ -1,10 +1,11 @@
 """PageSourceGroupChooser: выбор источника по странице."""
-from .constants import (PARAGRAPH_INITIAL_PROBABILITY, SAME_POSITION_PROBABILITY,
-                            SUGGESTIONS_PROBABILITY)
-
-from .constants import *  # noqa: F401,F403
+from .constants import *
+from .constants import (
+    PARAGRAPH_INITIAL_PROBABILITY,
+    SAME_POSITION_PROBABILITY,
+    SUGGESTIONS_PROBABILITY,
+)
 from .glyph import GlyphGroup
-from .statistics import Statistics
 
 
 class PageSourceGroupChooser:

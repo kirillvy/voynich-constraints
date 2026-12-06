@@ -14,7 +14,6 @@
 import collections
 import itertools
 
-from scripts.lib.core import canon
 from scripts.lib.core import metrics as C
 from scripts.lib.out import corpus, device, results
 from scripts.lib.out import tables as T

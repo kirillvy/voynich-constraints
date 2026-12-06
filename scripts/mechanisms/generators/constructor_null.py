@@ -13,9 +13,9 @@ import json
 import random
 import re
 
+from scripts.lib.cipher.decode import build_table
 from scripts.lib.core import canon as C
 from scripts.lib.core import metrics as M
-from scripts.lib.cipher.decode import build_table
 from scripts.lib.out import corpus as R
 from scripts.lib.out import results as RES
 

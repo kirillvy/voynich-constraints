@@ -8,7 +8,8 @@
 import collections
 import json
 
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "word_direction"
 ORDER = ["herbal", "pharmaceutical", "astronomical", "zodiac",

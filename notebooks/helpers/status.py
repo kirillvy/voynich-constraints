@@ -3,10 +3,9 @@ from __future__ import annotations
 
 import os
 
-from scripts.lib.out import corpus
-
 from notebooks.helpers.config import VOCAB_PATH, vocabulary_name
 from notebooks.helpers.storage import vocabulary
+from scripts.lib.out import corpus
 
 
 def status(path=VOCAB_PATH):

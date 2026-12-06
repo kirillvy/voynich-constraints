@@ -254,10 +254,9 @@ def main():
             hill_c = statistics.mean(r["hill"] for r in rows)
             hill_x = statistics.mean(r["hill_exact"] for r in rows)
             solved = [r["solve"] for r in rows if r["solve"] is not None]
-            sol = "{}/{}".format(len(solved), len(rows))
+            sol = f"{len(solved)}/{len(rows)}"
             sol_x = statistics.mean(solved) if solved else 0.0
-            lines.append("| {} | {} | {:.2f} | {:.2f} | {:.2f} | {:.0f} | {:.2f} | {} | {:.2f} |".format(
-                mech_name, n, rand[5], rand[10], rand[20], hill_c, hill_x, sol, sol_x))
+            lines.append(f"| {mech_name} | {n} | {rand[5]:.2f} | {rand[10]:.2f} | {rand[20]:.2f} | {hill_c:.0f} | {hill_x:.2f} | {sol} | {sol_x:.2f} |")
     lines += [
         "",
         "## Что это значит",

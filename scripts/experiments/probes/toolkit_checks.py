@@ -18,10 +18,9 @@ from __future__ import annotations
 
 import random
 from pathlib import Path
-from collections import Counter
 
-from scripts.lib.out import results
 from scripts import REPO
+from scripts.lib.out import results
 
 N_PERM = 500
 SEED = 42

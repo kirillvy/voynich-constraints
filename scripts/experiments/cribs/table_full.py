@@ -6,10 +6,10 @@
 
 Запуск: ./run -m scripts.experiments.cribs.table_full
 """
-import collections
 import json
 
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "table_full"
 PAIRS = ["ch", "sh", "qo", "dy", "ol", "in", "al", "or", "ar", "ee", "am", "ir", "om", "im"]

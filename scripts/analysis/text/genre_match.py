@@ -11,7 +11,9 @@ import json
 import math
 import statistics
 
-from scripts.lib.out import corpus as C, corpora, results as R
+from scripts.lib.out import corpora
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "genre_match"
 LAT = {"med": ("tractatus", "medlat"), "ast": ("manilius", "almagesti")}

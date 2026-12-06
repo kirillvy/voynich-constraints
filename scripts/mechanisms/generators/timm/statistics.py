@@ -1,9 +1,8 @@
 """StatisticHelper: статистика для выбора источника."""
+from .constants import *
 from .constants import CURRIER, DY_MIN_PERCENTAGE, I_MIN_PERCENTAGE, OL_MIN_PERCENTAGE
-
-from .constants import *  # noqa: F401,F403
 from .glyph import GlyphGroup
-from .java import JavaMap, JavaRandom
+from .java import JavaMap
 
 
 class Statistics:

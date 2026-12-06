@@ -11,7 +11,9 @@ import collections
 import json
 import sys
 
-from scripts.lib.out import corpora, corpus as C, results as R
+from scripts.lib.out import corpora
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 sys.setrecursionlimit(10000)
 NAME = "crib_three_pools"

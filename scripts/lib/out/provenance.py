@@ -97,8 +97,7 @@ def commit_date(sha=None):
 
 def footer(cmd=None, sha=None):
     sha = sha or script_sha()
-    return (MARK + "\n*Команда:* `{}` · *HEAD:* `{}` · *Дата:* `{}`".format(
-        cmd or command(), sha, commit_date(sha)))
+    return (MARK + f"\n*Команда:* `{cmd or command()}` · *HEAD:* `{sha}` · *Дата:* `{commit_date(sha)}`")
 
 
 def stamp(text, cmd=None, sha=None):

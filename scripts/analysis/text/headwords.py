@@ -22,7 +22,8 @@
 import collections
 import json
 
-from scripts.lib.out import corpus, results as R
+from scripts.lib.out import corpus
+from scripts.lib.out import results as R
 from scripts.lib.text.regexes import BRACKETS, NOT_LETTER_DOT, TAGS
 
 

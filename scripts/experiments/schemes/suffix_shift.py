@@ -18,8 +18,7 @@ import statistics
 
 from scripts.lib.core import metrics as C
 from scripts.lib.core.target import to_glyphs
-from scripts.lib.out import corpus
-from scripts.lib.out import device
+from scripts.lib.out import corpus, device
 from scripts.lib.out import results as R
 from scripts.lib.out import tables as T
 

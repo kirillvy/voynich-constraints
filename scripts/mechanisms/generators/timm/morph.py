@@ -1,16 +1,29 @@
 """SlimGroupMorpher: морфинг скопированного слова."""
-from .constants import (ADD_REMOVE_PROBABILITY, COMBINABLE, COMBINABLE_REMOVE,
-                            COMBINE_SPLIT_PROBABILITY, GALLOWS,
-                            PARAGRAPH_STARTS_WITH_GALLOW, PREFIX_GLYPHS,
-                            REUSE_LAST_PROBABILITY, USE_WORD_FINAL_SUBSTITUTIONS)
-from .glyph import (contains_first_line_gallow, is_gallow, random_gallow,
-                    random_line_initial, replace_first_line_gallow,
-                    replace_gallows, replace_group_final_glyph,
-                    replace_ingroup_glyph)
-
-from .constants import *  # noqa: F401,F403
-from .glyph import (GlyphGroup, contains_gallow, similar_glyph)
-from .canfollow import CurveLineCanFollow
+from .constants import *
+from .constants import (
+    ADD_REMOVE_PROBABILITY,
+    COMBINABLE,
+    COMBINABLE_REMOVE,
+    COMBINE_SPLIT_PROBABILITY,
+    GALLOWS,
+    PARAGRAPH_STARTS_WITH_GALLOW,
+    PREFIX_GLYPHS,
+    REUSE_LAST_PROBABILITY,
+    USE_WORD_FINAL_SUBSTITUTIONS,
+)
+from .glyph import (
+    GlyphGroup,
+    contains_first_line_gallow,
+    contains_gallow,
+    is_gallow,
+    random_gallow,
+    random_line_initial,
+    replace_first_line_gallow,
+    replace_gallows,
+    replace_group_final_glyph,
+    replace_ingroup_glyph,
+    similar_glyph,
+)
 
 
 class SlimGroupMorpher:

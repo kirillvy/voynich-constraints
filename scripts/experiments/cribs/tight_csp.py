@@ -10,8 +10,9 @@
 import collections
 import json
 
-from scripts.lib.out import corpus as C, results as R
 from scripts.experiments.cribs.mixed_code2 import norm
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "tight_csp"
 LIMIT = 60

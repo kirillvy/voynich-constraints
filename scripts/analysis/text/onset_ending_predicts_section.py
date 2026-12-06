@@ -10,7 +10,8 @@ import collections
 import json
 import random
 
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 from scripts.mechanisms.generators.timm.constants import LIGATURES
 
 NAME = "onset_ending_predicts_section"

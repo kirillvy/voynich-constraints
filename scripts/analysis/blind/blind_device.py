@@ -28,8 +28,8 @@ from scripts.lib.text import syllables as S
 TRAIN = ("types", "length", "within", "top10")
 TEST = ("h2", "succ", "hapax", "boundary")
 from scripts.lib.out import record as rec  # типизированная запись
-from scripts.lib.out import results as R
 from scripts.lib.out import report as rep  # вывод
+from scripts.lib.out import results as R
 from scripts.lib.out.tables import HEAD as NAMES  # единые подписи
 
 

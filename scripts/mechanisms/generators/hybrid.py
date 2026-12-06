@@ -40,7 +40,7 @@ def encode(words, order, glyphs, s, h1, h2):
 def sweep(words, glyphs):
     order = [c for c, _ in collections.Counter("".join(words)).most_common()]
     best = None
-    for s in range(0, 22):
+    for s in range(22):
         for h1 in (1, 2):
             for h2 in (2, 3):
                 toks = encode(words, order, glyphs, s, h1, h2)

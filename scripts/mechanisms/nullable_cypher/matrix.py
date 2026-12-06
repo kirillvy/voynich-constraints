@@ -2,10 +2,10 @@
 
 Запуск: ./run -m scripts.mechanisms.nullable_cypher.matrix
 """
-from scripts.lib.core.canon import CORE_BAND, EVA
-from scripts.lib.core import metrics as M
-from scripts.lib.out import results as R
 from scripts.experiments.cribs.word_cipher import latin_words
+from scripts.lib.core import metrics as M
+from scripts.lib.core.canon import CORE_BAND, EVA
+from scripts.lib.out import results as R
 from scripts.mechanisms.nullable_cypher.combinations import render
 
 N = 12000
@@ -35,7 +35,7 @@ def main():
                 rows.append((distance(m), unit, cipher, null, m))
     rows.sort(key=lambda r: r[0])
     md = ["# Матрица: глифы × шифр × нулевые ядра (тюн: цепочка)", "",
-          f"канон: " + " ".join(f"{k}={EVA[k]}" for k in KEYS), "",
+          "канон: " + " ".join(f"{k}={EVA[k]}" for k in KEYS), "",
           "| расстояние | чтение | шифр | ядра | " + " | ".join(KEYS) + " |",
           "|---|---|---|---|" + "---|" * len(KEYS)]
     for d, u, c, n, m in rows[:15]:

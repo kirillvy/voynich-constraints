@@ -1,12 +1,22 @@
 """CurveLineCanFollow: какие глифы могут стоять до и после."""
-from .constants import (AFTER_GALLOW, ALL_COMBINABLE, AOY, BEFORE_GALLOW,
-                            CC_TOKENS, CL_TOKENS, C_FINAL_TOKENS, FINAL_GLYPHS,
-                            GALLOWS, LC_TOKENS, LL_TOKENS, L_FINAL_TOKENS, RMNG,
-                            START_GLYPHS, USE_WORD_FINAL_SUBSTITUTIONS)
-
-from .constants import *  # noqa: F401,F403
-from .glyph import (GlyphGroup, contains_gallow, contains_first_line_gallow,
-                    replace_group_final_glyph)
+from .constants import *
+from .constants import (
+    AFTER_GALLOW,
+    ALL_COMBINABLE,
+    AOY,
+    BEFORE_GALLOW,
+    C_FINAL_TOKENS,
+    CC_TOKENS,
+    CL_TOKENS,
+    FINAL_GLYPHS,
+    GALLOWS,
+    L_FINAL_TOKENS,
+    LC_TOKENS,
+    LL_TOKENS,
+    RMNG,
+    START_GLYPHS,
+    USE_WORD_FINAL_SUBSTITUTIONS,
+)
 
 
 class CurveLineCanFollow:

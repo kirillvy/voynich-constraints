@@ -17,11 +17,10 @@ import random
 from collections import Counter
 from pathlib import Path
 
+from scripts import REPO
 from scripts.lib.core import canon
 from scripts.lib.core.metrics import metrics
 from scripts.lib.out import results, tables
-
-from scripts import REPO
 
 SEED = 42
 N_RUNS = 20

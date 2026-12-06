@@ -3,13 +3,12 @@ from __future__ import annotations
 
 import html
 
-from scripts.lib.core import target
-from scripts.lib.out import corpus
-
 from notebooks.helpers.config import GATE, SECTION_ORDER, VOCAB_PATH
-from notebooks.helpers.styles import STYLE
 from notebooks.helpers.records import section_title, words
 from notebooks.helpers.storage import vocabulary
+from notebooks.helpers.styles import STYLE
+from scripts.lib.core import target
+from scripts.lib.out import corpus
 
 
 def coverage(voc=None, path=VOCAB_PATH):

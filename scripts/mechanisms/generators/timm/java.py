@@ -18,7 +18,7 @@ class JavaMap:
     в порядке вставки; ёмкость удваивается при size > 0.75*capacity.
     """
 
-    __slots__ = ("_data", "_buckets", "_capacity", "_threshold")
+    __slots__ = ("_buckets", "_capacity", "_data", "_threshold")
 
     def __init__(self):
         self._data = {}

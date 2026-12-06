@@ -1,11 +1,19 @@
 """Разбор слова на глифы и группа глифов (Glyph, GlyphGroup)."""
-from .constants import (COMBINABLE, COMBINABLE_FINAL_SUBSTITUTIONS,
-                            COMBINABLE_ORDER, DY_GLYPH, FINAL_LINE_REPLACEMENTS,
-                            GALLOWS, GROUP_FINAL_GLYPH_REPLACEMENTS,
-                            INGROUP_GLYPH_REPLACEMENTS, LIGATURES,
-                            LINE_INITIAL_GLYPHS, OL_GLYPHS, SUBSTITUTIONS)
-
-from .constants import *  # noqa: F401,F403
+from .constants import *
+from .constants import (
+    COMBINABLE,
+    COMBINABLE_FINAL_SUBSTITUTIONS,
+    COMBINABLE_ORDER,
+    DY_GLYPH,
+    FINAL_LINE_REPLACEMENTS,
+    GALLOWS,
+    GROUP_FINAL_GLYPH_REPLACEMENTS,
+    INGROUP_GLYPH_REPLACEMENTS,
+    LIGATURES,
+    LINE_INITIAL_GLYPHS,
+    OL_GLYPHS,
+    SUBSTITUTIONS,
+)
 
 
 def _parse_tokens(glyph_group):
@@ -32,7 +40,7 @@ def _parse_tokens(glyph_group):
 class GlyphGroup:
     """Слово-глиф с токенами; равенство — по строке, как в Java."""
 
-    __slots__ = ("glyph_group", "tokens", "generate_type")
+    __slots__ = ("generate_type", "glyph_group", "tokens")
 
     def __init__(self, value, generate_type="INITIAL"):
         text = value if isinstance(value, str) else "".join(value)

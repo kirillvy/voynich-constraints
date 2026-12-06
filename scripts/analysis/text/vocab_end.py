@@ -16,7 +16,7 @@ import collections
 import json
 import random
 
-from scripts.lib.out import corpus, corpora
+from scripts.lib.out import corpora, corpus
 from scripts.lib.out import results as R
 from scripts.lib.text.regexes import BRACKETS, NOT_LETTER_DOT, TAGS
 

@@ -9,7 +9,9 @@ import collections
 import json
 import statistics
 
-from scripts.lib.out import corpus as C, corpora, results as R
+from scripts.lib.out import corpora
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "genre_universal"
 GENRE = {"tractatus": "медицина", "medlat": "медицина",

@@ -6,10 +6,10 @@
 Запуск: ./run -m scripts.analysis.text.shared_words_home
 """
 import collections
-import itertools
 import json
 
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "shared_words_home"
 ORDER = ["herbal", "pharmaceutical", "astronomical", "zodiac",

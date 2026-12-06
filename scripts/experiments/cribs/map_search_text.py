@@ -11,8 +11,9 @@ import collections
 import json
 import math
 
-from scripts.lib.out import corpus as C, results as R
 from scripts.experiments.cribs.mixed_code2 import norm
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "map_search_text"
 

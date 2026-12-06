@@ -22,7 +22,8 @@
 import collections
 import json
 
-from scripts.lib.out import corpus, results as R
+from scripts.lib.out import corpus
+from scripts.lib.out import results as R
 from scripts.lib.text.regexes import BRACKETS, NOT_LETTER_DOT, TAGS
 
 
@@ -101,6 +102,7 @@ def main() -> None:
 
     # контроль: настоящий травник, те же пятые части статьи
     import re
+
     from scripts.lib.out import corpora
     txt = open(corpus.path(corpora.CORPORA["tractatus"]["file"]),
                encoding="utf-8", errors="ignore").read()

@@ -15,10 +15,8 @@
 """
 import collections
 
-from scripts.lib.core import canon
 from scripts.lib.core import metrics as C
 from scripts.lib.out import corpus, results
-from scripts.lib.out import tables as T
 
 NAME = "twolevel"
 N = 30_000

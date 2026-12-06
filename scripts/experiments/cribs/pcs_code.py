@@ -11,7 +11,8 @@ import random
 import re
 
 from scripts.lib.core import metrics as M
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 from scripts.lib.text import inventory as I
 
 NAME = "pcs_code"

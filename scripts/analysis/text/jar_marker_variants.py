@@ -7,7 +7,8 @@ import collections
 import json
 import re
 
-from scripts.lib.out import corpus as C, results as R
+from scripts.lib.out import corpus as C
+from scripts.lib.out import results as R
 
 NAME = "jar_marker_variants"
 

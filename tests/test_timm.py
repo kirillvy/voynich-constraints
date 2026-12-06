@@ -7,7 +7,7 @@ _here = os.path.dirname(os.path.abspath(__file__))
 _repo = os.path.dirname(_here)
 sys.path.insert(0, _repo)
 
-from scripts.mechanisms.generators import timm  # noqa: E402
+from scripts.mechanisms.generators import timm
 
 
 class TestTimmPort(unittest.TestCase):
