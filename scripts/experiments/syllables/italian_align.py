@@ -121,6 +121,26 @@ def load_rows():
     return df[df["orth"].str.len() > 0]
 
 
+def learn_probs() -> dict[str, float]:
+    """Инвентарь итальянских слогов по train-половине выровненных словоформ."""
+    df = load_rows()
+    gold: dict[str, list[str]] = {}
+    for w, ph in zip(df["orth"], df["PhoneSyll"]):
+        if w in gold:
+            continue
+        s = syllables(w, ph)
+        if s:
+            gold[w] = s
+    cnt: collections.Counter[str] = collections.Counter()
+    for w, s in gold.items():
+        if index(w) < 50:
+            cnt.update(s)
+    total = float(sum(cnt.values()))
+    probs = {u: (c + 0.1) / (total + 0.1 * len(cnt)) for u, c in cnt.items() if c >= 2}
+    probs.update({c: 1e-4 for c in "abcdefghijklmnopqrstuvwxyz"})
+    return probs
+
+
 def index(w: str) -> int:
     return int(hashlib.md5(w.encode()).hexdigest(), 16) % 100
 

@@ -28,22 +28,7 @@ PREDICTION = """С итальянским инвентарём стык `cucina`
 
 
 def learn_probs() -> dict[str, float]:
-    df = A.load_rows()
-    gold: dict[str, list[str]] = {}
-    for w, ph in zip(df["orth"], df["PhoneSyll"]):
-        if w in gold:
-            continue
-        s = A.syllables(w, ph)
-        if s:
-            gold[w] = s
-    cnt: collections.Counter[str] = collections.Counter()
-    for w, s in gold.items():
-        if A.index(w) < 50:
-            cnt.update(s)
-    total = float(sum(cnt.values()))
-    probs = {u: (c + 0.1) / (total + 0.1 * len(cnt)) for u, c in cnt.items() if c >= 2}
-    probs.update({c: 1e-4 for c in "abcdefghijklmnopqrstuvwxyz"})
-    return probs
+    return A.learn_probs()
 
 
 def main(argv: list[str] | None = None) -> int:
