@@ -513,6 +513,38 @@ class TestRoots(unittest.TestCase):
         self.assertIn("border:3px solid #d62728", html)
         self.assertIn("left:10.00%", html)
 
+    def test_word_crops_have_boxes(self):
+        self.assertGreaterEqual(len(V.word_boxes()), 8000)
+        rows = V.crop_occurrences("otor", "f88r")
+        self.assertTrue(rows)
+        self.assertEqual(rows[0]["text"], "otor")
+        html = V.word_crops_html("otor", "f88r")
+        self.assertIn("v-crop", html)
+        self.assertIn("yale-pages/", html)
+
+    def test_word_boxes_on_page(self):
+        boxes = V.word_boxes_on_page("otor", "f88r")
+        self.assertTrue(boxes)
+        self.assertIn("image", boxes[0])
+        self.assertGreater(float(boxes[0]["w"]), 0)
+        html = V.overlay_boxes_html(boxes[0]["image"], boxes, height="720px")
+        self.assertIn("border:3px solid #d62728", html)
+        self.assertIn("v-lens", html)
+
+    def test_foldout_panel(self):
+        panel = V.foldout_panel("f89r2")
+        self.assertEqual(panel["image"], "yale-1006233.jpg")
+        self.assertGreater(float(panel["w"]), 0)
+        html = V.overlay_boxes_html("yale-1006233.jpg", [], panel=panel)
+        self.assertIn("yale-1006233.jpg", html)
+        self.assertIn("overflow:hidden", html)
+
+    def test_overlay_has_magnifier(self):
+        html = V.overlay_html("001.jpg", None, height="720px")
+        self.assertIn("v-lens", html)
+        self.assertIn("vLensMove", html)
+        self.assertIn("height:720px", html)
+
     def test_candidate_bases_and_pages(self):
         bases = V.candidate_bases("otorchety")
         self.assertIn("otor+chety", bases)

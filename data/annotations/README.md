@@ -85,12 +85,12 @@ source, pages, updated`. Пишется ноутбуком `notebooks/01_diction
 описывает ровно одну допустимую операцию (ADR-0011), например `−префикс ol`
 или `−суффикс y`.
 
-## Корни банок (`image_pages.tsv`, `jar_boxes.tsv`, `root_matches.tsv`)
+## Корни банок (`image_pages.tsv`, `jar_boxes.tsv`, `root_matches.tsv`, `word_boxes.tsv`, `foldout_panels.tsv`)
 
 `image_pages.tsv`: `page, image, note, updated` — какая страница рукописи
 какому файлу скана соответствует (явная привязка). `image_order.tsv`: `image, page,
 note, updated` — порядок 208 сканов Astrid64; используется как fallback для страниц без явной привязки. `jar_boxes.tsv`: `label, image, x, y, w, h,
-note, updated` — красная рамка подписи в процентах от картинки. `root_matches.tsv`:
+note, updated` — красная рамка подписи в процентах от картинки. `root_matches.tsv`, `word_boxes.tsv`, `foldout_panels.tsv`:
 `label, base, page, verdict, note, updated` — ручной вердикт «похоже / не похоже».
 Пишет `notebooks/03_roots.ipynb`; координаты в опубликованных данных не
 публикуются, поэтому это разметка, а не готовый слой.
@@ -104,3 +104,12 @@ note, updated` — красная рамка подписи в процента�
 Редкие варианты одного знака не нужны: они различают почерк, а не слог.
 Сборка слогов — [v101_map.py](scripts/analysis/annotations/v101_map.py) →
 [results/numbers/v101_map.md](results/numbers/v101_map.md).
+
+
+`word_boxes.tsv`, `foldout_panels.tsv` — bbox слов из LeafHandForensics: `line_id` + индекс токена,
+пиксели и размеры нативного Yale-скана. Используется ноутбуком `03_roots`
+для кропов похожего текста; для страниц без записи показывается полный скан.
+
+
+`foldout_panels.tsv` — панели фолдаутов (сейчас `yale-1006233.jpg`: f88v/f89r1/f89r2),
+чтобы не показывать весь разворот целиком.

@@ -28,6 +28,8 @@ IMAGE_DIRS = (IMAGE_DIR, YALE_DIR)
 IMAGE_PAGES = REPO / "data" / "annotations" / "image_pages.tsv"
 IMAGE_ORDER = REPO / "data" / "annotations" / "image_order.tsv"
 JAR_BOXES = REPO / "data" / "annotations" / "jar_boxes.tsv"
+WORD_BOXES = REPO / "data" / "annotations" / "word_boxes.tsv"
+FOLDOUT_PANELS = REPO / "data" / "annotations" / "foldout_panels.tsv"
 ROOT_MATCHES = REPO / "data" / "annotations" / "root_matches.tsv"
 
 IMAGE_PAGE_COLUMNS = ("page", "image", "note", "updated")
@@ -161,8 +163,38 @@ def image_src(image: str) -> str:
 image_uri = image_src
 
 
-def overlay_html(image: str, box: dict[str, str] | None = None, width: str = "900px") -> str:
-    """Картинка скана с красной рамкой (координаты в процентах)."""
+_LENS = """
+<style>
+.v-lens{position:absolute;display:none;width:320px;height:220px;border:2px solid #333;
+border-radius:3px;box-shadow:0 2px 12px #0008;pointer-events:none;z-index:9;
+background-repeat:no-repeat;background-color:#fff}
+</style>
+<script>
+function vLensHide(img){var l=img.parentElement.querySelector('.v-lens'); if(l){l.style.display='none';}}
+function vLensMove(e,img){
+  var l=img.parentElement.querySelector('.v-lens'); if(!l){return;}
+  var r=img.getBoundingClientRect(); var wr=img.parentElement.getBoundingClientRect();
+  var x=e.clientX-r.left, y=e.clientY-r.top;
+  var lw=l.offsetWidth||320, lh=l.offsetHeight||220, zoom=3.0;
+  l.style.display='block';
+  // картинка может быть сдвинута внутри контейнера (панель фолдаута) —
+  // позицию лупы считаем от контейнера, а не от image.
+  l.style.left=((r.left-wr.left)+x-lw/2)+'px';
+  l.style.top=((r.top-wr.top)+y-lh/2)+'px';
+  l.style.backgroundImage="url('"+img.src+"')";
+  l.style.backgroundSize=(r.width*zoom)+'px '+(r.height*zoom)+'px';
+  l.style.backgroundPosition=(-(x*zoom-lw/2))+'px '+(-(y*zoom-lh/2))+'px';
+}
+</script>
+"""
+
+
+def overlay_html(image: str, box: dict[str, str] | None = None, width: str = "900px", height: str = "") -> str:
+    """Картинка скана с рамкой (координаты в процентах).
+
+    Если задан ``height``, картинка масштабируется по высоте: две страницы
+    рядом получают одинаковую высоту и начинаются на одной линии.
+    """
     if not image:
         return "<p class='v-muted'>скан не выбран</p>"
     rect = ""
@@ -178,10 +210,16 @@ def overlay_html(image: str, box: dict[str, str] | None = None, width: str = "90
                 "box-shadow:0 0 0 1px #fff;box-sizing:border-box;pointer-events:none'></div>"
             )
     src = image_src(image)
+    if height:
+        style = f"height:{height};width:auto;max-width:{width};display:block"
+    else:
+        style = "width:100%;height:auto;display:block"
+    wrapper = f"height:{height};max-width:{width}" if height else f"max-width:{width}"
+    lens = "<div class='v-lens'></div>"
     return (
-        f"<div style='position:relative;display:inline-block;max-width:{width}'>"
-        f"<img src='{src}' style='display:block;width:100%;height:auto'>"
-        f"{rect}</div>"
+        f"{_LENS}<div class='v-scan' style='position:relative;display:inline-block;{wrapper}'>"
+        f"<img src='{src}' style='{style}' onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
+        f"{rect}{lens}</div>"
     )
 
 
@@ -220,6 +258,164 @@ def candidate_pages(word: str, limit: int = 40) -> list[dict[str, object]]:
             break
     return rows
 
+
+
+
+def foldout_panels() -> dict[str, dict[str, str]]:
+    return {row["page"]: row for row in _read(FOLDOUT_PANELS) if row.get("page")}
+
+
+def foldout_panel(page: str) -> dict[str, str]:
+    return foldout_panels().get(page, {})
+
+
+def word_boxes() -> list[dict[str, str]]:
+    """Кропы слов из LeafHandForensics: line_id + индекс токена → bbox."""
+    return _read(WORD_BOXES)
+
+
+def word_box_index() -> dict[tuple[str, int], dict[str, str]]:
+    return {(row["line_id"], int(row["token_index"])): row for row in word_boxes() if row.get("line_id") and row.get("token_index", "").isdigit()}
+
+
+def crop_occurrences(base: str, page: str, limit: int = 8) -> list[dict[str, object]]:
+    """Вхождения основы на странице с готовым bbox слова (если он есть)."""
+    if not base or not page:
+        return []
+    parts = [p for p in base.split("+") if p]
+    boxes = word_box_index()
+    out: list[dict[str, object]] = []
+    for record in manuscript_records():
+        if record.get("page_id") != page:
+            continue
+        line_id = record["line_id"]
+        for index, token in enumerate(record.get("tokens") or []):
+            if token not in parts:
+                continue
+            box = boxes.get((line_id, index))
+            if not box or box.get("text") != token:
+                continue
+            out.append({"line_id": line_id, "token_index": index, "text": token, "box": box})
+            if len(out) >= limit:
+                return out
+    return out
+
+
+def word_crop_html(row: dict[str, object], width: int = 220) -> str:
+    """Один кроп слова: CSS-вырезка из нативного Yale-скана."""
+    box = row.get("box") or {}
+    try:
+        x, y, w, h = (int(box[k]) for k in ("x", "y", "w", "h"))
+        iw, ih = int(box["image_width"]), int(box["image_height"])
+    except (KeyError, TypeError, ValueError):
+        return "<span class='v-muted'>bbox нет</span>"
+    if w <= 0 or h <= 0 or iw <= 0 or ih <= 0:
+        return "<span class='v-muted'>bbox пуст</span>"
+    display_w = width * iw / w
+    display_h = width * h / w
+    left = -display_w * x / iw
+    top = -display_w * y / ih
+    src = image_src(box["image"])
+    caption = f"{row.get('line_id', '')}:{row.get('token_index', '')} · {row.get('text', '')}"
+    return (
+        f"<figure class='v-crop-card'><div class='v-crop' style='width:{width}px;height:{display_h:.1f}px'>"
+        f"<img src='{src}' style='width:{display_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'>"
+        f"</div><figcaption>{caption}</figcaption></figure>"
+    )
+
+
+def word_crops_html(base: str, page: str, limit: int = 8) -> str:
+    """Галерея кропов похожего текста для выбранной основы и страницы."""
+    rows = crop_occurrences(base, page, limit=limit)
+    if not rows:
+        return "<p class='v-muted'>кропов нет: для этой страницы/слова нет bbox в LeafHandForensics</p>"
+    cards = "".join(word_crop_html(row, width=220) for row in rows)
+    return f"<div class='v-crops'><p>кропы: {len(rows)}</p>{cards}</div>"
+
+
+
+def word_boxes_on_page(base: str, page: str, limit: int = 50) -> list[dict[str, object]]:
+    """Рамки вхождений основы на странице, в процентах от Yale-скана."""
+    out: list[dict[str, object]] = []
+    for row in crop_occurrences(base, page, limit=limit):
+        box = row.get("box") or {}
+        try:
+            iw, ih = int(box["image_width"]), int(box["image_height"])
+            x, y, w, h = (int(box[k]) for k in ("x", "y", "w", "h"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if iw <= 0 or ih <= 0:
+            continue
+        out.append({
+            "image": box.get("image", ""),
+            "x": f"{100 * x / iw:.2f}",
+            "y": f"{100 * y / ih:.2f}",
+            "w": f"{100 * w / iw:.2f}",
+            "h": f"{100 * h / ih:.2f}",
+            "text": row.get("text", ""),
+            "line_id": row.get("line_id", ""),
+            "token_index": row.get("token_index", ""),
+        })
+    return out
+
+
+def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = "560px", height: str = "720px", panel: dict[str, str] | None = None) -> str:
+    """Скан с несколькими красными рамками (например, все вхождения слова)."""
+    if not image:
+        return "<p class='v-muted'>скан не выбран</p>"
+    if panel:
+        try:
+            px, py, pw, ph = (float(panel[k]) for k in ("x", "y", "w", "h"))
+            iw, ih = float(panel["image_width"]), float(panel["image_height"])
+        except (KeyError, ValueError):
+            panel = None
+    if panel:
+        scale = min(560 / pw, 720 / ph)
+        panel_w, panel_h = pw * scale, ph * scale
+        left = (560 - panel_w) / 2 - px * scale
+        top = (720 - panel_h) / 2 - py * scale
+        style = f"width:{iw * scale:.1f}px;position:absolute;left:{left:.1f}px;top:{top:.1f}px;max-width:none"
+        wrapper = f"height:{height};width:{width}"
+        rects = ""
+        for box in boxes:
+            try:
+                x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
+            except (KeyError, TypeError, ValueError):
+                continue
+            # координаты бокса — проценты всего скана; переводим в пиксели панели
+            rx = (x * iw / 100 - px) / pw
+            ry = (y * ih / 100 - py) / ph
+            rw = w * iw / 100 / pw
+            rh = h * ih / 100 / ph
+            lx = (560 - panel_w) / 2 + rx * panel_w
+            ly = (720 - panel_h) / 2 + ry * panel_h
+            lw = rw * panel_w
+            lh = rh * panel_h
+            rects += (
+                f"<div style='position:absolute;left:{lx:.1f}px;top:{ly:.1f}px;"
+                f"width:{lw:.1f}px;height:{lh:.1f}px;border:3px solid #d62728;"
+                "box-shadow:0 0 0 1px #fff;box-sizing:border-box;pointer-events:none'></div>"
+            )
+    else:
+        style = f"height:{height};width:auto;max-width:{width};display:block"
+        wrapper = f"height:{height};max-width:{width}"
+        rects = ""
+        for box in boxes:
+            try:
+                x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
+            except (KeyError, TypeError, ValueError):
+                continue
+            rects += (
+                f"<div style='position:absolute;left:{x:.2f}%;top:{y:.2f}%;"
+                f"width:{w:.2f}%;height:{h:.2f}%;border:3px solid #d62728;"
+                "box-shadow:0 0 0 1px #fff;box-sizing:border-box;pointer-events:none'></div>"
+            )
+    src = image_src(image)
+    return (
+        f"{_LENS}<div class='v-scan' style='position:relative;display:inline-block;overflow:hidden;{wrapper}'>"
+        f"<img src='{src}' style='{style}' onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
+        f"{rects}<div class='v-lens'></div></div>"
+    )
 
 def page_text(page: str, limit: int = 12) -> str:
     """Первые строки страницы (для быстрого просмотра без картинки)."""

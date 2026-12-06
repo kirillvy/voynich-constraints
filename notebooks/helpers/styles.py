@@ -18,5 +18,10 @@ STYLE = """
 .v-bar-track{flex:1;height:10px;background:#e8e0cf;border-radius:5px;overflow:hidden}
 .v-bar-fill{display:block;height:100%}
 .v-bar-num{width:170px;text-align:right;font-variant-numeric:tabular-nums}
+.v-crops{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;max-width:580px}
+.v-crop{position:relative;overflow:hidden;border:1px solid #d8cfb8;background:#f7f2e6}
+.v-crop img{position:absolute;max-width:none}
+.v-crop-card{margin:0;flex:0 0 auto}
+.v-crop-card figcaption{font:12px/1.3 ui-monospace,monospace;color:#555;max-width:220px}
 </style>
 """
