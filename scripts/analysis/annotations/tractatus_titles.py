@@ -4,7 +4,7 @@
 неясна), строки оглавления вида `De aloen`. Это не текст статей, а только
 названия; они нужны как внешняя опора для криба по банкам (ADR-0011).
 
-Выход: `data/annotations/tractatus_titles.tsv`, колонки:
+Выход: `data/external/tractatus_titles.tsv`, колонки:
 `order, title, name, group, kind, line, source`.
 
 Запуск: ./run -m scripts.analysis.annotations.tractatus_titles
@@ -19,7 +19,7 @@ from scripts import REPO
 from scripts.lib.out import corpora
 from scripts.lib.out import corpus as C
 
-SRC = os.path.join(REPO, "data", "annotations", "tractatus_titles.tsv")
+SRC = os.path.join(REPO, "data", "external", "tractatus_titles.tsv")
 TITLE = re.compile(r"De\s+([A-Za-z][A-Za-z ]{2,60})\s*$")
 
 

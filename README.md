@@ -260,14 +260,13 @@ docs/PROTOCOL.md        how to test a new hypothesis (mandatory order of steps)
 scripts/README.md       map of scripts by folder
 scripts/lib/            shared modules: metrics, corpus, cipher, decoder, device
 scripts/analysis/       measurements and checks
-  numbers/ device/ blind/ text/
+  numbers/ data/device_v1/ blind/ text/
 scripts/mechanisms/     generators and ciphers
   wheels/ paths/ disks/ ciphers/ generators/
 scripts/corpora/        corpus building
 scripts/experiments/    one-off runs
   attacks/ cracking/ cribs/ schemes/ probes/
-data/                   corpora
-device/                 the device itself: list, transition table, wheel, line lengths
+data/                   corpora, annotations (images/, words/), device_v1/, external/
 results/                summary numbers and tables
 voynich_words.xlsx      word and affix table
 pater_encoded.txt       “Our Father” encoded through the homophone disc
@@ -279,7 +278,7 @@ All scripts run from the repository root, for example:
 ```
 ./run -m scripts.analysis.numbers.baseline     # eight numbers across all corpora
 ./run -m scripts.analysis.numbers.glyph_rebase         # the same on glyphs
-./run -m scripts.corpora.build_device          # build device/
+./run -m scripts.corpora.build_device          # build data/device_v1/
 ./run -m scripts.lib.out.device        # run the device
 ```
 

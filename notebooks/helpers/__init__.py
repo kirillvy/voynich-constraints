@@ -59,6 +59,15 @@ from notebooks.helpers.jars import (
     save_interpretation,
     two_edit_candidates,
 )
+from notebooks.helpers.objects import (
+    object_box,
+    object_boxes,
+    object_by_line,
+    object_labels,
+    object_matches,
+    save_object_box,
+    save_object_match,
+)
 from notebooks.helpers.progress import (
     decomposition_stats,
     next_unresolved,
@@ -85,10 +94,6 @@ from notebooks.helpers.records import (
     unsplit,
     word_stats,
     words,
-)
-from notebooks.helpers.objects import (
-    object_box, object_boxes, object_by_line, object_labels, object_matches, save_object_box,
-    save_object_match,
 )
 from notebooks.helpers.roots import (
     candidate_bases,
@@ -220,6 +225,11 @@ __all__ = [
     "next_unassigned",
     "next_unresolved",
     "next_unsplit",
+    "object_box",
+    "object_boxes",
+    "object_by_line",
+    "object_labels",
+    "object_matches",
     "overlay_boxes_html",
     "overlay_html",
     "page_ids",
@@ -243,6 +253,8 @@ __all__ = [
     "save_interpretation",
     "save_jar_box",
     "save_match",
+    "save_object_box",
+    "save_object_match",
     "save_page_image",
     "section_table",
     "section_title",
@@ -272,13 +284,6 @@ __all__ = [
     "word_crops_html",
     "word_stats",
     "words",
-    "object_box",
-    "object_boxes",
-    "object_by_line",
-    "object_labels",
-    "object_matches",
-    "save_object_box",
-    "save_object_match",
 ]
 
 from notebooks.helpers.conversions import (

@@ -1,6 +1,6 @@
 """Сборка simon_items.tsv из ручного списка «вещей» Симона Генуэзского.
 
-Исходник — data/annotations/simon_items.txt, строки «Голова: синоним1, синоним2»
+Исходник — data/external/simon_items.txt, строки «Голова: синоним1, синоним2»
 (1690 строк). Выход — длинная таблица: имя, группа (голова), вид записи.
 
 Запуск: ./run -m scripts.analysis.annotations.simon_items
@@ -10,8 +10,8 @@ import os
 
 from scripts import REPO
 
-SRC = os.path.join(REPO, "data", "annotations", "simon_items.txt")
-DST = os.path.join(REPO, "data", "annotations", "simon_items.tsv")
+SRC = os.path.join(REPO, "data", "external", "simon_items.txt")
+DST = os.path.join(REPO, "data", "external", "simon_items.tsv")
 
 
 def main():

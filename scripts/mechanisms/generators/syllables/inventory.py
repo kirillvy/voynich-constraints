@@ -1,7 +1,7 @@
 """Инвентарь: чтения, части словаря, колесо и обучающие слова с весами.
 
 Единицы берутся из четырёх источников (`Config.model`): чтения
-`data/annotations/decompositions.tsv`, части `data/annotations/vocabulary.tsv`,
+`data/words/decompositions.tsv`, части `data/words/vocabulary.tsv`,
 колесо `scripts/lib/text/inventory.py` или весь словарь рукописи, жадно
 разложенный на размеченные слоги (`learned`). Вес статьи — частота типа в
 рукописи (`weights="tokens"`) или 1 (`weights="types"`).

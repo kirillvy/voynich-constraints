@@ -255,14 +255,13 @@ docs/PROTOCOL.md        как проверять новую гипотезу (�
 scripts/README.md       карта скриптов по папкам
 scripts/lib/            общие модули: метрики, корпус, шифр, декодер, устройство
 scripts/analysis/       измерения и проверки
-  numbers/ device/ blind/ text/
+  numbers/ data/device_v1/ blind/ text/
 scripts/mechanisms/     генераторы и шифры
   wheels/ paths/ disks/ ciphers/ generators/
 scripts/corpora/        сборка корпусов
 scripts/experiments/    разовые прогоны
   attacks/ cracking/ cribs/ schemes/ probes/
-data/                   корпуса
-device/                 само устройство: список, таблица переходов, колесо, длины строк
+data/                   корпуса, разметка (images/, words/), device_v1/, external/
 results/                сводные числа и таблицы
 voynich_words.xlsx      таблица слов и аффиксов
 pater_encoded.txt       «Отче наш», закодированный через диск омофонов
@@ -274,7 +273,7 @@ voynich_generated_sample.txt  образец сгенерированного т
 ```
 ./run -m scripts.analysis.numbers.baseline     # восемь чисел по всем корпусам
 ./run -m scripts.analysis.numbers.glyph_rebase         # то же на глифах
-./run -m scripts.corpora.build_device          # собрать device/
+./run -m scripts.corpora.build_device          # собрать data/device_v1/
 ./run -m scripts.lib.out.device        # прогнать устройство
 ```
 

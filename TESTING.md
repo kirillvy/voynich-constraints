@@ -239,12 +239,12 @@ rep["failed"]                   # список мер, по которым не 
 
 | что | где | почему опасно |
 |---|---|---|
-| `collections.Counter()` без присваивания | `device/queue_sweep.py` | остаток автофикса F841 |
+| `collections.Counter()` без присваивания | `scripts/analysis/device/queue_sweep.py` | остаток автофикса F841 |
 | `mlx.core if False else __import__(…)` | `tools/doctor.py` | мёртвая ветка в рабочем коде |
 | `out.append(…) if False else out.extend(…)` | `numbers/sections_vocab.py` | недостижимая ветка |
 | `hits = … if False else 0` | `experiments/cracking/crack_self2.py` | всегда ноль |
 | `for T in (32, 128)` затенял `tables as T`; лишний импорт | `probes/nn_probe.py` | затенение |
-| `for C in (60, 100, 150)` затенял `metrics as C` | `device/tune_draft.py` | затенение |
+| `for C in (60, 100, 150)` затенял `metrics as C` | `scripts/analysis/device/tune_draft.py` | затенение |
 | `node = node` | `generators/trie_gen.py` | пустое присваивание |
 | `path=corpus.path(…)` в значении по умолчанию | `text/lexicon.py`, `ciphers/rot_cipher.py`, `ciphers/word_cipher.py` | вызов при импорте |
 

@@ -41,7 +41,7 @@ fill 0.820, 8.52 words per line — against 0.230 / 0.839 / 8.52 for the manuscr
 
 ## Where it lives
 
-In `device/` are ready files: `lexicon.tsv` (7109 words with frequencies),
+In `data/device_v1/` are ready files: `lexicon.tsv` (7109 words with frequencies),
 `transitions.tsv` (243 transitions with conditional probabilities), `lengths.tsv`
 (line-length distribution) and `wheel.tsv` (45 wheel nodes). They are built from the
 corpus by `build_device.py`, and `device.py` generates text only from these files, never

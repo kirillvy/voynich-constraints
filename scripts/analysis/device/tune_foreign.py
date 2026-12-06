@@ -83,7 +83,7 @@ def score(m):
     return sum(d.values()) / len(d), max(d.values())
 
 def main():
-    sources = [("рукопись (device/*.tsv)", None), ("Cucina", "cucina.txt"),
+    sources = [("рукопись (data/device_v1/*.tsv)", None), ("Cucina", "cucina.txt"),
                ("Martino", "martino_clean.txt"), ("Плиний", "pliny.txt")]
     rows = []
     for name, path in sources:

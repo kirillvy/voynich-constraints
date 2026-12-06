@@ -24,8 +24,10 @@ DIRS = {
     os.path.join("results", R.ARCHIVE): ("архив", "руками, только чтение", False),
     os.path.join("results", R.RAW): ("сырые выгрузки", "results.raw()", False),
     os.path.join("results", R.DATA): ("типизированные записи", "record.save()", True),
-    "device": ("файлы устройства", "scripts/corpora/build_device.py", True),
-    os.path.join("data", "annotations"): ("разметка проекта", "scripts/analysis/annotations/build_labels.py", True),
+    os.path.join("data", "device_v1"): ("файлы устройства", "scripts/corpora/build_device.py", True),
+    os.path.join("data", "images"): ("разметка картинок", "scripts/analysis/annotations/build_labels.py", True),
+    os.path.join("data", "words"): ("разметка слов и слогов", "notebooks/01_dictionary.ipynb", True),
+    os.path.join("data", "external"): ("внешние списки", "руками, из источников", True),
     os.path.join("data", "corpora"): ("наши корпуса", "scripts/corpora/*", True),
     os.path.join("data", "notes"): ("заметки", "руками", True),
 }
@@ -38,22 +40,25 @@ KNOWN = {
                                       "blind_device.json", "blind_device.md",
                                       "blind_device_self.json", "blind_device_self.md",
                                       "acceptance.json", "schema_cipher.json", "syllable_cipher.json", "syllable_generator.json", "herbal_ciphers.json", "herbal_rotator.json", "acceptance.md", "schema_cipher.md"},
-    "device": {"lexicon.tsv", "transitions.tsv", "lengths.tsv", "widths.tsv",
-               "wheel.tsv", "paragraph_lines.tsv", "README.md"},
-    os.path.join("data", "annotations"): {"labels.tsv", "botanical_list.json",
-                                       "jar_pairs.tsv", "jar_interpretations.tsv", "word_parts.tsv",
-                                          "simon_names.tsv", "simon_items.txt", "simon_items.tsv", "simon_plants.txt",
-                                          "tractatus_titles.tsv", "README.md",
-                                          "vocabulary.tsv", "deferred.tsv", "decompositions.tsv", "v101_alphabet.tsv",
-                                          "image_pages.tsv", "image_order.tsv", "jar_boxes.tsv", "jar_matches.tsv", "word_boxes.tsv", "foldout_panels.tsv",
-                                          "object_labels.tsv", "root_matches.tsv"},
+    os.path.join("data", "device_v1"): {"lexicon.tsv", "transitions.tsv", "lengths.tsv", "widths.tsv",
+                                       "wheel.tsv", "paragraph_lines.tsv", "README.md"},
+    os.path.join("data", "images"): {"labels.tsv", "image_pages.tsv", "image_order.tsv",
+                                     "jar_boxes.tsv", "jar_matches.tsv", "word_boxes.tsv",
+                                     "foldout_panels.tsv", "object_labels.tsv", "root_matches.tsv",
+                                     "README.md"},
+    os.path.join("data", "words"): {"vocabulary.tsv", "deferred.tsv", "decompositions.tsv",
+                                    "word_parts.tsv", "jar_pairs.tsv", "jar_interpretations.tsv",
+                                    "README.md"},
+    os.path.join("data", "external"): {"simon_items.tsv", "simon_items.txt", "simon_names.tsv",
+                                       "simon_plants.txt", "tractatus_titles.tsv",
+                                       "botanical_list.json", "v101_alphabet.tsv", "README.md"},
     os.path.join("data", "corpora"): {"surzhyk.txt"},
     os.path.join("data", "notes"): {"summa_perfectionis.md"},
 }
 
 # свободные имена, которые всё же считаются известными (например, копии словаря)
 KNOWN_PATTERNS = {
-    os.path.join("data", "annotations"): ("vocabulary-*.tsv",),
+    os.path.join("data", "words"): ("vocabulary-*.tsv",),
 }
 
 def path(name, section):

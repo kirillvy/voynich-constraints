@@ -9,7 +9,7 @@ from scripts.lib.out import corpus
 Проверено глазами на f99r (4 ряда: 14/9/9/2 подписи) и f100r (2 ряда: 11/6).
 Остальные страницы размечены по тому же правилу и помечены confidence=rule.
 
-Выход: data/annotations/labels.tsv
+Выход: data/images/labels.tsv
 """
 import collections
 import json

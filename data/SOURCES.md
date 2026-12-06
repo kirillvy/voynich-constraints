@@ -40,10 +40,16 @@
 | файл | что |
 |---|---|
 | `corpora/surzhyk.txt` | синтетический суржик латыни и венето, собран нами |
-| `annotations/labels.tsv` | 234 подписи фармацевтического раздела, класс объекта |
-| `annotations/botanical_list.json` | список отождествлений растений (Sherwood/Scott/D.) |
-| `annotations/simon_names.tsv`, `simon_plants.txt` | имена из Simon of Genoa и исходный список |
-| `annotations/tractatus_titles.tsv` | названия статей Tractatus de herbis из оглавления (441); текст не перепубликуется |
+| `device_v1/*.tsv` | устройство v1: список, переходы, длины, колесо, ширины строк; собирает `scripts/corpora/build_device.py` |
+| `images/labels.tsv` | 234 подписи фармацевтического раздела, класс объекта |
+| `images/*.tsv` | привязка сканов, рамки, вердикты и bbox — ручная разметка, см. `images/README.md` |
+| `words/vocabulary.tsv`, `words/decompositions.tsv` | словарь и выбранные разборы на слоги; пишут ноутбуки 01/01b (ADR-0013) |
+| `words/jar_interpretations.tsv`, `words/jar_pairs.tsv` | интерпретации подписей банок (ADR-0011) |
+| `words/word_parts.tsv` | механический разбор травника на части (ADR-0014) |
+| `external/botanical_list.json` | список отождествлений растений (Sherwood/Scott/D.) |
+| `external/simon_names.tsv`, `external/simon_items.tsv`, `external/simon_items.txt`, `external/simon_plants.txt` | имена из Simon of Genoa и исходный список |
+| `external/tractatus_titles.tsv` | названия статей Tractatus de herbis из оглавления (441); текст не перепубликуется |
+| `external/v101_alphabet.tsv` | соответствия v101 ↔ EVA, основные знаки |
 | `notes/summa_perfectionis.md` | заметка о сборке текста Суммы |
 
 ## Если данных нет

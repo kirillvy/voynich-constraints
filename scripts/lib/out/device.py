@@ -1,6 +1,6 @@
 import os as _os
 
-"""Генерация только из файлов устройства (device/), без обращения к корпусу.
+"""Генерация только из файлов устройства (`data/device_v1/`), без обращения к корпусу.
 
 Правило: закрытый класс (C самых частых слов) берётся свободно; остальной
 список проходится очередью — слово забирается один раз и с вероятностью r
@@ -19,17 +19,17 @@ import sys
 from scripts.mechanisms.wheels import wheel_final as w
 
 # Имена файлов устройства. Скрипты передают эти константы, а не строки.
-LEXICON = "device/lexicon.tsv"
-TRANSITIONS = "device/transitions.tsv"
-LENGTHS = "device/lengths.tsv"
-WIDTHS = "device/widths.tsv"
-WHEEL = "device/wheel.tsv"
-PARAGRAPH_LINES = "device/paragraph_lines.tsv"
+LEXICON = "device_v1/lexicon.tsv"
+TRANSITIONS = "device_v1/transitions.tsv"
+LENGTHS = "device_v1/lengths.tsv"
+WIDTHS = "device_v1/widths.tsv"
+WHEEL = "device_v1/wheel.tsv"
+PARAGRAPH_LINES = "device_v1/paragraph_lines.tsv"
 
 def path(name):
-    """Путь к файлу устройства по имени (корень репозитория считается от этого файла)."""
+    """Путь к файлу устройства по имени (`data/` считается от корня репозитория)."""
     from scripts import REPO
-    root = REPO
+    root = _os.path.join(REPO, "data")
     return _os.path.join(root, name)
 
 def load(path):

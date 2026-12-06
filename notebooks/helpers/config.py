@@ -10,12 +10,12 @@ from scripts import REPO
 
 # --- файлы словаря ---------------------------------------------------------
 VOCAB = "vocabulary.tsv"
-VOCAB_PATH = Path(REPO) / "data" / "annotations" / VOCAB
+VOCAB_PATH = Path(REPO) / "data" / "words" / VOCAB
 DEFERRED = "deferred.tsv"
-DEFERRED_PATH = Path(REPO) / "data" / "annotations" / DEFERRED
+DEFERRED_PATH = Path(REPO) / "data" / "words" / DEFERRED
 DECOMPOSITIONS = "decompositions.tsv"
-DECOMPOSITIONS_PATH = Path(REPO) / "data" / "annotations" / DECOMPOSITIONS
-LABELS_PATH = Path(REPO) / "data" / "annotations" / "labels.tsv"
+DECOMPOSITIONS_PATH = Path(REPO) / "data" / "words" / DECOMPOSITIONS
+LABELS_PATH = Path(REPO) / "data" / "images" / "labels.tsv"
 
 COLUMNS = ("type", "prefix", "core", "ending", "meaning",
            "confidence", "source", "pages", "updated")
@@ -62,6 +62,6 @@ def vocabulary_name(path=VOCAB_PATH) -> str:
     """Короткое имя словаря для подписи в ноутбуке."""
     path = Path(path)
     try:
-        return str(path.relative_to(Path(REPO) / "data" / "annotations"))
+        return str(path.relative_to(Path(REPO) / "data" / "words"))
     except ValueError:
         return str(path)

@@ -12,7 +12,6 @@ import tempfile
 from pathlib import Path
 
 from .config import LABELS_PATH
-from .roots import image_for_page
 
 OBJECT_BOXES = "object_labels.tsv"
 OBJECT_BOXES_PATH = Path(LABELS_PATH).parent / OBJECT_BOXES

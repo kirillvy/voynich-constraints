@@ -1,7 +1,7 @@
 """Попытка собрать криб на реальных подписях: соответствие неизвестно.
 
-Данные: `data/annotations/labels.tsv` (подписи рукописи в EVA, 234 штуки,
-из них 42 «банки») и `data/annotations/simon_names.tsv` (89 латинских
+Данные: `data/images/labels.tsv` (подписи рукописи в EVA, 234 штуки,
+из них 42 «банки») и `data/external/simon_names.tsv` (89 латинских
 названий из Симона Генуэзского). Какое название к какой банке относится,
 неизвестно — это и есть «случайный подбор», о котором говорил пользователь.
 
@@ -34,8 +34,8 @@ from pathlib import Path
 from scripts import REPO
 from scripts.lib.out import results as R
 
-LABELS = Path(REPO) / "data/annotations/labels.tsv"
-NAMES = Path(REPO) / "data/annotations/simon_names.tsv"
+LABELS = Path(REPO) / "data/images/labels.tsv"
+NAMES = Path(REPO) / "data/external/simon_names.tsv"
 
 
 def load_labels(kind="jar"):

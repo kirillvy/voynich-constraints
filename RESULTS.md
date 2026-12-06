@@ -150,7 +150,7 @@ glyphs — 34.2% and 1.50; the ratio is the same). This pair is the main divide.
 
 ## 5. The device
 
-A device “word list + transition table + queue + line widths” was built (`device/`,
+A device “word list + transition table + queue + line widths” was built (`data/device_v1/`,
 `scripts/analysis/device/`). It reproduces the eight numbers with an error of about
 1.2% — but only if the list and the table are taken from the manuscript itself. Given a
 foreign text, the same machine produces ordinary prose: mean error 37–44%, up to 96% on

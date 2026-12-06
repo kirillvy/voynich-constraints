@@ -10,7 +10,7 @@
 
 - скрипт: `scripts/mechanisms/generators/syllable_null.py`
 - команда: `./run -m scripts.mechanisms.generators.syllable_null`
-- данные: `data/annotations/decompositions.tsv` (237 чтений, 60 слогов), `data/annotations/vocabulary.tsv` (215 статей)
+- данные: `data/words/decompositions.tsv` (237 чтений, 60 слогов), `data/words/vocabulary.tsv` (215 статей)
 - буфер — правило `_junction` (слог на `-o` перед гласной/`ch`/`sh`), доля 0,75; k/t — 0,65
 
 ## Числа

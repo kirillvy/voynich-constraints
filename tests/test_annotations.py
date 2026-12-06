@@ -12,7 +12,7 @@ from scripts import REPO
 
 
 def rows(name: str) -> list[dict]:
-    path = Path(REPO) / "data" / "annotations" / name
+    path = Path(REPO) / "data" / "external" / name
     with path.open(encoding="utf-8") as f:
         return list(csv.DictReader(f, delimiter="\t"))
 

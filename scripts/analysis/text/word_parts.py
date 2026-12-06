@@ -59,7 +59,7 @@ def main():
     lines += ["", "## Суффиксы (топ-20)", "", "| суффикс | вхождений |", "|---|---|"]
     lines += [f"| `{k if k else '—'}` | {n} |" for k, n in suf.most_common(20)]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(lines))
-    with open(os.path.join(REPO, "data", "annotations", "word_parts.tsv"), "w") as f:
+    with open(os.path.join(REPO, "data", "words", "word_parts.tsv"), "w") as f:
         f.write("part\tform\tcount\n")
         for part, cnt in (("prefix", pre), ("core", core), ("suffix", suf), ("null", null)):
             f.writelines(f"{part}\t{form or '—'}\t{n}\n" for form, n in cnt.most_common())

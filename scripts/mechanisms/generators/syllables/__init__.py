@@ -2,8 +2,8 @@
 
 Публичный интерфейс пакета; ручки — `Config`. Части:
 
-    decompositions   чтения из data/annotations/decompositions.tsv (237)
-    vocabulary       prefix/core/ending из data/annotations/vocabulary.tsv (215)
+    decompositions   чтения из data/words/decompositions.tsv (237)
+    vocabulary       prefix/core/ending из data/words/vocabulary.tsv (215)
     wheel            PRE_WHEEL/CORE_WHEEL/SUF_WHEEL из scripts/lib/text/inventory.py
     learned          весь словарь рукописи, разложенный на размеченные слоги
 

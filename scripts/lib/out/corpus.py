@@ -16,7 +16,7 @@ END = ("*** END OF", "End of Project Gutenberg")
 
 from scripts import REPO as ROOT  # корень репозитория
 
-_DIRS = ("third_party", "corpora", "annotations", "notes")
+_DIRS = ("third_party", "corpora", "images", "words", "external", "notes")
 
 
 # Имена файлов данных. Скрипты передают эти константы, а не строки.

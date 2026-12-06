@@ -1,6 +1,6 @@
 """Сопоставление слогов словаря с транслитерацией v101.
 
-Основа — таблица соответствий `data/annotations/v101_alphabet.tsv`
+Основа — таблица соответствий `data/external/v101_alphabet.tsv`
 (источник: https://voynichtranscription.co.uk/mappings.php).  v101 — не
 пословная транслитерация: один знак v101 может соответствовать нескольким
 буквам EVA (`ch` → `1`, `iin` → `m`), поэтому слог собирается жадно, от
@@ -16,7 +16,7 @@ from notebooks.helpers import syllables
 from scripts import REPO
 from scripts.lib.out import results
 
-ALPHABET = Path(REPO) / "data" / "annotations" / "v101_alphabet.tsv"
+ALPHABET = Path(REPO) / "data" / "external" / "v101_alphabet.tsv"
 
 
 def load_alphabet(path=ALPHABET) -> dict[str, list[str]]:

@@ -18,7 +18,7 @@
 ## Решение
 
 1. **Сначала каталог корней, потом сопоставление.** Для каждой страницы банок
-   и каждого растения травника заполняется `data/annotations/root_shapes.tsv`:
+   и каждого растения травника заполняется `data/images/root_shapes.tsv`:
    `page, object_id, root_type, branching, thickness, nodules, confidence, evidence, source, updated`.
 2. **Признаки закрытые:** `taproot`, `fibrous`, `bulb`, `rhizome`, `tuber`,
    `adventitious`, `other`. `other` — с причиной. Никаких «похоже на женьшень».
@@ -70,4 +70,4 @@
 
 - Продолжает ADR-0011 (банки/зодиак) и ADR-0004 (взлом от криба).
 - Нужен для ADR-0012: без внешних имён механизм не подбирается.
-- Опирается на `data/annotations/botanical_list.json` и `tractatus_titles.tsv`.
+- Опирается на `data/external/botanical_list.json` и `tractatus_titles.tsv`.

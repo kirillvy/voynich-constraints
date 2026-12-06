@@ -29,7 +29,7 @@ The result on a foreign text (Cucina, 27 thousand words) is in `../results/mecha
 
 **Line 1 — cipher (`encode_old.py`, `decode.py`).** 21 letters → 84 syllables, reversible in both directions (99.4% of letters round-trip). But its output does not look like the manuscript: length 12.4 vs 4.98, within-word association 0.5–0.9 vs 1.67, boundary 0. The cipher exploits the form of the notation but not its statistics.
 
-**Line 2 — the `device/` device (word list + transition table + queue).** Reproduces the eight numbers almost perfectly, but only if the list and table are taken from the manuscript itself; from any foreign text the same machine gives ordinary prose (average error 37–44%, up to 96% on individual measures). This is a redescription of the manuscript, not a generative model.
+**Line 2 — the `data/device_v1/` device (word list + transition table + queue).** Reproduces the eight numbers almost perfectly, but only if the list and table are taken from the manuscript itself; from any foreign text the same machine gives ordinary prose (average error 37–44%, up to 96% on individual measures). This is a redescription of the manuscript, not a generative model.
 
 **Line 3 — imitators.** A word as a composition of codes. The first variant (84 two-sign codes) hit the types but gave length 3.5 and within 0.57. A wheel with a vowel marker hit length and within but gave boundary 0.006. The carrier letter gave boundary 1.5 and killed within. The current variant is the first in which no number falls out.
 
