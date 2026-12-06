@@ -24,14 +24,22 @@ from scripts.lib.out import results as R
 
 WILD_UNITS = 5
 
+# Слоги, засвидетельствованные в ручном инвентаре (readings()), но не выученные
+# чередованием: все они кончаются на n/m. Не «доработка на глаз» — перенос строк
+# из ручной разметки, поэтому вариант помечается как «attested».
+ATTESTED = frozenset({"in", "ir", "im", "am", "an", "iin", "m"})
 
-def learn_units(types):
-    """Набор из чередования не-гапаксов (частота ≥2)."""
+
+def learn_units(types, attested=False):
+    """Набор из чередования не-гапаксов (частота ≥2); attested — +ATTESTED."""
     common = [t for t in types if types[t] >= 2] if isinstance(types, dict) else types
     table = slot_table(common)
     scores = P.scores(table, unit_type_counts(common))
     order = P.ranked(scores)
-    return {u: scores[u] for u in P.smallest_prefix(common, order)}
+    units = {u: scores[u] for u in P.smallest_prefix(common, order)}
+    if attested:
+        units.update({u: 1.0 for u in ATTESTED})
+    return units
 
 
 def decompose(word, units):
@@ -45,7 +53,8 @@ def decompose(word, units):
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
     freq = collections.Counter(corpus.manuscript())
-    units = learn_units(freq)
+    attested = "--attested" in args
+    units = learn_units(freq, attested=attested)
 
     total_tokens = sum(freq.values())
     segments, failed = {}, []
@@ -99,6 +108,7 @@ def main(argv=None):
         "| величина | значение |",
         "|---|---|",
         f"| единиц | {len(units)} |",
+        f"| добавлено вручную (attested) | {len(ATTESTED) if attested else 0} |",
         f"| токенов разобрано | {cov_tokens}/{total_tokens} ({cov_tokens / total_tokens:.1%}) |",
         (f"| не разобрано | {len(failed)} типов, {sum(f for _, f in failed)} токенов "
          f"({sum(f for _, f in failed) / total_tokens:.2%}) |"),
@@ -122,16 +132,18 @@ def main(argv=None):
         "|---|---|",
         *[f"| `{t}` | {f} |" for t, f in sorted(failed, key=lambda x: -x[1])[:20]],
     ]
-    R.write(R.MECHANISMS, "generators/syllable_projection.md", "\n".join(md))
+    name = "syllable_projection_attested.md" if attested else "syllable_projection.md"
+    R.write(R.MECHANISMS, f"generators/{name}", "\n".join(md))
     rows = ["type\tdecomposition\ttokens\tn_units"]
     for t, parts in sorted(segments.items()):
         rows.append(f"{t}\t{'·'.join(parts)}\t{freq[t]}\t{len(parts)}")
     for t, f in sorted(failed):
         rows.append(f"{t}\t—\t{f}\t0")
-    path = R.path(R.MECHANISMS, "generators/syllable_projection.tsv")
+    tsv = "syllable_projection_attested.tsv" if attested else "syllable_projection.tsv"
+    path = R.path(R.MECHANISMS, f"generators/{tsv}")
     from pathlib import Path
     Path(path).write_text("\n".join(rows) + "\n", encoding="utf-8")
-    print("записано results/mechanisms/generators/syllable_projection.md и .tsv")
+    print(f"записано results/mechanisms/generators/{name} и {tsv}")
 
 
 if __name__ == "__main__":
