@@ -209,9 +209,9 @@ class TestFragments(unittest.TestCase):
         path = Path(tmp) / "vocabulary.tsv"
         path.write_text(
             "type\tprefix\tcore\tending\tmeaning\tconfidence\tsource\tpages\tupdated\n"
-            "cheey\tch\te\tey\tтрава\tguess\tюнит-тест\t\t2026-01-01T00:00:00Z\n"
-            "che\t\tche\t\t\tunknown\t\t\t2026-01-01T00:00:00Z\n"
-            "ey\t\tey\t\t\tunknown\t\t\t2026-01-01T00:00:00Z\n",
+            "daiin\td\ta\tiin\tтрава\tguess\tюнит-тест\t\t2026-01-01T00:00:00Z\n"
+            "da\t\tda\t\t\tunknown\t\t\t2026-01-01T00:00:00Z\n"
+            "iin\t\tiin\t\t\tunknown\t\t\t2026-01-01T00:00:00Z\n",
             encoding="utf-8")
         return path
 
@@ -220,17 +220,17 @@ class TestFragments(unittest.TestCase):
             path = self._vocab(tmp)
             rows = V.fragmented_entries(path=path)
         by_word = {r["word"]: r for r in rows}
-        self.assertIn("cheey", by_word)
-        self.assertEqual(by_word["cheey"]["target"], ("che", "ey"))
-        self.assertEqual(by_word["cheey"]["current"], ("ch", "e", "ey"))
+        self.assertIn("daiin", by_word)
+        self.assertEqual(by_word["daiin"]["target"], ("da", "iin"))
+        self.assertEqual(by_word["daiin"]["current"], ("d", "a", "iin"))
 
     def test_coarsen_preserves_meaning(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = self._vocab(tmp)
-            V.coarsen_entry("cheey", ("che", "ey"), path=path)
-            entry = V.vocabulary(path)["cheey"]
+            V.coarsen_entry("daiin", ("da", "iin"), path=path)
+            entry = V.vocabulary(path)["daiin"]
             self.assertEqual((entry["prefix"], entry["core"], entry["ending"]),
-                             ("che", "", "ey"))
+                             ("da", "", "iin"))
             self.assertEqual(entry["meaning"], "трава")
             self.assertEqual(entry["confidence"], "guess")
             self.assertEqual(V.fragmented_entries(path=path), [])
@@ -239,7 +239,7 @@ class TestFragments(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = self._vocab(tmp)
             with self.assertRaises(ValueError):
-                V.coarsen_entry("cheey", ("ch", "dy"), path=path)
+                V.coarsen_entry("daiin", ("d", "x"), path=path)
 
 
 class TestProgress(unittest.TestCase):

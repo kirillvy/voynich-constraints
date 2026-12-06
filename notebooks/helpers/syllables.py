@@ -29,9 +29,19 @@ def learned_parts(voc=None):
     return cnt
 
 
+# Слоги, утверждённые вручную и не выводимые из частей словаря.
+# `eey` добавлен 2026-12-06 как отдельный слог (решение пользователя).
+EXTRA_UNITS = frozenset({"eey"})
+
+
 def learned_units(voc=None):
-    """Множество размеченных слогов (для жадного разбора)."""
-    return set(learned_parts(voc))
+    """Множество размеченных слогов плюс вручную утверждённые (`EXTRA_UNITS`).
+
+    Пока словарь пуст, ручные слоги не включаются: иначе `progress({})`
+    находил бы полные разборы в пустом словаре.
+    """
+    parts = set(learned_parts(voc))
+    return parts | (set(EXTRA_UNITS) if parts else set())
 
 
 def wheel_units():
