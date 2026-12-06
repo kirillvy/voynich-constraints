@@ -16,6 +16,7 @@ from scripts.lib.out import corpora, corpus
 ROOT = Path(__file__).resolve().parent.parent
 NOTEBOOK = ROOT / "notebooks" / "01_dictionary.ipynb"
 AMBIGUITY = ROOT / "notebooks" / "01b_ambiguity.ipynb"
+JARS = ROOT / "notebooks" / "02_jars.ipynb"
 
 
 def run_notebook(notebook, out):
@@ -391,6 +392,49 @@ class TestTypos(unittest.TestCase):
         self.assertEqual(V.repair_all(self.path), 1)
         self.assertEqual(V.vocabulary(self.path)["cheody"]["prefix"], "che")
         self.assertEqual(V.vocabulary(self.path)["daiin"]["prefix"], "da")
+
+
+class TestJars(unittest.TestCase):
+    """ADR-0011: подпись банки сводится к слову одной операцией."""
+
+    def test_labels(self):
+        labels = V.jar_labels()
+        self.assertEqual(len(labels), 42)
+        self.assertEqual(len({r["label"] for r in labels}), 42)
+
+    def test_prefix_removed(self):
+        rows = V.match_label("oldar")
+        self.assertTrue(rows)
+        self.assertIn(("dar", "−префикс ol"), [(r["base"], r["operation"]) for r in rows])
+        self.assertTrue(rows[0]["readings"])
+
+    def test_suffix_removed(self):
+        rows = V.match_label("dary")
+        self.assertTrue(rows)
+        self.assertIn(("dar", "−суффикс y"), [(r["base"], r["operation"]) for r in rows])
+
+    def test_unmatched_is_empty(self):
+        self.assertEqual(V.match_label("otorchety"), [])
+
+    def test_interpretation_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "jar_interpretations.tsv"
+            V.ensure_interpretations(path)
+            V.save_interpretation("oldar", "dar", "−префикс ol", "d·ar",
+                                  path=path)
+            self.assertEqual(V.interpretations(path)["oldar"]["base"], "dar")
+            V.remove_interpretation("oldar", path)
+            self.assertEqual(V.interpretations(path), {})
+
+
+class TestJarsNotebook(unittest.TestCase):
+    def test_jars_notebook_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "executed.ipynb"
+            nb = run_notebook(JARS, out)
+        errors = [o for cell in nb.cells
+                  for o in cell.get("outputs", []) if o.get("output_type") == "error"]
+        self.assertEqual(errors, [], f"ошибки в ячейках: {errors}")
 
 
 class TestAmbiguityNotebook(unittest.TestCase):
