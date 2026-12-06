@@ -3,6 +3,8 @@
 numpy>=2.1
 pandas>=2.2
 pyarrow>=18
+# Чтение старых .xls (STReSyl и подобные таблицы): xlrd умеет только .xls.
+xlrd>=2.0
 # Необязательно: нейросетевые зонды (scripts/mechanisms/experiments/nn_probe.py),
 # только Apple Silicon. Не мешает остальному, если отсутствует.
 mlx>=0.20; sys_platform == "darwin" and platform_machine == "arm64"
