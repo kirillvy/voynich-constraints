@@ -202,8 +202,12 @@ letters — but it means the measure reflects the predictability of adjacent
 **letters**, not “coherence of the language”, and can be compared across texts
 only with a fixed unit. The gap survives a change of alphabet: at equal
 coverage 0.59–0.60 Italian syllables on the manuscript give 1.86 against 1.55
-for manual units (glyphs). `results/mechanisms/boundary/corpus_units.md`,
-`results/mechanisms/syllables/within_heterogeneity.md`.
+for manual units (glyphs). The Latin inventory fits the manuscript even worse:
+it covers 19% of its tokens against 67–82% for prose, and on it prose scores
+1.39–2.39 against 1.25 for the manuscript.
+`results/mechanisms/boundary/corpus_units.md`,
+`results/mechanisms/syllables/within_heterogeneity.md`,
+`syllables/latin_within.md`.
 
 ## 4. Method
 
@@ -375,8 +379,11 @@ from one half, a prediction for the other — gives +0.025 on EMLAP books at an
 in-sample +0.024, i.e. the remainder is a volume effect, not prose. Sections at
 equal volume of 2,249 tokens differ (herbal 0.150 … biological 0.262), so the
 corpus value 0.174 is a mixture of sections; comparisons with the manuscript
-must be made within a section. No separate mechanism is needed.
-`results/mechanisms/boundary/crossval.md`, `boundary/sections.md`.
+must be made within a section. No separate mechanism is needed. The same holds
+for `h2` and continuations: by section h2 is 2.09–2.66 and continuations
+7.4–10.3 (full sections), i.e. these measures are mixtures too.
+`results/mechanisms/boundary/crossval.md`, `boundary/sections.md`,
+`syllables/latin_within.md`.
 
 ## 8. Constraint III: the manuscript is separable from external sources
 
