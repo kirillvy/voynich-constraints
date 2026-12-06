@@ -85,12 +85,12 @@ source, pages, updated`. Пишется ноутбуком `notebooks/01_diction
 описывает ровно одну допустимую операцию (ADR-0011), например `−префикс ol`
 или `−суффикс y`.
 
-## Корни банок (`image_pages.tsv`, `jar_boxes.tsv`, `root_matches.tsv`, `word_boxes.tsv`, `foldout_panels.tsv`)
+## Корни банок (`image_pages.tsv`, `jar_boxes.tsv`, `jar_matches.tsv`, `word_boxes.tsv`, `foldout_panels.tsv`)
 
 `image_pages.tsv`: `page, image, note, updated` — какая страница рукописи
 какому файлу скана соответствует (явная привязка). `image_order.tsv`: `image, page,
 note, updated` — порядок 208 сканов Astrid64; используется как fallback для страниц без явной привязки. `jar_boxes.tsv`: `label, image, x, y, w, h,
-note, updated` — красная рамка подписи в процентах от картинки. `root_matches.tsv`, `word_boxes.tsv`, `foldout_panels.tsv`:
+note, updated` — красная рамка подписи в процентах от картинки. `jar_matches.tsv`, `word_boxes.tsv`, `foldout_panels.tsv`:
 `label, base, page, verdict, note, updated` — ручной вердикт «похоже / не похоже».
 Пишет `notebooks/02b_jars_roots.ipynb`; координаты в опубликованных данных не
 публикуются, поэтому это разметка, а не готовый слой.

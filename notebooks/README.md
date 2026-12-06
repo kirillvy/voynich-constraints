@@ -57,7 +57,7 @@
   страница-кандидат) одинаковой высоты, слева красная рамка подписи, справа
   красные рамки всех вхождений слова-кандидата (bbox из `word_boxes.tsv`,
   LeafHandForensics) и текст. Вердикт «похоже / не похоже» пишется в
-  `data/annotations/root_matches.tsv`. Координат подписей в `labels.tsv` нет,
+  `data/annotations/jar_matches.tsv`. Координат подписей в `labels.tsv` нет,
   поэтому рамка и привязка фолио к скану задаются один раз вручную
   (`jar_boxes.tsv`, `image_pages.tsv`); `image_order.tsv` связывает 208 сканов
   Astrid64 с фолио по порядку `voynichlabs.org`.

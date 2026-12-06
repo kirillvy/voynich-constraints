@@ -30,11 +30,11 @@ IMAGE_ORDER = REPO / "data" / "annotations" / "image_order.tsv"
 JAR_BOXES = REPO / "data" / "annotations" / "jar_boxes.tsv"
 WORD_BOXES = REPO / "data" / "annotations" / "word_boxes.tsv"
 FOLDOUT_PANELS = REPO / "data" / "annotations" / "foldout_panels.tsv"
-ROOT_MATCHES = REPO / "data" / "annotations" / "root_matches.tsv"
+JAR_MATCHES = REPO / "data" / "annotations" / "jar_matches.tsv"
 
 IMAGE_PAGE_COLUMNS = ("page", "image", "note", "updated")
 JAR_BOX_COLUMNS = ("label", "image", "x", "y", "w", "h", "note", "updated")
-ROOT_MATCH_COLUMNS = ("label", "base", "page", "verdict", "note", "updated")
+JAR_MATCH_COLUMNS = ("label", "base", "page", "verdict", "note", "updated")
 
 
 def _image_path(image: str) -> Path | None:
@@ -437,7 +437,7 @@ def save_match(label: str, base: str, page: str, verdict: str, note: str = "") -
     allowed = {"похоже", "не похоже", "позже"}
     if verdict not in allowed:
         raise ValueError(f"verdict: {sorted(allowed)}")
-    rows = _read(ROOT_MATCHES)
+    rows = _read(JAR_MATCHES)
     by_key = {(r.get("label"), r.get("base")): r for r in rows}
     by_key[(label, base)] = {
         "label": label,
@@ -447,11 +447,11 @@ def save_match(label: str, base: str, page: str, verdict: str, note: str = "") -
         "note": note,
         "updated": _now(),
     }
-    _write(ROOT_MATCHES, ROOT_MATCH_COLUMNS, [by_key[k] for k in sorted(by_key)])
+    _write(JAR_MATCHES, JAR_MATCH_COLUMNS, [by_key[k] for k in sorted(by_key)])
 
 
 def matches() -> list[dict[str, str]]:
-    return _read(ROOT_MATCHES)
+    return _read(JAR_MATCHES)
 
 
 def _now() -> str:
@@ -464,7 +464,7 @@ __all__ = [
     "IMAGE_DIR",
     "IMAGE_PAGES",
     "JAR_BOXES",
-    "ROOT_MATCHES",
+    "JAR_MATCHES",
     "candidate_bases",
     "candidate_pages",
     "image_files",
