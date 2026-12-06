@@ -317,6 +317,7 @@
 | `generators/syllable_paradigm.tsv` | инвентарь 270 единиц: очки, число типов, длина | итог |
 | `generators/syllable_paradigm_words.tsv` | разбор всех 7045 типов единицами чередования | итог |
 | `generators/syllable_paradigm_long.tsv` | слова из >3 единиц: 2125 типов, кандидаты в «пустышки» | наблюдение |
+| `generators/syllable_paradigm_hapax.md` | набор только из не-гапаксов, гапаксы length-first: recall 0,50, precision 0,68 | наблюдение |
 | `generators/timm_ablation.md` | Timm: абляции порта | наблюдение |
 | `generators/timm_code.md` | Сегментация по частям Тимма: таблица из 16 пар + позиционный слой | наблюдение |
 | `generators/timm_seeds.md` | Timm: устойчивость к seed | наблюдение |
