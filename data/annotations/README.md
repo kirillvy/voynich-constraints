@@ -95,11 +95,11 @@ note, updated` — красная рамка подписи в процента�
 Пишет `notebooks/02b_jars_roots.ipynb`; координаты в опубликованных данных не
 публикуются, поэтому это разметка, а не готовый слой.
 
-## Object-подписи (`object_labels.tsv`, `object_matches.tsv`)
+## Object-подписи (`object_labels.tsv`, `root_matches.tsv`)
 
 `object_labels.tsv`: 192 строки `label, page, row, order, line_id, image, x, y, w, h, note, updated`
 — все подписи `kind=object` из `labels.tsv` с bbox из LeafHandForensics, где он есть
-(157 из 192; остальные 35 обводятся вручную). `object_matches.tsv`:
+(157 из 192; остальные 35 обводятся вручную). `root_matches.tsv`:
 `line_id, label, left_page, right_page, base, verdict, note, updated` — вердикты
 визуального сравнения объектов. Пишет `notebooks/03_roots.ipynb`; банки
 (`kind=jar`) остаются в `02b_jars_roots.ipynb`.

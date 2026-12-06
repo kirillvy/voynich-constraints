@@ -16,8 +16,8 @@ from .roots import image_for_page
 
 OBJECT_BOXES = "object_labels.tsv"
 OBJECT_BOXES_PATH = Path(LABELS_PATH).parent / OBJECT_BOXES
-OBJECT_MATCHES = "object_matches.tsv"
-OBJECT_MATCHES_PATH = Path(LABELS_PATH).parent / OBJECT_MATCHES
+ROOT_MATCHES = "root_matches.tsv"
+ROOT_MATCHES_PATH = Path(LABELS_PATH).parent / ROOT_MATCHES
 BOX_COLUMNS = ("label", "page", "row", "order", "line_id", "image",
                "x", "y", "w", "h", "note", "updated")
 MATCH_COLUMNS = ("line_id", "label", "left_page", "right_page", "base",
@@ -96,7 +96,7 @@ def save_object_box(line_id: str, image: str, x: float, y: float,
 
 
 def object_matches() -> list[dict[str, str]]:
-    return _read(OBJECT_MATCHES_PATH)
+    return _read(ROOT_MATCHES_PATH)
 
 
 def save_object_match(line_id: str, right_page: str, base: str,
@@ -112,4 +112,4 @@ def save_object_match(line_id: str, right_page: str, base: str,
     }
     rows = [r for r in object_matches() if r.get("line_id") != line_id]
     rows.append(record)
-    _write(OBJECT_MATCHES_PATH, MATCH_COLUMNS, rows)
+    _write(ROOT_MATCHES_PATH, MATCH_COLUMNS, rows)

@@ -46,7 +46,7 @@ KNOWN = {
                                           "tractatus_titles.tsv", "README.md",
                                           "vocabulary.tsv", "deferred.tsv", "decompositions.tsv", "v101_alphabet.tsv",
                                           "image_pages.tsv", "image_order.tsv", "jar_boxes.tsv", "jar_matches.tsv", "word_boxes.tsv", "foldout_panels.tsv",
-                                          "object_labels.tsv", "object_matches.tsv"},
+                                          "object_labels.tsv", "root_matches.tsv"},
     os.path.join("data", "corpora"): {"surzhyk.txt"},
     os.path.join("data", "notes"): {"summa_perfectionis.md"},
 }

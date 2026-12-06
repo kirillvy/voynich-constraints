@@ -63,7 +63,7 @@
   Astrid64 с фолио по порядку `voynichlabs.org`.
 - `03_roots.ipynb` — то же для **object**-подписей (`kind=object`): 192 подписи,
   у 157 bbox из LeafHandForensics. Вердикты — в
-  `data/annotations/object_matches.tsv`; банки (`jar`) сюда не входят.
+  `data/annotations/root_matches.tsv`; банки (`jar`) сюда не входят.
 - `helpers/` — пакет хелперов, по одному модулю на вещь:
   `config` (константы и пути), `storage` (TSV), `records` (рукопись и частоты),
   `syllables` (разбор и слоги), `progress` (сколько сделано), `display` (HTML),
