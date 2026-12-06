@@ -78,16 +78,17 @@ def word_boxes_on_page(base: str, page: str, limit: int = 50) -> list[dict[str, 
     """Рамки вхождений основы на странице, в процентах от Yale-скана."""
     out: list[dict[str, object]] = []
     for row in crop_occurrences(base, page, limit=limit):
-        box = row.get("box") or {}
+        raw = row.get("box")
+        box: dict[str, object] = raw if isinstance(raw, dict) else {}
         try:
-            iw, ih = int(box["image_width"]), int(box["image_height"])
-            x, y, w, h = (int(box[k]) for k in ("x", "y", "w", "h"))
+            iw, ih = int(str(box["image_width"])), int(str(box["image_height"]))
+            x, y, w, h = (int(float(str(box[k]))) for k in ("x", "y", "w", "h"))
         except (KeyError, TypeError, ValueError):
             continue
         if iw <= 0 or ih <= 0:
             continue
         out.append({
-            "image": box.get("image", ""),
+            "image": str(box.get("image") or ""),
             "x": f"{100 * x / iw:.2f}",
             "y": f"{100 * y / ih:.2f}",
             "w": f"{100 * w / iw:.2f}",

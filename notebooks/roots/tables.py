@@ -117,7 +117,9 @@ def save_page_image(page: str, image: str, note: str = "") -> None:
     if image and image not in image_files():
         raise ValueError(f"нет такого скана: {image}")
     rows = _read(IMAGE_PAGES)
-    by_page = {row.get("page"): row for row in rows}
+    by_page: dict[str, dict[str, str]] = {
+        row["page"]: row for row in rows if row.get("page")
+    }
     by_page[page] = {
         "page": page,
         "image": image,
@@ -143,7 +145,9 @@ def save_jar_box(label: str, image: str, x: float, y: float, w: float, h: float,
     if not (0 <= x <= 100 and 0 <= y <= 100 and 0 < w <= 100 and 0 < h <= 100):
         raise ValueError("координаты задаются в процентах: x,y 0..100; w,h 0..100")
     rows = _read(JAR_BOXES)
-    by_label = {row.get("label"): row for row in rows}
+    by_label: dict[str, dict[str, str]] = {
+        row["label"]: row for row in rows if row.get("label")
+    }
     by_label[label] = {
         "label": label,
         "image": image,

@@ -123,7 +123,8 @@ def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = 
             ly = (720 - panel_h) / 2 + ry * panel_h
             lw = w * iw / 100 / pw * panel_w
             lh = h * ih / 100 / ph * panel_h
-            approx = "approx" in (box.get("note") or "") or "manual" in (box.get("note") or "")
+            note = str(box.get("note") or "")
+            approx = "approx" in note or "manual" in note
             color = "#f0c000" if approx else "#d62728"
             rects += (
                 f"<div style='position:absolute;left:{lx:.1f}px;top:{ly:.1f}px;"
@@ -141,7 +142,8 @@ def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = 
                 x, y, w, h = (_f(box[k]) for k in ("x", "y", "w", "h"))
             except (KeyError, TypeError, ValueError):
                 continue
-            approx = "approx" in (box.get("note") or "") or "manual" in (box.get("note") or "")
+            note = str(box.get("note") or "")
+            approx = "approx" in note or "manual" in note
             color = "#f0c000" if approx else "#d62728"
             rects += (
                 f"<div style='position:absolute;left:{x:.2f}%;top:{y:.2f}%;"
