@@ -13,6 +13,12 @@
 | `tanach_hebrew.txt` | ТаНаХ, OSHB (WLC), без огласовок, конечные формы сведены | CC BY 4.0 | `./run -m scripts.corpora.fetch_hebrew`; 306 801 слово, sha256 bc682c04… |
 | `eva_lines.jsonl` | ZL-транслитерация (R. Zandbergen, voynich.nu), разбор на строки | уточнить (для исследований) | скачать ZL3b-n.txt с voynich.nu, разобрать в jsonl (`scripts/corpora/build_zl.py`) |
 
+## Справочники
+
+| файл | источник | лицензия | как получить |
+|---|---|---|---|
+| `HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` | T. Spinelli, *Handbook of Latin Phonetics* (2023), DOI [10.17630/19ce37ba-2d35-4920-bd7f-6287977de369](https://doi.org/10.17630/19ce37ba-2d35-4920-bd7f-6287977de369); словарь с делением на слоги в `[áb-di-co]` | уточнить (DOI) | файл от владельца, в git не идёт; 5 758 слов с эталонным делением |
+
 ## Корпуса
 
 | файл | источник | лицензия | как получить |

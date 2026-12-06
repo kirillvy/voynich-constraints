@@ -139,7 +139,8 @@ attested-набор ADR-0023 (чередование не-гапаксов + `in
 
 ## Сверка с латинским эталоном
 
-`data/third_party/HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` — словарь с делением
+`data/third_party/HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` (T. Spinelli, *Handbook of Latin
+Phonetics*, 2023, DOI 10.17630/19ce37ba-2d35-4920-bd7f-6287977de369) — словарь с делением
 на слоги в квадратных скобках (`[áb-di-co]`): 5 758 слов, 17 205 слогов,
 851 тип слога. Скрипт `scripts/experiments/syllables/latin_gold.py`,
 запись `results/mechanisms/generators/syllable_gold.md`.

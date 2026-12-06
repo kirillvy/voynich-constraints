@@ -1,7 +1,9 @@
 # Сверка с настоящим латинским слогоделением
 
 **Статус:** наблюдение. **ADR:** 0022, 0024.
-**Источник:** `data/third_party/HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` (словарь, слоги в `[...]`).
+**Источник:** `data/third_party/HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` — T. Spinelli,
+*Handbook of Latin Phonetics* (2023), DOI 10.17630/19ce37ba-2d35-4920-bd7f-6287977de369;
+словарь с делением на слоги в `[áb-di-co]`. Условия — `data/SOURCES.md` («Справочники»).
 **Скрипт:** `scripts/experiments/syllables/latin_gold.py`.
 
 ## Вопрос
