@@ -44,7 +44,7 @@ KNOWN = {
                                        "jar_pairs.tsv", "jar_interpretations.tsv", "word_parts.tsv",
                                           "simon_names.tsv", "simon_items.txt", "simon_items.tsv", "simon_plants.txt",
                                           "tractatus_titles.tsv", "README.md",
-                                          "vocabulary.tsv", "deferred.tsv", "decompositions.tsv"},
+                                          "vocabulary.tsv", "deferred.tsv", "decompositions.tsv", "v101_alphabet.tsv"},
     os.path.join("data", "corpora"): {"surzhyk.txt"},
     os.path.join("data", "notes"): {"summa_perfectionis.md"},
 }

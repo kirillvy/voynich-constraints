@@ -32,3 +32,23 @@ def test_simon_and_tractatus_overlap():
     assert len(simon) > 2000
     common = tractatus & simon
     assert len(common) >= 20, sorted(common)
+
+
+def test_v101_common_mapping():
+    from scripts.analysis.annotations.v101_map import load_alphabet, to_v101
+
+    table = load_alphabet()
+    assert to_v101("ch", table)[0] == "1"
+    assert to_v101("sh", table)[0] == "2"
+    assert to_v101("iin", table)[0] == "m"
+    assert to_v101("qokaiin", table)[0] == "4oham"
+    assert to_v101("sheeky", table)[0] == "2Ch9"
+
+
+def test_v101_covers_all_syllables():
+    from notebooks.helpers import syllables
+    from scripts.analysis.annotations.v101_map import load_alphabet, to_v101
+
+    table = load_alphabet()
+    unknown = {unit: to_v101(unit, table)[1] for unit in syllables.learned_units() if to_v101(unit, table)[1]}
+    assert not unknown, unknown

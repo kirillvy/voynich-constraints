@@ -84,3 +84,13 @@ source, pages, updated`. Пишется ноутбуком `notebooks/01_diction
 рабочей, чтобы её можно было проверить на отложенных страницах. `operation`
 описывает ровно одну допустимую операцию (ADR-0011), например `−префикс ol`
 или `−суффикс y`.
+
+## Алфавит v101 (`v101_alphabet.tsv`)
+
+`v101, eva, raw, family, note` — соответствия транслитерации Glen Claston
+(v101) и EVA. Источник: [voynichtranscription.co.uk/mappings.php](https://voynichtranscription.co.uk/mappings.php).
+Полный каталог — 283 строки (140 raw-знаков); в файл внесены только основные
+знаки, нужные для слогов словаря (`ch → 1`, `sh → 2`, `iin → m`, `qo → 4o`).
+Редкие варианты одного знака не нужны: они различают почерк, а не слог.
+Сборка слогов — [v101_map.py](scripts/analysis/annotations/v101_map.py) →
+[results/numbers/v101_map.md](results/numbers/v101_map.md).
