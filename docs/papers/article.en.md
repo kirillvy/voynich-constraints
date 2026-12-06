@@ -374,18 +374,16 @@ does not appear under any mixing.
 **Consequence.** “Different sections are different registers” is true as a
 description of lexis, but not as a mechanism.
 
-**Update (2026-12-06): the boundary is a cheap measure, not a separate
-anomaly.** A pairwise table “last letter → first letter” reproduces the
-manuscript's boundary 0.166 as 0.164 (Δ −0.002). Cross-validation — a table
-from one half, a prediction for the other — gives +0.025 on EMLAP books at an
-in-sample +0.024, i.e. the remainder is a volume effect, not prose. Sections at
-equal volume of 2,249 tokens differ (herbal 0.150 … biological 0.262), so the
-corpus value 0.174 is a mixture of sections; comparisons with the manuscript
-must be made within a section. No separate mechanism is needed. The same holds
-for `h2` and continuations: by section h2 is 2.09–2.66 and continuations
-7.4–10.3 (full sections), i.e. these measures are mixtures too.
-`results/mechanisms/boundary/crossval.md`, `boundary/sections.md`,
-`syllables/latin_within.md`.
+The boundary needs no separate mechanism: a pairwise table “last letter →
+first letter” reproduces 0.166 as 0.164 (Δ −0.002), and cross-validation (a
+table from one half, a prediction for the other) gives +0.025 on EMLAP books
+at an in-sample +0.024 — the remainder is a volume effect, not prose. Hence
+comparisons with the manuscript must also be made within a section: at equal
+volume of 2,249 tokens sections give herbal 0.150 … biological 0.262, and the
+corpus value 0.174 is a mixture. The same holds for `h2` and continuations:
+by section 2.09–2.66 and 7.4–10.3 (full sections), i.e. these measures are
+mixtures too. `results/mechanisms/boundary/crossval.md`,
+`boundary/sections.md`, `syllables/latin_within.md`.
 
 ## 8. Constraint III: the manuscript is separable from external sources
 
@@ -643,7 +641,7 @@ mechanisms can be compared and mutations in labels can be searched for.
    Voynich manuscript. *Cryptologia* 44(1), 1–19.
    Zenodo: 10.5281/zenodo.2531632.
 
-### The “table of 25” cipher (experiment, 2026-12-03)
+### The “table of 25” cipher (experiment)
 
 One assembled scheme uses a 25-symbol table (14 pairs and 11 singles) in
 which the syllable's symbol is chosen by a counter, not a coin: `r =
