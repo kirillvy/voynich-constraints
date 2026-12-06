@@ -13,9 +13,9 @@ from __future__ import annotations
 import collections
 import itertools
 import random
+import re
 import sys
 
-from scripts.experiments.syllables import paradigm as P
 from scripts.experiments.syllables import projection as J
 from scripts.experiments.syllables.paradigm_hapax import longest_first
 from scripts.lib.core import canon as C
@@ -23,9 +23,11 @@ from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T
 from scripts.lib.out import corpus
 from scripts.lib.out import results as R
+from scripts.lib.text.syllables import decompose, learned_units
 
 COUNT = 30_000
 SEED = 1
+ZERO_JUNCTION = re.compile(r"^[kt](?=[aeioy]|ch|sh)") if False else None
 P_CROSS = 0.85
 P_IN = 0.85
 
@@ -33,7 +35,7 @@ P_IN = 0.85
 def seg_all(freq, units):
     seg = {}
     for t in freq:
-        parts = longest_first(t, units) or P.segment(t, units)
+        parts = decompose(t, units) or longest_first(t, units)
         if parts:
             seg[t] = parts
     return seg
@@ -91,14 +93,30 @@ def generate(n, seed, lens, cross, inner, uni, use_cross=True):
     return words
 
 
+def strip_reading(tokens):
+    """Чтение без заполненных нулей: стыковые k/t после слога на -o снимаются."""
+    out = []
+    for i, w in enumerate(tokens):
+        prev = tokens[i - 1] if i else ""
+        if prev in ("qo", "cho", "o") and re.match(r"^[kt](?=[aeioy]|ch|sh)", w):
+            out.append(w[1:])
+        else:
+            out.append(w)
+    return out
+
+
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
-    freq = collections.Counter(corpus.manuscript())
-    units = J.learn_units(freq, attested=True)
+    tokens = corpus.manuscript()
+    reading = "--reading" in args
+    if reading:
+        tokens = strip_reading(tokens)
+    freq = collections.Counter(tokens)
+    units = learned_units() if "--units" in args and args[args.index("--units") + 1] == "manual" else J.learn_units(freq, attested=True)
     seg = seg_all(freq, units)
-    lens, cross, inner, uni = build(seg, corpus.manuscript())
+    lens, cross, inner, uni = build(seg, tokens)
 
-    real = corpus.manuscript()
+    real = tokens
     m_real = M.metrics([T.to_glyphs(w) for w in real])
     gen = generate(COUNT, SEED, lens, cross, inner, uni, use_cross=True)
     gen_iid = generate(COUNT, SEED, lens, cross, inner, uni, use_cross=False)
@@ -141,7 +159,9 @@ def main(argv=None):
         "",
         "Пример: `" + " ".join(gen[:12]) + "`",
     ]
-    R.write(R.MECHANISMS, "boundary/syllable_table.md", "\n".join(md))
+    suffix = ("_reading" if reading else "") + (
+        "_manual" if "--units" in args and args[args.index("--units") + 1] == "manual" else "")
+    R.write(R.MECHANISMS, f"boundary/syllable_table{suffix}.md", "\n".join(md))
     print("записано results/mechanisms/boundary/syllable_table.md")
 
 
