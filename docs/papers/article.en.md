@@ -407,7 +407,8 @@ our `v101_alphabet.tsv` on part of the cells. What does not: reading it as
 Middle English — the measures diverge so far that no letter substitution can
 close the gap (for the 49% of names that map character by character, the
 substitution is exactly that). Not tested: individual plants — the three
-sources agree on genus only 5–16% of the time.
+sources agree on genus only 5–16% of the time; a word-level test on a clean ME
+corpus (Gutenberg 26413 carries editorial apparatus).
 `results/mechanisms/cribs/vatne_me.md`.
 
 ## 8. Constraint III: the manuscript is separable from external sources
