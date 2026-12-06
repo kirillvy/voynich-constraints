@@ -118,8 +118,9 @@ change, but it is a cheap measure, not independent evidence.
 
 The fifth point — **the absence of a numeric layer**: 0.9‰ of tokens, whereas real
 recipe books and alchemy have 4.8–52.4‰. The sixth — **captions are not reflected in the
-text**: 1.8% vs 85% in a Latin herbal, where a plant's name is repeated in its
-description.
+text**: jar labels never occur in their own page's paragraphs (0/42), root-object
+labels in 13/192 (6.8%), herbal incipits in 2/126; in a Latin herbal a plant's name
+is repeated in its description in 85% of cases (`results/mechanisms/cribs/object_labels.md`).
 
 What is **not** anomalous: vocabulary density. At equal volume the manuscript has 0.210
 types per token, Dante 0.214, medit 0.239. Earlier this said “twice as dense” — that
