@@ -26,6 +26,11 @@
 Используется в линии формы корня (ADR-0017): имена подставляются к травнику,
 а не читаются из подписи.
 
+`plant_identifications.tsv` — свод всех трёх наборов: Vatne 2022 (127 фолио),
+Tucker & Talbert 2013 (37, HerbalGram 100) и `botanical_list.json`. Колонки:
+`source, folio, taxon, common, local_name, other_names, note`; 291 строка,
+138 фолио. Согласие по genus — 5–16% (ADR-0029): как криб наборы не годятся.
+
 ## Алфавит v101 (`v101_alphabet.tsv`)
 
 `v101, eva, raw, family, note` — соответствия транслитерации Glen Claston (v101)
