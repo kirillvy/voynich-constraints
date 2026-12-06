@@ -178,6 +178,15 @@ def write_tsv(units, types, freq, toks):
             rows.append(f"{t}\t{'.'.join(parts)}\t{len(parts)}\t")
     words.write_text("\n".join(rows) + "\n", encoding="utf-8")
 
+    long_ = pathlib.Path(R.path(R.MECHANISMS, "generators/syllable_paradigm_long.tsv"))
+    rows = ["type\tdecomposition\tunits\tnote"]
+    many = [t for t in types if (segment(t, units) or []) and len(segment(t, units)) > 3]
+    for t in sorted(many, key=lambda t: (-len(segment(t, units)), t)):
+        parts = segment(t, units)
+        note = "есть k/t" if any(p in ("k", "t") for p in parts) else ""
+        rows.append(f"{t}\t{'.'.join(parts)}\t{len(parts)}\t{note}")
+    long_.write_text("\n".join(rows) + "\n", encoding="utf-8")
+
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv

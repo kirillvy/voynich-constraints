@@ -316,6 +316,7 @@
 | `generators/syllable_paradigm.md` | единицы по чередованию: recall 0,48 — ручные слоги не выводятся | итог |
 | `generators/syllable_paradigm.tsv` | инвентарь 270 единиц: очки, число типов, длина | итог |
 | `generators/syllable_paradigm_words.tsv` | разбор всех 7045 типов единицами чередования | итог |
+| `generators/syllable_paradigm_long.tsv` | слова из >3 единиц: 2125 типов, кандидаты в «пустышки» | наблюдение |
 | `generators/timm_ablation.md` | Timm: абляции порта | наблюдение |
 | `generators/timm_code.md` | Сегментация по частям Тимма: таблица из 16 пар + позиционный слой | наблюдение |
 | `generators/timm_seeds.md` | Timm: устойчивость к seed | наблюдение |
