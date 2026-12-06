@@ -11,7 +11,7 @@ import itertools
 
 from scripts.lib.out import corpus
 
-TSV = "plant_identifications.tsv"
+TSV = corpus.PLANT_IDENTIFICATIONS
 SOURCES = ("Vatne 2022", "Tucker & Talbert 2013 (HerbalGram 100)",
            "botanical_list.json (Sherwood/Scott/D.)")
 

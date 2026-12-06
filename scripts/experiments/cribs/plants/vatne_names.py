@@ -14,7 +14,7 @@ import pathlib
 
 from scripts.lib.out import corpus
 
-TSV = corpus.path("vatne_names.tsv")
+TSV = corpus.path(corpus.VATNE_NAMES)
 FOLIO_TALL = "ktpf"
 
 
