@@ -59,8 +59,12 @@ def path(name):
             return cand
     return os.path.join(ROOT, name)
 
-def file(name, cut=True):
-    """Токены файла: нижний регистр, u/v и i/j сведены, только буквы EVA-алфавита."""
+def file(name, cut=True, lines=False):
+    """Токены файла: нижний регистр, u/v и i/j сведены, только буквы EVA-алфавита.
+
+    lines=True — вернуть не плоский список, а список строк (как `manuscript(lines=True)`):
+    нужно, чтобы анализ мог отделить пары «внутри строки» от пар «между строками».
+    """
     _p = path(name)
     if not os.path.exists(_p):
         raise FileNotFoundError(
@@ -80,6 +84,9 @@ def file(name, cut=True):
     from scripts.lib.core.metrics import (
         norm,  # ленивый импорт: metrics тянет syllables → layout
     )
+    if lines:
+        return [[w for w in (norm(x) for x in line.split()) if w]
+                for line in t.splitlines()]
     return [w for w in (norm(x) for x in t.split()) if w]
 
 def manuscript_records():
@@ -123,6 +130,24 @@ def manuscript(lines=False):
     if lines:
         return list(pages.values())
     return [w for p in pages.values() for w in p]
+
+def manuscript_lines():
+    """Настоящие строки рукописи (line_id), а не страницы.
+
+    `manuscript(lines=True)` отдаёт страницы: так исторически собирались
+    доказательства (ADR-0010), и менять это молча нельзя — числа в отчётах
+    привязаны к страницам. Для анализа позиции в строке нужны строки ZL:
+    4 129 абзацных строк, медиана 9 слов.
+    """
+    from collections import OrderedDict
+
+    lines: OrderedDict[str, list[str]] = OrderedDict()
+    for r in manuscript_records():
+        if r["line_type"] != "paragraph":
+            continue
+        lines.setdefault(r["line_id"], []).extend(r["tokens"])
+    return [line for line in lines.values() if line]
+
 
 def sample(toks, n):
     """Первые n токенов (правило равных объёмов)."""

@@ -43,3 +43,23 @@ class TestCorpus(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLines(unittest.TestCase):
+    """Строки для анализа «внутри строки / между строками» после нормализации."""
+
+    def test_manuscript_lines_are_real_lines(self):
+        from scripts.lib.out import corpora
+
+        lines = corpora.load_lines("manuscript")
+        self.assertEqual(len(lines), 4129, "строк ZL (line_type=paragraph): 4 129")
+        self.assertEqual(sum(len(x) for x in lines), 34960, "канон: 34 960 токенов")
+        self.assertLessEqual(max(len(x) for x in lines), 30, "строка рукописи, а не страница")
+
+    def test_width_chunks_without_losing_tokens(self):
+        from scripts.lib.out import corpora
+
+        flat = [w for line in corpora.load_lines("pliny") for w in line]
+        wrapped = corpora.load_lines("pliny", width=9)
+        self.assertTrue(all(len(line) <= 9 for line in wrapped))
+        self.assertEqual([w for line in wrapped for w in line], flat)

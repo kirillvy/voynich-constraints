@@ -92,6 +92,40 @@ def load(key, n=None):
         toks = corpus.file(f)
     return toks[:n] if n else toks
 
+def load_lines(key, n=None, width=None):
+    """Строки корпуса: список списков токенов (для анализа позиции в строке).
+
+    width — нарезать каждую строку на куски по столько слов. Нужно для чужих
+    корпусов: в исходниках строки типографские (60–70 знаков), а в EMLAP одна
+    строка на весь текст; без нормализации «внутри строки» и «между строками»
+    несравнимы между корпусами и с рукописью (медиана 9 слов). Рукопись
+    берётся по настоящим строкам ZL, а не по страницам.
+    """
+    if key == "manuscript":
+        lines = corpus.manuscript_lines()
+    else:
+        f = CORPORA[key].get("file")
+        if not f:
+            raise KeyError(f"у корпуса {key!r} нет файла")
+        lines = corpus.file(f, lines=True)
+    if width:
+        wrapped = []
+        for line in lines:
+            wrapped.extend(line[i:i + width] for i in range(0, len(line), width))
+        lines = wrapped
+    out = []
+    left = n
+    for line in lines:
+        if left is not None:
+            if left <= 0:
+                break
+            line = line[:left]
+            left -= len(line)
+        if line:
+            out.append(line)
+    return out
+
+
 def sample(key, n=30000, seed=1):
     return corpus.sample(load(key), n)
 

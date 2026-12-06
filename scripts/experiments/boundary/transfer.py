@@ -30,11 +30,12 @@ from scripts.lib.out import tables as TB
 NAME = "перенос: таблица первого порядка и стык"
 SIZE = 30_000
 SEED = 1
-KEYS: tuple[str, ...] = ("cucina", "martino", "pliny")
+DEFAULT_KEYS: tuple[str, ...] = ("cucina", "martino", "pliny")
 LABELS = {"manuscript": "рукопись", "cucina": "Cucina", "martino": "Martino",
-         "pliny": "Pliny"}
+          "pliny": "Pliny", "dante": "Dante", "medit": "Medit",
+          "medlat": "MedLat", "emlap": "EMLAP"}
 SIZE_TEXT = f"{SIZE:,}".replace(",", " ")
-PREDICTION = """|Δ| ≤ 0,02 у всех четырёх корпусов — стык задаётся парной таблицей
+PREDICTION = """|Δ| ≤ 0,02 у всех корпусов — стык задаётся парной таблицей
 «последняя буква → первая», а не отдельной структурой; |Δ| > 0,05 хотя бы у
 одного — таблицы первого порядка недостаточно, стык несёт структуру выше."""
 
@@ -89,46 +90,81 @@ def boundary(words: Sequence[str]) -> float:
     return M.metrics(list(words))["boundary"]
 
 
-def main() -> None:
+def parse(argv: Sequence[str] | None = None) -> tuple[list[str], str]:
+    """Корпуса и имя записи из аргументов: `--keys a,b --out имя.md`."""
+    import argparse
+
+    ap = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    ap.add_argument("--keys", default=",".join(DEFAULT_KEYS),
+                    help="чужие корпуса через запятую (ключи corpora.CORPORA)")
+    ap.add_argument("--out", default="boundary_transfer.md",
+                    help="имя записи в results/mechanisms/")
+    ns = ap.parse_args(argv)
+    keys = [k.strip() for k in ns.keys.split(",") if k.strip()]
+    return keys, ns.out
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    keys, out = parse(argv)
     rows = []
     checks = []
-    for key in ("manuscript",) + KEYS:
+    for key in ("manuscript",) + tuple(keys):
         toks = glyphs(corpora.load(key, n=SIZE))
+        n = len(toks)
         real = M.metrics(toks)
         dev = Device(toks)
-        by_table = boundary(dev.generate(SIZE, SEED, order=True))
-        no_order = boundary(dev.generate(SIZE, SEED, order=False))
+        by_table = boundary(dev.generate(n, SEED, order=True))
+        no_order = boundary(dev.generate(n, SEED, order=False))
         delta = by_table - real["boundary"]
-        rows.append((LABELS[key], real, by_table, no_order, delta))
-        checks.append(abs(delta) <= 0.02)
+        name = LABELS.get(key, key)
+        rows.append((name, n, real, by_table, no_order, delta))
+        checks.append((name, n, abs(delta) <= 0.02))
 
     table = "\n".join([
         TB.header("корпус", pre_head=("токенов",),
                   extra_head=("стык T3", "стык без порядка", "Δ")),
-        *(TB.row(name, m, pre=(SIZE_TEXT,),
+        *(TB.row(name, m, pre=(f"{n:,}".replace(",", " "),),
                  extra=(TB.cell("boundary", max(t3, 0.0)),
                         TB.cell("boundary", max(iid, 0.0)),
                         f"{d:+.3f}"))
-          for name, m, t3, iid, d in rows),
+          for name, n, m, t3, iid, d in rows),
     ])
-    ok = all(checks)
-    close = [name for (name, _, _, _, d), good in zip(rows, checks) if good]
-    far = [f"{name} {d:+.3f}" for (name, _, _, _, d), good in zip(rows, checks) if not good]
-    verdict = (
-        "Предсказание выполнено: T3 воспроизводит стык во всех четырёх корпусах "
-        "(|Δ| ≤ 0,02). Стык — дешёвая мера: он следует из парной таблицы "
-        "«последняя буква → первая», а не из отдельной структуры. Значит, слабый "
-        "стык рукописи — это та же плоская таблица, что уже описана как слабая "
-        "внутрисловная связь, а не независимая аномалия."
-        if ok else
-        "Предсказание по строгому критерию не выполнено: в пределах 0,02 — "
-        + ", ".join(close)
-        + f"; вне — {', '.join(far)}. Рукопись: парная таблица воспроизводит "
-        "стык точно (Δ ≈ 0,002); в прозе T3 переоценивает стык на 0,016–0,034: "
-        "настоящий стык прозы ниже, чем дают маргиналы, значит в прозе есть "
-        "связь выше первого порядка, а у рукописи её нет. Стык рукописи — "
-        "дешёвая мера, полностью описываемая парной таблицей; стык прозы — нет."
-    )
+    ok = all(good for _, _, good in checks)
+    close = [f"{name} {d:+.3f}" for (name, _, _, _, _, d), (_, _, good)
+             in zip(rows, checks) if good]
+    far = [f"{name} {d:+.3f}" for (name, _, _, _, _, d), (_, _, good)
+           in zip(rows, checks) if not good]
+    short = [name for name, n, _ in checks if n < SIZE]
+    prose = [d for (name, n, _, _, _, d) in rows
+             if name != "рукопись" and n >= SIZE]
+    if ok:
+        verdict = (
+            "Предсказание выполнено: T3 воспроизводит стык во всех корпусах "
+            "(|Δ| ≤ 0,02; " + ", ".join(close) + "). Стык — дешёвая мера: он "
+            "следует из парной таблицы «последняя буква → первая», а не из "
+            "отдельной структуры."
+        )
+    else:
+        if prose:
+            where = (f"На корпусах не короче {SIZE_TEXT} токенов Δ в пределах "
+                     f"{min(prose):+.3f}…{max(prose):+.3f}.")
+        else:
+            where = ("Полная проверка на прозе невозможна: все прозаические "
+                     f"корпуса короче {SIZE_TEXT} токенов.")
+        note = ""
+        if short:
+            note = (
+                " Короткие корпуса (" + ", ".join(short) + ") не сравнены: "
+                "стык зависит от объёма (на префиксах до 5 000 токенов гуляет "
+                "на 0,02–0,04, см. `boundary_structure.md`), а генерировать "
+                "30 000 слов из 5 000 — нарушать равные объёмы."
+            )
+        verdict = (
+            "Предсказание по строгому критерию не выполнено: вне 0,02 — "
+            + ", ".join(far) + "." + note + " " + where +
+            " Стык рукописи первого порядка воспроизводится до 0,002."
+        )
+    labels = ", ".join(LABELS.get(k, k) for k in keys)
     md = "\n".join([
         "# Перенос: таблица «последняя буква → первая» и стык",
         "",
@@ -146,18 +182,17 @@ def main() -> None:
         "",
         "## Что сделано",
         "",
-        f"Четыре корпуса по {SIZE_TEXT} токенов (равные объёмы, глифы): рукопись,",
-        "Cucina, Martino, Pliny. Для каждого: (1) настоящий стык; (2) устройство",
-        "учит T3 «последняя буква → первая буква» и словарь корпуса, затем",
-        f"генерирует {SIZE_TEXT} слов с этим порядком; (3) контроль — те же слова",
-        "выбираются независимо (без T3).",
+        f"Корпуса (глифы): рукопись, {labels}. Равные объёмы:",
+        "устройство учит T3 «последняя буква → первая буква» и словарь корпуса,",
+        "затем генерирует столько слов, сколько токенов в корпусе (не больше",
+        f"{SIZE_TEXT}). Контроль — те же слова выбираются независимо.",
         "",
         "## Числа",
         "",
         table,
         "",
-        "Δ = стык T3 минус стык корпуса. Все мерки — на глифах, манускрипт —",
-        "первые 30 000 токенов (не весь корпус).",
+        "Δ = стык T3 минус стык корпуса. Все мерки — на глифах; у корпусов",
+        "короче 30 000 токенов в колонке «токенов» — весь корпус.",
         "",
         "## Итог",
         "",
@@ -173,7 +208,7 @@ def main() -> None:
     print(table)
     print()
     print(verdict)
-    print(R.write(R.MECHANISMS, "boundary_transfer.md", md))
+    print(R.write(R.MECHANISMS, out, md))
 
 
 if __name__ == "__main__":

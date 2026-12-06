@@ -70,6 +70,44 @@ def enc_poly(text, tabs, k=3, seed=1):
         toks.append("".join(cur))
     return toks
 
+
+def _mi(counter, n):
+    """Взаимная информация пар (x, y) по общим частотам, биты."""
+    left, right = collections.Counter(), collections.Counter()
+    for (x, y), c in counter.items():
+        left[x] += c
+        right[y] += c
+    v = 0.0
+    for (x, y), c in counter.items():
+        q = c / n
+        v += q * math.log2(q / ((left[x] / n) * (right[y] / n)))
+    return v
+
+
+def boundary_pairs(pairs, shuffles=6, seed=17):
+    """Стык по парам (последняя буква слова, первая буква следующего).
+
+    MI минус null: первые буквы перемешиваются (маргиналы те же, порядок
+    уничтожен). Пустой/короткий набор возвращает 0.
+    """
+    pairs = list(pairs)
+    b = collections.Counter(pairs)
+    tb = sum(b.values())
+    if not tb:
+        return 0.0
+    bound = _mi(b, tb)
+    if tb > 200:
+        rng = random.Random(seed)
+        left = [x for x, _ in pairs]
+        right = [y for _, y in pairs]
+        nulls = []
+        for _ in range(shuffles):
+            rng.shuffle(right)
+            nulls.append(_mi(collections.Counter(zip(left, right)), tb))
+        bound -= sum(nulls) / len(nulls)
+    return bound
+
+
 def metrics(toks):
     flat = "".join(toks)
     n = len(toks)
@@ -100,15 +138,6 @@ def metrics(toks):
     cond = 0.0
     for (x, y), c in b.items():
         cond -= (c / tb) * math.log2(c / ends[x])
-    def _mi(counter, n):
-        L = collections.Counter(); Rh = collections.Counter()
-        for (x, y), c in counter.items():
-            L[x] += c; Rh[y] += c
-        v = 0.0
-        for (x, y), c in counter.items():
-            q = c / n
-            v += q * math.log2(q / ((L[x] / n) * (Rh[y] / n)))
-        return v
     # MI внутри слова и на стыке
     def mi(counter, left, right, N):
         s = 0.0
@@ -124,16 +153,7 @@ def metrics(toks):
             wl[a] += 1
             wr[b2] += 1
     within = mi(wi, wl, wr, max(1, sum(wi.values())))
-    bound = _mi(b, tb)
-    if tb > 200:
-        Rg = random.Random(17)
-        a = [w1[-1] for w1, w2 in itertools.pairwise(toks)]
-        c2 = [w2[0] for w1, w2 in itertools.pairwise(toks)]
-        nulls = []
-        for _ in range(6):
-            Rg.shuffle(c2)
-            nulls.append(_mi(collections.Counter(zip(a, c2)), tb))
-        bound -= sum(nulls) / len(nulls)
+    bound = boundary_pairs([(w1[-1], w2[0]) for w1, w2 in itertools.pairwise(toks)])
     top = sum(c for _, c in pairs.most_common(10)) / tot * 100
     return {"types": len(cnt), "hapax": 100 * hap / len(cnt), "length": len(flat) / n,
                 "h2": h2, "succ": 2 ** cond, "top10": top, "within": within, "boundary": bound}
