@@ -1,5 +1,7 @@
 # Start here
 
+Русская версия — [`INDEX.ru.md`](INDEX.ru.md).
+
 One-page navigator. If this is your first visit, read in this order.
 
 ## [Two mechanisms: ciphers and null cores](mechanisms/nullable-cypher.md) *(RU)*

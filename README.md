@@ -256,7 +256,7 @@ SUMMARY.md              one-page summary (RU/EN)
 AUDIT.md                acceptance rules and the register of withdrawn claims
 TESTING.md              how the scripts are tested (tests)
 docs/README.md          map of documents: what is where
-docs/INDEX.md           start here + canonical numbers
+docs/INDEX.md           start here + canonical numbers (RU: INDEX.ru.md)
 docs/PROTOCOL.md        how to test a new hypothesis (mandatory order of steps)
 docs/basis.md           what is established and how to test mechanisms
 docs/adr/               line decisions: what is settled, what is open

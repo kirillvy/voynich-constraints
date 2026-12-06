@@ -307,9 +307,11 @@ class TestCanonDoc(unittest.TestCase):
 
     def test_index_matches_canon(self):
         from scripts.tools import canon_doc
-        self.assertEqual(canon_doc.current_block(canon_doc.read_doc()),
-                         canon_doc.render(),
-                         "docs/INDEX.md разошёлся с canon.py; прогоните canon_doc --write")
+        for path in canon_doc.DOCS:
+            self.assertEqual(canon_doc.current_block(canon_doc.read_doc(path)),
+                             canon_doc.render(),
+                             f"{path} разошёлся с canon.py; "
+                             "прогоните canon_doc --write")
 
     def test_acceptance_uses_core_band(self):
         from unittest import mock

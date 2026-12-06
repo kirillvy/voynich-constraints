@@ -17,6 +17,8 @@ from scripts.lib.core import canon
 BEGIN = "<!-- canon:begin -->"
 END = "<!-- canon:end -->"
 DOC = os.path.join(REPO, "docs", "INDEX.md")
+DOC_RU = os.path.join(REPO, "docs", "INDEX.ru.md")
+DOCS = (DOC, DOC_RU)
 
 ORDER = ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary")
 TITLES = {"types": "типы", "hapax": "гапакс", "length": "длина", "h2": "h2",
@@ -61,12 +63,12 @@ def replace_block(text, block):
     """Заменить содержимое между маркерами, оставив сами маркеры."""
     i, j = text.find(BEGIN), text.find(END)
     if i < 0 or j < 0 or j < i:
-        raise SystemExit("в docs/INDEX.md нет пары маркеров canon:begin / canon:end")
+        raise SystemExit("в INDEX.md / INDEX.ru.md нет пары маркеров canon:begin / canon:end")
     return text[:i + len(BEGIN)] + "\n" + block + "\n" + text[j:]
 
 
-def read_doc():
-    with open(DOC, encoding="utf-8") as fh:
+def read_doc(path=DOC):
+    with open(path, encoding="utf-8") as fh:
         return fh.read()
 
 
@@ -80,18 +82,21 @@ def current_block(text):
 def main(argv):
     block = render()
     if "--check" in argv:
-        doc = current_block(read_doc())
-        if doc != block:
-            print("docs/INDEX.md: таблица канона устарела; "
-                  "запустите ./run -m scripts.tools.canon_doc --write")
-            return 1
-        print("docs/INDEX.md: таблица канона совпадает с canon.py")
+        for path in DOCS:
+            name = os.path.relpath(path, REPO)
+            if current_block(read_doc(path)) != block:
+                print(f"{name}: таблица канона устарела; "
+                      "запустите ./run -m scripts.tools.canon_doc --write")
+                return 1
+            print(f"{name}: таблица канона совпадает с canon.py")
         return 0
     if "--write" in argv:
-        text = replace_block(read_doc(), block)
-        with open(DOC, "w", encoding="utf-8") as fh:
-            fh.write(text)
-        print("docs/INDEX.md: таблица канона обновлена")
+        for path in DOCS:
+            name = os.path.relpath(path, REPO)
+            text = replace_block(read_doc(path), block)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            print(f"{name}: таблица канона обновлена")
         return 0
     print(block)
     return 0
