@@ -29,6 +29,21 @@ def _label(segments):
     return "·".join(segments)
 
 
+_NULL_MARKERS = ("(k)", "(t)")
+
+
+def _surface(segments):
+    """Снять нулевые вставки `(k)`/`(t)`: они не входят в написание слова."""
+    return "".join(s.replace("(", "").replace(")", "") for s in segments)
+
+
+def _check_null_markers(segments):
+    for s in segments:
+        rest = s.replace("(k)", "").replace("(t)", "")
+        if "(" in rest or ")" in rest:
+            raise ValueError(f"неизвестный нулевой слог: {s!r}")
+
+
 def all_decompositions(word, units, limit=512):
     """Все полные разложения слова из `units`, самые длинные слоги первыми.
 
@@ -126,7 +141,8 @@ def save_decision(word, segments, note="", path=DECOMPOSITIONS_PATH):
     segments = tuple((s or "").strip().lower() for s in segments)
     if not segments or any(not s for s in segments):
         raise ValueError("разбор не должен содержать пустых слогов")
-    if "".join(segments) != word:
+    _check_null_markers(segments)
+    if _surface(segments) != word:
         raise ValueError(f"разбор {'·'.join(segments)!r} не складывается в {word!r}")
     items = decisions(path)
     items[word] = {
@@ -259,7 +275,7 @@ def coarsen_entry(word, target, path=VOCAB_PATH):
     from notebooks.helpers.storage import save_entry
 
     word = (word or "").strip().lower()
-    target = tuple((s or "").strip().lower() for s in target)
+    target = [(s or "").strip().lower() for s in target]
     if not target or any(not s for s in target):
         raise ValueError("разбор не должен содержать пустых слогов")
     if "".join(target) != word:

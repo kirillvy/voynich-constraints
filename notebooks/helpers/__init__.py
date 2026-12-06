@@ -142,6 +142,9 @@ __all__ = [
     "compound_candidates",
     "compound_splits",
     "containing",
+    "conversion_rows",
+    "conversion_stats",
+    "convert",
     "coverage",
     "decisions",
     "decompose",
@@ -203,6 +206,7 @@ __all__ = [
     "type_meta",
     "unassigned",
     "undefer_entry",
+    "unit_inventory",
     "unresolved",
     "unsplit",
     "vocabulary",
@@ -213,3 +217,14 @@ __all__ = [
     "word_stats",
     "words",
 ]
+
+from notebooks.helpers.conversions import (
+    convert,
+    unit_inventory,
+)
+from notebooks.helpers.conversions import (
+    rows as conversion_rows,
+)
+from notebooks.helpers.conversions import (
+    stats as conversion_stats,
+)

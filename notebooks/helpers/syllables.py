@@ -31,9 +31,9 @@ def learned_parts(voc=None):
 
 # Слоги, утверждённые вручную и не выводимые из частей словаря.
 # Слоги, утверждённые вручную:
-# `eey` — суффикс `qokeeey`; `ky` — окончание `sheeky = she·e·ky`;
+# `ee` — `okeeo = o·ee·o`; `eey` — суффикс `qokeeey`; `ky` — окончание `sheeky = she·e·ky`;
 # `eky` — `cheeky = che·eky`, `cheky = ch·eky`, `sheeky = she·eky`, `sheky = sh·eky`.
-EXTRA_UNITS = frozenset({"eey", "ky", "eky"})
+EXTRA_UNITS = frozenset({"ee", "eey", "ky", "eky"})
 
 
 def learned_units(voc=None):
