@@ -202,6 +202,37 @@ def compound_splits(label: str, limit: int = 3, pool: set[str] | None = None) ->
     return out[:limit]
 
 
+def compound_candidates(label: str, limit: int = 3) -> list[dict]:
+    """Составные чтения в форме кандидатов, чтобы их можно было сохранить.
+
+    `base` здесь — не слово корпуса, а запись `left+right`; `kind=compound`
+    отделяет её от одной мутации ADR-0011.
+    """
+    counts = words()
+    out: list[dict] = []
+    for c in compound_splits(label, limit=limit):
+        left_read = c["left_readings"][0] if c["left_readings"] else []
+        right_read = c["right_readings"][0] if c["right_readings"] else []
+        reading = "%s | %s" % (
+            "·".join(left_read) or "—",
+            "·".join(right_read) or "—",
+        )
+        out.append({
+            "label": label,
+            "base": f"{c['left']}+{c['right']}",
+            "operation": "составное",
+            "kind": "compound",
+            "rank": 3,
+            "frequency": min(c["left_frequency"], c["right_frequency"]),
+            "sections": 0,
+            "pages": 0,
+            "readings": [[reading]],
+            "label_frequency": counts.get(label, 0),
+            "parts": (c["left"], c["right"]),
+        })
+    return out
+
+
 def jar_stats() -> dict:
     labels = jar_labels()
     matched = 0

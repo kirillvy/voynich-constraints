@@ -421,6 +421,15 @@ class TestJars(unittest.TestCase):
         self.assertTrue(comps)
         self.assertEqual((comps[0]["left"], comps[0]["right"]), ("otor", "chety"))
 
+    def test_compound_candidate_can_be_saved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "jar_interpretations.tsv"
+            V.ensure_interpretations(path)
+            cand = V.compound_candidates("otorchety")[0]
+            V.save_interpretation("otorchety", cand["base"], cand["operation"],
+                                  cand["readings"][0][0], path=path)
+            self.assertEqual(V.interpretations(path)["otorchety"]["base"], "otor+chety")
+
     def test_interpretation_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "jar_interpretations.tsv"
