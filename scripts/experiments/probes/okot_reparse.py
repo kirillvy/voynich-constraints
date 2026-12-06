@@ -19,7 +19,7 @@ def segments(entry: dict) -> list[str]:
     return [entry[k] for k in ("prefix", "core", "ending") if entry[k]]
 
 
-def reparse(parts: list[str]) -> list[str]:
+def expand(parts: list[str]) -> list[str]:
     out: list[str] = []
     for part in parts:
         if part == "ok":
@@ -28,6 +28,26 @@ def reparse(parts: list[str]) -> list[str]:
             out += ["o", "t"]
         else:
             out.append(part)
+    return out
+
+
+def merge(parts: list[str], units: set[str]) -> list[str]:
+    """Склеивает k/t со следующим гласным в слог: o+k+a -> o+ka."""
+    out: list[str] = []
+    i = 0
+    while i < len(parts):
+        best = None
+        for j in range(len(parts), i, -1):
+            cand = "".join(parts[i:j])
+            if cand in units:
+                best = (cand, j)
+                break
+        if best:
+            out.append(best[0])
+            i = best[1]
+        else:
+            out.append(parts[i])
+            i += 1
     return out
 
 
@@ -43,10 +63,11 @@ def main() -> None:
         parts = segments(entry)
         if "ok" not in parts and "ot" not in parts:
             continue
-        new = reparse(parts)
-        entries.append((word, counts.get(word, 0), parts, new))
+        expanded = expand(parts)
+        new = merge(expanded, new_units)
+        entries.append((word, counts.get(word, 0), parts, expanded, new))
         if len(new) > 3:
-            four.append((word, counts.get(word, 0), parts, new))
+            four.append((word, counts.get(word, 0), parts, expanded, new))
 
     old_full = sum(1 for w in counts if decompose(w, old_units) is not None)
     new_full = sum(1 for w in counts if decompose(w, new_units) is not None)
@@ -67,26 +88,29 @@ def main() -> None:
              f"| старый (с `ok`/`ot`) | {old_full} | {old_tokens} | {old_four} |",
              f"| новый (без `ok`/`ot`) | {new_full} | {new_tokens} | {new_four} |",
              "", "## Статьи, которые станут 4+", "",
-             "| слово | частота | сейчас | после |", "|---|---:|---|---|"]
-    for word, n, parts, new in sorted(four, key=lambda x: -x[1]):
-        lines.append(f"| `{word}` | {n} | {'·'.join(parts)} | {'·'.join(new)} |")
+             "| слово | частота | сейчас | разложение | после |",
+             "|---|---:|---|---|---|"]
+    for word, n, parts, expanded, new in sorted(four, key=lambda x: -x[1]):
+        lines.append(f"| `{word}` | {n} | {'·'.join(parts)} | {'·'.join(expanded)} | {'·'.join(new)} |")
 
     lines.extend(["", "## Остальные статьи с `ok`/`ot`", "",
-                  "| слово | частота | сейчас | после |", "|---|---:|---|---|"])
-    for word, n, parts, new in sorted(entries, key=lambda x: -x[1]):
+                  "| слово | частота | сейчас | разложение | после |",
+             "|---|---:|---|---|---|"])
+    for word, n, parts, expanded, new in sorted(entries, key=lambda x: -x[1]):
         if len(new) <= 3:
-            lines.append(f"| `{word}` | {n} | {'·'.join(parts)} | {'·'.join(new)} |")
+            lines.append(f"| `{word}` | {n} | {'·'.join(parts)} | {'·'.join(expanded)} | {'·'.join(new)} |")
 
     lines.extend(["", "## Вывод", "",
-                  ("- Покрытие не падает: `o`, `k`, `t` уже есть в инвентаре; "
-                  "все статьи остаются разложимыми."),
-                  (f"- Но {len(four)} статей становятся 4-слоговыми, в том числе "
-                  "частые `okaiin`, `otaiin`, `okeedy`; это нарушает текущее "
-                  "правило «не больше 3 слогов»."),
-                  ("- Поэтому `ok`/`ot` нельзя просто удалить из инвентаря: "
-                  "либо разрешить 4 слога для этих статей, либо оставить "
-                  "`ok`/`ot` как условные единицы (фонетически это `o`+буфер, "
-                  "но в словаре — один слог). Решение — отдельно.")])
+                  ("- Покрытие не падает: `o`, `k`, `t` и слоги `ka/ta/ke/te` "
+                  "уже есть в инвентаре."),
+                  ("- Если k/t приклеивать к следующему гласному, почти всё "
+                  "остаётся ≤3: `okaiin → o·ka·iin`, `otaiin → o·ta·iin`, "
+                  "`okeedy → o·ke·edy`, `oteedy → o·te·edy`."),
+                  (f"- 4+ остаются только {len(four)} статьи: `otchey` и "
+                  "`otchedy` (нет `tch`/`chedy` как слога)."),
+                  ("- Поэтому `ok`/`ot` можно убрать из инвентаря, если k/t "
+                  "считать началом следующего слога; для двух слов — отдельное "
+                  "решение (вернуть `tch` или разрешить 4).")])
     text = "\n".join(lines) + "\n"
     path = results.write(results.NUMBERS, "okot_reparse.md", text)
     print(text)
