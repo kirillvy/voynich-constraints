@@ -1,7 +1,7 @@
 """Итальянский эталон STReSyl: конвертер и проверка правила деления (ADR-0026).
 
 Источник — `data/third_party/stresyl.zip` (Sulpizio, Spinelli, Burani, 2017,
-STRESYL; DOI 10.1016/j.wll.2017.03.001). В файле `STRESYL_DB.xls` — словоформы
+STRESYL; Written Language & Literacy 20(1), 80-103; DOI уточнить). В файле `STRESYL_DB.xls` — словоформы
 с фонологическим слогоделением (`PhoneSyll`), числом слогов и ударением.
 
 Скрипт: (1) выгружает компактную таблицу `/tmp/italian_stresyl.tsv` (в git не

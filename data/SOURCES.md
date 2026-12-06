@@ -19,6 +19,8 @@
 |---|---|---|---|
 | `HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` | T. Spinelli, *Handbook of Latin Phonetics* (2023), DOI [10.17630/19ce37ba-2d35-4920-bd7f-6287977de369](https://doi.org/10.17630/19ce37ba-2d35-4920-bd7f-6287977de369); словарь с делением на слоги в `[áb-di-co]` | CC BY (по словам владельца; проверить версию на странице DOI) | файл от владельца, в git не идёт; 5 758 слов с эталонным делением |
 
+| `stresyl.zip` | S. Sulpizio, G. Spinelli, C. Burani, *STReSyl — An Italian Stress-in-Syllables database for reading research*, Written Language & Literacy 20(1), 80–103 (2017); словоформы с фонологическим слогоделением и ударением | уточнить (по словам владельца — free for research) | файл от владельца, в git не идёт (`data/third_party/`); 51 172 словоформы |
+
 ## Корпуса
 
 | файл | источник | лицензия | как получить |
