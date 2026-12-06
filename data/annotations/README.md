@@ -28,6 +28,11 @@
 - `labels.tsv` — `page, row, order, line_id, label, kind, conf`;
 - `simon_items.tsv` — «вещи» Симона Генуэзского: `name, group, kind` (2489 имён
   и синонимов), собирается `scripts/analysis/annotations/simon_items.py`;
+- `tractatus_titles.tsv` — названия статей Tractatus de herbis из оглавления:
+  `order, title, name, group, kind, line, source` (441 статья, 440 уникальных
+  имён), собирается `scripts/analysis/annotations/tractatus_titles.py`.
+  Это не перевод и не текст статей — только внешний список названий для криба
+  по банкам (ADR-0011).
 - `build_labels.py` — сборка файла из `corpus.manuscript()` (падает, если
   число подписей в ряду не совпадает с проверенным глазами);
 - `class_test.py` — сравнение банок и объектов.

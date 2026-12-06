@@ -43,6 +43,7 @@
 | `annotations/labels.tsv` | 234 подписи фармацевтического раздела, класс объекта |
 | `annotations/botanical_list.json` | список отождествлений растений (Sherwood/Scott/D.) |
 | `annotations/simon_names.tsv`, `simon_plants.txt` | имена из Simon of Genoa и исходный список |
+| `annotations/tractatus_titles.tsv` | названия статей Tractatus de herbis из оглавления (441); текст не перепубликуется |
 | `notes/summa_perfectionis.md` | заметка о сборке текста Суммы |
 
 ## Если данных нет

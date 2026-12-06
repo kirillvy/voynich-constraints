@@ -6,6 +6,11 @@ data/emlap.txt
 # чужие тексты не публикуем, но папка должна существовать
 data/third_party/*
 !data/third_party/.gitkeep
+
+# PDF-статьи не публикуем, но папка должна существовать
+docs/research/papers/*
+!docs/research/papers/.gitkeep
+
 .venv/
 .uvpython/
 results/raw/
@@ -17,3 +22,6 @@ results/raw/
 .jupyter-test/
 notebooks/*.log
 Untitled*.ipynb
+
+# macOS
+.DS_Store

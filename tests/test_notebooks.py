@@ -110,6 +110,16 @@ class TestLearnedSyllables(unittest.TestCase):
         self.assertTrue(V.split_check("chol", "ch", "", "ol")["ok"])
         self.assertTrue(V.split_check("ol", "", "ol", "")["ok"])
         self.assertFalse(V.split_check("chol", "c", "hol", "")["ok"])
+    def test_extra_ky_coarsens_qoky(self):
+        voc = {"qo": {"core": "qo"}}
+        units = V.learned_units(voc)
+        self.assertIn(("qo", "ky"),
+                      V.coarsest_decompositions("qoky", units))
+    def test_extra_eky_coarsens_cheeky(self):
+        voc = {"che": {"core": "che"}}
+        units = V.learned_units(voc)
+        self.assertIn(("che", "eky"),
+                      V.coarsest_decompositions("cheeky", units))
 
 
 class TestPriorityAndDeferred(unittest.TestCase):

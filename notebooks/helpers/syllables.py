@@ -30,8 +30,10 @@ def learned_parts(voc=None):
 
 
 # Слоги, утверждённые вручную и не выводимые из частей словаря.
-# `eey` добавлен 2026-12-06 как отдельный слог (решение пользователя).
-EXTRA_UNITS = frozenset({"eey"})
+# Слоги, утверждённые вручную:
+# `eey` — суффикс `qokeeey`; `ky` — окончание `sheeky = she·e·ky`;
+# `eky` — `cheeky = che·eky`, `cheky = ch·eky`, `sheeky = she·eky`, `sheky = sh·eky`.
+EXTRA_UNITS = frozenset({"eey", "ky", "eky"})
 
 
 def learned_units(voc=None):

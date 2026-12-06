@@ -373,7 +373,7 @@ def _write_interpretations(rows: list[dict], path: Path = INTERPRETATIONS_PATH) 
     fd, tmp = tempfile.mkstemp(prefix=path.name, dir=path.parent)
     try:
         with open(fd, "w", encoding="utf-8", newline="") as fh:
-            writer = csv.DictWriter(fh, fieldnames=COLUMNS, delimiter="\t")
+            writer = csv.DictWriter(fh, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
         Path(tmp).replace(path)
