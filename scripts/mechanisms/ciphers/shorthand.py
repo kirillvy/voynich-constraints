@@ -17,6 +17,7 @@ import re
 import xml.etree.ElementTree as ET
 
 from scripts.lib.out import results as _res  # куда писать
+from scripts.lib.text import inventory as I
 from scripts.lib.text.regexes import LOWER_RUN  # именованные регулярки
 
 
@@ -32,7 +33,7 @@ def load_cremma():
             t = el.get("CONTENT") or ""
             if not t: continue
             dipp.extend(t.split())
-            keep = set("abcdefghijklmnopqrstuvwxyz")
+            keep = set(I.LETTERS)
             w = "".join(ch for ch in t.lower() if ch in keep)
             expp.extend(w.split())
     return dipp, expp

@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import collections
+import itertools
 import sys
 
 from scripts.experiments.boundary import syllable_table as S
@@ -19,10 +20,8 @@ from scripts.experiments.syllables import italian_align as A
 from scripts.experiments.syllables import projection as J
 from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T
-from scripts.lib.out import corpora
-from scripts.lib.out import corpus
+from scripts.lib.out import corpora, corpus
 from scripts.lib.out import results as R
-from scripts.lib.text.syllables import learned_units
 
 KEYS = ("cucina", "martino", "pliny", "dante", "medit", "medlat")
 PREDICTION = """Итальянский инвентарь держит стык всех шести корпусов в |Δ| ≤ 0,03,
@@ -43,7 +42,7 @@ def within(seg, toks) -> float:
     freq = collections.Counter(toks)
     pairs = []
     for t, parts in seg.items():
-        pairs.extend((a, b) for a, b in zip(parts, parts[1:]) for _ in range(freq[t]))
+        pairs.extend((a, b) for a, b in itertools.pairwise(parts) for _ in range(freq[t]))
     return M.boundary_pairs(pairs)
 
 
@@ -58,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
         seg = decompose_all(toks, probs)
         freq = collections.Counter(toks)
         cov = sum(freq[t] for t in seg) / len(toks)
-        lens, cross, inner, uni = S.build(seg, toks)
+        _, cross, _, uni = S.build(seg, toks)
         gen = S.reweighted(seg, freq, cross, uni, len(toks), seed=1)
         real = M.metrics([T.to_glyphs(w) for w in toks])["boundary"]
         made = M.metrics([T.to_glyphs(w) for w in gen])["boundary"]

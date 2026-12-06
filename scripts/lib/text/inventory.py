@@ -16,6 +16,7 @@ from scripts.lib.core.canon import MAP  # единственный источн�
 # --- слоговой разбор -------------------------------------------------------
 MULTI = [g for g, _code in MAP]   # ["cth", "ckh", "cfh", "cph", "ch", "sh"]
 VOWELS = set("aeioy")
+LETTERS = "abcdefghijklmnopqrstuvwxyz"  # латиница: остаток инвентаря и нулевые вставки
 
 # --- колесо (генератор) ----------------------------------------------------
 ONS_FULL = ["ch", "sh", "qo", "d", "o", "s", "y", "ot", "ok", "ol", "ai", "q",

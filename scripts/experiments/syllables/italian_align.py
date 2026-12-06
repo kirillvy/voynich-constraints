@@ -15,9 +15,11 @@ import hashlib
 import math
 import sys
 
+from scripts.lib.out import corpus
 from scripts.lib.out import results as R
+from scripts.lib.text import inventory as I
 
-ZIP = "data/third_party/stresyl.zip"
+ZIP = corpus.path("stresyl.zip")
 TSV = "/tmp/italian_stresyl.tsv"
 PREDICTION = """Выравнивание переносит границы на буквы у ≥90% словоформ; обучение на
 половине даёт precision/recall ≥0,9 на другой половине (как латинский
@@ -137,7 +139,7 @@ def learn_probs() -> dict[str, float]:
             cnt.update(s)
     total = float(sum(cnt.values()))
     probs = {u: (c + 0.1) / (total + 0.1 * len(cnt)) for u, c in cnt.items() if c >= 2}
-    probs.update({c: 1e-4 for c in "abcdefghijklmnopqrstuvwxyz"})
+    probs.update({c: 1e-4 for c in I.LETTERS})
     return probs
 
 

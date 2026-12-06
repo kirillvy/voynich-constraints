@@ -36,8 +36,9 @@ import sys
 from scripts.lib.cipher import decode as D
 from scripts.lib.out import corpus
 from scripts.lib.out import results as R
+from scripts.lib.text import inventory as I
 
-ALPHA = "abcdefghijklmnopqrstuvwxyz"
+ALPHA = I.LETTERS
 CODES = ALPHA + ALPHA.upper()
 NS = (15, 30, 40)                   # сколько меток и имён
 SEEDS = (1, 2, 3, 4, 5)

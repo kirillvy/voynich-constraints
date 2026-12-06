@@ -33,8 +33,9 @@ import sys
 from scripts.lib.cipher import decode as D
 from scripts.lib.out import corpus
 from scripts.lib.out import results as R
+from scripts.lib.text import inventory as I
 
-ALPHA = "abcdefghijklmnopqrstuvwxyz"
+ALPHA = I.LETTERS
 CODES = ALPHA + ALPHA.upper()          # 52 кода для омофонии
 KS = (5, 10, 20, 40, 60)               # сколько пар даём атакующему
 SEEDS = (1, 2, 3, 4, 5)

@@ -6,7 +6,8 @@ import re
 import sys
 
 from scripts.lib.out import corpus
-from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
+from scripts.lib.text import inventory as I
+from scripts.lib.text.regexes import (  # именованные регулярки
     NOT_LOWER,
     PUNCT_SPACE_TAGS,
 )
@@ -20,7 +21,7 @@ for line in open(corpus.path(corpus.SIMON_NAMES),encoding="utf-8"):
 recs=[json.loads(l) for l in open(corpus.path(corpus.EVA_LINES))]
 lab=[w for r in recs if r.get("line_type")=="label" for w in re.split(PUNCT_SPACE_TAGS,(r.get("text_clean") or "").lower()) if w]
 freq=collections.Counter(w for w in lab if len(w)>=4)
-letters=sorted({c for w in freq for c in w}); alpha="abcdefghijklmnopqrstuvwxyz"
+letters=sorted({c for w in freq for c in w}); alpha=I.LETTERS
 by_len=collections.defaultdict(list)
 for n in names: by_len[len(n)].append(n)
 def d1(a,b):

@@ -23,6 +23,7 @@ from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T
 from scripts.lib.out import corpus
 from scripts.lib.out import results as R
+from scripts.lib.text import inventory as I
 from scripts.lib.text.syllables import decompose, learned_units
 
 COUNT = 30_000
@@ -133,7 +134,7 @@ def foreign(keys, write=False):
     from scripts.lib.out import corpora
     man = learned_units()
     att = set(J.learn_units(collections.Counter(corpus.manuscript()), attested=True))
-    letters = set("abcdefghijklmnopqrstuvwxyz")
+    letters = set(I.LETTERS)
     rows = []
     for key in keys:
         toks = corpora.load(key)

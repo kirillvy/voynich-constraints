@@ -17,10 +17,11 @@ import collections
 import sys
 import zipfile
 
+from scripts.lib.out import corpus
 from scripts.lib.out import results as R
 from scripts.lib.text.syllables import syllabify
 
-ZIP = "data/third_party/stresyl.zip"
+ZIP = corpus.path("stresyl.zip")
 TSV = "/tmp/italian_stresyl.tsv"
 PREDICTION = """Число слогов нашего правила (ядро слога — гласная) совпадает с STReSyl
 не реже чем в 80% словоформ. Если меньше — итальянское деление требует
