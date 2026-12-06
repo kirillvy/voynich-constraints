@@ -31,6 +31,11 @@ Tucker & Talbert 2013 (37, HerbalGram 100) и `botanical_list.json`. Колон�
 `source, folio, taxon, common, local_name, other_names, note`; 291 строка,
 138 фолио. Согласие по genus — 5–16% (ADR-0029): как криб наборы не годятся.
 
+`vatne_names.tsv` — таблица имён из «A list of the Names…» (Vatne 2022):
+`folio, cipher, translit, eva, in_page, at_line_start`; 226 строк. Шифр переведён
+в EVA по `v101_alphabet.tsv`; флаги пересчитывает
+`scripts/experiments/cribs/plants/vatne_names.py`.
+
 ## Алфавит v101 (`v101_alphabet.tsv`)
 
 `v101, eva, raw, family, note` — соответствия транслитерации Glen Claston (v101)
