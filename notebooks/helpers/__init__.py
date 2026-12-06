@@ -86,6 +86,10 @@ from notebooks.helpers.records import (
     word_stats,
     words,
 )
+from notebooks.helpers.objects import (
+    object_box, object_boxes, object_by_line, object_labels, object_matches, save_object_box,
+    save_object_match,
+)
 from notebooks.helpers.roots import (
     candidate_bases,
     candidate_pages,
@@ -268,6 +272,13 @@ __all__ = [
     "word_crops_html",
     "word_stats",
     "words",
+    "object_box",
+    "object_boxes",
+    "object_by_line",
+    "object_labels",
+    "object_matches",
+    "save_object_box",
+    "save_object_match",
 ]
 
 from notebooks.helpers.conversions import (

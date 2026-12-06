@@ -92,8 +92,17 @@ source, pages, updated`. Пишется ноутбуком `notebooks/01_diction
 note, updated` — порядок 208 сканов Astrid64; используется как fallback для страниц без явной привязки. `jar_boxes.tsv`: `label, image, x, y, w, h,
 note, updated` — красная рамка подписи в процентах от картинки. `root_matches.tsv`, `word_boxes.tsv`, `foldout_panels.tsv`:
 `label, base, page, verdict, note, updated` — ручной вердикт «похоже / не похоже».
-Пишет `notebooks/03_roots.ipynb`; координаты в опубликованных данных не
+Пишет `notebooks/02b_jars_roots.ipynb`; координаты в опубликованных данных не
 публикуются, поэтому это разметка, а не готовый слой.
+
+## Object-подписи (`object_labels.tsv`, `object_matches.tsv`)
+
+`object_labels.tsv`: 192 строки `label, page, row, order, line_id, image, x, y, w, h, note, updated`
+— все подписи `kind=object` из `labels.tsv` с bbox из LeafHandForensics, где он есть
+(157 из 192; остальные 35 обводятся вручную). `object_matches.tsv`:
+`line_id, label, left_page, right_page, base, verdict, note, updated` — вердикты
+визуального сравнения объектов. Пишет `notebooks/03_roots.ipynb`; банки
+(`kind=jar`) остаются в `02b_jars_roots.ipynb`.
 
 ## Алфавит v101 (`v101_alphabet.tsv`)
 
@@ -107,7 +116,7 @@ note, updated` — красная рамка подписи в процента�
 
 
 `word_boxes.tsv`, `foldout_panels.tsv` — bbox слов из LeafHandForensics: `line_id` + индекс токена,
-пиксели и размеры нативного Yale-скана. Используется ноутбуком `03_roots`
+пиксели и размеры нативного Yale-скана. Используется ноутбуком `02b_jars_roots`
 для кропов похожего текста; для страниц без записи показывается полный скан.
 
 

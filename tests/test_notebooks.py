@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 NOTEBOOK = ROOT / "notebooks" / "01_dictionary.ipynb"
 AMBIGUITY = ROOT / "notebooks" / "01b_ambiguity.ipynb"
 JARS = ROOT / "notebooks" / "02_jars.ipynb"
+JARS_ROOTS = ROOT / "notebooks" / "02b_jars_roots.ipynb"
 ROOTS = ROOT / "notebooks" / "03_roots.ipynb"
 
 
@@ -565,13 +566,19 @@ class TestRoots(unittest.TestCase):
         self.assertIn("page", pages[0])
 
 class TestRootsNotebook(unittest.TestCase):
-    def test_roots_notebook_runs(self):
+    def _run(self, notebook):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "executed.ipynb"
-            nb = run_notebook(ROOTS, out)
+            nb = run_notebook(notebook, out)
         errors = [o for cell in nb.cells
                   for o in cell.get("outputs", []) if o.get("output_type") == "error"]
         self.assertEqual(errors, [], f"ошибки в ячейках: {errors}")
+
+    def test_jars_roots_notebook_runs(self):
+        self._run(JARS_ROOTS)
+
+    def test_objects_roots_notebook_runs(self):
+        self._run(ROOTS)
 
 
 if __name__ == "__main__":
