@@ -129,6 +129,29 @@ def sample(toks, n):
     return toks[:n]
 
 
+def vocabulary(name="vocabulary.tsv"):
+    """Статьи словаря рукописи: тип → строка TSV (поля как строки).
+
+    Одно чтение на весь проект: ноутбуки и скрипты берут словарь отсюда,
+    а не разбирают TSV по-своему. Дубли типа — ошибка данных, а не «побеждает
+    последний»: иначе разбор молча меняется от порядка строк.
+    """
+    import csv
+
+    f = name if os.path.isabs(str(name)) else path(name)
+    out = {}
+    with open(f, encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            t = (row.get("type") or "").strip().lower()
+            if not t:
+                continue
+            if t in out:
+                raise ValueError(f"тип {t!r} встречается в {f} дважды")
+            out[t] = {k: (v or "") for k, v in row.items() if k}
+            out[t]["type"] = t
+    return out
+
+
 if __name__ == "__main__":
     man = manuscript()
     rep.note("рукопись:", len(man), "токенов,", len(set(man)), "типов,", len(manuscript(True)), "строк")

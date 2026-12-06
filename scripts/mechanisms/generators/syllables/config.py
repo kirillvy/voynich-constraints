@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-MODELS = ("decompositions", "vocabulary", "wheel")
+MODELS = ("decompositions", "vocabulary", "wheel", "learned")
 CONTROLS = ("none", "shuffle", "uniform")
 WEIGHTS = ("tokens", "types")
 BUFFERS = ("(k)", "(t)")

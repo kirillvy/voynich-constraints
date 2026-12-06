@@ -10,40 +10,15 @@
 """
 from __future__ import annotations
 
-import collections
-
-from notebooks.helpers.storage import vocabulary
 from scripts.lib.core import target
 from scripts.lib.text import inventory
-
-
-def learned_parts(voc=None):
-    """Счётчик непустых частей из сохранённых статей."""
-    voc = voc if voc is not None else vocabulary()
-    cnt = collections.Counter()
-    for e in voc.values():
-        for key in ("prefix", "core", "ending"):
-            part = (e.get(key) or "").strip().lower()
-            if part:
-                cnt[part] += 1
-    return cnt
-
-
-# Слоги, утверждённые вручную и не выводимые из частей словаря.
-# Слоги, утверждённые вручную:
-# `ee` — `okeeo = o·ee·o`; `eey` — суффикс `qokeeey`; `ky` — окончание `sheeky = she·e·ky`;
-# `eky` — `cheeky = che·eky`, `cheky = ch·eky`, `sheeky = she·eky`, `sheky = sh·eky`.
-EXTRA_UNITS = frozenset({"ee", "eey", "ky", "eky"})
-
-
-def learned_units(voc=None):
-    """Множество размеченных слогов плюс вручную утверждённые (`EXTRA_UNITS`).
-
-    Пока словарь пуст, ручные слоги не включаются: иначе `progress({})`
-    находил бы полные разборы в пустом словаре.
-    """
-    parts = set(learned_parts(voc))
-    return parts | (set(EXTRA_UNITS) if parts else set())
+from scripts.lib.text.syllables import (  # noqa: F401  (реэкспорт для ноутбуков)
+    EXTRA_UNITS,
+    decompose,
+    glyph_units,
+    learned_parts,
+    learned_units,
+)
 
 
 def wheel_units():
@@ -130,62 +105,6 @@ def split_suggestion(word, voc=None, include_wheel=True):
 def glyphs(word):
     """EVA → глифы (через target.to_glyphs, единственную проекцию)."""
     return target.to_glyphs(word)
-
-
-_MULTI = tuple(sorted(inventory.MULTI, key=len, reverse=True))
-
-
-def glyph_units(word):
-    """Слово как последовательность глифов: ``chol`` → ``["ch", "o", "l"]``.
-
-    ``ch/sh/cth/ckh/cfh/cph`` — один глиф, а не два знака: резать слово между
-    ``c`` и ``h`` нельзя, иначе разбор уезжает в другую единицу.
-    """
-    word = (word or "").lower()
-    units, i = [], 0
-    while i < len(word):
-        for g in _MULTI:
-            if word.startswith(g, i):
-                units.append(g)
-                i += len(g)
-                break
-        else:
-            units.append(word[i])
-            i += 1
-    return units
-
-
-def decompose(word, units):
-    """Жадно разложить слово на известные слоги; None — не выходит.
-
-    На каждом шаге берётся самый длинный слог; если он заводит в тупик,
-    пробуется следующий по длине. Это и есть «жадность с возвратом»:
-    длинный `iin` предпочитается короткому `in`, но разбор не сдаётся.
-    """
-    word = (word or "").lower()
-    units = sorted((u for u in units if u), key=len, reverse=True)
-    if not word:
-        return []
-    if not units:
-        return None
-
-    memo = {}
-
-    def rec(pos):
-        if pos == len(word):
-            return []
-        if pos in memo:
-            return memo[pos]
-        for u in units:
-            if word.startswith(u, pos):
-                rest = rec(pos + len(u))
-                if rest is not None:
-                    memo[pos] = [u] + rest
-                    return memo[pos]
-        memo[pos] = None
-        return None
-
-    return rec(0)
 
 
 def split_check(word, prefix="", core="", ending="", voc=None):

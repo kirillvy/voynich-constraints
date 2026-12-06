@@ -9,6 +9,7 @@ import unittest
 from typing import Any
 
 from scripts.lib.text import inventory
+from scripts.lib.text.syllables import learned_units
 from scripts.mechanisms.generators import syllables as G
 from scripts.mechanisms.generators.syllables.inventory import _training
 from scripts.mechanisms.generators.syllables.model import _junction
@@ -95,6 +96,14 @@ class TestGenerate(unittest.TestCase):
     def test_vocabulary_model_uses_its_parts(self):
         allowed = {u for t in G.articles() for u in t.units}
         words = G.generate(G.Config(model="vocabulary", count=200))
+        self.assertTrue(all(set(w.reading) <= allowed for w in words))
+
+    def test_learned_model_uses_decided_syllables(self):
+        allowed = learned_units()
+        self.assertIn("qo", allowed)
+        self.assertTrue(any(u.endswith("y") for u in allowed))
+        words = G.generate(G.Config(model="learned", count=200))
+        self.assertTrue(words)
         self.assertTrue(all(set(w.reading) <= allowed for w in words))
 
     def test_wheel_model_uses_the_wheel(self):

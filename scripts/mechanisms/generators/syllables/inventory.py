@@ -1,8 +1,9 @@
 """Инвентарь: чтения, части словаря, колесо и обучающие слова с весами.
 
-Единицы берутся из трёх источников (`Config.model`): чтения
-`data/annotations/decompositions.tsv`, части `data/annotations/vocabulary.tsv`
-или колесо `scripts/lib/text/inventory.py`. Вес статьи — частота типа в
+Единицы берутся из четырёх источников (`Config.model`): чтения
+`data/annotations/decompositions.tsv`, части `data/annotations/vocabulary.tsv`,
+колесо `scripts/lib/text/inventory.py` или весь словарь рукописи, жадно
+разложенный на размеченные слоги (`learned`). Вес статьи — частота типа в
 рукописи (`weights="tokens"`) или 1 (`weights="types"`).
 """
 from __future__ import annotations
@@ -79,6 +80,24 @@ def articles(name="vocabulary.tsv"):
     return out
 
 
+def learned():
+    """Слоги из решённых статей словаря; словарь корпуса разложен жадно.
+
+    Это «потолок» инвентаря: единицы и веса берутся из полного разбора
+    рукописи, а не из 237 чтений. Служит контролем к основному режиму.
+    """
+    from scripts.lib.text import syllables as lib
+
+    units = lib.learned_units()
+    freq = _frequencies()
+    out = []
+    for typ, n in freq.items():
+        parts = lib.decompose(typ, units)
+        if parts:
+            out.append(Training(tuple(parts), frozenset(), typ, max(1, n)))
+    return out
+
+
 def wheel():
     """Стартовый запас колеса: все сочетания PRE × CORE × SUF."""
     out = []
@@ -102,6 +121,8 @@ def _training(cfg):
         items = readings()
     elif cfg.model == "vocabulary":
         items = articles()
+    elif cfg.model == "learned":
+        items = learned()
     else:
         items = wheel()
     if cfg.weights == "types":
