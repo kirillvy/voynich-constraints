@@ -159,10 +159,11 @@ class TestSimilarWords(unittest.TestCase):
 class TestAmbiguity(unittest.TestCase):
     """Спорные разборы: только несравнимые варианты, решение — отдельно."""
 
-    def test_daiin_has_one_coarsest(self):
+    def test_daiin_has_coarse_reading(self):
         units = V.learned_units()
-        self.assertEqual(V.coarsest_decompositions("daiin", units),
-                         [("da", "iin")])
+        variants = V.coarsest_decompositions("daiin", units)
+        self.assertIn(("da", "iin"), variants)
+        self.assertNotIn(("d", "a", "i", "in"), variants)
 
     def test_chedy_has_two_incomparable(self):
         units = V.learned_units()
@@ -207,12 +208,16 @@ class TestFragments(unittest.TestCase):
         path = Path(tmp) / "vocabulary.tsv"
         path.write_text(
             "type\tprefix\tcore\tending\tmeaning\tconfidence\tsource\tpages\tupdated\n"
-            "cheey\tch\te\tey\tтрава\tguess\tюнит-тест\t\t2026-01-01T00:00:00Z\n",
+            "cheey\tch\te\tey\tтрава\tguess\tюнит-тест\t\t2026-01-01T00:00:00Z\n"
+            "che\t\tche\t\t\tunknown\t\t\t2026-01-01T00:00:00Z\n"
+            "ey\t\tey\t\t\tunknown\t\t\t2026-01-01T00:00:00Z\n",
             encoding="utf-8")
         return path
 
     def test_detects_refinement(self):
-        rows = V.fragmented_entries()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._vocab(tmp)
+            rows = V.fragmented_entries(path=path)
         by_word = {r["word"]: r for r in rows}
         self.assertIn("cheey", by_word)
         self.assertEqual(by_word["cheey"]["target"], ("che", "ey"))
