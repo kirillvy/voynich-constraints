@@ -1,12 +1,11 @@
-"""k/t как связка: вставляются ли они между гласными.
+"""k/t как буфер после `qo`/`o`: следующая согласная должна быть твёрдой.
 
-Гипотеза (m03657): k/t — не нули и не отдельные слова, а эпентеза/связка
-вроде французского `a-t-il`: после гласного префикса (`qo`, `o`) перед
-гласным началом вставляется k или t, чтобы не было зияния.
+Гипотеза (m03657, уточнение m03712): `qo` и `o` не могут стоять прямо перед
+гласным или шипящим `ch`/`sh`; на стыке вставляется твёрдая `k` или `t`.
+Перед твёрдыми `p/d/l/r/s` вставки нет. Это фонетика/орфография, не семантика.
 
 Проверка: для слов с префиксом `qo`/`o` смотрим первый глиф остатка.
-Если связка, то перед гласным k/t должны встречаться почти всегда,
-а перед согласным — редко. Это наблюдение, канон не меняется.
+Это наблюдение, канон не меняется.
 
 Запуск: ./run -m scripts.experiments.probes.liaison
 """
@@ -18,6 +17,9 @@ from scripts.lib.out import corpus, results
 from scripts.lib.text import inventory
 
 VOWELS = set(inventory.VOWELS)
+# k/t стоят не только перед гласными: ch/sh ведут себя так же, а p/d/l/r/s — нет.
+BAD_ONSETS = VOWELS | {"ch", "sh"}       # гласные и шипящие
+
 MULTI = tuple(sorted(inventory.MULTI, key=len, reverse=True))
 PREFIXES = ("qo", "o")
 
@@ -41,9 +43,9 @@ def main() -> None:
             rest = word[len(prefix):]
             if rest[0] in "kt" and len(rest) > 1:
                 after = first_glyph(rest[1:])
-                key = "kt_vowel" if after in VOWELS else "kt_cons"
+                key = "kt_liaison" if after in BAD_ONSETS else "kt_other"
             else:
-                key = "bare_vowel" if first_glyph(rest) in VOWELS else "bare_cons"
+                key = "bare_liaison" if first_glyph(rest) in BAD_ONSETS else "bare_other"
             kind[key] += n
         rows.append((prefix, kind))
 
@@ -66,22 +68,22 @@ def main() -> None:
 
     lines = ["# k/t как связка", "",
              ("Статус: наблюдение. JSD и канон не используются; проверяется "
-             "позиция k/t относительно гласных."), "",
+             "позиция k/t относительно следующего сегмента."), "",
              "## Вставка после гласного префикса", "",
-             ("| префикс | перед гласным без k/t | перед гласным с k/t | "
-             "перед согласным без k/t | перед согласным с k/t |"),
+             ("| префикс | без k/t перед гласным/ch/sh | с k/t перед гласным/ch/sh | "
+             "без k/t перед твёрдой | с k/t перед твёрдой |"),
              "|---|---:|---:|---:|---:|"]
     for prefix, kind in rows:
         lines.append(
-            f"| `{prefix}` | {kind['bare_vowel']} | {kind['kt_vowel']} | "
-            f"{kind['bare_cons']} | {kind['kt_cons']} |"
+            f"| `{prefix}` | {kind['bare_liaison']} | {kind['kt_liaison']} | "
+            f"{kind['bare_other']} | {kind['kt_other']} |"
         )
 
-    lines.extend(["", "Доля k/t перед гласным (токены):", ""])
+    lines.extend(["", "Доля k/t перед гласным/ch/sh (токены):", ""])
     for prefix, kind in rows:
-        total = kind["bare_vowel"] + kind["kt_vowel"]
-        share = 100 * kind["kt_vowel"] / total if total else 0
-        lines.append(f"- `{prefix}`: {share:.1f}% ({kind['kt_vowel']} из {total}).")
+        total = kind["bare_liaison"] + kind["kt_liaison"]
+        share = 100 * kind["kt_liaison"] / total if total else 0
+        lines.append(f"- `{prefix}`: {share:.1f}% ({kind['kt_liaison']} из {total}).")
 
     lines.extend(["", "## qo + база: с k/t и без", "",
                   "| база | qo- | qok- | qot- | всего |", "|---|---:|---:|---:|---:|"])
@@ -89,14 +91,19 @@ def main() -> None:
         lines.append(f"| `{base}` | {bare} | {with_k} | {with_t} | {total} |")
 
     lines.extend(["", "## Что видно", "",
-                  ("- Перед гласным k/t стоят почти всегда; перед согласным — редко. "
-                  "Это картина связки, а не смыслового нуля."),
+                  ("- Перед гласным и шипящим `ch`/`sh` k/t стоят почти всегда; "
+                  "перед твёрдыми `p/d/l/r/s` — почти никогда. Это картина "
+                  "фонетического буфера, а не смыслового нуля."),
                   ("- k — обычный вариант, t — реже; оба стоят в одной позиции, "
                   "поэтому это скорее варианты, чем разные слова."),
                   ("- `qoaiin`/`qokaiin`/`qotaiin` — не «просто aiin»: qo остаётся "
-                  "частью слова, а k/t — разделитель на стыке qo + гласный."),
-                  ("- Остаются исключения перед `ch`/`sh`: там k/t тоже бывают; "
-                  "это отдельный вопрос (возможно, `qok` — самостоятельный слог).")])
+                  "частью слова, а k/t — буфер на стыке qo + гласный."),
+                  ("- `qochy`/`qoshy` существуют, но редки: `qochy` 2, `qokchy` 66, "
+                  "`qotchy` 62; `qoshy` 0, `qokshy` 9, `qotshy` 5. Это остаточные "
+                  "формы, а не общая модель."),
+                  ("- `ok`/`ot` — та же картина: `ok` 2029/2033 токенов перед "
+                  "гласным/ch/sh, `ot` 1840/1850; вне этого — единицы. Значит, "
+                  "`ok/ot` скорее `o+k/t`, чем самостоятельные слоги.")])
     text = "\n".join(lines) + "\n"
     path = results.write(results.NUMBERS, "liaison.md", text)
     print(text)
