@@ -25,6 +25,12 @@
 | [`mechanisms/cipher-explained.md`](mechanisms/cipher-explained.md) | шифр «таблица 25» и его дешифровка ключом |
 | [`mechanisms/nullable-cypher.md`](mechanisms/nullable-cypher.md) | два механизма: шифрация и нулевые ядра |
 
+## Рисунки
+
+[`figures/`](figures/) — схемы для README, статьи и отчёта: устройство и колесо
+(`device.png`, `device.svg`, `device.en.png`, `device.en.svg`, `tool.png`).
+Пересобираются `./run -m scripts.tools.figures`.
+
 ## То, что публикуем
 
 Черновики статьи и отчёта. Английская и русская версии — рядом, не в разных папках.

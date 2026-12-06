@@ -1,7 +1,7 @@
 """Рисунок устройства для README: список → колесо → табличка → очередь.
 
 Запуск из корня: ./run -m scripts.tools.figures
-Пишет figures/device.svg и figures/device.png (PNG — через headless Chrome,
+Пишет docs/figures/device.svg и docs/figures/device.png (PNG — через headless Chrome,
 если он есть; иначе через qlmanage).
 """
 
@@ -94,8 +94,10 @@ def arrow(x0, x1, y):
 def main(lang="ru") -> Path:
     spec = TEXTS[lang]
     suffix = "" if lang == "ru" else f".{lang}"
-    svg = REPO / "figures" / f"device{suffix}.svg"
-    png = REPO / "figures" / f"device{suffix}.png"
+    out = REPO / "docs" / "figures"
+    out.mkdir(parents=True, exist_ok=True)
+    svg = out / f"device{suffix}.svg"
+    png = out / f"device{suffix}.png"
 
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
              f'<rect width="{W}" height="{H}" fill="{BG}"/>',

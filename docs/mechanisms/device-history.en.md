@@ -8,7 +8,7 @@ table had to be taken from the manuscript, and from a foreign text it produced o
 prose. It is kept as the project's history — the step that formulated the statistics,
 not the current frontier.
 
-![The first device: list → wheel → table → queue](../../figures/device.en.png)
+![The first device: list → wheel → table → queue](../figures/device.en.png)
 
 *The first device: list → wheel → table → queue.*
 
@@ -23,7 +23,7 @@ It looks like a plausible 15th-century apparatus: a list of substances, an alpha
 index of syllables for writing, and a table for links. But it is history: it generates,
 and does not parse back.
 
-![The wheel and the junction table](../../figures/tool.png)
+![The wheel and the junction table](../figures/tool.png)
 
 *Left: the “letter → four syllables” volvelle (the historical encoder). Right: the
 device's junction table — P(next word's first glyph | last glyph), and on the right the
