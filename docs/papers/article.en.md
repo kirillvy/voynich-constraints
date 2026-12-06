@@ -404,6 +404,10 @@ words) against the manuscript's glyphs:
 The ME corpus is *The Book of Quinte Essence* (Gutenberg 17179), 15th century.
 Its head is `the` 3.3%, `and` 2.8%, `of` 2.4%; the manuscript has no such
 function-word layer.
+The closest ME register is the cookery roll *The Forme of Cury* (1390): at equal
+3,000 words, within 1.33 vs 1.43 in the manuscript, but h2 3.20 vs 2.61, and its
+head is `and` 13.5%, `take` 7.3%, `hem` 6.9% - a function-word layer the manuscript
+does not have. Only the within measure moves toward the manuscript.
 
 What holds: Vatne's names are real words in v101 (49.1% match their own folio
 exactly, 31% are the first token of a line); his "unknown alphabet" agrees with
