@@ -52,7 +52,8 @@ KNOWN = {
     os.path.join("data", "external"): {"simon_items.tsv", "simon_items.txt", "simon_names.tsv",
                                        "simon_plants.txt", "tractatus_titles.tsv",
                                        "botanical_list.json", "v101_alphabet.tsv",
-                                       "plant_identifications.tsv", "vatne_names.tsv", "README.md"},
+                                       "plant_identifications.tsv", "vatne_names.tsv",
+                                       "vatne_alphabet.tsv", "vatne_transliteration.tsv", "README.md"},
     os.path.join("data", "corpora"): {"surzhyk.txt"},
     os.path.join("data", "notes"): {"summa_perfectionis.md"},
 }

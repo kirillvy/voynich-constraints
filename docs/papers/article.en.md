@@ -392,14 +392,18 @@ Middle English?" therefore needs no key — only the measures. Middle English
 (*Selections from Early Middle English 1130–1250*, Gutenberg 26413; 30,000
 words) against the manuscript's glyphs:
 
-| measure | Middle English | manuscript (glyphs) |
+| measure | ME 17179 | manuscript (glyphs) |
 |---|---|---|
-| h2 | 3.61 | 2.52 |
-| within | 0.75 | 1.49 |
-| boundary | 0.06 | 0.17 |
-| length | 3.48 | 4.41 |
-| types | 5,566 | 6,298 |
-| hapax | 57% | 68% |
+| h2 | 3.60 | 2.52 |
+| within | 0.86 | 1.49 |
+| boundary | 0.09 | 0.17 |
+| length | 4.46 | 4.41 |
+| types | 3,186 | 6,298 |
+| hapax | 55.6% | 68.0% |
+
+The ME corpus is *The Book of Quinte Essence* (Gutenberg 17179), 15th century.
+Its head is `the` 3.3%, `and` 2.8%, `of` 2.4%; the manuscript has no such
+function-word layer.
 
 What holds: Vatne's names are real words in v101 (49.1% match their own folio
 exactly, 31% are the first token of a line); his "unknown alphabet" agrees with
