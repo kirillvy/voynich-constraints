@@ -56,6 +56,7 @@
 | `words/word_parts.tsv` | механический разбор травника на части (ADR-0014) |
 | `external/botanical_list.json` | список отождествлений растений (Sherwood/Scott/D.) |
 | `external/plant_identifications.tsv` | свод определений растений: Vatne 2022, Tucker/Talbert 2013 (HerbalGram 100), botanical_list; 291 строка |
+| `external/vatne_names.tsv` | «A list of the Names…» Vatne 2022: folio, cipher, translit, EVA, найден ли на странице/в начале строки; 226 строк |
 | `external/simon_names.tsv`, `external/simon_items.tsv`, `external/simon_items.txt`, `external/simon_plants.txt` | имена из Simon of Genoa и исходный список |
 | `external/tractatus_titles.tsv` | названия статей Tractatus de herbis из оглавления (441); текст не перепубликуется |
 | `external/v101_alphabet.tsv` | соответствия v101 ↔ EVA, основные знаки |
