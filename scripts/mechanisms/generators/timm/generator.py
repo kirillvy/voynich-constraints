@@ -134,10 +134,11 @@ class SelfCitationTextGenerator:
                     and last_source[0] == source[0]):
                 use_source = False
 
-            if COMBINED_DISMISS_PROBABILITY > 0 and use_source:
-                if source[0].generate_type == "COMBINE":
-                    if source[1].generate_type == "COMBINE" or self.rng.rand(100) < COMBINED_DISMISS_PROBABILITY:
-                        use_source = False
+            if (COMBINED_DISMISS_PROBABILITY > 0 and use_source
+                    and source[0].generate_type == "COMBINE"
+                    and (source[1].generate_type == "COMBINE"
+                         or self.rng.rand(100) < COMBINED_DISMISS_PROBABILITY)):
+                use_source = False
 
             force_usage = False
             if (not use_source and count > 100) or count > 105:

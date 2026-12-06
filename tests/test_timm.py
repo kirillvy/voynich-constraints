@@ -18,7 +18,7 @@ class TestTimmPort(unittest.TestCase):
         from scripts.lib.out import corpus
         try:
             path = corpus.path(corpus.TIMM)
-        except Exception:
+        except FileNotFoundError:
             path = ""
         if not os.path.exists(path):
             self.skipTest("нет data/third_party/timm_selfcitation.txt")

@@ -6,6 +6,7 @@
 import os
 import re
 import unittest
+from typing import ClassVar
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWED = {os.path.join("scripts", "lib", "core", "canon.py"),
@@ -33,10 +34,10 @@ class TestNoMagicTargets(unittest.TestCase):
 class TestNoDuplicatedLists(unittest.TestCase):
     """L4c: MAP и списки корпусов живут только в lib (canon.py / corpora.py)."""
 
-    ALLOWED = {os.path.join("scripts", "lib", "core", "canon.py"),
+    ALLOWED: ClassVar[set[str]] = {os.path.join("scripts", "lib", "core", "canon.py"),
                os.path.join("scripts", "lib", "out", "corpora.py"),
                os.path.join("scripts", "lib", "core", "metrics.py")}
-    PAT = [re.compile(r"^MAP\s*=\s*\[", re.MULTILINE),
+    PAT: ClassVar[list] = [re.compile(r"^MAP\s*=\s*\[", re.MULTILINE),
            re.compile(r"^(FILES|CORPORA)\s*=\s*\[", re.MULTILINE)]
 
     def test_lists(self):
@@ -60,8 +61,8 @@ class TestNoDuplicatedLists(unittest.TestCase):
 class TestNoLocalTableCode(unittest.TestCase):
     """L4d: список мерок, подписи и форматы — только в lib/tables.py."""
 
-    ALLOWED = {os.path.join("scripts", "lib", "out", "tables.py")}
-    PAT = [re.compile(r"^(METRICS|HEAD|FMT)\s*=\s*[\[{]", re.MULTILINE),
+    ALLOWED: ClassVar[set[str]] = {os.path.join("scripts", "lib", "out", "tables.py")}
+    PAT: ClassVar[list] = [re.compile(r"^(METRICS|HEAD|FMT)\s*=\s*[\[{]", re.MULTILINE),
            re.compile(r'\| корпус \| типы')]
 
     def test_tables(self):
@@ -181,7 +182,7 @@ class TestNamedRegexes(unittest.TestCase):
     """L4i: повторяющиеся регулярки — из regexes.py, а не литералом на месте."""
 
     PAT = re.compile(r're\.(?:sub|findall|search)\(\s*r"(?:<\[\^>\]\*>|\\\[\[\^\\\]\]\*\\\]|\[\^a-zA-Z\.\])"')
-    ALLOW = {"scripts/lib/text/regexes.py"}
+    ALLOW: ClassVar[set[str]] = {"scripts/lib/text/regexes.py"}
 
     def test_no_repeated_literals(self):
         bad = []
@@ -204,7 +205,7 @@ class TestNoHardcodedReference(unittest.TestCase):
     """L4j: эталонные числа не пишутся в скриптах — только из canon.py/tables.py."""
 
     NUM = re.compile(r"\b(7045|7121|8\.23|12\.78|35\.6|1\.667|1\.670|0\.171|0\.164)\b")
-    ALLOW = {"lib/core/canon.py", "lib/out/tables.py", "lib/core/target.py"}
+    ALLOW: ClassVar[set[str]] = {"lib/core/canon.py", "lib/out/tables.py", "lib/core/target.py"}
 
     def test_no_reference_numbers(self):
         bad = []

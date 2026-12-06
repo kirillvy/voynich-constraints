@@ -52,7 +52,7 @@ def run(mod, timeout):
     try:
         p = subprocess.run([sys.executable, "-m", mod], capture_output=True,
                            text=True, timeout=timeout,
-                           cwd=_REPO)
+                           cwd=_REPO, check=False)
     except subprocess.TimeoutExpired:
         return mod, "таймаут %ds" % timeout, time.time() - t0
     if p.returncode == 0:
@@ -80,10 +80,8 @@ def main():
     bad = []
     with cf.ThreadPoolExecutor(max_workers=a.jobs) as ex:
         futs = {ex.submit(run, m, a.timeout): m for m in mods}
-        done = 0
-        for f in cf.as_completed(futs):
+        for done, f in enumerate(cf.as_completed(futs), start=1):
             mod, err, dt = f.result()
-            done += 1
             if err:
                 bad.append((mod, err))
                 print("  FAIL %-55s %5.1fs  %s" % (mod.replace("scripts.", ""), dt, err))

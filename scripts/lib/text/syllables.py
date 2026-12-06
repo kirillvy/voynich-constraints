@@ -65,7 +65,8 @@ def load_manuscript():
 
 def load_latin(path=None):
     path = path or corpus.path(corpus.PLINY)
-    txt = open(path, encoding="utf-8", errors="ignore").read().lower()
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        txt = f.read().lower()
     txt = txt.replace("æ", "e").replace("œ", "oe").replace("j", "i").replace("u", "v")
     ws = [w for w in re.split(NOT_LOWER_PLUS, txt) if w]
     return {"latin": ws}
@@ -121,7 +122,7 @@ if __name__ == "__main__":
         L = _m_layout
         gen = [x for p in L.gen_wrap(1) for l in p for x in l.split()]
         report("наш генератор", gen)
-    except Exception as e:
+    except (ImportError, AttributeError, ValueError) as e:
         print("генератор не прогнан:", e)
     # слоговые пары и легальность
     pairs = collections.Counter()

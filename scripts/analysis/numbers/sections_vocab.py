@@ -25,8 +25,7 @@ print("ГЕН по разделам H(section)=%.2f  H(section|onset)=%.2f  U=%.
 
 # ОДИН общий список на все разделы
 allines=[l for s in BY for l in BY[s]]
-shared=[]
-for l in gen(allines,2): shared.append(l)
+shared=list(gen(allines,2))
 # раздаём строки по разделам в той же пропорции
 sizes=[len(BY[s]) for s in BY]; names=list(BY)
 out=[]; i=0

@@ -21,7 +21,8 @@ from scripts.lib.out import report as rep  # вывод
 N_LETTERS = 800
 
 def norm_words(path):
-    raw = open(path, encoding="utf-8").read().lower()
+    with open(path, encoding="utf-8") as f:
+        raw = f.read().lower()
     return [D.norm(w) for w in re.split(r"[^A-Za-z]+", raw) if w]
 
 def take(ws, n):
@@ -35,7 +36,8 @@ def take(ws, n):
     return out
 
 def train_letter_lm(path):
-    t = D.norm(open(path, encoding="utf-8").read())
+    with open(path, encoding="utf-8") as f:
+        t = D.norm(f.read())
     ctx = collections.defaultdict(collections.Counter)
     for a, b in itertools.pairwise(t):
         ctx[a][b] += 1
@@ -55,7 +57,7 @@ def decode_with_lm(enc, inv, ctx):
     for tok in enc.split():
         vs = []
 
-        def rec(s, acc):
+        def rec(s, acc, vs=vs):
             if not s:
                 vs.append(list(acc))
                 return

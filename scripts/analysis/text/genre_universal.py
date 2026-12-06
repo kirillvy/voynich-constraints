@@ -112,7 +112,7 @@ def main():
            "## Уникальные", "",
            "| единица | своих типов | своих, % текста | частые |", "|---|---|---|---|"]
     for g in G:
-        n, share, top, tok_own = lown[g]
+        n, share, top, _tok_own = lown[g]
         md.append(f"| {g} (латынь) | {n} | {100*share:.0f} | " +
                   ", ".join(f"`{w}`" for w in top) + " |")
     for s in sorted(ms, key=lambda s: -mown[s][1]):

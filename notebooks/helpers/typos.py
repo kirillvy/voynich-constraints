@@ -52,9 +52,9 @@ def entry_issues(word, entry):
     if word and not re.fullmatch(r"[a-z]+", word):
         issues.append(f"тип «{word}»: не латинские строчные буквы")
     suggestion = None
-    if fixed != parts and all(re.fullmatch(r"[a-z]*", p) for p in fixed):
-        if "".join(fixed) == word:
-            suggestion = dict(zip(("prefix", "core", "ending"), fixed))
+    if (fixed != parts and all(re.fullmatch(r"[a-z]*", p) for p in fixed)
+            and "".join(fixed) == word):
+        suggestion = dict(zip(("prefix", "core", "ending"), fixed))
     return {"word": word, "issues": issues, "parts": parts,
             "suggestion": suggestion}
 

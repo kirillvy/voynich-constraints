@@ -23,11 +23,11 @@ def main():
         try:
             mod = __import__(m)
             print("%-11s %s" % (m, getattr(mod, "__version__", "?")))
-        except Exception as e:
+        except ImportError as e:
             problems.append(f"{m} не установлен ({e})")
     try:
         print("mlx         {}".format(getattr(importlib.import_module("mlx.core"), "__version__", "есть")))
-    except Exception:
+    except ImportError:
         print("mlx         нет (необязательно: нейросетевые зонды)")
     d = os.path.join(REPO, "data", "third_party", "eva_lines.jsonl")
     print("рукопись    %s" % ("есть" if os.path.exists(d) else "НЕТ: scripts/corpora/fetch_all.py"))

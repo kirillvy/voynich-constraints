@@ -76,7 +76,7 @@ def decode(encoded, inv, max_codes=2):
     for tok in encoded.split():
         variants = []
 
-        def rec(s, acc):
+        def rec(s, acc, variants=variants):
             if not s:
                 variants.append(list(acc))
                 return
@@ -98,7 +98,8 @@ def decode(encoded, inv, max_codes=2):
     return "".join(letters), ambiguous, fails
 
 def report():
-    plain = norm(open(corpus.path(corpus.PLINY), encoding="utf-8").read())[:2000]
+    with open(corpus.path(corpus.PLINY), encoding="utf-8") as f:
+        plain = norm(f.read())[:2000]
     H = build_table(2)
     inv = inverse(H)
     enc = encode(plain, H, mode="letter")

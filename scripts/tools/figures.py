@@ -129,7 +129,7 @@ def rasterize(svg: Path, png: Path) -> None:
                         "--hide-scrollbars", "--user-data-dir=/tmp/chrome-voynich-fig",
                         f"--screenshot={png}", f"--window-size={W},{H}",
                         "--default-background-color=00000000", svg.as_uri()],
-                       capture_output=True)
+                       check=False, capture_output=True)
         if png.exists() and png.stat().st_size > 0:
             return
     ql = shutil.which("qlmanage")

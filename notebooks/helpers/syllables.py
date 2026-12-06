@@ -68,7 +68,7 @@ def split_suggestion(word, voc=None, include_wheel=True):
     if not word:
         return "", "", ""
     learned = learned_units(voc)
-    pre = set(learned) if include_wheel else set(learned)
+    pre = set(learned)
     suf = set(learned)
     if include_wheel:
         pre |= {p for p in inventory.PRE_WHEEL if p}

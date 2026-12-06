@@ -2,6 +2,8 @@
 from scripts.lib.core.canon import MAP
 from scripts.lib.text import syllables as SY
 
+__all__ = ["BIGRAMS", "MAP", "PAIRS", "SY", "UNITS", "letters", "ligatures", "syllables"]
+
 BIGRAMS = ["ch", "sh", "cth", "ckh", "cfh", "cph"]
 PAIRS = ["ch", "sh", "qo", "da", "ai", "in", "ol", "or", "al", "ar",
          "ed", "ee", "eo", "ok", "ot", "dy", "cth", "ly"]

@@ -24,11 +24,7 @@ class Narrow:
                                "ed", "ee", "eo", "ok", "ot", "dy"]
 
     def apply(self, words):
-        set(self.pairs)
-        out = []
-        for w in words:
-            out.append(w)
-        return out
+        return list(words)
 
 
 class None_:

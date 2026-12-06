@@ -45,10 +45,8 @@ def row(name, seed, m, out):
 
 def main():
     tasks = [(s, k) for k in (None,) + KINDS for s in SEEDS]
-    done = []
     with mp.Pool(min(8, len(tasks))) as pool:
-        for res in pool.imap_unordered(run, tasks):
-            done.append(res)
+        done = list(pool.imap_unordered(run, tasks))
     done.sort(key=lambda r: ((r["kind"] or "base"), r["seed"]))
 
     head = {"first": "вариант", "pre_head": ["зерно"], "extra_head": ["вне ядра"]}

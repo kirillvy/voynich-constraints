@@ -25,7 +25,8 @@ def load_cremma():
     for f in sorted(glob.glob("corpora/cremma-medieval-lat/data/*/*.xml")):
         if f.endswith(".chocomufin.xml"): continue
         try: root = ET.parse(f).getroot()
-        except Exception: continue
+        except ET.ParseError: root = None
+        if root is None: continue
         for el in root.iter():
             if not el.tag.endswith("String"): continue
             t = el.get("CONTENT") or ""

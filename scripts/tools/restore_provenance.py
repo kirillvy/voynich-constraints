@@ -32,7 +32,7 @@ SKIP = {"INDEX.md", "README.md", "review.md"}  # навигация, не зап
 
 def git(*args):
     return subprocess.run(("git",) + args, cwd=ROOT, capture_output=True,
-                          text=True)
+                          text=True, check=False)
 
 
 def creation(path):
@@ -181,7 +181,7 @@ def migrate(path, apply=False, refresh=False):
             continue
         try:
             g = json.loads(j.read_text(encoding="utf-8")).get("generated_by")
-        except Exception:
+        except (OSError, ValueError, json.JSONDecodeError):
             g = None
         if g and (ROOT / g).exists():
             cmd, why = module_cmd(g), "json"

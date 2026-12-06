@@ -25,7 +25,8 @@ def get(url, timeout=60):
 def save(name, text):
     os.makedirs(OUT, exist_ok=True)
     p = os.path.join(OUT, name)
-    open(p, "w", encoding="utf-8").write(text)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
     print("  -> %s (%d КБ)" % (name, len(text) // 1024))
 
 def gutenberg(num, name):
@@ -35,7 +36,7 @@ def gutenberg(num, name):
             t = get(url)
             if len(t) > 10000:
                 return save(name, t)
-        except Exception as e:
+        except (urllib.error.URLError, OSError, ValueError) as e:
             print(f"  {url}: {e}")
     print("  НЕ СКАЧАЛОСЬ:", name)
 
@@ -98,7 +99,7 @@ def main(argv):
         print("качаю", name)
         try:
             JOBS[name]()
-        except Exception as e:
+        except (OSError, ValueError, KeyError, RuntimeError) as e:
             print("  ошибка:", e)
     print(MANUAL)
 

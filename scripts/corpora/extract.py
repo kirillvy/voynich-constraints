@@ -5,7 +5,7 @@ from pathlib import Path
 
 def text_of(p):
     try: root=ET.parse(p).getroot()
-    except Exception: return ""
+    except (ET.ParseError, OSError): return ""
     out=[]
     for el in root.iter():
         tag=el.tag.split("}")[-1]

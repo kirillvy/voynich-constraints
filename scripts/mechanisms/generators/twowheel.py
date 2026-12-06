@@ -55,8 +55,8 @@ def generate(words, seed=SEED, extra=EXTRA, carrier=CARRIER):
     syllables = [syllabify(w.lower()) for w in words]
     syllables = [s for s in syllables if s]
     tab = build_table(syllables)
-    out, k, prev = [], 0, ""
-    for word in syllables:
+    out, prev = [], ""
+    for k, word in enumerate(syllables):
         codes = [tab[s][k % 3] for s in word]
         if rng.random() < extra:
             codes.append(tab[word[-1]][(k + 1) % 3])
@@ -65,7 +65,6 @@ def generate(words, seed=SEED, extra=EXTRA, carrier=CARRIER):
             s = GLYPHS[ord(prev[-1]) % len(GLYPHS)][:1] + s
         out.append(s)
         prev = s
-        k += 1
     return out
 
 

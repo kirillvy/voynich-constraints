@@ -184,13 +184,11 @@ class SlimGroupMorpher:
                     if not group.has_prefix(glyph):
                         continue
                     tokens = group.tokens[:]
-                    if (len(tokens) > 2
-                            and tokens[0] in ("d", "ch", "sh")):
-                        gallow = random_gallow(False, self.rng)
-                        if (self._before(gallow, tokens[1])
-                                and self._after(prefix, gallow)):
-                            if self.rng.rand(100) < 70:
-                                tokens[0] = gallow
+                    if ((len(tokens) > 2 and tokens[0] in ("d", "ch", "sh"))
+                            and self._before(gallow := random_gallow(False, self.rng), tokens[1])
+                            and self._after(prefix, gallow)
+                            and self.rng.rand(100) < 70):
+                        tokens[0] = gallow
                     tokens.insert(0, prefix)
                     return GlyphGroup(tokens, self._add_type(group))
         return group
@@ -366,9 +364,9 @@ class SlimGroupMorpher:
             new_tokens[-1] = final
         if last_new != ingroup:
             echo[-1] = ingroup
-        if (self._before("k", first) and self._before(last_new, "k")):
-            if self.rng.rand(100) < 30:
-                new_tokens.insert(1, random_gallow(False, self.rng))
+        if (self._before("k", first) and self._before(last_new, "k")
+                and self.rng.rand(100) < 30):
+            new_tokens.insert(1, random_gallow(False, self.rng))
         for i in range(len(echo)):
             new_tokens.insert(i, echo[i])
         return GlyphGroup(new_tokens, "COMBINE")
@@ -384,10 +382,10 @@ class SlimGroupMorpher:
         for i in range(1, group.token_count()):
             last = group.get_token(i - 1)
             following = group.get_token(i)
-            if (not self._before(last, following)
-                    or last in COMBINABLE or is_gallow(following)):
-                if i > 1 or len(last) > 1:
-                    return i
+            if ((not self._before(last, following)
+                     or last in COMBINABLE or is_gallow(following))
+                    and (i > 1 or len(last) > 1)):
+                return i
         return -1
 
     def split_at_position(self, group, pos):

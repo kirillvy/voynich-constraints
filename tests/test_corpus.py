@@ -24,9 +24,9 @@ class TestCorpus(unittest.TestCase):
         code = "from scripts.lib.out import corpus; print(len(corpus.manuscript()))"
         env = {**os.environ, "PYTHONPATH": _repo}
         a = subprocess.run([sys.executable, "-c", code], cwd=_repo, env=env,
-                           capture_output=True, text=True).stdout.strip()
+                           capture_output=True, text=True, check=False).stdout.strip()
         b = subprocess.run([sys.executable, "-c", code], cwd="/tmp", env=env,
-                           capture_output=True, text=True).stdout.strip()
+                           capture_output=True, text=True, check=False).stdout.strip()
         self.assertEqual(a, "34960")
         self.assertEqual(a, b, "результат не должен зависеть от cwd")
 

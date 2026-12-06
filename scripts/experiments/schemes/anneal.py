@@ -24,7 +24,9 @@ from scripts.lib.text.regexes import NOT_LOWER  # именованные рег�
 
 def load_words(path):
     out = []
-    for w in open(path, encoding="utf-8", errors="ignore").read().split():
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        raw = f.read()
+    for w in raw.split():
         w = NOT_LOWER.sub("", w.lower())
         if w:
             out.append(w)
@@ -33,7 +35,7 @@ def load_words(path):
 def syllabify(w):
     try:
         return S.syllabify(w)
-    except Exception:
+    except (ValueError, KeyError, TypeError):
         return [w]
 
 def build_lm(words):

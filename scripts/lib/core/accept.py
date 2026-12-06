@@ -17,6 +17,7 @@ if __name__ == "__main__":
         sys.exit(0)   # справка без аргументов — не ошибка
     try:
         toks = corpus.file(sys.argv[1])
-    except Exception:
-        toks = open(sys.argv[1], encoding="utf-8").read().split()
+    except FileNotFoundError:
+        with open(sys.argv[1], encoding="utf-8") as f:
+            toks = f.read().split()
     sys.exit(0 if show(os.path.basename(sys.argv[1]), toks)["ok"] else 2)

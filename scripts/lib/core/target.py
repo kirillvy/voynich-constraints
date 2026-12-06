@@ -101,7 +101,8 @@ if __name__ == "__main__":
     p = sys.argv[1]
     try:
         toks = corpus.file(p)          # известные корпуса: с чисткой шапок и нормой
-    except Exception:
-        toks = open(p, encoding="utf-8").read().split()
+    except FileNotFoundError:
+        with open(p, encoding="utf-8") as f:
+            toks = f.read().split()
     r = show(os.path.basename(p), toks)
     sys.exit(0 if r["ok"] else 2)

@@ -62,7 +62,7 @@ def main():
         key = f"{sec}/{lang}"
         med[key] = ms
         if ms:
-            def mid(k):
+            def mid(k, ms=ms):
                 vals = sorted(m[k] for m in ms)
                 return vals[len(vals) // 2]
             md.append(T.row(f"{key} ({len(wins)} окон)",

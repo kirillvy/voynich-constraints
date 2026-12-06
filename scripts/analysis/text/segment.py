@@ -1,13 +1,13 @@
-from scripts.lib.core.canon import MAP
-from scripts.lib.core.target import to_glyphs  # noqa: F401
-from scripts.lib.out import corpus
-
 """Сегментация сплошного потока глифов по дереву-словарю (DP по лог-частотам).
 Контроль — та же процедура на латыни."""
 import collections
 import json
 import math
+import random
 
+from scripts.lib.core.canon import MAP
+from scripts.lib.core.target import to_glyphs  # noqa: F401
+from scripts.lib.out import corpus
 from scripts.lib.text.regexes import (  # именованные регулярки
     BRACKETS,
     LETTER_RUN,
@@ -48,7 +48,7 @@ def segment(stream, freq, maxlen):
     return out[::-1]
 def run(name, lines, seed=0):
     pages=sorted(set(range(len(lines))))
-    import random; R=random.Random(seed)
+    R=random.Random(seed)
     test=set(R.sample(pages, max(1,len(pages)//5)))
     tr=[l for i,l in enumerate(lines) if i not in test]
     te=[l for i,l in enumerate(lines) if i in test]

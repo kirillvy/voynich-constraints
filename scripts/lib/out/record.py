@@ -52,7 +52,7 @@ def make(name, columns, rows, params=None, notes=None, source=None):
 def _caller():
     try:
         return os.path.relpath(sys.argv[0], os.getcwd())
-    except Exception:
+    except (OSError, ValueError):
         return "?"
 
 def _stable(x, nd=6):
@@ -116,12 +116,13 @@ def compare(a, b, keys=("types", "hapax", "length", "h2", "succ", "top10", "with
     left = {row[key]: row for row in a["rows"]}
     right = {row[key]: row for row in b["rows"]}
     rows = []
-    for name in left:
+    for name, left_row in left.items():
         if name not in right:
             continue
+        right_row = right[name]
         row = {key: name}
         for k in keys:
-            x, y = left[name].get(k), right[name].get(k)
+            x, y = left_row.get(k), right_row.get(k)
             if x is None or y is None:
                 continue
             row[k + "_было"] = x

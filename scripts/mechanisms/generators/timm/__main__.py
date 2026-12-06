@@ -21,7 +21,7 @@ def _reference_words(limit):
     """Первые `limit` слов эталонного вывода джара из data/third_party/."""
     try:
         path = corpus.path(corpus.TIMM)
-    except Exception:
+    except FileNotFoundError:
         return []
     if not os.path.exists(path):
         return []
