@@ -108,6 +108,11 @@ Four facts that ordinary mechanisms do not explain:
    system.
 4. **Template-likeness is higher.** Top-10 bigrams 35.1% vs 14.4–18.6%.
 
+Point 2 has been refined: the boundary is reproduced by a single pairwise table
+"last letter of a word → first letter of the next" (Δ −0.002 on the manuscript
+and 0.003–0.010 on four large foreign corpora, ADR-0019). The number did not
+change, but it is a cheap measure, not independent evidence.
+
 The fifth point — **the absence of a numeric layer**: 0.9‰ of tokens, whereas real
 recipe books and alchemy have 4.8–52.4‰. The sixth — **captions are not reflected in the
 text**: 1.8% vs 85% in a Latin herbal, where a plant's name is repeated in its
