@@ -9,6 +9,15 @@ from notebooks.roots.find import crop_occurrences
 from notebooks.roots.tables import REPO, _image_path
 
 
+def _f(value: object) -> float:
+    """Число из ячейки TSV; Pylance-safe приведение `object`."""
+    return float(str(value))
+
+
+def _i(value: object) -> int:
+    return int(float(str(value)))
+
+
 def image_src(image: str) -> str:
     """URL скана, который отдаёт Jupyter (без base64 и раздувания .ipynb)."""
     path = _image_path(image)
@@ -52,9 +61,10 @@ def overlay_html(image: str, box: dict[str, str] | None = None, width: str = "90
     if not image:
         return "<p class='v-muted'>скан не выбран</p>"
     rect = ""
+    x = y = w = h = 0.0
     if box:
         try:
-            x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
+            x, y, w, h = (_f(box[k]) for k in ("x", "y", "w", "h"))
         except (KeyError, ValueError):
             box = None
     if box:
@@ -85,10 +95,11 @@ def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = 
     """Скан с несколькими рамками; приблизительные — жёлтые и с подписью."""
     if not image:
         return "<p class='v-muted'>скан не выбран</p>"
+    px = py = pw = ph = iw = ih = 0.0
     if panel:
         try:
-            px, py, pw, ph = (float(panel[k]) for k in ("x", "y", "w", "h"))
-            iw, ih = float(panel["image_width"]), float(panel["image_height"])
+            px, py, pw, ph = (_f(panel[k]) for k in ("x", "y", "w", "h"))
+            iw, ih = _f(panel["image_width"]), _f(panel["image_height"])
         except (KeyError, ValueError):
             panel = None
     rects = ""
@@ -101,8 +112,9 @@ def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = 
         style = f"width:{iw * scale:.1f}px;position:absolute;left:{left:.1f}px;top:{top:.1f}px;max-width:none"
         wrapper = f"height:{height};width:{width}"
         for box in boxes:
+            x = y = w = h = 0.0
             try:
-                x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
+                x, y, w, h = (_f(box[k]) for k in ("x", "y", "w", "h"))
             except (KeyError, TypeError, ValueError):
                 continue
             rx = (x * iw / 100 - px) / pw
@@ -124,8 +136,9 @@ def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = 
         style = f"height:{height};width:auto;max-width:{width};display:block"
         wrapper = f"height:{height};max-width:{width}"
         for box in boxes:
+            x = y = w = h = 0.0
             try:
-                x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
+                x, y, w, h = (_f(box[k]) for k in ("x", "y", "w", "h"))
             except (KeyError, TypeError, ValueError):
                 continue
             approx = "approx" in (box.get("note") or "") or "manual" in (box.get("note") or "")
@@ -147,10 +160,12 @@ def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = 
 
 def word_crop_html(row: dict[str, object], width: int = 220) -> str:
     """Один кроп слова: CSS-вырезка из нативного Yale-скана."""
-    box = row.get("box") or {}
+    raw = row.get("box")
+    box: dict[str, object] = raw if isinstance(raw, dict) else {}
+    x = y = w = h = iw = ih = 0
     try:
-        x, y, w, h = (int(box[k]) for k in ("x", "y", "w", "h"))
-        iw, ih = int(box["image_width"]), int(box["image_height"])
+        x, y, w, h = (_i(box[k]) for k in ("x", "y", "w", "h"))
+        iw, ih = _i(box["image_width"]), _i(box["image_height"])
     except (KeyError, TypeError, ValueError):
         return "<span class='v-muted'>bbox нет</span>"
     if w <= 0 or h <= 0 or iw <= 0 or ih <= 0:
@@ -159,7 +174,7 @@ def word_crop_html(row: dict[str, object], width: int = 220) -> str:
     display_h = width * h / w
     left = -display_w * x / iw
     top = -display_w * y / ih
-    src = image_src(box["image"])
+    src = image_src(str(box.get("image") or ""))
     caption = f"{row.get('line_id', '')}:{row.get('token_index', '')} · {row.get('text', '')}"
     return (
         f"<figure class='v-crop-card'><div class='v-crop' style='width:{width}px;height:{display_h:.1f}px'>"
