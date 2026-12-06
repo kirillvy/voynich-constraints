@@ -19,6 +19,7 @@ AMBIGUITY = ROOT / "notebooks" / "01b_ambiguity.ipynb"
 JARS = ROOT / "notebooks" / "02_jars.ipynb"
 JARS_ROOTS = ROOT / "notebooks" / "02b_jars_roots.ipynb"
 ROOTS = ROOT / "notebooks" / "03_roots.ipynb"
+GENERATOR = ROOT / "notebooks" / "04_generator.ipynb"
 
 
 def run_notebook(notebook, out):
@@ -579,6 +580,9 @@ class TestRootsNotebook(unittest.TestCase):
 
     def test_objects_roots_notebook_runs(self):
         self._run(ROOTS)
+
+    def test_generator_notebook_runs(self):
+        self._run(GENERATOR)
 
 
 if __name__ == "__main__":
