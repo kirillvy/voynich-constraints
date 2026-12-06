@@ -105,8 +105,76 @@ def strip_reading(tokens):
     return out
 
 
+def reweighted(seg, freq, cross, uni, n, seed=1):
+    """Слова — настоящие типы корпуса, но первые слоги перевешены по cross/uni.
+
+    Так сохраняется распределение слов корпуса (и потому его последние слоги),
+    а связь «последний слог → первый слог следующего» задаётся таблицей.
+    """
+    rng = random.Random(seed)
+    types = list(freq)
+    base = [freq[t] for t in types]
+    first = {t: seg[t][0] for t in types}
+    last = {t: seg[t][-1] for t in types}
+    out, prev = [], None
+    for _ in range(n):
+        if prev is not None and cross.get(prev):
+            c = cross[prev]
+            weights = [base[i] * c.get(first[t], 0) / uni.get(first[t], 1) for i, t in enumerate(types)]
+            t = rng.choices(types, weights)[0] if sum(weights) > 0 else rng.choices(types, base)[0]
+        else:
+            t = rng.choices(types, base)[0]
+        out.append(t)
+        prev = last[t]
+    return out
+
+
+def foreign(keys, write=False):
+    from scripts.lib.out import corpora
+    man = learned_units()
+    att = J.learn_units(collections.Counter(corpus.manuscript()), attested=True)
+    rows = []
+    for key in keys:
+        toks = corpora.load(key)
+        real = M.metrics([T.to_glyphs(w) for w in toks])["boundary"]
+        for name, units in (("ручные", man), ("attested", att)):
+            seg = seg_all(collections.Counter(toks), units)
+            covered = [t for t in toks if t in seg]
+            if not covered:
+                continue
+            freq = collections.Counter(covered)
+            cross = collections.defaultdict(collections.Counter)
+            prev = None
+            for t in covered:
+                if prev is not None:
+                    cross[seg[prev][-1]][seg[t][0]] += 1
+                prev = t
+            uni = collections.Counter()
+            for t, parts in seg.items():
+                for u in parts:
+                    uni[u] += freq[t]
+            out = reweighted(seg, freq, cross, uni, min(len(covered), COUNT))
+            gm = M.metrics([T.to_glyphs(w) for w in out])["boundary"]
+            rows.append((key, name, len(covered) / len(toks), real, gm, gm - real))
+            print(f"{key:8s} {name:9s} покрытие {len(covered)/len(toks):5.1%} "
+                  f"real {real:.3f} gen {gm:.3f} Δ {gm-real:+.3f}")
+    if write:
+        md = ["# Стык на слоговой таблице: чужие корпуса (ADR-0024)", "",
+              "Слова — настоящие типы корпуса, первые слоги перевешены таблицей переходов;",
+              "меры — глифы. Покрытие — доля токенов, разобранных инвентарём рукописи.", "",
+              "| корпус | инвентарь | покрытие | рукопись-стык | генерация | Δ |",
+              "|---|---|---:|---:|---:|---:|"]
+        for key, name, cov, real, gm, d in rows:
+            md.append(f"| {key} | {name} | {cov:.0%} | {real:.3f} | {gm:.3f} | {d:+.3f} |")
+        R.write(R.MECHANISMS, "boundary/syllable_table_foreign.md", "\n".join(md))
+
+
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if "--keys" in args:
+        keys = args[args.index("--keys") + 1].split(",")
+        foreign(keys, write="--write" in args)
+        return
     tokens = corpus.manuscript()
     reading = "--reading" in args
     if reading:
