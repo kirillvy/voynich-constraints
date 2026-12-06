@@ -6,6 +6,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 
 import nbformat
 from nbclient import NotebookClient
@@ -527,9 +528,12 @@ class TestRoots(unittest.TestCase):
     def test_word_boxes_on_page(self):
         boxes = V.word_boxes_on_page("otor", "f88r")
         self.assertTrue(boxes)
-        self.assertIn("image", boxes[0])
-        self.assertGreater(float(boxes[0]["w"]), 0)
-        html = V.overlay_boxes_html(boxes[0]["image"], boxes, height="720px")
+        # ячейки рамки разнотипны (строки-проценты, номера строк): для проверки
+        # приводим их к Any, чтобы не спорить с типажом dict[str, object]
+        box: dict[str, Any] = boxes[0]
+        self.assertIn("image", box)
+        self.assertGreater(float(box["w"]), 0)
+        html = V.overlay_boxes_html(box["image"], boxes, height="720px")
         self.assertIn("border:3px solid #d62728", html)
         self.assertIn("v-lens", html)
 
