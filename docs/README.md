@@ -24,6 +24,7 @@
 | [`mechanisms/mechanism-timm.md`](mechanisms/mechanism-timm.md) | механизм «Тимм-код»: слоги латинского слова → пара знаков |
 | [`mechanisms/cipher-explained.md`](mechanisms/cipher-explained.md) | шифр «таблица 25» и его дешифровка ключом |
 | [`mechanisms/nullable-cypher.md`](mechanisms/nullable-cypher.md) | два механизма: шифрация и нулевые ядра |
+| [`mechanisms/syllable-generator.md`](mechanisms/syllable-generator.md) | слоговой генератор: что он дал и чем помогает расшифровке (итог 0018–0026) |
 
 ## Рисунки
 

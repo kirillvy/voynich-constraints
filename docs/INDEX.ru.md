@@ -46,7 +46,8 @@ English version — [`INDEX.md`](INDEX.md).
   (EN: [`second-device.en.md`](mechanisms/second-device.en.md)),
   [`mechanism-timm.md`](mechanisms/mechanism-timm.md),
   [`cipher-explained.md`](mechanisms/cipher-explained.md),
-  [`nullable-cypher.md`](mechanisms/nullable-cypher.md)
+  [`nullable-cypher.md`](mechanisms/nullable-cypher.md),
+  [`syllable-generator.md`](mechanisms/syllable-generator.md)
 - Обзор литературы: [`research/publications.md`](research/publications.md)
 - Базис: [`basis.md`](basis.md)
 

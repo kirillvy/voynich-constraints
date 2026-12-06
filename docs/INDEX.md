@@ -45,7 +45,8 @@ and pages that exist only in Russian are marked *(RU)*.
   [the second device — two wheels](mechanisms/second-device.en.md),
   [`mechanism-timm.md`](mechanisms/mechanism-timm.md) *(RU)*,
   [`cipher-explained.md`](mechanisms/cipher-explained.md) *(RU)*,
-  [`nullable-cypher.md`](mechanisms/nullable-cypher.md) *(RU)*
+  [`nullable-cypher.md`](mechanisms/nullable-cypher.md) *(RU)*,
+  [`syllable-generator.md`](mechanisms/syllable-generator.md) *(RU)*
 - Literature review: [`research/publications.md`](research/publications.md) *(RU)*
 - Basis: [`basis.md`](basis.md) *(RU)*
 
