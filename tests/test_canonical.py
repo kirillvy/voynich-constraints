@@ -4,10 +4,7 @@
 Тогда это событие: сначала понять причину, потом обновить канон в docs/INDEX.md,
 RESULTS.md и здесь ОДНИМ коммитом.
 """
-import os
 import unittest
-
-_repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 GOLD = {"types": 7045, "hapax": 68.0, "length": 4.98, "h2": 2.32,
             "succ": 8.23, "top10": 35.6, "within": 1.67, "boundary": 0.164}
