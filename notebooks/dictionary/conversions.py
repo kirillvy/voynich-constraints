@@ -7,10 +7,10 @@ from __future__ import annotations
 
 from collections import Counter
 
-from notebooks.helpers.ambiguity import decisions
-from notebooks.helpers.compare import label_tokens
-from notebooks.helpers.records import type_meta, words
-from notebooks.helpers.syllables import decompose, glyph_units, learned_units
+from notebooks.core.compare import label_tokens
+from notebooks.core.records import type_meta, words
+from notebooks.dictionary.ambiguity import decisions
+from notebooks.dictionary.syllables import decompose, glyph_units, learned_units
 from scripts.lib.text import inventory
 
 VOWELS = frozenset(inventory.VOWELS)

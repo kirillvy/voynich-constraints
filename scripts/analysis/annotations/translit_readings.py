@@ -14,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from notebooks.helpers import conversions
+from notebooks.dictionary import conversions
 from scripts import REPO
 from scripts.lib.out import corpus, results
 

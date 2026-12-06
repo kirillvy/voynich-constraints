@@ -12,7 +12,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
-from notebooks.helpers import syllables
+from notebooks.dictionary import syllables
 from scripts import REPO
 from scripts.lib.out import results
 
@@ -79,7 +79,7 @@ def _coverage(table: dict[str, list[str]]) -> tuple[int, int, int, int]:
     gc = gc[gc["source"] == "GC2a-n"]
     haystack = " ".join(str(t) for t in gc["text"].dropna())
     types_total = tokens_total = types_hit = tokens_hit = 0
-    from notebooks.helpers.records import type_meta
+    from notebooks.core.records import type_meta
 
     meta = type_meta()
     for word, item in meta.items():

@@ -10,11 +10,11 @@
 """
 from __future__ import annotations
 
-from notebooks.helpers.config import DEFERRED_PATH, GATE, VOCAB_PATH
-from notebooks.helpers.records import words
-from notebooks.helpers.storage import deferred_words, vocabulary
-from notebooks.helpers.styles import STYLE
-from notebooks.helpers.syllables import decompose, learned_units
+from notebooks.core.config import DEFERRED_PATH, GATE, VOCAB_PATH
+from notebooks.core.records import words
+from notebooks.core.storage import deferred_words, vocabulary
+from notebooks.core.styles import STYLE
+from notebooks.dictionary.syllables import decompose, learned_units
 
 
 def unresolved(line_type="paragraph", limit=None, include_deferred=False,

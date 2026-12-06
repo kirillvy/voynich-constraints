@@ -7,17 +7,17 @@ from __future__ import annotations
 
 import html
 
-from notebooks.helpers.config import CONFIDENCE_RU
-from notebooks.helpers.records import (
+from notebooks.core.config import CONFIDENCE_RU
+from notebooks.core.records import (
     containing,
     line_record,
     section_title,
     type_meta,
     word_stats,
 )
-from notebooks.helpers.storage import vocabulary
-from notebooks.helpers.styles import STYLE as _STYLE
-from notebooks.helpers.syllables import (
+from notebooks.core.storage import vocabulary
+from notebooks.core.styles import STYLE as _STYLE
+from notebooks.dictionary.syllables import (
     decompose,
     glyphs,
     learned_units,

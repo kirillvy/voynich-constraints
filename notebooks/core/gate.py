@@ -3,10 +3,10 @@ from __future__ import annotations
 
 import html
 
-from notebooks.helpers.config import GATE, SECTION_ORDER, VOCAB_PATH
-from notebooks.helpers.records import section_title, words
-from notebooks.helpers.storage import vocabulary
-from notebooks.helpers.styles import STYLE
+from notebooks.core.config import GATE, SECTION_ORDER, VOCAB_PATH
+from notebooks.core.records import section_title, words
+from notebooks.core.storage import vocabulary
+from notebooks.core.styles import STYLE
 from scripts.lib.core import target
 from scripts.lib.out import corpus
 

@@ -1,52 +1,17 @@
-"""Сопоставление подписей банок с известными словами корпуса.
+"""Кандидаты для подписи банки: одна правка, составные чтения, две правки.
 
-Подпись банки — это строка EVA (например, `oldar`). Мы не знаем, какое слово
-за ней стоит, но можем перечислить кандидатов, которые отличаются от неё
-одной допустимой операцией (ADR-0011): замена/вставка/удаление одной буквы,
-снятие/добавление известного слога-префикса или суффикса.
-
-Модуль ничего не решает за человека. Он показывает 2–3 кандидата, их частоту
-в тексте, все несравнимые разборы и соседние формы — чтобы можно было
-сравнить интерпретацию мутации с тем, что реально есть в корпусе.
-"""
+Модуль ничего не решает за человека: он перечисляет допустимые операции
+(ADR-0011), их частоту и несравнимые разборы."""
 from __future__ import annotations
 
-import csv
-import tempfile
-from datetime import UTC, datetime
 from functools import lru_cache
-from pathlib import Path
 
-from notebooks.helpers import config, syllables
-from notebooks.helpers.ambiguity import coarsest_decompositions
-from notebooks.helpers.records import type_meta, words
+from notebooks.core.records import type_meta, words
+from notebooks.dictionary import syllables
+from notebooks.dictionary.ambiguity import coarsest_decompositions
+from notebooks.jars.labels import jar_labels
 
-LABELS_PATH = config.LABELS_PATH
-INTERPRETATIONS = "jar_interpretations.tsv"
-INTERPRETATIONS_PATH = config.VOCAB_PATH.parent / INTERPRETATIONS
-COLUMNS = ("label", "base", "operation", "reading", "confidence", "note", "source", "updated")
-CONFIDENCE = ("unknown", "guess", "confirmed")
 ALPHABET = "abcdefghijklmnopqrstuvwxyz"
-
-
-def jar_labels() -> list[dict]:
-    """Уникальные подписи банок: label, page, line_id (в порядке labels.tsv)."""
-    out: list[dict] = []
-    seen: set[str] = set()
-    with open(LABELS_PATH, encoding="utf-8") as fh:
-        for row in csv.DictReader(fh, delimiter="\t"):
-            if row.get("kind") != "jar":
-                continue
-            label = (row.get("label") or "").strip()
-            if not label or label in seen:
-                continue
-            seen.add(label)
-            out.append({
-                "label": label,
-                "page": row.get("page", ""),
-                "line_id": row.get("line_id", ""),
-            })
-    return out
 
 
 def _one_edit(word: str) -> dict[str, str]:
@@ -355,72 +320,3 @@ def jar_stats() -> dict:
         "unmatched": len(labels) - matched,
         "candidates": total_candidates,
     }
-
-
-def interpretations(path: Path = INTERPRETATIONS_PATH) -> dict[str, dict]:
-    if not path.exists():
-        return {}
-    with open(path, encoding="utf-8") as fh:
-        return {
-            row["label"]: row
-            for row in csv.DictReader(fh, delimiter="\t")
-            if row.get("label")
-        }
-
-
-def _write_interpretations(rows: list[dict], path: Path = INTERPRETATIONS_PATH) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(prefix=path.name, dir=path.parent)
-    try:
-        with open(fd, "w", encoding="utf-8", newline="") as fh:
-            writer = csv.DictWriter(fh, fieldnames=COLUMNS, delimiter="\t", lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(rows)
-        Path(tmp).replace(path)
-    except BaseException:
-        Path(tmp).unlink(missing_ok=True)
-        raise
-
-
-def save_interpretation(
-    label: str,
-    base: str,
-    operation: str = "",
-    reading: str = "",
-    confidence: str = "unknown",
-    note: str = "",
-    source: str = "",
-    path: Path = INTERPRETATIONS_PATH,
-) -> dict:
-    if confidence not in CONFIDENCE:
-        raise ValueError(f"confidence: {confidence!r}, ожидается {CONFIDENCE}")
-    rows = list(interpretations(path).values())
-    stamp = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-    row = {
-        "label": label,
-        "base": base,
-        "operation": operation,
-        "reading": reading,
-        "confidence": confidence,
-        "note": note,
-        "source": source,
-        "updated": stamp,
-    }
-    for i, old in enumerate(rows):
-        if old["label"] == label:
-            rows[i] = row
-            break
-    else:
-        rows.append(row)
-    _write_interpretations(rows, path)
-    return row
-
-
-def remove_interpretation(label: str, path: Path = INTERPRETATIONS_PATH) -> None:
-    rows = [r for r in interpretations(path).values() if r["label"] != label]
-    _write_interpretations(rows, path)
-
-
-def ensure_interpretations(path: Path = INTERPRETATIONS_PATH) -> None:
-    if not path.exists():
-        _write_interpretations([], path)

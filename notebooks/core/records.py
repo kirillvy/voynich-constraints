@@ -8,13 +8,13 @@ from __future__ import annotations
 import collections
 from functools import lru_cache
 
-from notebooks.helpers.config import (
+from notebooks.core.config import (
     DEFERRED_PATH,
     SECTION_ORDER,
     SECTION_TITLES,
     VOCAB_PATH,
 )
-from notebooks.helpers.storage import deferred_words, vocabulary
+from notebooks.core.storage import deferred_words, vocabulary
 from scripts.lib.out import corpus
 
 

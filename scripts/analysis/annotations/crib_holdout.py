@@ -11,8 +11,8 @@
 """
 from __future__ import annotations
 
-from notebooks import helpers as V
-from notebooks.helpers import jars
+from notebooks import api as V
+from notebooks.jars import jars
 from scripts.lib.out import results as R
 
 NAME = "crib_holdout"

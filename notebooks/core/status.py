@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import os
 
-from notebooks.helpers.config import VOCAB_PATH, vocabulary_name
-from notebooks.helpers.storage import vocabulary
+from notebooks.core.config import VOCAB_PATH, vocabulary_name
+from notebooks.core.storage import vocabulary
 from scripts.lib.out import corpus
 
 

@@ -46,7 +46,7 @@ def test_v101_common_mapping():
 
 
 def test_v101_covers_all_syllables():
-    from notebooks.helpers import syllables
+    from notebooks.dictionary import syllables
     from scripts.analysis.annotations.v101_map import load_alphabet, to_v101
 
     table = load_alphabet()

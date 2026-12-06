@@ -12,7 +12,7 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from notebooks.helpers.config import COLUMNS, CONFIDENCE, DEFERRED_PATH, VOCAB_PATH
+from notebooks.core.config import COLUMNS, CONFIDENCE, DEFERRED_PATH, VOCAB_PATH
 
 
 def vocabulary(path=VOCAB_PATH):
@@ -65,7 +65,7 @@ def ensure_vocabulary(path=VOCAB_PATH):
 def save_entry(word, prefix="", core="", ending="", meaning="",
                confidence="unknown", source="", path=VOCAB_PATH):
     """Сохранить (или обновить) статью. Возвращает записанную строку."""
-    from notebooks.helpers.records import (
+    from notebooks.core.records import (
         pages_of,  # локально: records импортирует storage
     )
 

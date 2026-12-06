@@ -1,0 +1,177 @@
+"""Показ скана: `<img>` с рамкой, лупой и вырезками слов.
+
+Скан не режется и не перерисовывается; координаты — в процентах от картинки."""
+from __future__ import annotations
+
+from urllib.parse import quote
+
+from notebooks.roots.find import crop_occurrences
+from notebooks.roots.tables import REPO, _image_path
+
+
+def image_src(image: str) -> str:
+    """URL скана, который отдаёт Jupyter (без base64 и раздувания .ipynb)."""
+    path = _image_path(image)
+    if path is None:
+        raise FileNotFoundError(f"нет скана: {image}")
+    return "/files/" + quote(str(path.relative_to(REPO)))
+
+
+image_uri = image_src
+
+
+_LENS = """
+<style>
+.v-box-label{position:absolute;display:inline-block;transform:translateY(-120%);background:#fffbe6;color:#7a5a00;border:1px solid #d4a000;padding:2px 6px;font:22px/1.1 'Voynich EVA','VoynichEVA','Voynich Unicode',serif;white-space:nowrap;z-index:10}
+.v-lens{position:absolute;display:none;width:320px;height:220px;border:2px solid #333;
+border-radius:3px;box-shadow:0 2px 12px #0008;pointer-events:none;z-index:9;
+background-repeat:no-repeat;background-color:#fff}
+</style>
+<script>
+function vLensHide(img){var l=img.parentElement.querySelector('.v-lens'); if(l){l.style.display='none';}}
+function vLensMove(e,img){
+  var l=img.parentElement.querySelector('.v-lens'); if(!l){return;}
+  var r=img.getBoundingClientRect(); var wr=img.parentElement.getBoundingClientRect();
+  var x=e.clientX-r.left, y=e.clientY-r.top;
+  var lw=l.offsetWidth||320, lh=l.offsetHeight||220, zoom=3.0;
+  l.style.display='block';
+  // картинка может быть сдвинута внутри контейнера (панель фолдаута) —
+  // позицию лупы считаем от контейнера, а не от image.
+  l.style.left=((r.left-wr.left)+x-lw/2)+'px';
+  l.style.top=((r.top-wr.top)+y-lh/2)+'px';
+  l.style.backgroundImage="url('"+img.src+"')";
+  l.style.backgroundSize=(r.width*zoom)+'px '+(r.height*zoom)+'px';
+  l.style.backgroundPosition=(-(x*zoom-lw/2))+'px '+(-(y*zoom-lh/2))+'px';
+}
+</script>
+"""
+
+
+def overlay_html(image: str, box: dict[str, str] | None = None, width: str = "900px", height: str = "", caption: str = "") -> str:
+    """Картинка скана с рамкой (координаты в процентах)."""
+    if not image:
+        return "<p class='v-muted'>скан не выбран</p>"
+    rect = ""
+    if box:
+        try:
+            x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
+        except (KeyError, ValueError):
+            box = None
+    if box:
+        approx = "approx" in (box.get("note") or "") or "manual" in (box.get("note") or "")
+        color = "#f0c000" if approx else "#d62728"
+        rect = (
+            f"<div style='position:absolute;left:{x:.2f}%;top:{y:.2f}%;"
+            f"width:{w:.2f}%;height:{h:.2f}%;border:3px solid {color};"
+            "box-shadow:0 0 0 1px #fff;box-sizing:border-box;pointer-events:none'></div>"
+        )
+        if caption:
+            rect += f"<div class='v-box-label' style='left:{x:.2f}%;top:{y:.2f}%'>{caption}</div>"
+    src = image_src(image)
+    if height:
+        style = f"height:{height};width:auto;max-width:{width};display:block"
+    else:
+        style = "width:100%;height:auto;display:block"
+    wrapper = f"height:{height};max-width:{width}" if height else f"max-width:{width}"
+    lens = "<div class='v-lens'></div>"
+    return (
+        f"{_LENS}<div class='v-scan' style='position:relative;display:inline-block;{wrapper}'>"
+        f"<img src='{src}' style='{style}' onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
+        f"{rect}{lens}</div>"
+    )
+
+
+def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = "560px", height: str = "720px", panel: dict[str, str] | None = None, caption: str = "") -> str:
+    """Скан с несколькими рамками; приблизительные — жёлтые и с подписью."""
+    if not image:
+        return "<p class='v-muted'>скан не выбран</p>"
+    if panel:
+        try:
+            px, py, pw, ph = (float(panel[k]) for k in ("x", "y", "w", "h"))
+            iw, ih = float(panel["image_width"]), float(panel["image_height"])
+        except (KeyError, ValueError):
+            panel = None
+    rects = ""
+    label_html = ""
+    if panel:
+        scale = min(560 / pw, 720 / ph)
+        panel_w, panel_h = pw * scale, ph * scale
+        left = (560 - panel_w) / 2 - px * scale
+        top = (720 - panel_h) / 2 - py * scale
+        style = f"width:{iw * scale:.1f}px;position:absolute;left:{left:.1f}px;top:{top:.1f}px;max-width:none"
+        wrapper = f"height:{height};width:{width}"
+        for box in boxes:
+            try:
+                x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
+            except (KeyError, TypeError, ValueError):
+                continue
+            rx = (x * iw / 100 - px) / pw
+            ry = (y * ih / 100 - py) / ph
+            lx = (560 - panel_w) / 2 + rx * panel_w
+            ly = (720 - panel_h) / 2 + ry * panel_h
+            lw = w * iw / 100 / pw * panel_w
+            lh = h * ih / 100 / ph * panel_h
+            approx = "approx" in (box.get("note") or "") or "manual" in (box.get("note") or "")
+            color = "#f0c000" if approx else "#d62728"
+            rects += (
+                f"<div style='position:absolute;left:{lx:.1f}px;top:{ly:.1f}px;"
+                f"width:{lw:.1f}px;height:{lh:.1f}px;border:3px solid {color};"
+                "box-shadow:0 0 0 1px #fff;box-sizing:border-box;pointer-events:none'></div>"
+            )
+            if caption and not label_html:
+                label_html = f"<div class='v-box-label' style='left:{lx:.1f}px;top:{ly:.1f}px'>{caption}</div>"
+    else:
+        style = f"height:{height};width:auto;max-width:{width};display:block"
+        wrapper = f"height:{height};max-width:{width}"
+        for box in boxes:
+            try:
+                x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
+            except (KeyError, TypeError, ValueError):
+                continue
+            approx = "approx" in (box.get("note") or "") or "manual" in (box.get("note") or "")
+            color = "#f0c000" if approx else "#d62728"
+            rects += (
+                f"<div style='position:absolute;left:{x:.2f}%;top:{y:.2f}%;"
+                f"width:{w:.2f}%;height:{h:.2f}%;border:3px solid {color};"
+                "box-shadow:0 0 0 1px #fff;box-sizing:border-box;pointer-events:none'></div>"
+            )
+            if caption and not label_html:
+                label_html = f"<div class='v-box-label' style='left:{x:.2f}%;top:{y:.2f}%'>{caption}</div>"
+    src = image_src(image)
+    return (
+        f"{_LENS}<div class='v-scan' style='position:relative;display:inline-block;overflow:hidden;{wrapper}'>"
+        f"<img src='{src}' style='{style}' onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
+        f"{rects}{label_html}<div class='v-lens'></div></div>"
+    )
+
+
+def word_crop_html(row: dict[str, object], width: int = 220) -> str:
+    """Один кроп слова: CSS-вырезка из нативного Yale-скана."""
+    box = row.get("box") or {}
+    try:
+        x, y, w, h = (int(box[k]) for k in ("x", "y", "w", "h"))
+        iw, ih = int(box["image_width"]), int(box["image_height"])
+    except (KeyError, TypeError, ValueError):
+        return "<span class='v-muted'>bbox нет</span>"
+    if w <= 0 or h <= 0 or iw <= 0 or ih <= 0:
+        return "<span class='v-muted'>bbox пуст</span>"
+    display_w = width * iw / w
+    display_h = width * h / w
+    left = -display_w * x / iw
+    top = -display_w * y / ih
+    src = image_src(box["image"])
+    caption = f"{row.get('line_id', '')}:{row.get('token_index', '')} · {row.get('text', '')}"
+    return (
+        f"<figure class='v-crop-card'><div class='v-crop' style='width:{width}px;height:{display_h:.1f}px'>"
+        f"<img src='{src}' style='width:{display_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'>"
+        f"</div><figcaption>{caption}</figcaption></figure>"
+    )
+
+
+def word_crops_html(base: str, page: str, limit: int = 8) -> str:
+    """Галерея кропов похожего текста для выбранной основы и страницы."""
+    rows = crop_occurrences(base, page, limit=limit)
+    if not rows:
+        return "<p class='v-muted'>кропов нет: для этой страницы/слова нет bbox в LeafHandForensics</p>"
+    cards = "".join(word_crop_html(row, width=220) for row in rows)
+    return f"<div class='v-crops'><p>кропы: {len(rows)}</p>{cards}</div>"

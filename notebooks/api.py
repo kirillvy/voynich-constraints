@@ -1,24 +1,14 @@
-"""Среда словаря: один публичный вход для ноутбука.
+"""Публичный вход ноутбуков: тонкий фасад над тематическими пакетами.
 
-`from notebooks import helpers as V` — все функции ниже. Модули внутри:
-config (константы), storage (TSV), records (рукопись), syllables (слоги),
-progress (прогресс), display (HTML), styles (CSS), compare, gate, status.
+`from notebooks import api as V` — все функции ниже; логики здесь нет.
+Код разложен по темам: core (константы, TSV, рукопись, HTML, ворота),
+dictionary (слоги, спорные разборы, опечатки, конверсия), jars (банки),
+roots (скан, рамка, страницы).
 """
 from __future__ import annotations
 
-from notebooks.helpers.ambiguity import (
-    all_decompositions,
-    ambiguity_rows,
-    ambiguity_stats,
-    coarsen_entry,
-    coarsest_decompositions,
-    decisions,
-    fragmented_entries,
-    remove_decision,
-    save_decision,
-)
-from notebooks.helpers.compare import available_corpora, comparison_rows, label_tokens
-from notebooks.helpers.config import (
+from notebooks.core.compare import available_corpora, comparison_rows, label_tokens
+from notebooks.core.config import (
     COLUMNS,
     CONFIDENCE,
     CONFIDENCE_RU,
@@ -36,46 +26,22 @@ from notebooks.helpers.config import (
     list_vocabularies,
     vocabulary_name,
 )
-from notebooks.helpers.display import (
+from notebooks.core.display import (
     gloss_line,
     render_line,
     split_check_html,
     split_html,
     word_card_html,
 )
-from notebooks.helpers.gate import coverage, gate, gate_html
-from notebooks.helpers.jars import (
-    alternatives,
-    compound_candidates,
-    compound_splits,
-    ensure_interpretations,
-    interpretations,
-    jar_labels,
-    jar_stats,
-    match_label,
-    neighbors,
-    readings,
-    remove_interpretation,
-    save_interpretation,
-    two_edit_candidates,
-)
-from notebooks.helpers.objects import (
-    object_box,
-    object_boxes,
-    object_by_line,
-    object_labels,
-    object_matches,
-    save_object_box,
-    save_object_match,
-)
-from notebooks.helpers.progress import (
+from notebooks.core.gate import coverage, gate, gate_html
+from notebooks.core.progress import (
     decomposition_stats,
     next_unresolved,
     progress,
     progress_html,
     unresolved,
 )
-from notebooks.helpers.records import (
+from notebooks.core.records import (
     containing,
     line_ids,
     line_record,
@@ -95,7 +61,71 @@ from notebooks.helpers.records import (
     word_stats,
     words,
 )
-from notebooks.helpers.roots import (
+from notebooks.core.status import status
+from notebooks.core.storage import (
+    defer_entry,
+    deferred,
+    deferred_words,
+    ensure_vocabulary,
+    remove_entry,
+    save_entry,
+    undefer_entry,
+    vocabulary,
+)
+from notebooks.dictionary.ambiguity import (
+    all_decompositions,
+    ambiguity_rows,
+    ambiguity_stats,
+    coarsen_entry,
+    coarsest_decompositions,
+    decisions,
+    fragmented_entries,
+    remove_decision,
+    save_decision,
+)
+from notebooks.dictionary.syllables import (
+    decompose,
+    glyph_units,
+    glyphs,
+    learned_parts,
+    learned_units,
+    split_check,
+    split_suggestion,
+    split_text,
+    wheel_units,
+)
+from notebooks.dictionary.typos import (
+    entry_issues,
+    layout_fix,
+    repair_all,
+    repair_entry,
+    vocabulary_issues,
+)
+from notebooks.jars.jars import (
+    alternatives,
+    compound_candidates,
+    compound_splits,
+    ensure_interpretations,
+    interpretations,
+    jar_labels,
+    jar_stats,
+    match_label,
+    neighbors,
+    readings,
+    remove_interpretation,
+    save_interpretation,
+    two_edit_candidates,
+)
+from notebooks.jars.objects import (
+    object_box,
+    object_boxes,
+    object_by_line,
+    object_labels,
+    object_matches,
+    save_object_box,
+    save_object_match,
+)
+from notebooks.roots.roots import (
     candidate_bases,
     candidate_pages,
     crop_occurrences,
@@ -121,35 +151,6 @@ from notebooks.helpers.roots import (
     word_boxes_on_page,
     word_crop_html,
     word_crops_html,
-)
-from notebooks.helpers.status import status
-from notebooks.helpers.storage import (
-    defer_entry,
-    deferred,
-    deferred_words,
-    ensure_vocabulary,
-    remove_entry,
-    save_entry,
-    undefer_entry,
-    vocabulary,
-)
-from notebooks.helpers.syllables import (
-    decompose,
-    glyph_units,
-    glyphs,
-    learned_parts,
-    learned_units,
-    split_check,
-    split_suggestion,
-    split_text,
-    wheel_units,
-)
-from notebooks.helpers.typos import (
-    entry_issues,
-    layout_fix,
-    repair_all,
-    repair_entry,
-    vocabulary_issues,
 )
 
 __all__ = [
@@ -286,13 +287,13 @@ __all__ = [
     "words",
 ]
 
-from notebooks.helpers.conversions import (
+from notebooks.dictionary.conversions import (
     convert,
     unit_inventory,
 )
-from notebooks.helpers.conversions import (
+from notebooks.dictionary.conversions import (
     rows as conversion_rows,
 )
-from notebooks.helpers.conversions import (
+from notebooks.dictionary.conversions import (
     stats as conversion_stats,
 )

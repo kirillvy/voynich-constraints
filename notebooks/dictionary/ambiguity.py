@@ -19,10 +19,10 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from notebooks.helpers.config import DECISION_COLUMNS, DECOMPOSITIONS_PATH, VOCAB_PATH
-from notebooks.helpers.records import type_meta, words
-from notebooks.helpers.storage import vocabulary
-from notebooks.helpers.syllables import learned_units
+from notebooks.core.config import DECISION_COLUMNS, DECOMPOSITIONS_PATH, VOCAB_PATH
+from notebooks.core.records import type_meta, words
+from notebooks.core.storage import vocabulary
+from notebooks.dictionary.syllables import learned_units
 
 
 def _label(segments):
@@ -272,7 +272,7 @@ def fragmented_entries(line_type="paragraph", path=VOCAB_PATH):
 
 def coarsen_entry(word, target, path=VOCAB_PATH):
     """Переписать статью на более крупный разбор, сохранив значение/источник."""
-    from notebooks.helpers.storage import save_entry
+    from notebooks.core.storage import save_entry
 
     word = (word or "").strip().lower()
     target = [(s or "").strip().lower() for s in target]

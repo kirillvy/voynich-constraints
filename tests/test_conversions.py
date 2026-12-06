@@ -1,8 +1,8 @@
 """Отдельный инвентарь k/t-конверсий."""
 import unittest
 
-from notebooks.helpers import conversions as C
-from notebooks.helpers.ambiguity import remove_decision, save_decision
+from notebooks.dictionary import conversions as C
+from notebooks.dictionary.ambiguity import remove_decision, save_decision
 
 
 class TestConversions(unittest.TestCase):

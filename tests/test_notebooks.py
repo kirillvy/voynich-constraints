@@ -11,7 +11,7 @@ from typing import Any
 import nbformat
 from nbclient import NotebookClient
 
-from notebooks import helpers as V
+from notebooks import api as V
 from scripts.lib.out import corpora, corpus
 
 ROOT = Path(__file__).resolve().parent.parent

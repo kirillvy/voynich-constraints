@@ -4,7 +4,7 @@
 """
 from __future__ import annotations
 
-from notebooks.helpers import conversions as C
+from notebooks.dictionary import conversions as C
 from scripts.lib.out import results
 
 

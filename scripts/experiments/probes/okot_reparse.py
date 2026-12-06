@@ -10,8 +10,8 @@ from __future__ import annotations
 
 from collections import Counter
 
-from notebooks import helpers as V
-from notebooks.helpers.syllables import decompose, learned_units
+from notebooks import api as V
+from notebooks.dictionary.syllables import decompose, learned_units
 from scripts.lib.out import corpus, results
 
 

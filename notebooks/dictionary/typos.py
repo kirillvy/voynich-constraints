@@ -13,8 +13,8 @@ import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from notebooks.helpers.config import COLUMNS, VOCAB_PATH
-from notebooks.helpers.storage import vocabulary
+from notebooks.core.config import COLUMNS, VOCAB_PATH
+from notebooks.core.storage import vocabulary
 
 # ЙЦУКЕН → QWERTY по физическим клавишам. Этого достаточно для случая
 # «chу»: на клавише E в русской раскладке стоит «у», имелось в виду «che».
@@ -61,7 +61,7 @@ def entry_issues(word, entry):
 
 def vocabulary_issues(path=VOCAB_PATH):
     """Все статьи, которые нельзя использовать как разбор."""
-    from notebooks.helpers.records import (
+    from notebooks.core.records import (
         type_meta,  # локально: records импортирует storage
     )
     known = set(type_meta(None))
