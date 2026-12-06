@@ -202,3 +202,85 @@ def ambiguity_stats(section=None, line_type="paragraph", path=VOCAB_PATH,
         "undecided": len(all_rows) - decided,
         "variants": sum(len(row["variants"]) for row in all_rows),
     }
+
+
+def _entry_segments(entry):
+    """Непустые части статьи в порядке prefix/core/ending."""
+    out = []
+    for key in ("prefix", "core", "ending"):
+        part = (entry.get(key) or "").strip().lower()
+        if part:
+            out.append(part)
+    return out
+
+
+def fragmented_entries(line_type="paragraph", path=VOCAB_PATH):
+    """Статьи, где разбор мельче, чем позволяет уже размеченный инвентарь.
+
+    Если текущие границы являются строгим измельчением другого разбора
+    (`ch·e·ey` против `che·ey`), это не спор, а слишком мелкая нарезка.
+    Возвращает частые первыми; `target` — более крупный разбор из тех же
+    слогов, `current` — то, что сейчас записано в словаре.
+    """
+    voc = vocabulary(path)
+    units = learned_units(voc)
+    counts = words(line_type=line_type)
+    meta = type_meta(line_type)
+    out = []
+    for word, entry in voc.items():
+        seg = _entry_segments(entry)
+        if len(seg) < 2 or "".join(seg) != word:
+            continue
+        own = _boundaries(seg)
+        candidates = [
+            variant for variant in coarsest_decompositions(word, units)
+            if _boundaries(variant) < own
+        ]
+        if not candidates:
+            continue
+        # самый крупный вариант: меньше слогов, затем самые длинные слоги
+        target = min(candidates, key=lambda v: (len(v), -min(len(u) for u in v), v))
+        if len(target) > 3:
+            continue  # в vocabulary.tsv только три поля
+        m = meta.get(word, {})
+        out.append({
+            "word": word,
+            "frequency": counts.get(word, 0),
+            "current": tuple(seg),
+            "target": tuple(target),
+            "sections": len(m.get("sections", ())),
+        })
+    out.sort(key=lambda r: (-r["frequency"], -r["sections"], r["word"]))
+    return out
+
+
+def coarsen_entry(word, target, path=VOCAB_PATH):
+    """Переписать статью на более крупный разбор, сохранив значение/источник."""
+    from notebooks.helpers.storage import save_entry
+
+    word = (word or "").strip().lower()
+    target = tuple((s or "").strip().lower() for s in target)
+    if not target or any(not s for s in target):
+        raise ValueError("разбор не должен содержать пустых слогов")
+    if "".join(target) != word:
+        raise ValueError(f"разбор {'·'.join(target)!r} не складывается в {word!r}")
+    if len(target) > 3:
+        raise ValueError("в vocabulary.tsv помещаются только три поля")
+    old = vocabulary(path).get(word)
+    if old is None:
+        raise ValueError(f"слова {word!r} нет в словаре")
+    fields = {"prefix": "", "core": "", "ending": ""}
+    if len(target) == 1:
+        fields["core"] = target[0]
+    elif len(target) == 2:
+        fields["prefix"], fields["ending"] = target
+    else:
+        fields["prefix"], fields["core"], fields["ending"] = target
+    return save_entry(
+        word,
+        meaning=old.get("meaning", ""),
+        confidence=old.get("confidence", "unknown"),
+        source=old.get("source", ""),
+        path=path,
+        **fields,
+    )

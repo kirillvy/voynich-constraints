@@ -11,7 +11,9 @@ from notebooks.helpers.ambiguity import (
     ambiguity_rows,
     ambiguity_stats,
     coarsest_decompositions,
+    coarsen_entry,
     decisions,
+    fragmented_entries,
     remove_decision,
     save_decision,
 )

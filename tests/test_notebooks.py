@@ -200,6 +200,42 @@ class TestAmbiguity(unittest.TestCase):
             self.assertEqual(st["decided"], 1)
 
 
+class TestFragments(unittest.TestCase):
+    """Слишком мелкая нарезка: детектор и безопасное укрупнение статьи."""
+
+    def _vocab(self, tmp):
+        path = Path(tmp) / "vocabulary.tsv"
+        path.write_text(
+            "type\tprefix\tcore\tending\tmeaning\tconfidence\tsource\tpages\tupdated\n"
+            "cheey\tch\te\tey\tтрава\tguess\tюнит-тест\t\t2026-01-01T00:00:00Z\n",
+            encoding="utf-8")
+        return path
+
+    def test_detects_refinement(self):
+        rows = V.fragmented_entries()
+        by_word = {r["word"]: r for r in rows}
+        self.assertIn("cheey", by_word)
+        self.assertEqual(by_word["cheey"]["target"], ("che", "ey"))
+        self.assertEqual(by_word["cheey"]["current"], ("ch", "e", "ey"))
+
+    def test_coarsen_preserves_meaning(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._vocab(tmp)
+            V.coarsen_entry("cheey", ("che", "ey"), path=path)
+            entry = V.vocabulary(path)["cheey"]
+            self.assertEqual((entry["prefix"], entry["core"], entry["ending"]),
+                             ("che", "", "ey"))
+            self.assertEqual(entry["meaning"], "трава")
+            self.assertEqual(entry["confidence"], "guess")
+            self.assertEqual(V.fragmented_entries(path=path), [])
+
+    def test_coarsen_must_join(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self._vocab(tmp)
+            with self.assertRaises(ValueError):
+                V.coarsen_entry("cheey", ("ch", "dy"), path=path)
+
+
 class TestProgress(unittest.TestCase):
     """Сколько разобрано/назначено/разлагается и сколько осталось."""
 
