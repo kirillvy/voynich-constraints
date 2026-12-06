@@ -531,6 +531,14 @@ class TestRoots(unittest.TestCase):
         self.assertIn("border:3px solid #d62728", html)
         self.assertIn("v-lens", html)
 
+    def test_approx_box_is_yellow_and_captioned(self):
+        box = V.jar_box("korainy")
+        self.assertTrue(box)
+        html = V.overlay_html(box["image"], box, caption="korainy")
+        self.assertIn("#f0c000", html)
+        self.assertIn("v-box-label", html)
+        self.assertIn("korainy", html)
+
     def test_foldout_panel(self):
         panel = V.foldout_panel("f89r2")
         self.assertEqual(panel["image"], "yale-1006233.jpg")

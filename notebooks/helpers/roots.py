@@ -165,6 +165,7 @@ image_uri = image_src
 
 _LENS = """
 <style>
+.v-box-label{position:absolute;display:inline-block;transform:translateY(-120%);background:#fffbe6;color:#7a5a00;border:1px solid #d4a000;padding:2px 6px;font:22px/1.1 'Voynich EVA','VoynichEVA','Voynich Unicode',serif;white-space:nowrap;z-index:10}
 .v-lens{position:absolute;display:none;width:320px;height:220px;border:2px solid #333;
 border-radius:3px;box-shadow:0 2px 12px #0008;pointer-events:none;z-index:9;
 background-repeat:no-repeat;background-color:#fff}
@@ -189,12 +190,8 @@ function vLensMove(e,img){
 """
 
 
-def overlay_html(image: str, box: dict[str, str] | None = None, width: str = "900px", height: str = "") -> str:
-    """Картинка скана с рамкой (координаты в процентах).
-
-    Если задан ``height``, картинка масштабируется по высоте: две страницы
-    рядом получают одинаковую высоту и начинаются на одной линии.
-    """
+def overlay_html(image: str, box: dict[str, str] | None = None, width: str = "900px", height: str = "", caption: str = "") -> str:
+    """Картинка скана с рамкой (координаты в процентах)."""
     if not image:
         return "<p class='v-muted'>скан не выбран</p>"
     rect = ""
@@ -202,13 +199,17 @@ def overlay_html(image: str, box: dict[str, str] | None = None, width: str = "90
         try:
             x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
         except (KeyError, ValueError):
-            rect = ""
-        else:
-            rect = (
-                f"<div style='position:absolute;left:{x:.2f}%;top:{y:.2f}%;"
-                f"width:{w:.2f}%;height:{h:.2f}%;border:3px solid #d62728;"
-                "box-shadow:0 0 0 1px #fff;box-sizing:border-box;pointer-events:none'></div>"
-            )
+            box = None
+    if box:
+        approx = "approx" in (box.get("note") or "") or "manual" in (box.get("note") or "")
+        color = "#f0c000" if approx else "#d62728"
+        rect = (
+            f"<div style='position:absolute;left:{x:.2f}%;top:{y:.2f}%;"
+            f"width:{w:.2f}%;height:{h:.2f}%;border:3px solid {color};"
+            "box-shadow:0 0 0 1px #fff;box-sizing:border-box;pointer-events:none'></div>"
+        )
+        if caption:
+            rect += f"<div class='v-box-label' style='left:{x:.2f}%;top:{y:.2f}%'>{caption}</div>"
     src = image_src(image)
     if height:
         style = f"height:{height};width:auto;max-width:{width};display:block"
@@ -221,7 +222,6 @@ def overlay_html(image: str, box: dict[str, str] | None = None, width: str = "90
         f"<img src='{src}' style='{style}' onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
         f"{rect}{lens}</div>"
     )
-
 
 def candidate_bases(label: str, limit: int = 8) -> list[str]:
     """Основы-кандидаты для подписи: сначала альтернативы, затем составные."""
@@ -359,8 +359,8 @@ def word_boxes_on_page(base: str, page: str, limit: int = 50) -> list[dict[str, 
     return out
 
 
-def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = "560px", height: str = "720px", panel: dict[str, str] | None = None) -> str:
-    """Скан с несколькими красными рамками (например, все вхождения слова)."""
+def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = "560px", height: str = "720px", panel: dict[str, str] | None = None, caption: str = "") -> str:
+    """Скан с несколькими рамками; приблизительные — жёлтые и с подписью."""
     if not image:
         return "<p class='v-muted'>скан не выбран</p>"
     if panel:
@@ -369,6 +369,8 @@ def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = 
             iw, ih = float(panel["image_width"]), float(panel["image_height"])
         except (KeyError, ValueError):
             panel = None
+    rects = ""
+    label_html = ""
     if panel:
         scale = min(560 / pw, 720 / ph)
         panel_w, panel_h = pw * scale, ph * scale
@@ -376,45 +378,48 @@ def overlay_boxes_html(image: str, boxes: list[dict[str, object]], width: str = 
         top = (720 - panel_h) / 2 - py * scale
         style = f"width:{iw * scale:.1f}px;position:absolute;left:{left:.1f}px;top:{top:.1f}px;max-width:none"
         wrapper = f"height:{height};width:{width}"
-        rects = ""
         for box in boxes:
             try:
                 x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
             except (KeyError, TypeError, ValueError):
                 continue
-            # координаты бокса — проценты всего скана; переводим в пиксели панели
             rx = (x * iw / 100 - px) / pw
             ry = (y * ih / 100 - py) / ph
-            rw = w * iw / 100 / pw
-            rh = h * ih / 100 / ph
             lx = (560 - panel_w) / 2 + rx * panel_w
             ly = (720 - panel_h) / 2 + ry * panel_h
-            lw = rw * panel_w
-            lh = rh * panel_h
+            lw = w * iw / 100 / pw * panel_w
+            lh = h * ih / 100 / ph * panel_h
+            approx = "approx" in (box.get("note") or "") or "manual" in (box.get("note") or "")
+            color = "#f0c000" if approx else "#d62728"
             rects += (
                 f"<div style='position:absolute;left:{lx:.1f}px;top:{ly:.1f}px;"
-                f"width:{lw:.1f}px;height:{lh:.1f}px;border:3px solid #d62728;"
+                f"width:{lw:.1f}px;height:{lh:.1f}px;border:3px solid {color};"
                 "box-shadow:0 0 0 1px #fff;box-sizing:border-box;pointer-events:none'></div>"
             )
+            if caption and not label_html:
+                label_html = f"<div class='v-box-label' style='left:{lx:.1f}px;top:{ly:.1f}px'>{caption}</div>"
     else:
         style = f"height:{height};width:auto;max-width:{width};display:block"
         wrapper = f"height:{height};max-width:{width}"
-        rects = ""
         for box in boxes:
             try:
                 x, y, w, h = (float(box[k]) for k in ("x", "y", "w", "h"))
             except (KeyError, TypeError, ValueError):
                 continue
+            approx = "approx" in (box.get("note") or "") or "manual" in (box.get("note") or "")
+            color = "#f0c000" if approx else "#d62728"
             rects += (
                 f"<div style='position:absolute;left:{x:.2f}%;top:{y:.2f}%;"
-                f"width:{w:.2f}%;height:{h:.2f}%;border:3px solid #d62728;"
+                f"width:{w:.2f}%;height:{h:.2f}%;border:3px solid {color};"
                 "box-shadow:0 0 0 1px #fff;box-sizing:border-box;pointer-events:none'></div>"
             )
+            if caption and not label_html:
+                label_html = f"<div class='v-box-label' style='left:{x:.2f}%;top:{y:.2f}%'>{caption}</div>"
     src = image_src(image)
     return (
         f"{_LENS}<div class='v-scan' style='position:relative;display:inline-block;overflow:hidden;{wrapper}'>"
         f"<img src='{src}' style='{style}' onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
-        f"{rects}<div class='v-lens'></div></div>"
+        f"{rects}{label_html}<div class='v-lens'></div></div>"
     )
 
 def page_text(page: str, limit: int = 12) -> str:
