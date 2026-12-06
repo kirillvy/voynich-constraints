@@ -128,3 +128,4 @@ Rules:
 | does the front hold after recalculation on glyphs | [`../results/numbers/rebase/glyph_rebase.md`](../results/numbers/rebase/glyph_rebase.md) — it holds |
 | external anchor: label ↔ drawing | no coordinate data, annotation needed |
 | content (what is named) | not read |
+| [What to collect to decipher](roadmap-decipherment.md) | roots, cribs, key bench, protocol |

@@ -80,3 +80,5 @@
   Побочно: устройство из рукописи проходит ядро 6–7 мер из 7 в зависимости от
   зерна, из чужого текста — 0 (`results/numbers/acceptance/acceptance.md`).
 - 2026-12-03 — `TODO.md` переведён в ADR по семи линиям.
+
+- [ ] Расшифровка: инвентарь недостающего и порядок — [docs/roadmap-decipherment.md](docs/roadmap-decipherment.md).

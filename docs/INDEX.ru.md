@@ -125,3 +125,4 @@ English version — [`INDEX.md`](INDEX.md).
 | держится ли фронт после пересчёта на глифах | [`../results/numbers/rebase/glyph_rebase.md`](../results/numbers/rebase/glyph_rebase.md) — держится |
 | внешний якорь: подпись ↔ рисунок | координатных данных нет, нужна разметка |
 | содержание (что названо) | не прочитано |
+| [Что собрать для расшифровки](roadmap-decipherment.md) | корни, крибы, стенд ключа, протокол |
