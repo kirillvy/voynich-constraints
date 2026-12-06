@@ -16,7 +16,6 @@ import math
 import sys
 
 from scripts.lib.out import results as R
-from scripts.lib.text.syllables import syllabify
 
 ZIP = "data/third_party/stresyl.zip"
 TSV = "/tmp/italian_stresyl.tsv"
@@ -91,7 +90,6 @@ def syllables(letters: str, phone_syll: str) -> list[str] | None:
     after: dict[int, int] = {}
     for li, pi in pairs:
         after[pi] = li + 1
-    pos = 0
     bounds: list[int] = []
     acc = 0
     for part in phone_syll.split("."):
