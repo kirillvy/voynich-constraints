@@ -385,6 +385,31 @@ by section 2.09–2.66 and 7.4–10.3 (full sections), i.e. these measures are
 mixtures too. `results/mechanisms/boundary/crossval.md`,
 `boundary/sections.md`, `syllables/latin_within.md`.
 
+**Testing Vatne's reading: what holds and what does not.** His cipher is a
+v101-enciphered substitution, and a substitution preserves every letter-level
+measure: a bijection leaves entropy and MI unchanged. The question "is this
+Middle English?" therefore needs no key — only the measures. Middle English
+(*Selections from Early Middle English 1130–1250*, Gutenberg 26413; 30,000
+words) against the manuscript's glyphs:
+
+| measure | Middle English | manuscript (glyphs) |
+|---|---|---|
+| h2 | 3.61 | 2.52 |
+| within | 0.75 | 1.49 |
+| boundary | 0.06 | 0.17 |
+| length | 3.48 | 4.41 |
+| types | 5,566 | 6,298 |
+| hapax | 57% | 68% |
+
+What holds: Vatne's names are real words in v101 (49.1% match their own folio
+exactly, 31% are the first token of a line); his "unknown alphabet" agrees with
+our `v101_alphabet.tsv` on part of the cells. What does not: reading it as
+Middle English — the measures diverge so far that no letter substitution can
+close the gap (for the 49% of names that map character by character, the
+substitution is exactly that). Not tested: individual plants — the three
+sources agree on genus only 5–16% of the time.
+`results/mechanisms/cribs/vatne_me.md`.
+
 ## 8. Constraint III: the manuscript is separable from external sources
 
 **Setup.** If the manuscript's profile is a property of a class (prose, cipher,

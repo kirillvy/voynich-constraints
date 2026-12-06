@@ -19,6 +19,8 @@
 |---|---|---|---|
 | `HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` | T. Spinelli, *Handbook of Latin Phonetics* (2023), DOI [10.17630/19ce37ba-2d35-4920-bd7f-6287977de369](https://doi.org/10.17630/19ce37ba-2d35-4920-bd7f-6287977de369); словарь с делением на слоги в `[áb-di-co]` | CC BY (подтверждено владельцем) | файл от владельца, в git не идёт; 5 758 слов с эталонным делением |
 
+| `middle_english.txt` | «Selections from Early Middle English, 1130–1250», ред. J. Hall (Project Gutenberg 26413, public domain); тексты для проверки версии Vatne — это среднеанглийский или нет | public domain (Gutenberg) | `curl -sL https://www.gutenberg.org/files/26413/26413-8.txt`, затем `me_letters.py` разворачивает `[Gh]`/`[þ/]` |
+
 | `stresyl.zip` | S. Sulpizio, G. Spinelli, C. Burani, *STRESYL: An Italian Stress-in-Syllables database for reading research*, Written Language & Literacy 20(1), 80–103 (2017), DOI [10.1075/wll.20.1.05sul](https://doi.org/10.1075/wll.20.1.05sul); словоформы с фонологическим слогоделением и ударением | лицензии нет (all rights reserved); файл только локально, перепубликация запрещена | файл от владельца, в git не идёт (`data/third_party/`); 51 172 словоформы |
 
 ## Корпуса
