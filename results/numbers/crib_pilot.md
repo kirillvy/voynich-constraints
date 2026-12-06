@@ -70,4 +70,4 @@
 Слабых без `guess`: 7; без записи: 3.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.annotations.crib_pilot` · *HEAD:* `d7a92372d591fdfe6cb0b8d08143eadaf4140d32` · *Дата:* `2026-12-06T17:43:41+03:00`
+*Команда:* `./run -m scripts.analysis.annotations.crib_pilot` · *HEAD:* `00362de0d0e4638d13fd17c56c3f5b1c86e66a97` · *Дата:* `2026-12-06T17:49:33+03:00`
