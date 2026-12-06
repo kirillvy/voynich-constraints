@@ -416,6 +416,11 @@ class TestJars(unittest.TestCase):
     def test_unmatched_is_empty(self):
         self.assertEqual(V.match_label("otorchety"), [])
 
+    def test_otorchety_can_be_compound(self):
+        comps = V.compound_splits("otorchety")
+        self.assertTrue(comps)
+        self.assertEqual((comps[0]["left"], comps[0]["right"]), ("otor", "chety"))
+
     def test_interpretation_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "jar_interpretations.tsv"

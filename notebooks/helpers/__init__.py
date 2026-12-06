@@ -45,6 +45,7 @@ from notebooks.helpers.display import (
 )
 from notebooks.helpers.gate import coverage, gate, gate_html
 from notebooks.helpers.jars import (
+    compound_splits,
     ensure_interpretations,
     interpretations,
     jar_labels,
@@ -134,6 +135,7 @@ __all__ = [
     "coarsen_entry",
     "coarsest_decompositions",
     "comparison_rows",
+    "compound_splits",
     "containing",
     "coverage",
     "decisions",

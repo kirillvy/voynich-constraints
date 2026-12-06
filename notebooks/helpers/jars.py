@@ -172,6 +172,36 @@ def neighbors(base: str, limit: int = 8, pool: set[str] | None = None) -> list[d
     return out[:limit]
 
 
+def compound_splits(label: str, limit: int = 3, pool: set[str] | None = None) -> list[dict]:
+    """Разбить подпись на два известных слова корпуса.
+
+    Это не мутация ADR-0011, а отдельная гипотеза «составная подпись». Она
+    показывается рядом с кандидатами, но не подменяет одну операцию.
+    """
+    counts = words()
+    if pool is None:
+        pool = set(counts)
+    out: list[dict] = []
+    for i in range(2, len(label) - 1):
+        left, right = label[:i], label[i:]
+        if left not in pool or right not in pool:
+            continue
+        if len(left) < 2 or len(right) < 2:
+            continue
+        out.append({
+            "label": label,
+            "left": left,
+            "right": right,
+            "left_frequency": counts.get(left, 0),
+            "right_frequency": counts.get(right, 0),
+            "left_readings": readings(left),
+            "right_readings": readings(right),
+        })
+    out.sort(key=lambda r: (-min(r["left_frequency"], r["right_frequency"]),
+                            -r["left_frequency"] - r["right_frequency"], r["left"]))
+    return out[:limit]
+
+
 def jar_stats() -> dict:
     labels = jar_labels()
     matched = 0
