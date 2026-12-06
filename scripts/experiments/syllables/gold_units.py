@@ -13,9 +13,7 @@ from __future__ import annotations
 import collections
 import hashlib
 import math
-import re
 import sys
-import unicodedata
 
 from scripts.experiments.syllables import corpus_units as U
 from scripts.experiments.syllables import latin_gold as G
@@ -111,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{key:7s} покрытие {cov:.1%} within {w:.3f} стык {real:.3f} → {gen:.3f} ({gen - real:+.3f})")
     if "--write" in argv:
         tbl = "\n".join(
-            "| {} | {:.0%} | {:.3f} | {:.3f} | {:.3f} | {:+.3f} |".format(k, c, w, rl, g, d)
+            f"| {k} | {c:.0%} | {w:.3f} | {rl:.3f} | {g:.3f} | {d:+.3f} |"
             for k, c, w, rl, g, d in rows)
         R.write("mechanisms", "generators/syllable_gold_units.md", f"""# Единицы, выученные на латинском эталоне
 
