@@ -202,7 +202,9 @@ letters — but it means the measure reflects the predictability of adjacent
 **letters**, not “coherence of the language”, and can be compared across texts
 only with a fixed unit. The gap survives a change of alphabet: at equal
 coverage 0.59–0.60 Italian syllables on the manuscript give 1.86 against 1.55
-for manual units (glyphs). The Latin inventory fits the manuscript even worse:
+for manual units (glyphs); cutting the inventory to 60 units while keeping
+coverage 0.43 (average length 1.85 against 2.00 for manual units) gives 1.63
+against 1.34, so size, coverage and length do not explain the gap either. The Latin inventory fits the manuscript even worse:
 it covers 19% of its tokens against 67–82% for prose, and on it prose scores
 1.39–2.39 against 1.25 for the manuscript.
 `results/mechanisms/boundary/corpus_units.md`,
