@@ -17,7 +17,7 @@
 
 | файл | источник | лицензия | как получить |
 |---|---|---|---|
-| `HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` | T. Spinelli, *Handbook of Latin Phonetics* (2023), DOI [10.17630/19ce37ba-2d35-4920-bd7f-6287977de369](https://doi.org/10.17630/19ce37ba-2d35-4920-bd7f-6287977de369); словарь с делением на слоги в `[áb-di-co]` | уточнить (DOI) | файл от владельца, в git не идёт; 5 758 слов с эталонным делением |
+| `HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` | T. Spinelli, *Handbook of Latin Phonetics* (2023), DOI [10.17630/19ce37ba-2d35-4920-bd7f-6287977de369](https://doi.org/10.17630/19ce37ba-2d35-4920-bd7f-6287977de369); словарь с делением на слоги в `[áb-di-co]` | CC BY (по словам владельца; проверить версию на странице DOI) | файл от владельца, в git не идёт; 5 758 слов с эталонным делением |
 
 ## Корпуса
 
