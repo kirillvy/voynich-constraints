@@ -186,6 +186,25 @@ continuations 8.28–10.28; top-10 32.0–39.9%; within 1.40–1.72; boundary
 0.117–0.241. The full spread of corpora (`SPREAD`) is wider and serves as
 context, not as acceptance.
 
+**Where “within” stops being comparable.** “Within” is measured over adjacent
+*symbols*; switching to syllable units changes the comparison. On letters the
+manuscript gives 1.50 and prose 0.52–0.77. If the same words are split into
+syllable units learned separately for each corpus (MDL set, 100% coverage):
+
+| unit | manuscript | Cucina | Martino | Pliny | Dante | Medit | MedLat |
+|---|---|---|---|---|---|---|---|
+| letters | 1.50 | 0.74 | 0.77 | 0.63 | 0.70 | 0.59 | 0.52 |
+| own syllable units | 1.34 | 2.29 | 1.83 | 1.60 | 2.05 | 1.58 | 2.01 |
+
+On syllable units prose gives as much or more: “within” exceeds prose only on
+the letter ruler. This does not change the canonical number — it is defined on
+letters — but it means the measure reflects the predictability of adjacent
+**letters**, not “coherence of the language”, and can be compared across texts
+only with a fixed unit. The gap survives a change of alphabet: at equal
+coverage 0.59–0.60 Italian syllables on the manuscript give 1.86 against 1.55
+for manual units (glyphs). `results/mechanisms/boundary/corpus_units.md`,
+`results/mechanisms/syllables/within_heterogeneity.md`.
+
 ## 4. Method
 
 The rules of testing are fixed before the experiments (`docs/PROTOCOL.md`):
@@ -347,8 +366,17 @@ sampling with replacement, but the conclusion is robust to it: the boundary
 does not appear under any mixing.
 
 **Consequence.** “Different sections are different registers” is true as a
-description of lexis, but not as a mechanism. The boundary of 0.174 needs a
-separate explanation.
+description of lexis, but not as a mechanism.
+
+**Update (2026-12-06): the boundary is a cheap measure, not a separate
+anomaly.** A pairwise table “last letter → first letter” reproduces the
+manuscript's boundary 0.166 as 0.164 (Δ −0.002). Cross-validation — a table
+from one half, a prediction for the other — gives +0.025 on EMLAP books at an
+in-sample +0.024, i.e. the remainder is a volume effect, not prose. Sections at
+equal volume of 2,249 tokens differ (herbal 0.150 … biological 0.262), so the
+corpus value 0.174 is a mixture of sections; comparisons with the manuscript
+must be made within a section. No separate mechanism is needed.
+`results/mechanisms/boundary/crossval.md`, `boundary/sections.md`.
 
 ## 8. Constraint III: the manuscript is separable from external sources
 
@@ -511,6 +539,12 @@ names are **deliberately mutated**. Mutations are of two kinds:
 2. **prefix or suffix mutation** — 0–2 changes at the edges: `sorory` = `s` +
    `oror` + `y` (label) while `orchor` = `oror` + `ch` (paragraph word);
    `cpheor` is a variant of `cheor`.
+
+Tested directly as well: of 42 jar labels none has a consistent match
+against 284 names (0 decisions; a synthetic control with a known key yields 0
+as well), of 192 object labels a word occurs in the paragraphs of its own page
+13 times (6.8%), of 42 jar labels — never, of 126 herbal headwords — twice.
+`results/mechanisms/cribs/crib_labels.md`, `cribs/object_labels.md`.
 
 Two consequences. First, such a crib cannot be selected mathematically: the
 rule "strip up to two signs + remove `ch/ke/ky`" yields 31% matches (78 of 250
