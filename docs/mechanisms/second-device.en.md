@@ -49,7 +49,7 @@ The question used to be "language or cipher". Now it is different: **the manuscr
 
 Model prediction: if 27% of words begin with a noise carrier, then the first link of a word is weaker than the internal ones, and removing the first sign raises the within-word association. Measured (32,607 words): within-word MI as is 1.700; without the first sign 1.582 (it fell); MI of the first link 1.651 vs 1.582 for the internal ones.
 
-The first link is STRONGER than the internal ones, i.e. the first sign is the most predictable, not noise. The carrier is our invention; it is not in the manuscript (`../results/structure/carrier_test.md`).
+The first link is STRONGER than the internal ones, i.e. the first sign is the most predictable, not noise. The carrier is our invention; it is not in the manuscript (`../../results/structure/carrier_test.md`).
 
 ## 4. What this does not prove
 

@@ -614,5 +614,5 @@ This is a **description, not a solution**: the key (table + seed) narrows a
 word to thousands of candidates, and only language picks one (81% on an
 encrypted Latin text). On the manuscript itself the attack returns nothing:
 its tokens contain symbols outside the 14 pairs. A wheel-and-ratchet device
-is buildable in the 15th century (`docs/mechanism-timm.md`, §8); the price
+is buildable in the 15th century (`docs/mechanisms/mechanism-timm.md`, §8); the price
 is counter discipline.

@@ -327,11 +327,11 @@ class TestCanonDoc(unittest.TestCase):
         import os
 
         from scripts import REPO
-        names = ["README.md", "SUMMARY.md", "RESULTS.md", "docs/second-device.md",
+        names = ["README.md", "SUMMARY.md", "RESULTS.md", "docs/mechanisms/second-device.md",
                  "TESTING.md", "AGENTS.md", "AUDIT.md", "TODO.md"]
         paths = [os.path.join(REPO, n) for n in names]
-        paths += glob.glob(os.path.join(REPO, "docs", "*.md"))
-        paths += glob.glob(os.path.join(REPO, "docs", "adr", "*.md"))
+        paths += glob.glob(os.path.join(REPO, "docs", "**", "*.md"), recursive=True)
+
         bad = [os.path.relpath(p, REPO) for p in paths
                if os.path.isfile(p) and "11,77" in open(p, encoding="utf-8").read()]
         self.assertEqual(bad, [], "устаревший коридор продолжений 11,77–16,09: "

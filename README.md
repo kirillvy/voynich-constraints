@@ -18,9 +18,9 @@ tables parse its output back (see “One mechanism: the constructor with null co
 The full report, all tables and limitations are in [RESULTS.md](RESULTS.md).
 
 We had two implementations. The first, naive one — list, wheel and table — is kept as
-history: [docs/device-history.en.md](docs/device-history.en.md). The second, scientific
+history: [docs/mechanisms/device-history.en.md](docs/mechanisms/device-history.en.md). The second, scientific
 one — two wheels, built from assumptions in the literature — is here:
-[docs/second-device.en.md](docs/second-device.en.md). The current line is a synthesis of the
+[docs/mechanisms/second-device.en.md](docs/mechanisms/second-device.en.md). The current line is a synthesis of the
 strengths and weaknesses of both.
 
 ---
@@ -99,7 +99,7 @@ mathematically: the shift-and-strip rule gives 31% (78 of 250) as an upper
 bound.
 
 The next step is manual: annotate the real parts of ordinary-text words and
-test them on held-out pages. Details — [article.md](docs/article.md) §9–12,
+test them on held-out pages. Details — [article.md](docs/papers/article.md) §9–12,
 `results/structure/grammar_table.md`, `results/mechanisms/constructor_null.md`.
 
 ---
@@ -255,8 +255,14 @@ RESULTS.md              full report: background, ciphers, device, limitations
 SUMMARY.md              one-page summary (RU/EN)
 AUDIT.md                acceptance rules and the register of withdrawn claims
 TESTING.md              how the scripts are tested (tests)
-docs/second-device.en.md   the second device: two wheels and how it differs
+docs/README.md          map of documents: what is where
+docs/INDEX.md           start here + canonical numbers
 docs/PROTOCOL.md        how to test a new hypothesis (mandatory order of steps)
+docs/basis.md           what is established and how to test mechanisms
+docs/adr/               line decisions: what is settled, what is open
+docs/mechanisms/        devices and mechanisms (RU/EN next to each other)
+docs/papers/            drafts of the paper and the report (RU/EN next to each other)
+docs/research/          literature review and PDFs (not in git)
 scripts/README.md       map of scripts by folder
 scripts/lib/            shared modules: metrics, corpus, cipher, decoder, device
 scripts/analysis/       measurements and checks
@@ -328,7 +334,7 @@ a record in `results/`.
 - Quevedo Vinuesa C. *The Industrial Codex* (viXra, 2026) — “words” as coordinates of
   a mechanical volvelle.
 
-**The second device — two wheels:** [docs/second-device.en.md](docs/second-device.en.md).
+**The second device — two wheels:** [docs/mechanisms/second-device.en.md](docs/mechanisms/second-device.en.md).
 
 ## License
 

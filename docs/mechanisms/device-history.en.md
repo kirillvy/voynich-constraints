@@ -8,7 +8,7 @@ table had to be taken from the manuscript, and from a foreign text it produced o
 prose. It is kept as the project's history — the step that formulated the statistics,
 not the current frontier.
 
-![The first device: list → wheel → table → queue](../figures/device.en.png)
+![The first device: list → wheel → table → queue](../../figures/device.en.png)
 
 *The first device: list → wheel → table → queue.*
 
@@ -23,7 +23,7 @@ It looks like a plausible 15th-century apparatus: a list of substances, an alpha
 index of syllables for writing, and a table for links. But it is history: it generates,
 and does not parse back.
 
-![The wheel and the junction table](../figures/tool.png)
+![The wheel and the junction table](../../figures/tool.png)
 
 *Left: the “letter → four syllables” volvelle (the historical encoder). Right: the
 device's junction table — P(next word's first glyph | last glyph), and on the right the
@@ -50,9 +50,9 @@ touching the corpus.
 ## What it gave and what it did not
 
 The device fitted the eight numbers with an error of 1.2–1.6%
-([results/device/rot_layer.md](../results/device/rot_layer.md),
-[results/device/tune.md](../results/device/tune.md)), but on held-out pages it predicted
-not a single new type (0 of 837, [results/device/holdout.md](../results/device/holdout.md)),
+([results/device/rot_layer.md](../../results/device/rot_layer.md),
+[results/device/tune.md](../../results/device/tune.md)), but on held-out pages it predicted
+not a single new type (0 of 837, [results/device/holdout.md](../../results/device/holdout.md)),
 and from a foreign text it produced ordinary prose (mean error 37–44%). It is therefore
 a statistical portrait, not a reading mechanism.
 
@@ -73,13 +73,13 @@ eps=0.10, share=0.35):
 | adjacent-symbol association (h2), bits | 2.32 | 2.33 | +0.2% |
 
 Mean error 1.2%, maximum 3.9%. **The numbers alone do not prove generation — the
-inverse parse is the additional check; see [article.en.md](article.en.md) §9.**
+inverse parse is the additional check; see [article.en.md](../papers/article.en.md) §9.**
 
 None of the tested “natural” explanations gives such a profile: neither a cipher, nor a
 neural network, nor n-grams. Five real 14th–15th-century corpora (Italian, Venetian,
 Occitan, Latin, EMLAP) give within-word association 0.52–0.80 and top-10 14–19%
 against 1.67 and 36% for the manuscript — the gap is the same for all, so “a bad corpus”
-is excluded as an explanation (table in [RESULTS.md](../RESULTS.md), section 4).
+is excluded as an explanation (table in [RESULTS.md](../../RESULTS.md), section 4).
 
 ## Why a “catalogue” rather than a “language” or a “cipher”
 
@@ -98,5 +98,5 @@ The device's output has the signature of a catalogue rather than a language or a
 
 The next device — two wheels: [second-device.en.md](second-device.en.md).
 
-The current frontier is the constructor with null cores: [README](../README.md),
-[article.en.md](article.en.md) §9.
+The current frontier is the constructor with null cores: [README](../../README.md),
+[article.en.md](../papers/article.en.md) §9.

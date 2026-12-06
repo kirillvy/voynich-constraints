@@ -18,9 +18,9 @@
 ядрами»).** Полный отчёт, все таблицы и ограничения — в [RESULTS.ru.md](RESULTS.ru.md).
 
 У нас было две реализации. Первая, наивная — список, колесо и табличка — осталась
-историей: [docs/device-history.md](docs/device-history.md). Вторая, научная —
+историей: [docs/mechanisms/device-history.md](docs/mechanisms/device-history.md). Вторая, научная —
 «два колеса», построенная на предположениях из литературы:
-[docs/second-device.md](docs/second-device.md). Текущая линия — синтез сильных и
+[docs/mechanisms/second-device.md](docs/mechanisms/second-device.md). Текущая линия — синтез сильных и
 слабых сторон обоих подходов.
 
 ---
@@ -99,7 +99,7 @@ XV век, ~85 тыс. слов, 442 статьи; см. §2), рядом с т�
 правило «срез и удаление ch/ke/ky» даёт 31% (78 из 250) как верхнюю оценку.
 
 Следующий шаг — ручной: разметить настоящие части слов обычного текста и
-проверить их на отложенных страницах. Подробности — [article.md](docs/article.md)
+проверить их на отложенных страницах. Подробности — [article.md](docs/papers/article.md)
 §9–12, `results/structure/grammar_table.md`,
 `results/mechanisms/constructor_null.md`.
 
@@ -250,8 +250,14 @@ RESULTS.md              полный отчёт (EN), RESULTS.ru.md — RU: фо
 SUMMARY.md              резюме на одну страницу (RU/EN)
 AUDIT.md                правила приёмки и реестр отозванного
 TESTING.md              как проверяются скрипты (тесты)
-docs/second-device.md   второе устройство: «два колеса» и его история
+docs/README.md          карта документов: что где лежит
+docs/INDEX.md           навигатор «с чего начать» и канонические числа
 docs/PROTOCOL.md        как проверять новую гипотезу (обязательный порядок шагов)
+docs/basis.md           что установлено и в чём проверять механизмы
+docs/adr/               решения о линиях работы
+docs/mechanisms/        устройства и механизмы (ru/en рядом)
+docs/papers/            черновики статьи и отчёта (ru/en рядом)
+docs/research/          обзор литературы и PDF (не в git)
 scripts/README.md       карта скриптов по папкам
 scripts/lib/            общие модули: метрики, корпус, шифр, декодер, устройство
 scripts/analysis/       измерения и проверки
@@ -320,7 +326,7 @@ voynich_generated_sample.txt  образец сгенерированного т
 - Кеведо Винуэса С. *The Industrial Codex* (viXra, 2026) — «слова» как координаты
   механической волвеллы.
 
-**Второе устройство — «два колеса»:** [docs/second-device.md](docs/second-device.md).
+**Второе устройство — «два колеса»:** [docs/mechanisms/second-device.md](docs/mechanisms/second-device.md).
 
 ## Лицензия
 
