@@ -167,8 +167,8 @@ def main() -> None:
                      f"{100 * sum(w.startswith('o') for w in toks) / len(toks):.1f}% | "
                      f"{100 * sum(w.startswith('q') for w in toks) / len(toks):.1f}% |")
 
-    lines += ["", f"Первые 2000 токенов: гапакс {hapax_share(head):.1f}%; "
-              f"последние 2000: {hapax_share(tail):.1f}%.",
+    lines += ["", (f"Первые 2000 токенов: гапакс {hapax_share(head):.1f}%; "
+              f"последние 2000: {hapax_share(tail):.1f}%."),
               f"Типов в хвосте, которых не было в начале: {unseen_tail}.", "",
               "## Вердикт", "",
               "Буквальная версия «конечный список, в конце дописаны остатки» не",

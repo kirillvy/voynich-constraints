@@ -25,7 +25,7 @@ from scripts.lib.out import results as R
 from scripts.lib.text import inventory as _inv
 
 NAME = "catalog_model"
-PREP = set(["sub", "super", "in", "intra", "inter", "ad", "ab", "ex", "de", "cum", "pro", "per", "ante", "post", "contra", "circa", "sine"])
+PREP = {"sub", "super", "in", "intra", "inter", "ad", "ab", "ex", "de", "cum", "pro", "per", "ante", "post", "contra", "circa", "sine"}
 ONSET = _inv.ONS_CIPHER
 VOWEL = _inv.VOW
 CODA = [""] + _inv.COD
@@ -64,9 +64,9 @@ def main():
     content = [w for w in words if w not in PREP]
     print(f"предлогов в источнике: {prep_share:.1%}")
 
-    onc = collections.Counter(onset(w) for w in content)
-    vov = collections.Counter(v for w in content for v in re.findall(r"[aeioy]", w) if v in VOWEL)
-    coc = collections.Counter(coda(w) for w in content)
+    collections.Counter(onset(w) for w in content)
+    collections.Counter(v for w in content for v in re.findall(r"[aeioy]", w) if v in VOWEL)
+    collections.Counter(coda(w) for w in content)
 
     def draw(counter):
         pool = list(counter.items())
@@ -88,9 +88,9 @@ def main():
              "top10": "топ-10", "within": "внутри", "boundary": "стык"}
     keys = ("hapax", "length", "h2", "succ", "top10", "within", "boundary")
     md = ["# Модель «каталог» против всех разделов", "",
-          f"Генератор настроен по травнику: предлоги {prep_share:.1%} (доля из Tractatus), "
+          (f"Генератор настроен по травнику: предлоги {prep_share:.1%} (доля из Tractatus), "
           f"частоты классов ослаблены (^0,5), 60% слов двухсложные. "
-          "Остальные разделы в настройке не участвовали.", ""]
+          "Остальные разделы в настройке не участвовали."), ""]
     for (s, lt), toks in sorted(sec.items(), key=lambda x: -len(x[1])):
         if len(toks) < 600:
             continue
@@ -101,10 +101,10 @@ def main():
         md += [f"| {names[k]} | {model[k]:.2f} | {man[k]:.2f} |" for k in keys]
         md += ["", f"Модель вне коридора по: {', '.join(bad)}.", ""]
     md += ["Модель: " + ", ".join(f"{k} {model[k]:.2f}" for k in keys), "",
-           "Перенос не держится: травник модель воспроизводит в пределах шума, "
+           ("Перенос не держится: травник модель воспроизводит в пределах шума, "
            "а звёзды (длина 5,20) и биология (топ-10 45,5, внутри 1,91) расходятся "
            "с моделью сильнее, чем шум. Значит, единых правил на все разделы нет — "
-           "у разделов свой режим."]
+           "у разделов свой режим.")]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md[:60]))
 

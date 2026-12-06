@@ -21,7 +21,7 @@ from scripts.lib.out import record as Rec
 from scripts.lib.out import results as R
 
 NAME = "syllable_cipher"
-STOP = set(["et", "in", "est", "sunt", "cum", "que", "qui", "quae", "quod", "uel", "vel", "ex", "ad", "eius", "non", "sed", "aut", "per", "pro", "si", "ut", "enim", "autem", "de", "a", "ab", "ac", "atque", "nec", "neque", "quo", "qua", "quibus", "cui", "cuius", "pars", "parte", "partes", "usque", "etiam", "tum", "tamen", "ergo", "ideo", "ita", "sic", "super", "sub", "inter", "intra", "post", "ante", "circa", "contra", "sine", "apud", "ob", "propter", "quam", "quando", "ubi", "unde", "qua", "his", "haec", "hoc", "huius", "huic", "hos", "has"])
+STOP = {"et", "in", "est", "sunt", "cum", "que", "qui", "quae", "quod", "uel", "vel", "ex", "ad", "eius", "non", "sed", "aut", "per", "pro", "si", "ut", "enim", "autem", "de", "a", "ab", "ac", "atque", "nec", "neque", "quo", "qua", "quibus", "cui", "cuius", "pars", "parte", "partes", "usque", "etiam", "tum", "tamen", "ergo", "ideo", "ita", "sic", "super", "sub", "inter", "intra", "post", "ante", "circa", "contra", "sine", "apud", "ob", "propter", "quam", "quando", "ubi", "unde", "his", "haec", "hoc", "huius", "huic", "hos", "has"}
 
 
 def eight(tokens):
@@ -65,9 +65,9 @@ def main():
                    f"{m['h2']:.2f} | {m['succ']:.1f} | {m['top10']:.1f}% | "
                    f"{m['within']:.2f} | {m['boundary']:.3f} | **{len(bad)}** |")
     e = EVA
-    out += ["", "Рукопись: "
+    out += ["", ("Рукопись: "
             f"{e['types']} | {e['hapax']:.1f}% | {e['length']:.2f} | {e['h2']:.2f} | "
-            f"{e['succ']:.1f} | {e['top10']:.1f}% | {e['within']:.2f} | {e['boundary']:.3f}.", "",
+            f"{e['succ']:.1f} | {e['top10']:.1f}% | {e['within']:.2f} | {e['boundary']:.3f}."), "",
             "## Вердикт", ""]
     a_bad = [k for k, (lo, hi) in T.CORE_BAND.items()
              if not lo <= rows[0][2][k] <= hi]
@@ -78,7 +78,7 @@ def main():
     out.append("Проверка показала, что односимвольный слог с 25 знаками не даёт "
                "ни длины 4,98 (слово короче), ни словаря; буква→знак даёт длину, "
                "но 25 знаков на 30 000 слов не могут дать 7 045 типов.")
-    path_md = R.write(R.NUMBERS, f"{NAME}.md", "\n".join(out))
+    R.write(R.NUMBERS, f"{NAME}.md", "\n".join(out))
     rec = [{"mechanism": label, "tokens": n, **{k: round(m[k], 3) for k in T.CORE_BAND}}
            for label, n, m in rows]
     cols = [("mechanism", "схема", "{}"), ("tokens", "слов", "{:d}")]

@@ -65,7 +65,7 @@ def pick(c, rng):
 
 def learn():
     vocab = {w for ws in lines() for w in ws}
-    rand = sorted({c for v in build_table(2).values() for c in v})
+    sorted({c for v in build_table(2).values() for c in v})
     att = collections.defaultdict(collections.Counter)
     for w in vocab:
         s = split(w)
@@ -105,7 +105,7 @@ def learn():
 
 
 def generate(n_words, tables, seed=SEED):
-    vocab, P, E, Cc, T1, T2, T3, T4, T7 = tables
+    vocab, P, E, Cc, T1, T2, T3, T4, _T7 = tables
     rng = random.Random(seed)
     out, prev, used = [], None, set()
     freq = collections.Counter()
@@ -151,10 +151,10 @@ def main():
                     ("h2", "h2"), ("succ", "продолжения"), ("top10", "топ-10"),
                     ("within", "внутри"), ("boundary", "стык")):
         md.append(f"| {name} | {m[k]:.3f} | {HERBAL[k]:.3f} | {C.EVA[k]:.3f} |")
-    md += ["", "Ядро может отсутствовать (24% слов травника); с вероятностью EXT "
-           "к слову приписывается ядро+окончание (как chedy → chedydy).", "",
-           f"Внутри {m['within']:.3f} против {HERBAL['within']:.3f} у травника; "
-           f"стык {m['boundary']:.3f} против {HERBAL['boundary']:.3f}."]
+    md += ["", ("Ядро может отсутствовать (24% слов травника); с вероятностью EXT "
+           "к слову приписывается ядро+окончание (как chedy → chedydy)."), "",
+           (f"Внутри {m['within']:.3f} против {HERBAL['within']:.3f} у травника; "
+           f"стык {m['boundary']:.3f} против {HERBAL['boundary']:.3f}.")]
     RES.write(RES.MECHANISMS, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 

@@ -81,10 +81,10 @@ def _similar_html(word, syllables, line_type: str | None, limit=8):
             continue
         total = len(rows)
         block = [
-            f'<p>содержат {label} <code>{html.escape(frag)}</code> '
-            f'<span class="dim">— типов: {total}; показаны {min(limit, total)}</span></p>',
-            "<table><tr><th>слово</th><th>частота</th><th>разделы</th>"
-            "<th>страницы</th></tr>",
+            (f'<p>содержат {label} <code>{html.escape(frag)}</code> '
+            f'<span class="dim">— типов: {total}; показаны {min(limit, total)}</span></p>'),
+            ("<table><tr><th>слово</th><th>частота</th><th>разделы</th>"
+            "<th>страницы</th></tr>"),
         ]
         for w, n in rows[:limit]:
             m = meta.get(w, {})

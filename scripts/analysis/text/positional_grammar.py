@@ -30,8 +30,8 @@ def main():
         end = sum(1 for w in words if w.endswith(s))
         med = sum(1 for w in words if s in w[:-1])
         md.append(f"| `{s}` | {end} | {med} | {100*end/max(1,end+med):.1f}% |")
-    md += ["", "`iin`, `in`, `dy`, `am`, `om`, `im` — почти всегда конечные (93–99%); "
-           "`al`, `ol` бывают и внутри."]
+    md += ["", ("`iin`, `in`, `dy`, `am`, `om`, `im` — почти всегда конечные (93–99%); "
+           "`al`, `ol` бывают и внутри.")]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 

@@ -85,10 +85,10 @@ def main() -> None:
     body = profile(body_toks)
     lines += ["", "## Весь текст", "",
               "| | слов | типов | гапакс | длина | на o | на q |", "|---|---|---|---|---|---|---|",
-              f"| заголовки | {hd['n']} | {hd['types']} | {hd['hapax']:.1f}% | {hd['len']:.2f} | "
-              f"{hd['o']:.1f}% | {hd['q']:.1f}% |",
-              f"| тело | {body['n']} | {body['types']} | {body['hapax']:.1f}% | {body['len']:.2f} | "
-              f"{body['o']:.1f}% | {body['q']:.1f}% |"]
+              (f"| заголовки | {hd['n']} | {hd['types']} | {hd['hapax']:.1f}% | {hd['len']:.2f} | "
+              f"{hd['o']:.1f}% | {hd['q']:.1f}% |"),
+              (f"| тело | {body['n']} | {body['types']} | {body['hapax']:.1f}% | {body['len']:.2f} | "
+              f"{body['o']:.1f}% | {body['q']:.1f}% |")]
 
     # общая основа: группы по префиксу длиной 3 и по хвосту длиной 3
     words = sorted({w for _, w in heads})
@@ -122,8 +122,8 @@ def main() -> None:
     nulls = sorted(cover(rng.sample(pool, len(words))) for _ in range(200))
     lines += ["", "## Нуль: случайные 234 слова из тела (та же длина, без o/q)", "",
               f"Наблюдение: {tail_share:.1f}% заголовков в группах с общим началом.",
-              f"Нуль: среднее {sum(nulls) / len(nulls):.1f}%, 5–95% "
-              f"{nulls[10]:.1f}–{nulls[189]:.1f}%.", ""]
+              (f"Нуль: среднее {sum(nulls) / len(nulls):.1f}%, 5–95% "
+              f"{nulls[10]:.1f}–{nulls[189]:.1f}%."), ""]
 
     lines += ["", "## Вердикт", "",
               "Регистр заголовков устойчив: во всех разделах первое слово абзаца длиннее",

@@ -21,7 +21,7 @@ class NullCore:
     def apply(self, words):
         out, prev = [], None
         for w in words:
-            parts, marks = [], []
+            parts, _marks = [], []
             for i, ch in enumerate(w):
                 parts.append(ch)
                 if self.rng.random() < self.p_null:

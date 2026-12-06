@@ -29,10 +29,10 @@ def stats(toks):
     def top(c):
         tot = sum(c.values())
         return sum(v for _, v in c.most_common(10)) / tot if tot else 0.0
-    return dict(n=len(toks), types=len(set(toks)), onsets=len(on), ends=len(en),
-                top_on=top(on), top_en=top(en),
-                top_on5=", ".join(k for k, _ in on.most_common(5)),
-                top_en5=", ".join(k for k, _ in en.most_common(5)))
+    return {"n": len(toks), "types": len(set(toks)), "onsets": len(on), "ends": len(en),
+                "top_on": top(on), "top_en": top(en),
+                "top_on5": ", ".join(k for k, _ in on.most_common(5)),
+                "top_en5": ", ".join(k for k, _ in en.most_common(5))}
 
 
 def main():

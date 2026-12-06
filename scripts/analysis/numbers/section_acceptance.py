@@ -26,7 +26,7 @@ N = 800
 K_REAL = 200
 K_DEV = 100
 SEEDS = (1, 2, 3)
-BEST = dict(c=200, eps=0.10, share=0.35)
+BEST = {"c": 200, "eps": 0.10, "share": 0.35}
 KEYS = tuple(canon.CORE_BAND)
 
 
@@ -62,7 +62,7 @@ def device_gen(n, lex, tr):
 
 def main():
     by = lines_by_section()
-    rows, devices = [], {}
+    rows, _devices = [], {}
     for sect, lines in by.items():
         toks = [w for line in lines for w in line]
         if len(toks) < N:
@@ -84,7 +84,7 @@ def main():
                                               **BEST) for w in line]
             global_dev.extend(words[:max(len(toks), N)])
         gdev = windows(global_dev, K_DEV, 13)
-        rows.append(dict(sect=sect, n=len(toks), real=real, dev=dev, gdev=gdev))
+        rows.append({"sect": sect, "n": len(toks), "real": real, "dev": dev, "gdev": gdev})
 
     md = ["# Приёмка по разделу", "",
           "Окна по %d токенов; интервал раздела — 5–95%% окна; числа в глифах." % N,

@@ -7,6 +7,7 @@
 Запуск: ./run -m scripts.analysis.text.neighbor_profiles
 """
 import collections
+import itertools
 import json
 
 from scripts.lib.out import corpus as C
@@ -44,7 +45,7 @@ def profiles(units):
     right = collections.defaultdict(collections.Counter)
     tot = collections.Counter()
     for u in units:
-        for a, b in zip(u, u[1:]):
+        for a, b in itertools.pairwise(u):
             right[a][b] += 1
             tot[a] += 1
     return right, tot

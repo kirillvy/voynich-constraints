@@ -73,8 +73,8 @@ def gate_html(result=None):
     cov = r["coverage"]
     colour = "#1d5c2e" if r["ok"] else "#a33"
     parts = [STYLE, '<div class="v-card">',
-             f'<h3 style="color:{colour}">Ворота словаря: '
-             f'{"ПРОЙДЕНЫ" if r["ok"] else "НЕ ПРОЙДЕНЫ"}</h3>',
+             (f'<h3 style="color:{colour}">Ворота словаря: '
+             f'{"ПРОЙДЕНЫ" if r["ok"] else "НЕ ПРОЙДЕНЫ"}</h3>'),
              "<table><tr><th>проверка</th><th>факт</th><th>порог</th><th></th></tr>"]
     for c in r["checks"]:
         parts.append(f'<tr><td>{html.escape(c["что"])}</td>'

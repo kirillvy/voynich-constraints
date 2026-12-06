@@ -23,7 +23,7 @@ from scripts.lib.out import results as R
 
 KEYS = tuple(canon.CORE_BAND)
 SEEDS = (1, 2, 3)
-BEST = dict(c=200, eps=0.10, share=0.35)
+BEST = {"c": 200, "eps": 0.10, "share": 0.35}
 MIN_TOK = 800
 
 
@@ -47,8 +47,8 @@ def main():
     for sect, lines in by.items():
         toks = [w for line in lines for w in line]
         if len(toks) >= MIN_TOK:
-            rows[sect] = dict(n=len(toks), ref=C.metrics(toks), tr=table(lines),
-                              lex=sorted(collections.Counter(toks).items(), key=lambda x: -x[1]))
+            rows[sect] = {"n": len(toks), "ref": C.metrics(toks), "tr": table(lines),
+                              "lex": sorted(collections.Counter(toks).items(), key=lambda x: -x[1])}
     lo = {k: min(r["ref"][k] for r in rows.values()) for k in KEYS}
     hi = {k: max(r["ref"][k] for r in rows.values()) for k in KEYS}
 
@@ -75,8 +75,7 @@ def main():
     md += ["", "| мерка | коридор разделов | CORE_BAND | шире в |", "|---|---|---|---|"]
     for k in KEYS:
         w = (hi[k] - lo[k]) / (canon.CORE_BAND[k][1] - canon.CORE_BAND[k][0])
-        md.append("| %s | %.3f–%.3f | %.3f–%.3f | %.1f× |" % (
-            k, lo[k], hi[k], canon.CORE_BAND[k][0], canon.CORE_BAND[k][1], w))
+        md.append(f"| {k} | {lo[k]:.3f}–{hi[k]:.3f} | {canon.CORE_BAND[k][0]:.3f}–{canon.CORE_BAND[k][1]:.3f} | {w:.1f}× |")
 
     md += ["", "## Устройство против коридора разделов", "",
            "«в коридоре разделов» — сколько из 7 мер попали в диапазон min–max",

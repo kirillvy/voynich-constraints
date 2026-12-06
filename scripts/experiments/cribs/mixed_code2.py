@@ -74,7 +74,7 @@ def dist(m):
     for k in CHECK:
         lo, hi = CORE_BAND[k]
         half = (hi - lo) / 2
-        c = (hi + lo) / 2
+        (hi + lo) / 2
         if not (lo <= m[k] <= hi):
             s += min(abs(m[k] - lo), abs(m[k] - hi)) / half
     return s

@@ -67,8 +67,8 @@ def main():
         md.append(f"| {sec} | {cells[0]} | {cells[1]} |")
     top_s = sum(v for _, v in tot_s.most_common(10))
     top_e = sum(v for _, v in tot_e.most_common(10))
-    md += ["", f"Топ-10 начал покрывают {100*top_s/N:.0f}% слов, "
-               f"топ-10 концов — {100*top_e/N:.0f}% (по 2-граммам было 67% и 82%)."]
+    md += ["", (f"Топ-10 начал покрывают {100*top_s/N:.0f}% слов, "
+               f"топ-10 концов — {100*top_e/N:.0f}% (по 2-граммам было 67% и 82%).")]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 

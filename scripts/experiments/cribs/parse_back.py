@@ -25,7 +25,7 @@ def greedy(w, P, E, Cc):
 
 def main():
     tables = CN.learn()
-    vocab, Pc, Ec, Cc, *_ = tables
+    _vocab, Pc, Ec, Cc, *_ = tables
     P, E = sorted(Pc, key=len, reverse=True), sorted(Ec, key=len, reverse=True)
     n = sum(len(ws) for ws in CN.lines())
     gen = CN.generate(n, tables)

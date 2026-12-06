@@ -126,7 +126,7 @@ def main():
     lines += ["", "Контроль: MI(слово; блок) на чужих текстах, 7 равных блоков.",
               "", "| корпус | MI | нуль | z | MI/H |", "|---|---|---|---|---|"]
     for name, label in (("dante.txt", "Данте"), ("medit.txt", "Meditazioni"), ("cucina.txt", "Cucina")):
-        mi_o, mean_o, z_o, nmi_o, h_o = control(name)
+        mi_o, mean_o, z_o, nmi_o, _h_o = control(name)
         lines.append(f"| {label} | {mi_o:.3f} | {mean_o:.3f} | {z_o:+.1f} | {nmi_o:.3f} |")
     lines += [
         "",

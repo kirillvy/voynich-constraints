@@ -21,7 +21,7 @@ from scripts.lib.out import record as Rec
 from scripts.lib.out import results as R
 from scripts.mechanisms.ciphers import rot_cipher, wheel_cipher
 
-STOP = set(["et", "in", "est", "sunt", "cum", "que", "qui", "quae", "quod", "uel", "vel", "ex", "ad", "eius", "non", "sed", "aut", "per", "pro", "si", "ut", "enim", "autem", "de", "a", "ab", "ac", "atque", "nec", "neque", "quo", "qua", "quibus", "cui", "cuius", "pars", "parte", "partes", "usque", "etiam", "tum", "tamen", "ergo", "ideo", "ita", "sic", "super", "sub", "inter", "intra", "post", "ante", "circa", "contra", "sine", "apud", "ob", "propter", "quam", "quando", "ubi", "unde", "qua", "his", "haec", "hoc", "huius", "huic", "hos", "has"])
+STOP = {"et", "in", "est", "sunt", "cum", "que", "qui", "quae", "quod", "uel", "vel", "ex", "ad", "eius", "non", "sed", "aut", "per", "pro", "si", "ut", "enim", "autem", "de", "a", "ab", "ac", "atque", "nec", "neque", "quo", "qua", "quibus", "cui", "cuius", "pars", "parte", "partes", "usque", "etiam", "tum", "tamen", "ergo", "ideo", "ita", "sic", "super", "sub", "inter", "intra", "post", "ante", "circa", "contra", "sine", "apud", "ob", "propter", "quam", "quando", "ubi", "unde", "his", "haec", "hoc", "huius", "huic", "hos", "has"}
 
 NAME = "schema_cipher"
 
@@ -97,13 +97,13 @@ def main():
                    f"{m['h2']:.2f} | {m['succ']:.1f} | {m['top10']:.1f}% | "
                    f"{m['within']:.2f} | {m['boundary']:.3f} | **{bad}** |")
     e = EVA
-    out += ["", "Рукопись (EVA): "
+    out += ["", ("Рукопись (EVA): "
             f"{e['types']} | {e['hapax']:.1f}% | {e['length']:.2f} | {e['h2']:.2f} | "
-            f"{e['succ']:.1f} | {e['top10']:.1f}% | {e['within']:.2f} | {e['boundary']:.3f}.", "",
-            "Нуль: те же слоты обычной прозой (латинские слова как есть) — "
+            f"{e['succ']:.1f} | {e['top10']:.1f}% | {e['within']:.2f} | {e['boundary']:.3f}."), "",
+            ("Нуль: те же слоты обычной прозой (латинские слова как есть) — "
             f"типы {man['types']}, гапакс {man['hapax']:.1f}%, длина {man['length']:.2f}, "
             f"h2 {man['h2']:.2f}, прод. {man['succ']:.1f}, топ-10 {man['top10']:.1f}%, "
-            f"внутри {man['within']:.2f}, стык {man['boundary']:.3f}.", ""]
+            f"внутри {man['within']:.2f}, стык {man['boundary']:.3f}."), ""]
 
     out += ["## Весь травник без служебных слов (30 000 слов входа)", "",
             "| вариант | слов | типы | гапакс | длина | h2 | прод. | топ-10 | внутри | стык | вне ядра |",
@@ -123,7 +123,7 @@ def main():
                "против 4,98 у рукописи, а режим letter сдувает словарь (1 110 типов на 30 000 "
                "слов вместо 7 045). Чтобы длина сошлась, коды должны быть короче или "
                "несколько кодов сливаться в один знак — это уже не подстановка, а сжатие.")
-    path_md = R.write(R.NUMBERS, f"{NAME}.md", "\n".join(out))
+    R.write(R.NUMBERS, f"{NAME}.md", "\n".join(out))
 
     rec = [{"mechanism": label, "tokens": n, **{k: round(m[k], 3) for k in T.CORE_BAND}}
            for label, n, m in rows]

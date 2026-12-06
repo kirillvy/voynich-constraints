@@ -22,7 +22,7 @@ from scripts.lib.text.regexes import PUNCT, TAGS
 
 N = 2
 SEEDS = (1, 2, 3)
-BEST = dict(c=200, eps=0.10, share=0.35)
+BEST = {"c": 200, "eps": 0.10, "share": 0.35}
 
 
 def lines_by_section():
@@ -43,11 +43,11 @@ def lines_by_section():
 def stats(toks):
     c = collections.Counter(toks)
     n = len(toks)
-    return dict(n=n, types=len(c),
-                hapax=100 * sum(1 for v in c.values() if v == 1) / n,
-                top10=100 * sum(v for _k, v in c.most_common(10)) / n,
-                o=100 * sum(1 for w in toks if w.startswith("o")) / n,
-                set=set(c))
+    return {"n": n, "types": len(c),
+                "hapax": 100 * sum(1 for v in c.values() if v == 1) / n,
+                "top10": 100 * sum(v for _k, v in c.most_common(10)) / n,
+                "o": 100 * sum(1 for w in toks if w.startswith("o")) / n,
+                "set": set(c)}
 
 
 def dev(gen_toks, ref):
@@ -65,7 +65,7 @@ def run(task):
 def main():
     by = lines_by_section()
     alltoks = [w for v in by.values() for line in v for w in line]
-    allset = set(alltoks)
+    set(alltoks)
     rows = []
     for sect, lines in sorted(by.items(), key=lambda x: -len(x[1])):
         toks = [w for line in lines for w in line]
@@ -107,7 +107,7 @@ def main():
            "| раздел | общий список | инвентарь раздела |", "|---|---|---|"]
     for st in rows:
         d = got[st["sect"]]
-        md.append("| %s | %.3f | %.3f |" % (st["sect"], d[0], d[1]))
+        md.append("| {} | {:.3f} | {:.3f} |".format(st["sect"], d[0], d[1]))
     qrows = []
     for q in (0, 2, 4, 8, 16):
         toks = [w for l in device.gen(1, nlines=4100, qcap=q, **BEST) for w in l]

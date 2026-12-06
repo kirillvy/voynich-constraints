@@ -31,7 +31,6 @@ def main():
             stems[t[:-2]].add(t[-2:])
     per = collections.Counter(len(v) for v in stems.values())
 
-    rows = []
     by_sec = collections.defaultdict(collections.Counter)
     for r in map(json.loads, open(C.path(C.EVA_LINES))):
         sec = r.get("section") or "?"
@@ -47,9 +46,9 @@ def main():
             jac[(a, b)] = len(A & B) / len(A | B)
 
     md = ["# Основа + окончание; словари разделов", "",
-          f"Типов {len(types)}; десять частых окончаний покрывают "
+          (f"Типов {len(types)}; десять частых окончаний покрывают "
           f"{100*len(covered)/len(types):.0f}% типов и {100*cov_tok:.0f}% токенов; "
-          f"основ после снятия окончания — {len(stems)};", "",
+          f"основ после снятия окончания — {len(stems)};"), "",
           "| окончаний у основы | основ |", "|---|---|"]
     for k in sorted(per):
         md.append(f"| {k} | {per[k]} |")
@@ -67,8 +66,8 @@ def main():
     md += ["", "| пара разделов | Jaccard |", "|---|---|"]
     for (a, b), v in sorted(jac.items(), key=lambda kv: -kv[1])[:8]:
         md.append(f"| {a} / {b} | {v:.2f} |")
-    md += ["", f"Средний Jaccard между разделами {sum(obs)/len(obs):.3f} "
-               f"против {sum(exp)/len(exp):.3f} при независимом выборе того же объёма."]
+    md += ["", (f"Средний Jaccard между разделами {sum(obs)/len(obs):.3f} "
+               f"против {sum(exp)/len(exp):.3f} при независимом выборе того же объёма.")]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 

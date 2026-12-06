@@ -146,7 +146,7 @@ class SelfCitationTextGenerator:
                 if count > 110:
                     force_usage = True
             if count > 130:
-                raise RuntimeError("генератор зациклился на строке %r" % line)
+                raise RuntimeError(f"генератор зациклился на строке {line!r}")
 
             if not use_source:
                 continue
@@ -217,7 +217,7 @@ class SelfCitationTextGenerator:
         if not counts:
             return None
         best = max(counts.values())
-        return sorted(k for k, v in counts.items() if v == best)[0]
+        return min(k for k, v in counts.items() if v == best)
 
     def _select_source(self, source, previous):
         """Режим select: источник выбирается по носителю, а не переписывается."""

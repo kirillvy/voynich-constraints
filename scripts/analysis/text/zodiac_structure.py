@@ -56,8 +56,8 @@ def main():
                 suf.append(g[-2:])
                 ll.append(len(g))
                 lens[len(g)] += 1
-        rows.append(dict(page=page, n=len(words), pre=len(set(pre)),
-                         suf=len(set(suf)), mean=statistics.mean(ll) if ll else 0))
+        rows.append({"page": page, "n": len(words), "pre": len(set(pre)),
+                         "suf": len(set(suf)), "mean": statistics.mean(ll) if ll else 0})
         pre_all.update(pre)
         suf_all.update(suf)
         pre_sets[page] = set(pre)

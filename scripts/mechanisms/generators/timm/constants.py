@@ -7,8 +7,8 @@ LINES_TO_CREATE = 4300
 LINES_PER_PAGE = 29
 MAX_REPEAT_COUNT = 3
 RANDOM_SEED = 19
-INITIAL_LINES = ("pchal shal shorchdy okeor okain shedy pchedy qotchedy "
-                 "qotar ol lkar",)
+INITIAL_LINES = (("pchal shal shorchdy okeor okain shedy pchedy qotchedy "
+                 "qotar ol lkar"),)
 
 ADD_REMOVE_PROBABILITY = 20
 COMBINE_SPLIT_PROBABILITY = 30

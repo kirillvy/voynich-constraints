@@ -76,12 +76,12 @@ def main():
         sh = [(p, s, random.choice([e for _, _, e in test])) for p, s, _ in test]
         rnd.append(acc(sh)[0])
     md = ["# Окончание предсказывает раздел?", "",
-          f"Обучающих слов {len(train)}, тестовых {len(test)}, страниц "
-          f"{len(half)} / {len(pages)-len(half)}.", "",
+          (f"Обучающих слов {len(train)}, тестовых {len(test)}, страниц "
+          f"{len(half)} / {len(pages)-len(half)}."), "",
           f"- точность по окончанию: **{100*real:.0f}%**;",
           f"- базовая линия (самый частый раздел): {100*base:.0f}%;",
-          f"- контроль (окончания перемешаны): {100*sum(rnd)/len(rnd):.0f}% "
-          f"({100*min(rnd):.0f}–{100*max(rnd):.0f}%).", "",
+          (f"- контроль (окончания перемешаны): {100*sum(rnd)/len(rnd):.0f}% "
+          f"({100*min(rnd):.0f}–{100*max(rnd):.0f}%)."), "",
           "| раздел | полнота |", "|---|---|"]
     for s in ORDER:
         if s in per:

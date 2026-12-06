@@ -95,7 +95,7 @@ def ring_order():
     """Внешний порядок меток по кольцам: страница -> [label...]."""
     pages = {}
     for line in open(RINGS, encoding="utf-8"):
-        if line.startswith("#") or line.startswith("sign"):
+        if line.startswith(("#", "sign")):
             continue
         p = line.rstrip("\n").split("\t")
         if len(p) < 5:
@@ -150,8 +150,8 @@ def main():
         lines.append(f"| {page} | {n} | {types} | {pre} | {suf} | {oshare:.0%} | {dup} |")
     lines += [
         "",
-        f"Всего {total_words} меток, {total_types} различных форм; в среднем "
-        f"{types_per_page:.1f} различных на страницу (17–38 позиций).",
+        (f"Всего {total_words} меток, {total_types} различных форм; в среднем "
+        f"{types_per_page:.1f} различных на страницу (17–38 позиций)."),
         "",
         "## Профиль-фильтр",
         "",

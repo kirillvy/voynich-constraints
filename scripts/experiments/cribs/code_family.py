@@ -93,10 +93,10 @@ def main():
     tab, vow_tab = build_table(words[:5000])
     rows = []
     variants = [
-        ("слог: гласная из таблицы, память 0", dict(m=0)),
-        ("слог: гласная от начала (диграф)", dict(m=0, vowel_from_onset=True)),
-        ("то же + память 30% m=4", dict(m=4, vowel_from_onset=True, state_p=0.3)),
-        ("то же + память 30% m=7", dict(m=7, vowel_from_onset=True, state_p=0.3)),
+        ("слог: гласная из таблицы, память 0", {"m": 0}),
+        ("слог: гласная от начала (диграф)", {"m": 0, "vowel_from_onset": True}),
+        ("то же + память 30% m=4", {"m": 4, "vowel_from_onset": True, "state_p": 0.3}),
+        ("то же + память 30% m=7", {"m": 7, "vowel_from_onset": True, "state_p": 0.3}),
     ]
     for name, kw in variants:
         enc = encode(words, tab, vow_tab, **kw)

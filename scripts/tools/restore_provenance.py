@@ -137,8 +137,7 @@ def body(text):
 def footer(cmd, sha, restored):
     cmd = cmd or "не сохранилась"
     text = (provenance.MARK
-            + "\n*Команда:* `%s` · *HEAD:* `%s` · *Дата:* `%s`"
-            % (cmd, sha, provenance.commit_date(sha)))
+            + f"\n*Команда:* `{cmd}` · *HEAD:* `{sha}` · *Дата:* `{provenance.commit_date(sha)}`")
     if restored:
         text += " · *Восстановлено:* по git"
     return text

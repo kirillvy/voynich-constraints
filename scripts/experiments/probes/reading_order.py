@@ -38,7 +38,7 @@ def permutations(words):
 
 def main():
     base = corpus.sample(corpus.file(corpus.CUCINA), N)
-    man = corpus.manuscript()
+    corpus.manuscript()
     rows, md = [], ["# Порядок чтения слов", "",
                     "Скрипт: `scripts/experiments/probes/reading_order.py`.",
                     f"Латынь Cucina, {N} токенов; порядок слов меняется, набор — нет.",

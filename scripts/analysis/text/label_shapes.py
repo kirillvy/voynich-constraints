@@ -22,28 +22,27 @@ def main():
             t = hv.clean(r.get("text_clean") or "")
             if t:
                 ph.append(t)
-    hd = 0
     tot_h = 0
     for r in map(json.loads, open(C.path(C.EVA_LINES))):
         if r.get("section") == "herbal" and r.get("locus_type") == "@P0":
             tot_h += 1
     multi = [t for t in ph if len(t) > 1]
     md = ["# Форма подписей: одно слово или имя + уточнение", "",
-          f"Фармацевтика: {len(ph)} подписей, из них двухсловных {sum(len(t) == 2 for t in ph)}, "
-          f"трёхсловных {sum(len(t) == 3 for t in ph)}.", "",
+          (f"Фармацевтика: {len(ph)} подписей, из них двухсловных {sum(len(t) == 2 for t in ph)}, "
+          f"трёхсловных {sum(len(t) == 3 for t in ph)}."), "",
           "| раздел | подписей | однословных | двухсловных |", "|---|---|---|---|",
           "| Tractatus (оглавление) | 441 | 365 (83%) | 76 (17%) |",
           f"| травник (зачины) | {tot_h} | все | 0 |",
-          f"| фармацевтика (подписи) | {len(ph)} | {sum(len(t) == 1 for t in ph)} "
+          (f"| фармацевтика (подписи) | {len(ph)} | {sum(len(t) == 1 for t in ph)} "
           f"({100 * sum(len(t) == 1 for t in ph) / len(ph):.0f}%) | {len(multi)} "
-          f"({100 * len(multi) / len(ph):.0f}%) |", "",
+          f"({100 * len(multi) / len(ph):.0f}%) |"), "",
           "Двухсловные подписи фармацевтики:", ""]
     md += [f"- `{r['line_id']}`: «{' '.join(t)}»"
            for r, t in zip([r for r in map(json.loads, open(C.path(C.EVA_LINES)))
                             if r.get("section") == "pharmaceutical"
                             and r.get("line_type") == "label"], ph) if len(t) > 1]
-    md += ["", "Уточнение стоит после имени, как «ALOE LIGNO» в Трактате, но таких "
-               "подписей 6%, а у Трактата 17%. Травник двухсловных не имеет вовсе."]
+    md += ["", ("Уточнение стоит после имени, как «ALOE LIGNO» в Трактате, но таких "
+               "подписей 6%, а у Трактата 17%. Травник двухсловных не имеет вовсе.")]
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))
     print("\n".join(md))
 

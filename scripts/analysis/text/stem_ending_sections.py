@@ -80,13 +80,13 @@ def main():
         sh = [(s, e, random.choice(secs_of[s])) for s, e, _ in kept]
         nulls.append(mi(sh))
     md = ["# Окончание и раздел при одной основе", "",
-          f"Вхождений {len(kept)}, основ {len({s for s,_,_ in kept})}. "
+          (f"Вхождений {len(kept)}, основ {len({s for s,_,_ in kept})}. "
           f"I(окончание; раздел | основа) = {real:.4f} бит; "
           f"контроль (разделы перемешаны внутри основы): "
           f"{sum(nulls)/len(nulls):.4f} бит, 5–95% "
-          f"{sorted(nulls)[2]:.4f}–{sorted(nulls)[47]:.4f}.", "",
-          "Если окончание маркирует раздел, реальная величина должна быть "
-          "выше контроля.", ""]
+          f"{sorted(nulls)[2]:.4f}–{sorted(nulls)[47]:.4f}."), "",
+          ("Если окончание маркирует раздел, реальная величина должна быть "
+          "выше контроля."), ""]
     by_stem = collections.defaultdict(lambda: collections.defaultdict(collections.Counter))
     for s, e, sec in kept:
         by_stem[s][sec][e] += 1

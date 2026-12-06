@@ -43,16 +43,14 @@ def render():
     """Markdown-блок: канонические значения и два коридора."""
     lines = ["| число | EVA (25 знаков) | глифы (31 знак) |", "|---|---|---|"]
     for k in ORDER:
-        lines.append("| %s | %s | %s |" % (TITLES[k], num(k, canon.EVA[k]),
-                                            num(k, canon.GLYPH[k])))
+        lines.append(f"| {TITLES[k]} | {num(k, canon.EVA[k])} | {num(k, canon.GLYPH[k])} |")
     lines += ["", "| мерка | ядро (приёмка) | полный разброс |", "|---|---|---|"]
     for k in ORDER:
         if k not in canon.CORE_BAND:
             continue
         lo, hi = canon.CORE_BAND[k]
         slo, shi = canon.SPREAD[k]
-        lines.append("| %s | %s | %s |" % (
-            TITLES[k], rng(k, lo, hi), rng(k, slo, shi)))
+        lines.append(f"| {TITLES[k]} | {rng(k, lo, hi)} | {rng(k, slo, shi)} |")
     lines += ["", "`типы` в приёмку не входят: растут с объёмом текста.",
               "Топ-10 — доля десяти самых частых пар знаков; продолжения — `2^H`",
               "первого знака слова при условии последнего знака предыдущего."]

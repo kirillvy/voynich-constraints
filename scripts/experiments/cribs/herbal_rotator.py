@@ -13,6 +13,7 @@
 Запуск: ./run -m scripts.experiments.cribs.herbal_rotator
 """
 import collections
+import itertools
 import json
 import random
 import re
@@ -26,7 +27,7 @@ from scripts.lib.out import results as R
 from scripts.lib.text import inventory as _inv
 
 NAME = "herbal_rotator"
-STOP = set(["et", "in", "est", "sunt", "cum", "que", "qui", "quae", "quod", "uel", "vel", "ex", "ad", "eius", "non", "sed", "aut", "per", "pro", "si", "ut", "enim", "autem", "de", "a", "ab", "ac", "atque", "nec", "neque", "quo", "qua", "quibus", "cui", "cuius", "pars", "parte", "partes", "usque", "etiam", "tum", "tamen", "ergo", "ideo", "ita", "sic", "super", "sub", "inter", "intra", "post", "ante", "circa", "contra", "sine", "apud", "ob", "propter", "quam", "quando", "ubi", "unde", "qua", "his", "haec", "hoc", "huius", "huic", "hos", "has"])
+STOP = {"et", "in", "est", "sunt", "cum", "que", "qui", "quae", "quod", "uel", "vel", "ex", "ad", "eius", "non", "sed", "aut", "per", "pro", "si", "ut", "enim", "autem", "de", "a", "ab", "ac", "atque", "nec", "neque", "quo", "qua", "quibus", "cui", "cuius", "pars", "parte", "partes", "usque", "etiam", "tum", "tamen", "ergo", "ideo", "ita", "sic", "super", "sub", "inter", "intra", "post", "ante", "circa", "contra", "sine", "apud", "ob", "propter", "quam", "quando", "ubi", "unde", "his", "haec", "hoc", "huius", "huic", "hos", "has"}
 KEY = re.compile(r"\b(puluis|puluer|pulver|potio|potus|bibenda|sucus|emplastr|"
                  r"unguent|decoct|dosis|cataplasm|oximel|syrup)\w*", re.IGNORECASE)
 ONSET = _inv.ONS_CIPHER
@@ -50,7 +51,7 @@ def coda(w):
 
 def source(words):
     table = collections.defaultdict(collections.Counter)
-    for a, b in zip(words, words[1:]):
+    for a, b in itertools.pairwise(words):
         table[coda(a)][onset(b)] += 1
     return table
 
@@ -132,8 +133,8 @@ def main():
     names = {"types": "типы", "hapax": "гапакс", "length": "длина", "h2": "h2",
              "succ": "продолжения", "top10": "топ-10", "within": "внутри", "boundary": "стык"}
     out_md = ["# Ротатор на односимвольных кодах: слоги + таблица стыка", "",
-              f"Таблица оценена по {len(words)} словам оптимизированного Tractatus. "
-              f"Подобрано: доля переходов {pt}, сглаживание {al}, голос хвоста {pv}.", "",
+              (f"Таблица оценена по {len(words)} словам оптимизированного Tractatus. "
+              f"Подобрано: доля переходов {pt}, сглаживание {al}, голос хвоста {pv}."), "",
               "| мера | ротатор | рукопись, травник |", "|---|---|---|"]
     for k in ("hapax", "length", "h2", "succ", "top10", "within", "boundary"):
         out_md.append(f"| {names[k]} | {m[k]:.2f} | {man[k]:.2f} |")

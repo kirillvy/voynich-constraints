@@ -169,12 +169,12 @@ def main():
         "Скрипт: `scripts/experiments/cribs/crib_labels.py`.",
         f"Подписи «банок»: {len(labels)} штук, названий: {len(names)}.",
         "",
-        f"Модель «подпись = целое название»: кандидатов мин {min(counts)}, "
+        (f"Модель «подпись = целое название»: кандидатов мин {min(counts)}, "
         f"медиана {int(statistics.median(counts))}, макс {max(counts)}, "
-        f"решений {len(sols)}.",
-        f"Модель «подпись = начало названия»: кандидатов мин {min(counts_p)}, "
+        f"решений {len(sols)}."),
+        (f"Модель «подпись = начало названия»: кандидатов мин {min(counts_p)}, "
         f"медиана {int(statistics.median(counts_p))}, макс {max(counts_p)}, "
-        f"решений {len(sols_p)}.",
+        f"решений {len(sols_p)}."),
         "",
     ]
     if not sols and not sols_p:
@@ -195,14 +195,14 @@ def main():
             "",
         ]
     null_labels = scramble(labels, rng)
-    ns, nc = solve(null_labels, names)
-    ns_p, nc_p = solve(null_labels, names, prefix=True)
+    ns, _nc = solve(null_labels, names)
+    ns_p, _nc_p = solve(null_labels, names, prefix=True)
     lines += [
         "## Нулевой контроль",
         "",
         "Подписи с переименованными знаками (та же структура повторов):",
-        f"«целое название» — решений {len(ns)}, "
-        f"«начало названия» — решений {len(ns_p)}.",
+        (f"«целое название» — решений {len(ns)}, "
+        f"«начало названия» — решений {len(ns_p)}."),
         "Если у настоящих подписей столько же решений, криб на них не",
         "опирается на язык — сигнала нет.",
         "",

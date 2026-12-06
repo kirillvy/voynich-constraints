@@ -23,7 +23,7 @@ from scripts.lib.out import results as R
 N = 800
 K = 200
 SEEDS = (1, 2, 3)
-BEST = dict(c=200, eps=0.10, share=0.35)
+BEST = {"c": 200, "eps": 0.10, "share": 0.35}
 KEYS = tuple(canon.CORE_BAND)
 
 
@@ -82,8 +82,7 @@ def main():
             m["succ"], m["top10"], m["within"], m["boundary"]))
     md += ["", "| мерка | разброс разделов (полный объём) | разброс (800 токенов) |", "|---|---|---|"]
     for k in KEYS:
-        md.append("| %s | %.3f | %.3f |" % (k, spread([full[s][k] for s in full]),
-                                            spread([win[s][k] for s in win])))
+        md.append(f"| {k} | {spread([full[s][k] for s in full]):.3f} | {spread([win[s][k] for s in win]):.3f} |")
 
     md += ["", "## Устройство в коридоре режимов (800 токенов)", "",
            "| раздел | общий список | своя таблица и список |", "|---|---|---|"]

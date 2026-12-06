@@ -215,9 +215,8 @@ class SlimGroupMorpher:
             return result
         if length > 1:
             doit = True
-            if group.contains_gallow():
-                if self.rng.rand(100) < 90:
-                    doit = False
+            if group.contains_gallow() and self.rng.rand(100) < 90:
+                doit = False
             if doit:
                 for _ in range(5):
                     if is_paragraph_initial:
@@ -307,13 +306,12 @@ class SlimGroupMorpher:
 
     def _base_combine(self, source_groups):
         group1, group2 = source_groups[0], source_groups[1]
-        if group1.token_count() == 2 or (
+        if (group1.token_count() == 2 or (
                 group1.token_count() == 1
-                and group1.glyph_group in COMBINABLE):
-            if self.rng.rand(100) < 60:
-                combined = self.self_combine(group1)
-                if combined != group1:
-                    return combined
+                and group1.glyph_group in COMBINABLE)) and self.rng.rand(100) < 60:
+            combined = self.self_combine(group1)
+            if combined != group1:
+                return combined
 
         tokens2 = self.choose_subgroups(group2)
         if tokens2:
@@ -364,9 +362,8 @@ class SlimGroupMorpher:
         last_new = new_tokens[-1]
         ingroup = replace_ingroup_glyph(last_new)
         final = replace_group_final_glyph(last_new)
-        if last_new != final:
-            if self.rng.rand(100) < 80:
-                new_tokens[-1] = final
+        if last_new != final and self.rng.rand(100) < 80:
+            new_tokens[-1] = final
         if last_new != ingroup:
             echo[-1] = ingroup
         if (self._before("k", first) and self._before(last_new, "k")):
@@ -420,7 +417,7 @@ class SlimGroupMorpher:
                     rand = self.rng.rand(100)
                     if second.startswith("a") and rand < 50:
                         tokens[0] = "d"
-                    if (second.startswith("e") or second.startswith("o")) \
+                    if (second.startswith(("e", "o"))) \
                             and rand < 50:
                         tokens[0] = "ch"
                 return GlyphGroup(tokens, "DELETE")

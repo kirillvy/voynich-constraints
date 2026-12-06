@@ -16,8 +16,8 @@ NAME = "core_vs_private"
 
 
 def profile(rows, carrier, private_max, core_min):
-    agg = {g: dict(n=0, ln=0, first=0, last=0, p0=0, o=0, q=0,
-                   dy=0, m=0)
+    agg = {g: {"n": 0, "ln": 0, "first": 0, "last": 0, "p0": 0, "o": 0, "q": 0,
+                   "dy": 0, "m": 0}
            for g in ("private", "bridge", "core")}
     for r, toks in rows:
         for i, w in enumerate(toks):
@@ -80,7 +80,7 @@ def main():
     for w in set().union(*vocab.values()):
         carrier[w] = sum(1 for s in vocab if w in vocab[s])
 
-    per = {c: dict(n=0, ln=0, first=0, last=0, p0=0, o=0, q=0, dy=0, m=0)
+    per = {c: {"n": 0, "ln": 0, "first": 0, "last": 0, "p0": 0, "o": 0, "q": 0, "dy": 0, "m": 0}
            for c in range(1, 9)}
     for r, toks in rows:
         for i, w in enumerate(toks):
@@ -99,13 +99,13 @@ def main():
             a["m"] += w.endswith("m")
     md = ["# Приватные слова против ядра", "",
           "## По числу разделов-носителей", "",
-          "| носителей | вхождений | длина | край строки | первое в абзаце | "
-          "на o | на q | на dy | на m |",
+          ("| носителей | вхождений | длина | край строки | первое в абзаце | "
+          "на o | на q | на dy | на m |"),
           "|---|---|---|---|---|---|---|---|---|"]
     for c in range(1, 9):
         a = per[c]
         n = max(a["n"], 1)
-        edge = 100 * (a["first"] + a["last"] - (a["n"] if False else 0)) / n
+        100 * (a["first"] + a["last"] - (a["n"] if False else 0)) / n
         md.append(f"| {c} | {a['n']} | {a['ln']/n:.2f} | "
                   f"{100*(a['first']+a['last'])/n:.1f}% | "
                   f"{100*a['p0']/n:.1f}% | {100*a['o']/n:.1f}% | "

@@ -58,8 +58,8 @@ def main() -> None:
                 f"от {vals[0]} до {vals[-1]}")
 
     lines = ["# Травник: объём страницы и статьи", "",
-             f"Страниц: {len(per_page)}, слов: {sum(len(w) for w in page_words.values())}, "
-             f"статей (абзацев): {len(paras)}.", "",
+             (f"Страниц: {len(per_page)}, слов: {sum(len(w) for w in page_words.values())}, "
+             f"статей (абзацев): {len(paras)}."), "",
              "## Слова на страницу", "",
              f"Распределение: {stat([n for _, n in per_page])}.", "",
              "| страница | слов |", "|---|---|"]

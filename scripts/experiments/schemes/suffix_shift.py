@@ -14,6 +14,7 @@
 Запуск: ./run -m scripts.experiments.schemes.suffix_shift
 """
 import collections
+import itertools
 import statistics
 
 from scripts.lib.core import metrics as C
@@ -24,7 +25,7 @@ from scripts.lib.out import tables as T
 
 SEEDS = (1, 2, 3)
 N = 4100
-BEST = dict(c=200, eps=0.10, share=0.35)
+BEST = {"c": 200, "eps": 0.10, "share": 0.35}
 TOPSUF = 16
 
 
@@ -38,7 +39,7 @@ def build(toks):
     known = set(top)
     cls = lambda w: suffix_class(w) if suffix_class(w) in known else "other"
     table = collections.defaultdict(collections.Counter)
-    for w1, w2 in zip(toks, toks[1:]):
+    for w1, w2 in itertools.pairwise(toks):
         table[cls(w1)][w2[0]] += 1
     probs = {k: {y: c / sum(v.values()) for y, c in v.items()}
              for k, v in table.items()}
@@ -65,7 +66,7 @@ def main():
     base = [run(s, "last") for s in SEEDS]
     suf = [run(s, "suffix") for s in SEEDS]
     canon = C.metrics([to_glyphs(w) for w in corpus.manuscript()])
-    head = dict(first="вариант", pre_head=["зерно"])
+    head = {"first": "вариант", "pre_head": ["зерно"]}
     md = [
         "# Индекс стыка — окончание слова",
         "",

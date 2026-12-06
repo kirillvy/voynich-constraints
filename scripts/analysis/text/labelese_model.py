@@ -24,7 +24,7 @@ from scripts.lib.core.target import to_glyphs
 from scripts.lib.out import corpus, device
 from scripts.lib.out import results as R
 
-BEST = dict(c=200, eps=0.10, share=0.35)
+BEST = {"c": 200, "eps": 0.10, "share": 0.35}
 SEEDS = (1, 2, 3)
 
 

@@ -20,7 +20,7 @@ from scripts.lib.out import tables as T
 NAME = "decay"
 TAUS = (None, 60, 30, 25, 15)
 SEEDS = (1, 2, 3)
-KW = dict(eps=0.10, share=0.35, c=200, reset=True)
+KW = {"eps": 0.10, "share": 0.35, "c": 200, "reset": True}
 
 
 def pair_mi(pairs):
@@ -66,10 +66,10 @@ def main():
     for name, m, ins, acr in rows:
         cells = [T.cell(k, m[k]) for k in T.HEAD]
         lines.append(f"| {name} | {ins:.3f} | {acr:+.3f} | " + " | ".join(cells) + " |")
-    lines.append("| рукопись | %.3f | %.3f | " % (0.141, 0.010) +
+    lines.append(f"| рукопись | {0.141:.3f} | {0.010:.3f} | " +
                  " | ".join(T.cell(k, man[k]) for k in T.HEAD) + " |")
     lines += ["", "## Вывод", "",
-              "Без затухания стык %s — в ядре; при tau=60 и меньше стык падает" % T.cell("boundary", rows[0][1]["boundary"]),
+              "Без затухания стык {} — в ядре; при tau=60 и меньше стык падает".format(T.cell("boundary", rows[0][1]["boundary"])),
               "до 0,114 и ниже — уже вне ядра (нижняя граница 0,117), при этом",
               "внутрисловная связь (MI) падает с 0,17 до 0,11 при 0,141 у рукописи.",
               "Затухание не воспроизводит профиль и уводит стык из коридора —",

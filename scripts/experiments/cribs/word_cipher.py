@@ -141,7 +141,7 @@ def rank_variants(n_var=4):
     latin = [w for w, _ in counts.most_common()]
     back = {}
     variants = {}
-    rng0 = random.Random(7)
+    random.Random(7)
     for w in latin:
         seed = int(hashlib.md5(w.encode()).hexdigest()[:8], 16)
         rng = random.Random(seed)
@@ -187,7 +187,7 @@ def rank_variants(n_var=4):
 
 
 def write_rank():
-    m, ok, seq, enc, variants, back = rank_variants()
+    m, ok, seq, enc, variants, _back = rank_variants()
     md = ["# Ранг-шифр с выбором кода по стыку", "",
           f"Обратимость: {100*ok/len(seq):.1f}%; вариантов на слово: {len(variants[seq[0]])}.", "",
           "| мера | шифртекст | травник | рукопись |", "|---|---|---|---|"]

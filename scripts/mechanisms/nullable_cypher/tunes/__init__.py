@@ -24,7 +24,7 @@ class Narrow:
                                "ed", "ee", "eo", "ok", "ot", "dy"]
 
     def apply(self, words):
-        allowed = set(self.pairs)
+        set(self.pairs)
         out = []
         for w in words:
             out.append(w)

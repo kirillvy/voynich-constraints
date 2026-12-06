@@ -13,6 +13,7 @@
     ./run -m scripts.mechanisms.generators.twolevel
 """
 import collections
+import itertools
 
 from scripts.lib.core import metrics as C
 from scripts.lib.out import corpus, results
@@ -29,7 +30,7 @@ def glue_pairs(words, k):
     """Склеивает k самых частых пар букв в один знак; пары выбираются по частоте."""
     pairs = collections.Counter()
     for w in words:
-        for a, b in zip(w, w[1:]):
+        for a, b in itertools.pairwise(w):
             pairs[a + b] += 1
     chosen = [p for p, _ in pairs.most_common(k)]
     subs = {p: chr(0xE000 + i) for i, p in enumerate(chosen)}
@@ -70,8 +71,7 @@ def main():
         out = [title, "", "| вариант | длина | h2 | продолж | топ-10 | внутри | стык |",
                "|---|---|---|---|---|---|---|"]
         for name, m in rs:
-            out.append("| %s | %.2f | %.2f | %.2f | %.1f%% | %.2f | %.3f |"
-                       % (name, m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]))
+            out.append("| {} | {:.2f} | {:.2f} | {:.2f} | {:.1f}% | {:.2f} | {:.3f} |".format(name, m["length"], m["h2"], m["succ"], m["top10"], m["within"], m["boundary"]))
         return out
 
     lines = ["# Склейка пар и сжатие алфавита: пересчёт на единой линейке", "",

@@ -43,8 +43,7 @@ class JavaMap:
 
     def __iter__(self):
         for bucket in self._buckets:
-            for key in bucket:
-                yield key
+            yield from bucket
 
     def items(self):
         for key in self:

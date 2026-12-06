@@ -64,7 +64,7 @@ def _parse_args(argv):
             stitch = float(argv[i + 1])
             i += 2
         else:
-            raise SystemExit("неизвестный аргумент %r (см. --help)" % key)
+            raise SystemExit(f"неизвестный аргумент {key!r} (см. --help)")
     return lines, seed, limit, stitch
 
 
@@ -95,15 +95,15 @@ def main(argv=None):
     if reference:
         port = rows[1][1]
         jar = rows[0][1]
-        deltas = ["%s %+.1f%%" % (T.HEAD[key], _percent(port[key], jar[key]))
+        deltas = [f"{T.HEAD[key]} {_percent(port[key], jar[key]):+.1f}%"
                   for key in T.METRICS]
         rep.note("порт vs джар:", ", ".join(deltas))
 
     eva = C.metrics(words[:taken])
     rep.note("EVA-линейка порта:", " ".join(
-        "%s=%.3f" % (T.HEAD[key], eva[key]) for key in T.METRICS))
+        f"{T.HEAD[key]}={eva[key]:.3f}" for key in T.METRICS))
     rep.note("EVA-линейка рукописи:", " ".join(
-        "%s=%.3f" % (T.HEAD[key], canon.EVA[key]) for key in T.METRICS))
+        f"{T.HEAD[key]}={canon.EVA[key]:.3f}" for key in T.METRICS))
     return rows
 
 

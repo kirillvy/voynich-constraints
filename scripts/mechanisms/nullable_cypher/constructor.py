@@ -21,7 +21,7 @@ def encode(words):
 
 def decode(word, tables):
     """Обратный разбор: префикс + [ядро] + окончание по тем же таблицам."""
-    vocab, P, E, Cc, T1, T2, T3, T4, T7 = tables
+    _vocab, P, E, Cc, _T1, _T2, _T3, _T4, _T7 = tables
     for p in sorted(P, key=len, reverse=True):
         if not word.startswith(p) or len(word) == len(p):
             continue

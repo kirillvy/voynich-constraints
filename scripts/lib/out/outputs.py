@@ -48,6 +48,11 @@ KNOWN = {
     os.path.join("data", "notes"): {"summa_perfectionis.md"},
 }
 
+# свободные имена, которые всё же считаются известными (например, копии словаря)
+KNOWN_PATTERNS = {
+    os.path.join("data", "annotations"): ("vocabulary-*.tsv",),
+}
+
 def path(name, section):
     """Путь записи в results/<section>/<name> (для data — results/data)."""
     return R.path(section, name)

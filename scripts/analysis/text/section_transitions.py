@@ -11,6 +11,7 @@
 Запуск: ./run -m scripts.analysis.text.section_transitions
 """
 import collections
+import itertools
 import json
 import multiprocessing as mp
 import re
@@ -23,7 +24,7 @@ from scripts.lib.out import results as R
 from scripts.lib.text.regexes import PUNCT, TAGS
 
 SEEDS = (1, 2)
-BEST = dict(c=200, eps=0.10, share=0.35)
+BEST = {"c": 200, "eps": 0.10, "share": 0.35}
 MIN_TOK = 800
 KEYS = ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary")
 
@@ -46,7 +47,7 @@ def lines_by_section():
 def table(lines):
     cnt = collections.defaultdict(collections.Counter)
     for ws in lines:
-        for a, b in zip(ws, ws[1:]):
+        for a, b in itertools.pairwise(ws):
             cnt[a[-1]][b[0]] += 1
     return {k: {c: n / sum(v.values()) for c, n in v.items()} for k, v in cnt.items()}
 
@@ -71,8 +72,8 @@ def main():
         if len(toks) < MIN_TOK:
             continue
         cnt = collections.Counter(toks)
-        rows.append(dict(sect=sect, n=len(toks), ref=C.metrics(toks),
-                         tr=table(lines), lex=sorted(cnt.items(), key=lambda x: -x[1])))
+        rows.append({"sect": sect, "n": len(toks), "ref": C.metrics(toks),
+                         "tr": table(lines), "lex": sorted(cnt.items(), key=lambda x: -x[1])})
 
     tasks = []
     for r in rows:
@@ -91,14 +92,12 @@ def main():
         md += ["## %s (%d токенов)" % (r["sect"], r["n"]), "",
                "| | типы | гапакс | длина | h2 | продолж | топ-10 | внутри | стык | в коридоре |",
                "|---|---|---|---|---|---|---|---|---|---|"]
-        md.append("| рукопись | %d | %.1f%% | %.2f | %.2f | %.2f | %.1f%% | %.2f | %.3f | — |" % tuple(
-            [r["ref"]["types"], r["ref"]["hapax"], r["ref"]["length"], r["ref"]["h2"],
-             r["ref"]["succ"], r["ref"]["top10"], r["ref"]["within"], r["ref"]["boundary"]]))
+        md.append("| рукопись | %d | %.1f%% | %.2f | %.2f | %.2f | %.1f%% | %.2f | %.3f | — |" % (r["ref"]["types"], r["ref"]["hapax"], r["ref"]["length"], r["ref"]["h2"],
+             r["ref"]["succ"], r["ref"]["top10"], r["ref"]["within"], r["ref"]["boundary"]))
         for variant in ("общая", "+таблица", "+таблица+список"):
             m, hit = got[(r["sect"], variant)]
-            md.append("| %s | %d | %.1f%% | %.2f | %.2f | %.2f | %.1f%% | %.2f | %.3f | %d/7 |" % tuple(
-                [variant, m["types"], m["hapax"], m["length"], m["h2"], m["succ"],
-                 m["top10"], m["within"], m["boundary"], hit]))
+            md.append("| %s | %d | %.1f%% | %.2f | %.2f | %.2f | %.1f%% | %.2f | %.3f | %d/7 |" % (variant, m["types"], m["hapax"], m["length"], m["h2"], m["succ"],
+                 m["top10"], m["within"], m["boundary"], hit))
         md.append("")
 
     md += ["## Вывод", "",

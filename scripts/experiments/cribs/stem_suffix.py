@@ -43,13 +43,13 @@ def main():
         st[a] += 1
         su[b] += 1
     gl = collections.Counter()
-    for a_, n_ in st.items():
+    for a_ in st:
         for ch in a_:
             gl[ch] += 1
     md = ["# Границы по повторяемости", "",
           f"Покрытие: типов {len(choice)} из {len(types)} ({100*len(choice)/len(types):.0f}%),",
-          f"токенов {sum(1 for t in toks if t in choice)} из {len(toks)} "
-          f"({100*sum(1 for t in toks if t in choice)/len(toks):.0f}%).", "",
+          (f"токенов {sum(1 for t in toks if t in choice)} из {len(toks)} "
+          f"({100*sum(1 for t in toks if t in choice)/len(toks):.0f}%)."), "",
           f"Основ **{len(st)}**, суффиксов **{len(su)}**.", "",
           "| суффикс | типов |", "|---|---|"]
     for s, n in su.most_common(10):
@@ -63,7 +63,7 @@ def main():
            "Граница — не «один глиф-ядро», а повторяемость частей в разных словах;",
            "поэтому короткие слова вроде `daiin` разбираются как d + aiin."]
     var = collections.defaultdict(set)
-    for t_, (a_, b_) in choice.items():
+    for (a_, b_) in choice.values():
         var[a_].add(b_)
     hist = collections.Counter(len(v) for v in var.values())
     md += ["", "## Вариативность", "",

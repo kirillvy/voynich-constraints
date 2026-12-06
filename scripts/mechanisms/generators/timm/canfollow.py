@@ -70,12 +70,10 @@ class CurveLineCanFollow:
 
     def can_follow_before(self, glyph_to_add, group2, resulting=None):
         """Можно ли поставить `glyph_to_add` перед `group2`."""
-        if glyph_to_add in ALL_COMBINABLE:
-            if group2.startswith(AOY):
-                return True
-        if self._starts_with_combinable(group2):
-            if glyph_to_add.endswith(RMNG):
-                return True
+        if glyph_to_add in ALL_COMBINABLE and group2.startswith(AOY):
+            return True
+        if self._starts_with_combinable(group2) and glyph_to_add.endswith(RMNG):
+            return True
         if glyph_to_add and group2.startswith(glyph_to_add):
             return False
 
@@ -87,14 +85,9 @@ class CurveLineCanFollow:
         if kind == "EMPTY":
             return group2.startswith(START_GLYPHS)
         if kind == "LINE":
-            return (group2.startswith(LC_TOKENS)
-                    or group2.startswith(L_FINAL_TOKENS)
-                    or group2.startswith(LL_TOKENS))
+            return (group2.startswith(LC_TOKENS + L_FINAL_TOKENS + LL_TOKENS))
         if kind == "CURVE":
-            return (group2.startswith(CC_TOKENS)
-                    or group2.startswith(CL_TOKENS)
-                    or group2.startswith(C_FINAL_TOKENS)
-                    or group2.startswith(GALLOWS))
+            return (group2.startswith(CC_TOKENS + CL_TOKENS + C_FINAL_TOKENS + GALLOWS))
         if kind == "GALLOW":
             return group2.startswith(AFTER_GALLOW)
         if kind == "FINAL":
@@ -103,12 +96,10 @@ class CurveLineCanFollow:
 
     def can_follow_after(self, group1, glyph_to_add, resulting=None):
         """Можно ли поставить `glyph_to_add` после `group1`."""
-        if glyph_to_add in ALL_COMBINABLE:
-            if group1.endswith(RMNG):
-                return True
-        if self._ends_with_combinable(group1):
-            if glyph_to_add.startswith(AOY):
-                return True
+        if glyph_to_add in ALL_COMBINABLE and group1.endswith(RMNG):
+            return True
+        if self._ends_with_combinable(group1) and glyph_to_add.startswith(AOY):
+            return True
         if glyph_to_add and group1.endswith(glyph_to_add):
             return False
 
@@ -120,11 +111,9 @@ class CurveLineCanFollow:
         if kind == "EMPTY":
             return group1.endswith(FINAL_GLYPHS)
         if kind == "LINE":
-            return group1.endswith(LL_TOKENS) or group1.endswith(CL_TOKENS)
+            return group1.endswith(LL_TOKENS + CL_TOKENS)
         if kind == "CURVE":
-            return (group1.endswith(CC_TOKENS)
-                    or group1.endswith(LC_TOKENS)
-                    or group1.endswith(GALLOWS))
+            return (group1.endswith(CC_TOKENS + LC_TOKENS + GALLOWS))
         if kind == "GALLOW":
             return any((s == "" and group1 == s)
                        or (s != "" and group1.endswith(s))

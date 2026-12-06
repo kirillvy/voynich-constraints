@@ -15,6 +15,7 @@
 """
 from __future__ import annotations
 
+import itertools
 import random
 from pathlib import Path
 
@@ -96,7 +97,7 @@ def gallows_at_paragraph_start(lines):
     cont = [line for line in lines if not line["first"]]
     obs_head = sum(simple_gallows(line["toks"][0]) for line in head) / len(head)
     obs_cont = sum(simple_gallows(line["toks"][0]) for line in cont) / len(cont)
-    first_share = len(head) / len(lines)
+    len(head) / len(lines)
 
     rng = random.Random(SEED)
     null = []
@@ -119,7 +120,7 @@ def line_self_containment(lines):
     def count(seqs):
         shared = pairs = link = 0
         for seq in seqs:
-            for a, b in zip(seq, seq[1:]):
+            for a, b in itertools.pairwise(seq):
                 pairs += 1
                 shared += bool(set(a) & set(b))
                 link += bool(a and b and a[-1] == b[0])

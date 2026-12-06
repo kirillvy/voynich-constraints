@@ -63,7 +63,7 @@ def load_words(path):
     words = []
     for line in open(path, encoding="latin-1"):
         line = line.strip()
-        if not line or line.startswith("#") or line.startswith("@"):
+        if not line or line.startswith(("#", "@")):
             continue
         words.extend(line.split())
     return words

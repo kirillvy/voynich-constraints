@@ -57,7 +57,7 @@ def main():
     glyphs = list("ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456")  # 31 знак — размер алфавита
     rows = []
     for name in (corpus.CUCINA, corpus.MEDIT, corpus.MARTINO):
-        err, s, h1, h2, m = sweep(load(name), glyphs)
+        _err, s, h1, h2, m = sweep(load(name), glyphs)
         rows.append((name.split(".")[0], m, f"s={s} h1={h1} h2={h2}"))
     man = C.metrics(corpus.manuscript())
     lines = ["# Гибридный код: пересчёт на единой линейке", "",

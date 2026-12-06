@@ -78,8 +78,8 @@ def main():
           "|---|---|---|---|"]
     for g, n, share, top in lrows:
         md.append(f"| {g} | {n} | {100*share:.0f} | {top} |")
-    md += ["", f"Всего типов {ntypes}; в двух и более жанрах — "
-           f"{100*lshare:.0f}% текста (в основном `et`, `in`, `est`, `ad`, `cum`).", "",
+    md += ["", (f"Всего типов {ntypes}; в двух и более жанрах — "
+           f"{100*lshare:.0f}% текста (в основном `et`, `in`, `est`, `ad`, `cum`)."), "",
            "## Рукопись", "",
            "| раздел | своих типов | своих, % текста |", "|---|---|---|"]
     for name, n, share in sorted(mrows, key=lambda r: -r[2]):

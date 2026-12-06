@@ -104,8 +104,8 @@ def main():
           "| слово | латынь, на 1000 | CV | слово | рукопись, всего | CV |",
           "|---|---|---|---|---|---|"]
     for i in range(12):
-        lw, lc, lr, lcv_ = lrows[i]
-        mw, mc, mr, mcv_ = mrows[i]
+        lw, _lc, lr, lcv_ = lrows[i]
+        mw, mc, _mr, mcv_ = mrows[i]
         md.append(f"| `{lw}` | " + " / ".join(f"{r:.0f}" for r in lr) +
                   f" | {lcv_:.2f} | `{mw}` | {mc} | {mcv_:.2f} |")
     md += ["", f"Медиана CV по этим словам: латынь {lcv:.2f}, рукопись {mcv:.2f}.", "",
@@ -116,7 +116,7 @@ def main():
         md.append(f"| {g} (латынь) | {n} | {100*share:.0f} | " +
                   ", ".join(f"`{w}`" for w in top) + " |")
     for s in sorted(ms, key=lambda s: -mown[s][1]):
-        n, share, top, tok_own = mown[s]
+        n, share, top, _tok_own = mown[s]
         md.append(f"| {RU[s]} (рукопись) | {n} | {100*share:.0f} | " +
                   ", ".join(f"`{w}`" for w in top) + " |")
     R.write(R.STRUCTURE, f"{NAME}.md", "\n".join(md))

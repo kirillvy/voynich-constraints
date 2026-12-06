@@ -9,7 +9,8 @@ from scripts.lib.out import corpora, corpus
 
 
 def available_corpora():
-    return [(corpora.title(k), k) for k in corpora.keys() if corpora.exists(k)]
+    keys = corpora.keys()
+    return [(corpora.title(k), k) for k in keys if corpora.exists(k)]
 
 
 def label_tokens():

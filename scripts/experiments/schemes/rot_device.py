@@ -23,7 +23,7 @@ from scripts.lib.out import tables as T
 SEEDS = (1, 2, 3)
 KINDS = ("word", "pos", "inner")
 N = 4100
-BEST = dict(c=200, eps=0.10, share=0.35)
+BEST = {"c": 200, "eps": 0.10, "share": 0.35}
 
 
 def run(task):
@@ -31,8 +31,8 @@ def run(task):
     lines = device.gen(seed, nlines=N, rot=1 if kind else 0,
                        rot_kind=kind or "word", rot_step=1, **BEST)
     toks = [w for line in lines for w in line]
-    return dict(seed=seed, kind=kind, eva=C.metrics(toks),
-                glyph=C.metrics([to_glyphs(w) for w in toks]))
+    return {"seed": seed, "kind": kind, "eva": C.metrics(toks),
+                "glyph": C.metrics([to_glyphs(w) for w in toks])}
 
 
 def outside(m):
@@ -51,7 +51,7 @@ def main():
             done.append(res)
     done.sort(key=lambda r: ((r["kind"] or "base"), r["seed"]))
 
-    head = dict(first="вариант", pre_head=["зерно"], extra_head=["вне ядра"])
+    head = {"first": "вариант", "pre_head": ["зерно"], "extra_head": ["вне ядра"]}
     lines = [
         "# Третий слой: ротация знаков устройства", "",
         "Устройство из `device/` (`gen` с `rot=1`) дополнено сдвигом знаков по",

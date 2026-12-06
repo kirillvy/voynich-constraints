@@ -23,7 +23,7 @@ def main():
             toks += [w for w in re.split(r"[.\s,]+", r.get("text_clean") or "") if w]
     types = set(toks)
     pre, suf, core = collections.Counter(), collections.Counter(), collections.Counter()
-    cov = cov_t = nocore = 0
+    cov = cov_t = 0
     for t in toks:
         hit = False
         for k in range(1, len(t) - 1):

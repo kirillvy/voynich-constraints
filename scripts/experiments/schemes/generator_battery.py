@@ -35,8 +35,6 @@ def measure(make, seed=1, n=MANUSCRIPT_TOKENS, glyphs=True):
 
 def run(name, make, seed=1, n=MANUSCRIPT_TOKENS, glyphs=True):
     m, hits, spread, size = measure(make, seed=seed, n=n, glyphs=glyphs)
-    order = ["types", "hapax", "length", "h2", "succ", "top10",
-             "within", "boundary"]
     rows = [(name, m), ("рукопись", canon.EVA)]
     print(f"\n{name}: {len(hits)}/{len(canon.CORE_BAND)} в коридоре ядра "
           f"({', '.join(hits) or '—'}); {len(spread)}/{len(canon.SPREAD)} в полном "

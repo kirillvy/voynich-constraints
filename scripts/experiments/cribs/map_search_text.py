@@ -8,6 +8,7 @@
 Запуск: ./run -m scripts.experiments.cribs.map_search_text
 """
 import collections
+import itertools
 import json
 import math
 
@@ -29,7 +30,7 @@ def main():
     uni, bi = collections.Counter(), collections.Counter()
     for w in txt:
         t = "^" + w + "$"
-        for a, b in zip(t, t[1:]):
+        for a, b in itertools.pairwise(t):
             bi[(a, b)] += 1
             uni[a] += 1
 
@@ -53,7 +54,7 @@ def main():
         sc = n = 0
         for w in sample:
             t = "^" + "".join(m.get(c, "?") for c in w) + "$"
-            for a, b in zip(t, t[1:]):
+            for a, b in itertools.pairwise(t):
                 if a != "?" and b != "?":
                     sc += lp(a, b)
                     n += 1
@@ -73,14 +74,14 @@ def main():
     base = 0.0
     for w in txt[:1000]:
         t = "^" + w + "$"
-        base += sum(lp(a, b) for a, b in zip(t, t[1:])) / max(1, len(t) - 1)
+        base += sum(lp(a, b) for a, b in itertools.pairwise(t)) / max(1, len(t) - 1)
     base /= 1000
     hits = sum(1 for w in sample[:1000]
                if "".join(mp.get(c, "?") for c in w) in dic) / 1000
     md = ["# Подбор карты с оценкой по тексту", "",
           f"Знаков в выборке: {len(sym)}; слов: {len(sample)}; словарь: {len(dic)}.", "",
-          f"Среднее правдоподобие биграмм: расшифровка **{score(mp):.2f}**, "
-          f"сама латынь **{base:.2f}** — метрика не различает.",
+          (f"Среднее правдоподобие биграмм: расшифровка **{score(mp):.2f}**, "
+          f"сама латынь **{base:.2f}** — метрика не различает."),
           f"Словарных попаданий: **{100*hits:.1f}%** (у латыни 85–90%).", "",
           "Фрагмент расшифровки:", "", "```", " ".join(decoded), "```", "",
           "Если это читается — карта верная. Здесь не читается: подбор упирается",

@@ -56,7 +56,7 @@ class GlyphGroup:
         return hash(self.glyph_group)
 
     def __repr__(self):
-        return "GlyphGroup(%r, %s)" % (self.glyph_group, self.generate_type)
+        return f"GlyphGroup({self.glyph_group!r}, {self.generate_type})"
 
     def __len__(self):
         return len(self.glyph_group)

@@ -24,7 +24,7 @@ NAME = "syllable_generator"
 ONS = _inv.ONS_CIPHER                      # 13 начал, включая пустое
 VOW = _inv.VOW                          # 4 гласные
 COD = _inv.COD                          # 7 хвостов
-STOP = set(["et", "in", "est", "sunt", "cum", "que", "qui", "quae", "quod", "uel", "vel", "ex", "ad", "eius", "non", "sed", "aut", "per", "pro", "si", "ut", "enim", "autem", "de", "a", "ab", "ac", "atque", "nec", "neque", "quo", "qua", "quibus", "cui", "cuius", "pars", "parte", "partes", "usque", "etiam", "tum", "tamen", "ergo", "ideo", "ita", "sic", "super", "sub", "inter", "intra", "post", "ante", "circa", "contra", "sine", "apud", "ob", "propter", "quam", "quando", "ubi", "unde", "qua", "his", "haec", "hoc", "huius", "huic", "hos", "has"])
+STOP = {"et", "in", "est", "sunt", "cum", "que", "qui", "quae", "quod", "uel", "vel", "ex", "ad", "eius", "non", "sed", "aut", "per", "pro", "si", "ut", "enim", "autem", "de", "a", "ab", "ac", "atque", "nec", "neque", "quo", "qua", "quibus", "cui", "cuius", "pars", "parte", "partes", "usque", "etiam", "tum", "tamen", "ergo", "ideo", "ita", "sic", "super", "sub", "inter", "intra", "post", "ante", "circa", "contra", "sine", "apud", "ob", "propter", "quam", "quando", "ubi", "unde", "his", "haec", "hoc", "huius", "huic", "hos", "has"}
 
 
 def eight(tokens):
@@ -106,13 +106,13 @@ def main():
     e = h
     bad = [k for k, (lo, hi) in T.CORE_BAND.items() if not lo <= m[k] <= hi]
     out_md = ["# Слоговой генератор: слово из слоговых классов", "",
-              f"Начал {len(ons)}, гласных {len(VOW)}, хвостов {len(cod)}; "
-              f"слово — 1–2 слога; вход — описания Tractatus без служебных слов.", "",
+              (f"Начал {len(ons)}, гласных {len(VOW)}, хвостов {len(cod)}; "
+              f"слово — 1–2 слога; вход — описания Tractatus без служебных слов."), "",
               "| мера | генератор 30k | генератор 11,6k | рукопись, травник |",
               "|---|---|---|---|"]
     names = {"types": "типы", "hapax": "гапакс", "length": "длина", "h2": "h2",
              "succ": "продолжения", "top10": "топ-10", "within": "внутри", "boundary": "стык"}
-    for k, lo_hi in T.CORE_BAND.items():
+    for k in T.CORE_BAND:
         out_md.append(f"| {names[k]} | {m[k]:.2f} | {m11[k]:.2f} | {h[k]:.2f} |")
     out_md += ["", f"Вне ядра рукописи (канон): {len(bad)} из 7 ({', '.join(bad)}).",
                "Против травника: h2 совпадает точно (2,40), длина и внутри ниже,",

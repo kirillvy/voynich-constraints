@@ -44,7 +44,7 @@ def main():
     toks = corpus.manuscript()
     lengths = Counter(len(w) for w in toks)
     # длины слов: распределение само по себе
-    length_rows = [(f"{k} знаков", {"types": v, "hapax": 0, "length": 0, "h2": 0,
+    [(f"{k} знаков", {"types": v, "hapax": 0, "length": 0, "h2": 0,
                                    "succ": 0, "top10": 0, "within": 0, "boundary": 0})
                    for k, v in sorted(lengths.items())]
 
