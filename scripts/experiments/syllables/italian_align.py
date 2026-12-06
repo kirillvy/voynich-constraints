@@ -114,9 +114,8 @@ def syllables(letters: str, phone_syll: str) -> list[str] | None:
 
 def load_rows():
     import pandas as pd
-    with __import__("zipfile").ZipFile(ZIP) as z:
-        with z.open("StreSyl/STRESYL_DB.xls") as f:
-            df = pd.read_excel(f, sheet_name="database")
+    with __import__("zipfile").ZipFile(ZIP) as z, z.open("StreSyl/STRESYL_DB.xls") as f:
+        df = pd.read_excel(f, sheet_name="database")
     df = df.dropna(subset=["word", "PhoneSyll", "SumSylls"])
     df["orth"] = df["word"].str.lower().str.replace(r"[^a-z]", "", regex=True)
     return df[df["orth"].str.len() > 0]
