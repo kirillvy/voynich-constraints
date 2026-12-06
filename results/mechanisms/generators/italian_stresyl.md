@@ -2,7 +2,7 @@
 
 **Статус:** наблюдение. **ADR:** 0026.
 **Источник:** `data/third_party/stresyl.zip` — Sulpizio, Spinelli, Burani (2017),
-STRESYL, *Written Language & Literacy* 20(1), 80–103. Условия: `data/SOURCES.md` («Справочники»).
+STRESYL, *Written Language & Literacy* 20(1), 80–103, DOI 10.1075/wll.20.1.05sul; лицензии нет. Условия: `data/SOURCES.md` («Справочники»).
 **Команда:** `./run -m scripts.experiments.syllables.italian_gold --write`.
 **Скрипт:** `scripts/experiments/syllables/italian_gold.py`.
 

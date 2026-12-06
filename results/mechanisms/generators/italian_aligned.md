@@ -1,7 +1,7 @@
 # Итальянский золотой разбор: выравнивание STReSyl на буквы
 
 **Статус:** наблюдение. **ADR:** 0026.
-**Источник:** `data/third_party/stresyl.zip` (Sulpizio, Spinelli, Burani 2017).
+**Источник:** `data/third_party/stresyl.zip` (Sulpizio, Spinelli, Burani 2017), DOI 10.1075/wll.20.1.05sul; лицензии нет.
 **Команда:** `./run -m scripts.experiments.syllables.italian_align --write`.
 **Скрипт:** `scripts/experiments/syllables/italian_align.py`.
 

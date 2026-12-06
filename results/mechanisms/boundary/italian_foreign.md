@@ -1,7 +1,7 @@
 # Итальянский инвентарь на чужих корпусах и within рукописи
 
 **Статус:** наблюдение. **ADR:** 0026.
-**Источник единиц:** `data/third_party/stresyl.zip` (Sulpizio, Spinelli, Burani 2017).
+**Источник единиц:** `data/third_party/stresyl.zip` (Sulpizio, Spinelli, Burani 2017), DOI 10.1075/wll.20.1.05sul; лицензии нет — только локально.
 **Команда:** `./run -m scripts.experiments.syllables.italian_foreign --write`.
 **Скрипт:** `scripts/experiments/syllables/italian_foreign.py`.
 

@@ -1,7 +1,7 @@
 # Итальянский инвентарь на `cucina`: стык
 
 **Статус:** наблюдение. **ADR:** 0026.
-**Источник единиц:** `data/third_party/stresyl.zip` (Sulpizio, Spinelli, Burani 2017),
+**Источник единиц:** `data/third_party/stresyl.zip` (Sulpizio, Spinelli, Burani 2017), DOI 10.1075/wll.20.1.05sul; лицензии нет — только локально.
 train-половина выровненных словоформ.
 **Команда:** `./run -m scripts.experiments.syllables.italian_cucina --write`.
 **Скрипт:** `scripts/experiments/syllables/italian_cucina.py`.
