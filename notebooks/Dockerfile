@@ -1,5 +1,5 @@
 # JupyterLab-среда для ручных этапов (ADR-0013).
-# Собирать из корня репозитория: jupyter/build.sh
+# Собирать из корня репозитория: notebooks/build.sh
 FROM python:3.15-slim
 
 ARG UID=1000
@@ -22,7 +22,7 @@ RUN python -m venv "${VENV}" \
  && "${VENV}/bin/pip" install -r /tmp/requirements.txt \
  && rm /tmp/requirements.txt
 
-COPY jupyter/start-lab.sh /usr/local/bin/start-lab.sh
+COPY notebooks/start-lab.sh /usr/local/bin/start-lab.sh
 RUN chmod 0755 /usr/local/bin/start-lab.sh
 
 WORKDIR /work

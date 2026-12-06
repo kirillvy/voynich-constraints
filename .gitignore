@@ -15,5 +15,5 @@ results/raw/
 **/.ipynb_checkpoints/
 .docker-config/
 .jupyter-test/
-jupyter/*.log
+notebooks/*.log
 Untitled*.ipynb

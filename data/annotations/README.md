@@ -50,7 +50,7 @@
 ## Словарь этапа 1 (`vocabulary.tsv`)
 
 Решения модуля 1 ADR-0013: `type, prefix, core, ending, meaning, confidence,
-source, pages, updated`. Пишется ноутбуком `jupyter/01_dictionary.ipynb`
+source, pages, updated`. Пишется ноутбуком `notebooks/01_dictionary.ipynb`
 (одна строка на тип EVA). Пустой `meaning` — решения нет; `confidence`:
 `unknown`/`guess`/`confirmed`; `pages` пересчитываются при каждой записи.
 `git diff` этого файла — журнал: что решено, когда и с каким источником.
@@ -59,3 +59,13 @@ source, pages, updated`. Пишется ноутбуком `jupyter/01_dictionar
 формат; ноутбук позволяет переключаться между ними, не затирая основной.
 `deferred.tsv` (`type, note, updated`) — отложенные слова: они скрыты из потока,
 но не удалены и возвращаются кнопкой «Вернуть из отложенных».
+
+
+## Решения о полном разложении (`decompositions.tsv`)
+
+Словарь хранит три поля (`prefix/core/ending`) и не выражает разбор из
+четырёх слогов. Поэтому выбранный полный разбор пишется отдельно:
+`type, decomposition, note, updated`, слоги через `·` (`ch·edy`). Его собирает
+`notebooks/01b_ambiguity.ipynb` — дашборд спорных разборов; словарь и его значения
+этот файл не меняет. `decomposition` должен складываться в `type`; повторная
+запись перезаписывает решение.

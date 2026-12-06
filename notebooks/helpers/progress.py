@@ -10,11 +10,44 @@
 """
 from __future__ import annotations
 
-from .config import GATE, VOCAB_PATH
-from .styles import STYLE
-from .records import type_meta, words
-from .storage import deferred_words, vocabulary
-from .syllables import decompose, learned_units
+from notebooks.helpers.config import GATE, VOCAB_PATH
+from notebooks.helpers.styles import STYLE
+from notebooks.helpers.config import DEFERRED_PATH
+from notebooks.helpers.records import type_meta, words
+from notebooks.helpers.storage import deferred_words, vocabulary
+from notebooks.helpers.syllables import decompose, learned_units
+
+
+def unresolved(line_type="paragraph", limit=None, include_deferred=False,
+               voc=None, path=VOCAB_PATH, deferred_path=DEFERRED_PATH):
+    """Типы, которые ещё не собираются из размеченных слогов.
+
+    Это не то же самое, что `records.unsplit`: слово может быть без
+    собственного разбора, но уже раскладываться на известные слоги. Здесь —
+    только те, для которых разложения нет; порядок — по частоте.
+    """
+    voc = voc if voc is not None else vocabulary(path)
+    units = learned_units(voc)
+    cnt = words(line_type=line_type)
+    deferred = deferred_words(deferred_path)
+    out = [(w, n) for w, n in cnt.items()
+           if (include_deferred or w not in deferred)
+           and (not units or decompose(w, units) is None)]
+    out.sort(key=lambda x: (-x[1], x[0]))
+    return out[:limit] if limit else out
+
+
+def next_unresolved(word=None, line_type="paragraph", include_deferred=False,
+                    path=VOCAB_PATH, deferred_path=DEFERRED_PATH):
+    """Следующий неразложенный тип после `word` — для кнопки карточки."""
+    rows = unresolved(line_type=line_type, include_deferred=include_deferred,
+                      path=path, deferred_path=deferred_path)
+    if not rows:
+        return None
+    order = [w for w, _ in rows]
+    if word in order:
+        return order[(order.index(word) + 1) % len(order)]
+    return order[0]
 
 
 def decomposition_stats(voc=None, line_type="paragraph"):

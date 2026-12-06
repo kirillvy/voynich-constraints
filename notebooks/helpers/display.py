@@ -7,14 +7,16 @@ from __future__ import annotations
 
 import html
 
-from .config import CONFIDENCE_RU
-from .records import (
+from notebooks.helpers.config import CONFIDENCE_RU
+from notebooks.helpers.records import (
+    containing,
     line_record,
     section_title,
+    type_meta,
     word_stats,
 )
-from .storage import vocabulary
-from .syllables import (
+from notebooks.helpers.storage import vocabulary
+from notebooks.helpers.syllables import (
     decompose,
     glyphs,
     learned_units,
@@ -22,7 +24,7 @@ from .syllables import (
     split_text,
 )
 
-from .styles import STYLE as _STYLE
+from notebooks.helpers.styles import STYLE as _STYLE
 
 
 
@@ -69,8 +71,38 @@ def split_check_html(word, prefix="", core="", ending="", voc=None):
             f'· разрез: <code>{html.escape(res["marked"])}</code> · {verdict}{extra}</p></div>')
 
 
-def word_card_html(word, line_type="paragraph", voc=None):
-    """Карточка слова: частоты, позиции, соседи, примеры строк."""
+def _similar_html(word, syllables, line_type: str | None, limit=8):
+    """Таблицы «кто ещё содержит это слово / его слог»."""
+    meta = type_meta(line_type or "")
+    fragments = [("слово", word)]
+    fragments += [(f"слог {p}", p) for p in syllables if p and p != word]
+    blocks = []
+    for label, frag in fragments:
+        rows = containing(frag, line_type=line_type, exclude={word})
+        if not rows:
+            continue
+        total = len(rows)
+        block = [
+            f'<p>содержат {label} <code>{html.escape(frag)}</code> '
+            f'<span class="dim">— типов: {total}; показаны {min(limit, total)}</span></p>',
+            "<table><tr><th>слово</th><th>частота</th><th>разделы</th>"
+            "<th>страницы</th></tr>",
+        ]
+        for w, n in rows[:limit]:
+            m = meta.get(w, {})
+            secs = ", ".join(section_title(s) for s in sorted(m.get("sections", ())))
+            pages = sorted(m.get("pages", ()))
+            page_txt = ", ".join(pages[:4]) + (" …" if len(pages) > 4 else "")
+            block.append(
+                f'<tr><td><code>{html.escape(w)}</code></td><td>{n}</td>'
+                f'<td>{html.escape(secs)}</td><td>{html.escape(page_txt)}</td></tr>')
+        block.append("</table>")
+        blocks.append("".join(block))
+    return "".join(blocks)
+
+
+def word_card_html(word, line_type: str | None = "paragraph", voc=None, syllables=None):
+    """Карточка слова: разбор, похожие формы, частоты и примеры строк."""
     lt = line_type or None
     st = word_stats(word, line_type=lt)
     note = ""
@@ -99,6 +131,16 @@ def word_card_html(word, line_type="paragraph", voc=None):
                      f'<code>{html.escape("·".join(seg))}</code></p>')
     else:
         parts.append('<p class="dim">целиком из размеченных слогов пока не собирается</p>')
+    if syllables is None:
+        syllables = ((e or {}).get("prefix"), (e or {}).get("core"),
+                     (e or {}).get("ending"))
+    syllables = [s for s in syllables if s]
+    similar = _similar_html(word, syllables, lt)
+    if similar:
+        parts.append("<h4>Похожие слова</h4>"
+                     '<p class="dim">Не контекст: другие формы с этим словом '
+                     "или его слогом. Частота — в выбранном слое строк.</p>")
+        parts.append(similar)
     secs = ", ".join(f"{section_title(s)} {n}" for s, n in st["by_section"].most_common())
     pos = ", ".join(f"{k} {v}" for k, v in st["positions"].most_common())
     where = {"paragraph": "абзацы", "label": "подписи", None: "все строки"}

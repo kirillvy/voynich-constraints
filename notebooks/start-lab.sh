@@ -11,5 +11,5 @@ exec jupyter lab \
   --port=8888 \
   --ServerApp.root_dir="${REPO_DIR}" \
   --IdentityProvider.token="${JUPYTER_TOKEN}" \
-  --ServerApp.default_url="/lab/tree/jupyter/01_dictionary.ipynb" \
+  --ServerApp.default_url="/lab/tree/notebooks/01_dictionary.ipynb" \
   --ServerApp.allow_remote_access=True

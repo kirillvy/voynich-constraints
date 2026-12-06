@@ -13,6 +13,8 @@ VOCAB = "vocabulary.tsv"
 VOCAB_PATH = Path(REPO) / "data" / "annotations" / VOCAB
 DEFERRED = "deferred.tsv"
 DEFERRED_PATH = Path(REPO) / "data" / "annotations" / DEFERRED
+DECOMPOSITIONS = "decompositions.tsv"
+DECOMPOSITIONS_PATH = Path(REPO) / "data" / "annotations" / DECOMPOSITIONS
 LABELS_PATH = Path(REPO) / "data" / "annotations" / "labels.tsv"
 
 COLUMNS = ("type", "prefix", "core", "ending", "meaning",
@@ -21,6 +23,8 @@ COLUMNS = ("type", "prefix", "core", "ending", "meaning",
 CONFIDENCE = ("unknown", "guess", "confirmed")
 CONFIDENCE_RU = {"unknown": "не знаю", "guess": "догадка",
                  "confirmed": "внешний источник"}
+
+DECISION_COLUMNS = ("type", "decomposition", "note", "updated")
 
 # Ворота словаря — из ADR-0010 (критерии приёмки). Это не числа рукописи,
 # а порог этапа; менять только вместе с ADR.

@@ -15,7 +15,7 @@ import collections
 from scripts.lib.core import target
 from scripts.lib.text import inventory
 
-from .storage import vocabulary
+from notebooks.helpers.storage import vocabulary
 
 
 def learned_parts(voc=None):

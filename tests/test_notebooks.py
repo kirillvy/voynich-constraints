@@ -5,6 +5,7 @@
 """
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -13,12 +14,32 @@ from pathlib import Path
 
 import _boot  # noqa: F401  — корень репозитория в sys.path (tests/_boot.py)
 
-from jupyter import voynich as V
+from notebooks import helpers as V
 from scripts.lib.out import corpora, corpus
 
 ROOT = Path(__file__).resolve().parent.parent
-NOTEBOOK = ROOT / "jupyter" / "01_dictionary.ipynb"
+NOTEBOOK = ROOT / "notebooks" / "01_dictionary.ipynb"
+AMBIGUITY = ROOT / "notebooks" / "01b_ambiguity.ipynb"
 JUPYTER = Path(sys.executable).with_name("jupyter")
+NBCONVERT = Path(sys.executable).with_name("jupyter-nbconvert")
+
+
+def run_notebook(notebook, out):
+    """nbconvert с отдельной группой процессов: таймаут не оставляет кернел."""
+    args = [str(NBCONVERT), "--to", "notebook", "--execute",
+            "--output", str(out), str(notebook),
+            "--ExecutePreprocessor.timeout=90"]
+    proc = subprocess.Popen(args, cwd=ROOT, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True,
+                            start_new_session=True)
+    try:
+        stdout, stderr = proc.communicate(timeout=120)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        stdout, stderr = proc.communicate()
+        raise AssertionError(
+            "nbconvert не уложился в 120 с; кернел убит:\n" + stderr[-4000:])
+    return subprocess.CompletedProcess(args, proc.returncode, stdout, stderr)
 
 
 class TestVocabulary(unittest.TestCase):
@@ -130,6 +151,67 @@ class TestPriorityAndDeferred(unittest.TestCase):
             self.assertNotIn("aiin", V.deferred_words(dpath))
 
 
+class TestSimilarWords(unittest.TestCase):
+    """Похожие формы ищутся по вхождению слова/слога, а не по контексту."""
+
+    def test_containing_returns_only_matches_by_frequency(self):
+        rows = V.containing("pch", limit=10)
+        self.assertTrue(rows)
+        for word, _ in rows:
+            self.assertIn("pch", word)
+        self.assertEqual([n for _, n in rows],
+                         sorted((n for _, n in rows), reverse=True))
+
+    def test_card_shows_similar_block(self):
+        h = V.word_card_html("pchedy", syllables=("p", "ch", "edy"))
+        self.assertIn("Похожие слова", h)
+        self.assertIn("содержат слово", h)
+        self.assertIn("содержат слог", h)
+
+class TestAmbiguity(unittest.TestCase):
+    """Спорные разборы: только несравнимые варианты, решение — отдельно."""
+
+    def test_daiin_has_one_coarsest(self):
+        units = V.learned_units()
+        self.assertEqual(V.coarsest_decompositions("daiin", units),
+                         [("da", "iin")])
+
+    def test_chedy_has_two_incomparable(self):
+        units = V.learned_units()
+        variants = V.coarsest_decompositions("chedy", units)
+        self.assertEqual(set(variants), {("ch", "edy"), ("che", "dy")})
+        # измельчение не должно попадать в спор
+        self.assertNotIn(("ch", "e", "dy"), variants)
+
+    def test_save_and_remove_decision(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decompositions.tsv"
+            V.save_decision("chedy", ("ch", "edy"), "тест", path=path)
+            self.assertEqual(V.decisions(path)["chedy"]["decomposition"], "ch·edy")
+            rows = V.ambiguity_rows(min_frequency=1, include_decided=True,
+                                    decisions_path=path, limit=10)
+            self.assertTrue(any(r["word"] == "chedy" and r["decided"] == "ch·edy"
+                                for r in rows))
+            self.assertTrue(V.remove_decision("chedy", path=path))
+            self.assertNotIn("chedy", V.decisions(path))
+
+    def test_decision_must_join_to_word(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decompositions.tsv"
+            with self.assertRaises(ValueError):
+                V.save_decision("chedy", ("ch", "dy"), path=path)
+
+    def test_stats_count_decided(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decompositions.tsv"
+            st = V.ambiguity_stats(decisions_path=path)
+            self.assertGreater(st["types"], 0)
+            self.assertEqual(st["decided"], 0)
+            V.save_decision("chedy", ("ch", "edy"), path=path)
+            st = V.ambiguity_stats(decisions_path=path)
+            self.assertEqual(st["decided"], 1)
+
+
 class TestProgress(unittest.TestCase):
     """Сколько разобрано/назначено/разлагается и сколько осталось."""
 
@@ -160,6 +242,15 @@ class TestProgress(unittest.TestCase):
         d = V.decomposition_stats(voc={})
         expected = sorted(counts.values(), reverse=True)[:12]
         self.assertEqual([n for _, n in d["missing"]], expected)
+
+    def test_unresolved_are_not_decomposable_and_sorted(self):
+        rows = V.unresolved(limit=10, voc={})
+        self.assertTrue(rows)
+        self.assertEqual([n for _, n in rows], sorted((n for _, n in rows),
+                                                      reverse=True))
+        units = V.learned_units({})
+        for word, _ in rows:
+            self.assertIsNone(V.decompose(word, units), word)
 
 
 class TestNumbersAgree(unittest.TestCase):
@@ -235,16 +326,54 @@ class TestLineTypes(unittest.TestCase):
 
 
 class TestNotebook(unittest.TestCase):
-    @unittest.skipUnless(JUPYTER.exists(), "jupyter не установлен: ./bootstrap.sh")
+    @unittest.skipUnless(NBCONVERT.exists(), "jupyter не установлен: ./bootstrap.sh")
     def test_dictionary_notebook_runs(self):
         """ADR-0013: ноутбук исполняется без ошибок (дымовой прогон)."""
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "executed.ipynb"
-            res = subprocess.run(
-                [str(JUPYTER), "nbconvert", "--to", "notebook", "--execute",
-                 "--output", str(out), str(NOTEBOOK),
-                 "--ExecutePreprocessor.timeout=600"],
-                cwd=ROOT, capture_output=True, text=True, timeout=900)
+            res = run_notebook(NOTEBOOK, out)
+            self.assertEqual(res.returncode, 0,
+                             "nbconvert упал:\n" + res.stderr[-4000:])
+            nb = json.loads(out.read_text(encoding="utf-8"))
+        errors = [o for cell in nb["cells"]
+                  for o in cell.get("outputs", []) if o.get("output_type") == "error"]
+        self.assertEqual(errors, [], f"ошибки в ячейках: {errors}")
+
+
+class TestTypos(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.path = Path(self.tmp.name) / "vocabulary.tsv"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_layout_fix(self):
+        self.assertEqual(V.layout_fix("chу"), "che")
+
+    def test_repair_entry(self):
+        V.save_entry("cheody", "chу", "o", "dy", path=self.path)
+        issues = V.vocabulary_issues(self.path)
+        self.assertEqual([i["word"] for i in issues], ["cheody"])
+        self.assertEqual(issues[0]["suggestion"]["prefix"], "che")
+        V.repair_entry("cheody", self.path)
+        self.assertEqual(V.vocabulary(self.path)["cheody"]["prefix"], "che")
+        self.assertEqual(V.vocabulary_issues(self.path), [])
+
+    def test_repair_all(self):
+        V.save_entry("cheody", "chу", "o", "dy", path=self.path)
+        V.save_entry("daiin", "da", "", "iin", path=self.path)
+        self.assertEqual(V.repair_all(self.path), 1)
+        self.assertEqual(V.vocabulary(self.path)["cheody"]["prefix"], "che")
+        self.assertEqual(V.vocabulary(self.path)["daiin"]["prefix"], "da")
+
+
+class TestAmbiguityNotebook(unittest.TestCase):
+    @unittest.skipUnless(NBCONVERT.exists(), "jupyter не установлен: ./bootstrap.sh")
+    def test_ambiguity_notebook_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "executed.ipynb"
+            res = run_notebook(AMBIGUITY, out)
             self.assertEqual(res.returncode, 0,
                              "nbconvert упал:\n" + res.stderr[-4000:])
             nb = json.loads(out.read_text(encoding="utf-8"))

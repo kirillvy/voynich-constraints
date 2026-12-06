@@ -6,7 +6,7 @@ import csv
 from scripts.lib.core import metrics as C
 from scripts.lib.out import corpora, corpus
 
-from .config import LABELS_PATH
+from notebooks.helpers.config import LABELS_PATH
 
 
 def available_corpora():

@@ -5,8 +5,8 @@ import os
 
 from scripts.lib.out import corpus
 
-from .config import VOCAB_PATH, vocabulary_name
-from .storage import vocabulary
+from notebooks.helpers.config import VOCAB_PATH, vocabulary_name
+from notebooks.helpers.storage import vocabulary
 
 
 def status(path=VOCAB_PATH):

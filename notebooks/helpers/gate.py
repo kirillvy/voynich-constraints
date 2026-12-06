@@ -6,10 +6,10 @@ import html
 from scripts.lib.core import target
 from scripts.lib.out import corpus
 
-from .config import GATE, SECTION_ORDER, VOCAB_PATH
-from .styles import STYLE
-from .records import section_title, words
-from .storage import vocabulary
+from notebooks.helpers.config import GATE, SECTION_ORDER, VOCAB_PATH
+from notebooks.helpers.styles import STYLE
+from notebooks.helpers.records import section_title, words
+from notebooks.helpers.storage import vocabulary
 
 
 def coverage(voc=None, path=VOCAB_PATH):

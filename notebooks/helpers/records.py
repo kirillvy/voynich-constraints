@@ -10,8 +10,8 @@ from functools import lru_cache
 
 from scripts.lib.out import corpus
 
-from .config import DEFERRED_PATH, SECTION_ORDER, SECTION_TITLES, VOCAB_PATH
-from .storage import deferred_words, vocabulary
+from notebooks.helpers.config import DEFERRED_PATH, SECTION_ORDER, SECTION_TITLES, VOCAB_PATH
+from notebooks.helpers.storage import deferred_words, vocabulary
 
 
 @lru_cache(maxsize=1)
@@ -48,12 +48,12 @@ def section_table():
     return rows
 
 
-def sections_with_text(line_type="paragraph"):
+def sections_with_text(line_type: str | None = "paragraph"):
     """Разделы, где вообще есть строки этого слоя (зодиак — только подписи)."""
     return [s for s in SECTION_ORDER if words(s, line_type=line_type)]
 
 
-def words(section=None, line_type="paragraph"):
+def words(section: str | None = None, line_type: str | None = "paragraph"):
     """Счётчик типов: по умолчанию абзацный текст (ADR-0010 о словаре)."""
     cnt = collections.Counter()
     for r in records():
@@ -66,7 +66,7 @@ def words(section=None, line_type="paragraph"):
 
 
 @lru_cache(maxsize=8)
-def type_meta(line_type="paragraph"):
+def type_meta(line_type: str | None = "paragraph"):
     """По каждому типу: частота, разделы, страницы.
 
     Считается один раз на слой строк; в ноутбуке вызывается многократно.
@@ -114,7 +114,7 @@ def _split_text(entry):
                                entry.get("ending")) if p)
 
 
-def top_words(section=None, limit=50, include_labels=False, line_type="paragraph",
+def top_words(section: str | None = None, limit=50, include_labels=False, line_type: str | None = "paragraph",
               order="freq", path=VOCAB_PATH, deferred_path=DEFERRED_PATH):
     """Частые типы раздела с текущим решением из словаря.
 
@@ -147,7 +147,7 @@ def top_words(section=None, limit=50, include_labels=False, line_type="paragraph
     return out[:limit]
 
 
-def priority_words(section=None, line_type="paragraph", min_sections=0,
+def priority_words(section: str | None = None, line_type: str | None = "paragraph", min_sections=0,
                    limit=None, include_deferred=False, path=VOCAB_PATH,
                    deferred_path=DEFERRED_PATH):
     """Поток слов по приоритету: разделы → частота.
@@ -182,7 +182,7 @@ def priority_words(section=None, line_type="paragraph", min_sections=0,
     return rows[:limit] if limit else rows
 
 
-def unassigned(section=None, limit=None, line_type="paragraph",
+def unassigned(section: str | None = None, limit=None, line_type: str | None = "paragraph",
                include_deferred=False, path=VOCAB_PATH,
                deferred_path=DEFERRED_PATH):
     """Типы без значения, по убыванию частоты (по умолчанию — абзацы)."""
@@ -195,7 +195,7 @@ def unassigned(section=None, limit=None, line_type="paragraph",
     return out[:limit] if limit else out
 
 
-def unsplit(section=None, limit=None, line_type="paragraph",
+def unsplit(section: str | None = None, limit=None, line_type: str | None = "paragraph",
             include_deferred=False, path=VOCAB_PATH,
             deferred_path=DEFERRED_PATH):
     """Типы без разбора (ни префикса, ни ядра, ни окончания)."""
@@ -208,7 +208,7 @@ def unsplit(section=None, limit=None, line_type="paragraph",
     return out[:limit] if limit else out
 
 
-def next_unassigned(word=None, section=None, line_type="paragraph",
+def next_unassigned(word=None, section: str | None = None, line_type: str | None = "paragraph",
                     include_deferred=False, path=VOCAB_PATH,
                     deferred_path=DEFERRED_PATH):
     """Следующий неразобранный по значению тип после `word` (приоритет)."""
@@ -218,7 +218,7 @@ def next_unassigned(word=None, section=None, line_type="paragraph",
                   word, line_type)
 
 
-def next_unsplit(word=None, section=None, line_type="paragraph",
+def next_unsplit(word=None, section: str | None = None, line_type: str | None = "paragraph",
                  include_deferred=False, path=VOCAB_PATH,
                  deferred_path=DEFERRED_PATH):
     """Следующий тип без разбора — основной поток словаря."""
@@ -228,7 +228,7 @@ def next_unsplit(word=None, section=None, line_type="paragraph",
                   word, line_type)
 
 
-def _cycle(items, word=None, line_type="paragraph"):
+def _cycle(items, word=None, line_type: str | None = "paragraph"):
     """Следующее слово в порядке приоритета: разделы, затем частота."""
     if not items:
         return None
@@ -243,7 +243,23 @@ def _cycle(items, word=None, line_type="paragraph"):
     return items[0][0]
 
 
-def word_stats(word, section=None, line_type="paragraph"):
+def containing(fragment, limit=None, line_type: str | None = "paragraph", exclude=()):
+    """Типы, содержащие фрагмент (слово или слог), по убыванию частоты.
+
+    Это не контекст, а морфологические соседи: видно, какие ещё формы
+    используют тот же слог/кусок. Именно они дают следующий шаг разбора.
+    """
+    fragment = (fragment or "").strip()
+    if not fragment:
+        return []
+    cnt = words(line_type=line_type)
+    out = [(w, n) for w, n in cnt.items()
+           if fragment in w and w not in exclude]
+    out.sort(key=lambda x: (-x[1], x[0]))
+    return out[:limit] if limit else out
+
+
+def word_stats(word, section: str | None = None, line_type: str | None = "paragraph"):
     """Где и как стоит слово: частота, страницы, позиции, соседи."""
     total = 0
     by_section = collections.Counter()
@@ -282,7 +298,7 @@ def word_stats(word, section=None, line_type="paragraph"):
 
 
 # --- строки ----------------------------------------------------------------
-def page_ids(section=None, line_type="paragraph"):
+def page_ids(section: str | None = None, line_type: str | None = "paragraph"):
     out = []
     for r in records():
         if section and r["section"] != section:
@@ -294,7 +310,7 @@ def page_ids(section=None, line_type="paragraph"):
     return out
 
 
-def line_ids(section=None, page=None, line_type="paragraph"):
+def line_ids(section: str | None = None, page=None, line_type: str | None = "paragraph"):
     out = []
     for r in records():
         if section and r["section"] != section:
