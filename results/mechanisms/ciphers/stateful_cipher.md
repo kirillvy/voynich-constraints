@@ -16,4 +16,4 @@
 | рукопись | 7045 | 68.00 | 4.98 | 2.32 | 8.23 | 35.60 | 1.67 | 0.16 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.stateful_cipher` · *HEAD:* `fdcf726c3ea114e6bd1fb36a697f2cbb3698bd99` · *Дата:* `2026-12-03T22:32:17+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.stateful_cipher` · *HEAD:* `fdcf726c3ea114e6bd1fb36a697f2cbb3698bd99` · *Дата:* `2026-12-03T22:32:17+03:00` · *Восстановлено:* по git

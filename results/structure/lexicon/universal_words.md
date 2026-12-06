@@ -48,4 +48,4 @@ CV — разброс этой частоты по восьми разделам
 `results/mechanisms/cribs/crib_control.md`.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.universal_words` · *HEAD:* `661d612f25905e481c446821632864da606e7ada` · *Дата:* `2026-12-03T18:52:22+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.lexicon.universal_words` · *HEAD:* `661d612f25905e481c446821632864da606e7ada` · *Дата:* `2026-12-03T18:52:22+03:00` · *Восстановлено:* по git

@@ -55,4 +55,4 @@
 - Поэтому `ok`/`ot` можно убрать из инвентаря, если k/t считать началом следующего слога; для двух слов — отдельное решение (вернуть `tch` или разрешить 4).
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.okot_reparse` · *HEAD:* `fe783260c1c0a6a8f2dd3c22fb78dae3cd5e1de4` · *Дата:* `2026-12-06T17:10:22+03:00`
+*Команда:* `./run -m scripts.experiments.probes.letters.okot_reparse` · *HEAD:* `fe783260c1c0a6a8f2dd3c22fb78dae3cd5e1de4` · *Дата:* `2026-12-06T17:10:22+03:00`

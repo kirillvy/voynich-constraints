@@ -38,4 +38,4 @@
 топ-10 слов у рукописи 10,8%.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.vocab_sharing` · *HEAD:* `7c7a0237152fa4580678cc3c58ef1ad7967e48da` · *Дата:* `2026-12-03T19:00:01+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.lexicon.vocab_sharing` · *HEAD:* `7c7a0237152fa4580678cc3c58ef1ad7967e48da` · *Дата:* `2026-12-03T19:00:01+03:00` · *Восстановлено:* по git

@@ -71,12 +71,12 @@ XV век, ~85 тыс. слов, 442 статьи; см. §2), рядом с т�
 Как воспроизвести таблицу:
 
 ```bash
-./run -m scripts.experiments.cribs.word_cipher          # строка «шифр словами»
-./run -m scripts.experiments.cribs.word_cipher chain    # строка «+ цепочка 10%»
+./run -m scripts.experiments.cribs.codes.schemes.word_cipher          # строка «шифр словами»
+./run -m scripts.experiments.cribs.codes.schemes.word_cipher chain    # строка «+ цепочка 10%»
 ./run -m scripts.mechanisms.generators.constructor_null # конструктор с null-ядрами
 ./run -m scripts.analysis.numbers.herbal_target          # строка «травник» (рукопись = canon.EVA)
 ./run -m scripts.mechanisms.nullable_cypher.constructor  # тот же аппарат в роли дешифратора
-./run -m scripts.experiments.cribs.parse_back             # строки разбора 96,8% / 86,8% / 87,0%
+./run -m scripts.experiments.cribs.control.parse_back             # строки разбора 96,8% / 86,8% / 87,0%
 ```
 
 Конструктор — шифровальный аппарат, а не генератор текста: его выход
@@ -224,7 +224,7 @@ XV век, ~85 тыс. слов, 442 статьи; см. §2), рядом с т�
 
 ```bash
 ./run -m scripts.mechanisms.generators.section_gen   # генератор по разделам
-./run -m scripts.analysis.text.paragraphs            # статистика внутри рецепта
+./run -m scripts.analysis.text.grammar.paragraphs            # статистика внутри рецепта
 ./run -m scripts.mechanisms.generators.list_gen      # двухуровневое устройство
 ./run -m scripts.mechanisms.wheels.wheel_final       # колесо
 ./run -m scripts.experiments.schemes.cipher_schemes data/third_party/pliny.txt

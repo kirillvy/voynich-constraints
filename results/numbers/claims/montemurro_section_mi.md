@@ -59,4 +59,4 @@ Meditazioni. Оба результата согласуются:
 диапазона контрольных текстов.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.montemurro_section_mi` · *HEAD:* `2192e1879ff59fe84527fcf12503bda6e0ac5e20` · *Дата:* `2026-12-03T14:43:13+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.sections.montemurro_section_mi` · *HEAD:* `2192e1879ff59fe84527fcf12503bda6e0ac5e20` · *Дата:* `2026-12-03T14:43:13+03:00` · *Восстановлено:* по git

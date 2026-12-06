@@ -12,7 +12,7 @@
 **Как воспроизвести таблицу.**
 
 ```bash
-./run -m scripts.experiments.cribs.table29  # все строки-варианты (q)
+./run -m scripts.experiments.cribs.codes.tables.table29  # все строки-варианты (q)
 ./run -m scripts.analysis.numbers.herbal_target  # цель «травник»
 ```
 
@@ -23,4 +23,4 @@
 Шифр при этом остаётся необратимым без ключа: знак не содержит слога.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.table29` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Дата:* `2026-12-04T12:00:12+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.tables.table29` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Дата:* `2026-12-04T12:00:12+03:00` · *Восстановлено:* по git

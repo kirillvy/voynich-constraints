@@ -24,7 +24,7 @@
 только если таблица собрана из самой рукописи — это подгонка.
 
 Воспроизведение: `RUGG_DIR=/path/to/grs ./run -m
-scripts.experiments.probes.rugg_generator` (файлы Stolfi внешние, не в git).
+scripts.experiments.probes.tools.rugg_generator` (файлы Stolfi внешние, не в git).
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.rugg_generator` · *HEAD:* `c1d0259a9f2fea591c4a8c0f04efe06bef8da0ae` · *Дата:* `2026-12-03T15:31:11+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.tools.rugg_generator` · *HEAD:* `c1d0259a9f2fea591c4a8c0f04efe06bef8da0ae` · *Дата:* `2026-12-03T15:31:11+03:00` · *Восстановлено:* по git

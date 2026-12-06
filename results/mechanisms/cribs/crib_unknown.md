@@ -1,6 +1,6 @@
 # Криб без известного соответствия
 
-Скрипт: `scripts/experiments/cribs/crib_unknown.py`.
+Скрипт: `scripts/experiments/cribs/control/crib_unknown.py`.
 N меток и N имён перемешаны независимо; перестановку собирает поиск.
 «случайные» — точное слово при k случайных парах;
 «локальный» — конфликты и точное слово после обменами;
@@ -35,4 +35,4 @@ N меток и N имён перемешаны независимо; перес
 а список имён нужно подтвердить внешне.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.crib_unknown` · *HEAD:* `da0709893e3dad2059de400d7c5c20bc4db94eaf` · *Дата:* `2026-12-03T12:05:04+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.control.crib_unknown` · *HEAD:* `da0709893e3dad2059de400d7c5c20bc4db94eaf` · *Дата:* `2026-12-03T12:05:04+03:00` · *Восстановлено:* по git

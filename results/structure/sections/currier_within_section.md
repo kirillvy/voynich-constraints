@@ -1,6 +1,6 @@
 # Currier A/B внутри раздела
 
-Скрипт: `scripts/experiments/probes/currier_within_section.py`.
+Скрипт: `scripts/experiments/probes/sections/currier_within_section.py`.
 Окна по 400 токенов, глифы; медиана по окнам.
 A и B сравниваются только там, где оба есть в одном разделе.
 
@@ -27,4 +27,4 @@ A и B сравниваются только там, где оба есть в �
 Внутри одного раздела A и B не различаются сильнее разброса окон: глобальное различие A/B объясняется составом разделов (B — это звёздный и биологический, где внутри и стык выше), а не отдельным языком. Как свидетельство «двух языков» Currier не подтверждается.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.currier_within_section` · *HEAD:* `a5e7feae31b9a0f3e0ecb848e166268cae825f23` · *Дата:* `2026-12-03T13:51:43+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.sections.currier_within_section` · *HEAD:* `a5e7feae31b9a0f3e0ecb848e166268cae825f23` · *Дата:* `2026-12-03T13:51:43+03:00` · *Восстановлено:* по git

@@ -1,8 +1,8 @@
 # Подписи корешков и банок: есть ли повтор в тексте
 
 **Статус:** наблюдение. **ADR:** 0009, 0026.
-**Команда:** `./run -m scripts.experiments.cribs.object_labels --write`.
-**Скрипт:** `scripts/experiments/cribs/object_labels.py`.
+**Команда:** `./run -m scripts.experiments.cribs.herbal.object_labels --write`.
+**Скрипт:** `scripts/experiments/cribs/herbal/object_labels.py`.
 **Данные:** `data/images/labels.tsv` (234 подписи, страницы f88–f99), `data/eva_lines.jsonl`.
 
 ## Вопрос
@@ -50,4 +50,4 @@
 проверку; скорее всего это общие слова (okol, sheol), а не названия.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.object_labels --write` · *HEAD:* `b50b4fd244af5c4df0783d7b7500435088d25749` · *Дата:* `2026-12-06T23:56:56+03:00`
+*Команда:* `./run -m scripts.experiments.cribs.herbal.object_labels --write` · *HEAD:* `b50b4fd244af5c4df0783d7b7500435088d25749` · *Дата:* `2026-12-06T23:56:56+03:00`

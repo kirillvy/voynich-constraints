@@ -4,7 +4,7 @@
 """
 import sys
 
-from scripts.experiments.cribs.word_cipher import latin_words
+from scripts.experiments.cribs.codes.schemes.word_cipher import latin_words
 from scripts.lib.core import canon as C
 from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T

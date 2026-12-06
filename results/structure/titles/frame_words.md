@@ -48,4 +48,4 @@
 статье; часть абзацев рукописи короче статьи и обрывается.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.frame_words` · *HEAD:* `db5ce4b0acbd6b2f0de759d39a81c2b434c21aa3` · *Дата:* `2026-12-03T16:31:32+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.sections.frame_words` · *HEAD:* `db5ce4b0acbd6b2f0de759d39a81c2b434c21aa3` · *Дата:* `2026-12-03T16:31:32+03:00` · *Восстановлено:* по git

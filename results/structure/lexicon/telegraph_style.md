@@ -38,4 +38,4 @@ Tractatus и 27,6% у Cucina; доля топ-10 слов 13,2% против 20,
 («лист», «сок»), а не как «свойства» в фиксированной позиции.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.telegraph_style` · *HEAD:* `c1e3954c362ee8b7bde6545da96f963086876aa9` · *Дата:* `2026-12-03T16:36:10+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.grammar.telegraph_style` · *HEAD:* `c1e3954c362ee8b7bde6545da96f963086876aa9` · *Дата:* `2026-12-03T16:36:10+03:00` · *Восстановлено:* по git

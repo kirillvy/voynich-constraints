@@ -54,4 +54,4 @@
 общие и двух-трёхраздельные слова, уникальные (78%) — нет.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.position_profiles` · *HEAD:* `a9febfc2b4fc9e3a4c8532f331dada9bea7c0252` · *Дата:* `2026-12-03T19:09:06+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.grammar.position_profiles` · *HEAD:* `a9febfc2b4fc9e3a4c8532f331dada9bea7c0252` · *Дата:* `2026-12-03T19:09:06+03:00` · *Восстановлено:* по git

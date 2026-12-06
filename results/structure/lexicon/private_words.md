@@ -46,4 +46,4 @@
 частые слова как раз общие (мостики и облака), а не приватные.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.private_words` · *HEAD:* `87e74e8b2c6c383439d7f000ca20aedbddc2b015` · *Дата:* `2026-12-03T18:53:25+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.lexicon.private_words` · *HEAD:* `87e74e8b2c6c383439d7f000ca20aedbddc2b015` · *Дата:* `2026-12-03T18:53:25+03:00` · *Восстановлено:* по git

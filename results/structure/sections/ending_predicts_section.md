@@ -18,4 +18,4 @@
 | text_only | 0% |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.ending_predicts_section` · *HEAD:* `234736c7f2a86a059331842a39ab34fa5ddd79f2` · *Дата:* `2026-12-03T18:03:52+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.sections.ending_predicts_section` · *HEAD:* `234736c7f2a86a059331842a39ab34fa5ddd79f2` · *Дата:* `2026-12-03T18:03:52+03:00` · *Восстановлено:* по git

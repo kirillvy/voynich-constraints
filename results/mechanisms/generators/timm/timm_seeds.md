@@ -1,6 +1,6 @@
 # Timm: устойчивость к seed
 
-Скрипт: `scripts/experiments/probes/timm_seeds.py`.
+Скрипт: `scripts/experiments/probes/letters/timm_seeds.py`.
 4300 строк, глифовая линейка, первые 34960 слов.
 Порт совпадает с джаром байт в байт на seed 1, 7, 19, 42 (сверено вручную).
 
@@ -24,4 +24,4 @@
 отличается от остальных только числом типов.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.timm_seeds` · *HEAD:* `79e0787b1d3662b917b79e7754e328ed668daa44` · *Дата:* `2026-12-03T14:26:24+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.letters.timm_seeds` · *HEAD:* `79e0787b1d3662b917b79e7754e328ed668daa44` · *Дата:* `2026-12-03T14:26:24+03:00` · *Восстановлено:* по git

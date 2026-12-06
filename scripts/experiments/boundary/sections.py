@@ -17,7 +17,7 @@ import random
 import sys
 from collections import defaultdict
 
-from scripts.analysis.text import herbal_volume as hv
+from scripts.analysis.text.labels import herbal_volume as hv
 from scripts.experiments.boundary import crossval as V
 from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T

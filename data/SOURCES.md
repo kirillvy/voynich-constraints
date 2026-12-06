@@ -9,7 +9,7 @@
 
 | файл | источник | лицензия | как получить |
 |---|---|---|---|
-| `timm_selfcitation.txt` | вывод SelfCitationTextGenerator v1.0.1 (Timm), 4300 строк, seed 19 | MIT (Zenodo 10.5281/zenodo.2531632) | `scripts/experiments/probes/timm_selfcitation.py`; 38 833 слова |
+| `timm_selfcitation.txt` | вывод SelfCitationTextGenerator v1.0.1 (Timm), 4300 строк, seed 19 | MIT (Zenodo 10.5281/zenodo.2531632) | `scripts/experiments/probes/letters/timm_selfcitation.py`; 38 833 слова |
 | `tanach_hebrew.txt` | ТаНаХ, OSHB (WLC), без огласовок, конечные формы сведены | CC BY 4.0 | `./run -m scripts.corpora.fetch_hebrew`; 306 801 слово, sha256 bc682c04… |
 | `eva_lines.jsonl` | ZL-транслитерация (R. Zandbergen, voynich.nu), разбор на строки | уточнить (для исследований) | скачать ZL3b-n.txt с voynich.nu, разобрать в jsonl (`scripts/corpora/build_zl.py`) |
 

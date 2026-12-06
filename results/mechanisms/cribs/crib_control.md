@@ -1,6 +1,6 @@
 # Контрольный опыт: что даёт криб
 
-Скрипт: `scripts/experiments/cribs/crib_control.py`.
+Скрипт: `scripts/experiments/cribs/control/crib_control.py`.
 Слова — 80 латинских названий из `data/external/simon_names.tsv`,
 длина 4–9. Криб идеальный: пары выровнены по буквам (это завышает шансы).
 
@@ -69,4 +69,4 @@
 без неё атаке нечего проверять.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.crib_control` · *HEAD:* `7df95da2a3c94b8c35f353d4638d45996ec28ffc` · *Дата:* `2026-12-03T11:59:26+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.control.crib_control` · *HEAD:* `7df95da2a3c94b8c35f353d4638d45996ec28ffc` · *Дата:* `2026-12-03T11:59:26+03:00` · *Восстановлено:* по git

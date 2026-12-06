@@ -15,4 +15,4 @@ icist citetrra ui uiicist cite ciitete tisst cite ue ucit eciu iiuet uiuete ciue
 в бред, а не в пробел перебора.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.map_search_text` · *HEAD:* `72120c830073b06882ae586f81af8c6a463d6e7d` · *Дата:* `2026-12-03T23:35:09+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.control.map_search_text` · *HEAD:* `72120c830073b06882ae586f81af8c6a463d6e7d` · *Дата:* `2026-12-03T23:35:09+03:00` · *Восстановлено:* по git

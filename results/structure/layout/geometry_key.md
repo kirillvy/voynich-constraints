@@ -1,6 +1,6 @@
 # Геометрия как ключ
 
-Скрипт: `scripts/experiments/probes/geometry_key.py`. Строки абзацев,
+Скрипт: `scripts/experiments/probes/tools/geometry_key.py`. Строки абзацев,
 ширина — `char_count` из `data/third_party/eva_lines.jsonl` (координат
 строк нет: IIIF их не отдаёт), длина слова — в знаках глифовой линейки.
 
@@ -28,4 +28,4 @@
 объясняется числом слов (R² 0,83), а не наоборот. Гипотеза отвергнута.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.geometry_key` · *HEAD:* `48b05be3323a4d5e461f769577b4604fcbc17e62` · *Дата:* `2026-12-03T12:49:57+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.tools.geometry_key` · *HEAD:* `48b05be3323a4d5e461f769577b4604fcbc17e62` · *Дата:* `2026-12-03T12:49:57+03:00` · *Восстановлено:* по git

@@ -1,6 +1,6 @@
 # Порядок чтения слов
 
-Скрипт: `scripts/experiments/probes/reading_order.py`.
+Скрипт: `scripts/experiments/probes/tools/reading_order.py`.
 Латынь Cucina, 30000 токенов; порядок слов меняется, набор — нет.
 Проверка — по `CORE_BAND`; в скобках — стабильность мер.
 
@@ -37,4 +37,4 @@
 Гипотеза «другой порядок чтения» отвергнута.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.reading_order` · *HEAD:* `85cee19aa8f3237b8e1be5e5af57e5114fbb0ba3` · *Дата:* `2026-12-03T12:48:09+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.tools.reading_order` · *HEAD:* `85cee19aa8f3237b8e1be5e5af57e5114fbb0ba3` · *Дата:* `2026-12-03T12:48:09+03:00` · *Восстановлено:* по git

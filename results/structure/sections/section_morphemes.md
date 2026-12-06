@@ -14,4 +14,4 @@
 | text_only | yta (32, ×5.1) · shd (20, ×4.6) · yka (28, ×3.6) | op (26, ×2.4) · cp (11, ×2.2) · ph (21, ×2.2) | kar (67, ×2.5) · tam (13, ×2.5) · hdy (84, ×2.0) |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.section_morphemes` · *HEAD:* `547da82e6873b404ca71527dbdb0799bfc3bbade` · *Дата:* `2026-12-03T17:58:35+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.sections.section_morphemes` · *HEAD:* `547da82e6873b404ca71527dbdb0799bfc3bbade` · *Дата:* `2026-12-03T17:58:35+03:00` · *Восстановлено:* по git

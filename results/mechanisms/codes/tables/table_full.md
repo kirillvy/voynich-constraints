@@ -21,4 +21,4 @@
 знаки.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.table_full` · *HEAD:* `058a1d26f7ac21d2dcb12e1b6c7e6bb09e04959f` · *Дата:* `2026-12-03T23:19:28+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.tables.table_full` · *HEAD:* `058a1d26f7ac21d2dcb12e1b6c7e6bb09e04959f` · *Дата:* `2026-12-03T23:19:28+03:00` · *Восстановлено:* по git

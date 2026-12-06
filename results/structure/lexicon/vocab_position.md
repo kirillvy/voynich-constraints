@@ -87,4 +87,4 @@
 ограничением на класс механизмов.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.vocab_end` · *HEAD:* `757eaec7d4582b55865c8abce9d0d5c9e976bb0a` · *Дата:* `2026-12-03T16:25:33+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.lexicon.vocab_end` · *HEAD:* `757eaec7d4582b55865c8abce9d0d5c9e976bb0a` · *Дата:* `2026-12-03T16:25:33+03:00` · *Восстановлено:* по git

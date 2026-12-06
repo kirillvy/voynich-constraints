@@ -56,4 +56,4 @@
 точнее, а разделы различаются не инвентарём, а его употреблением.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.section_inventory` · *HEAD:* `1844c221653f303de29c97fa06f2044261fe48e2` · *Дата:* `2026-12-03T12:22:29+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.sections.section_inventory` · *HEAD:* `1844c221653f303de29c97fa06f2044261fe48e2` · *Дата:* `2026-12-03T12:22:29+03:00` · *Восстановлено:* по git

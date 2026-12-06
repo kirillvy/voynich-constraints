@@ -265,8 +265,8 @@ Summary:
 
 ```bash
 ./run -m scripts.mechanisms.generators.timm               # Timm & Schinner row
-./run -m scripts.experiments.probes.montemurro_section_mi  # Montemurro & Zanette row
-./run -m scripts.experiments.probes.currier_within_section  # Currier row (0 of 6)
+./run -m scripts.experiments.probes.sections.montemurro_section_mi  # Montemurro & Zanette row
+./run -m scripts.experiments.probes.sections.currier_within_section  # Currier row (0 of 6)
 ```
 
 The remaining rows (Hauer, Cheshire, Rugg, Reddy) are records in
@@ -337,7 +337,7 @@ original frequencies; 32,607 words, glyphs:
 **How to reproduce the table.**
 
 ```bash
-./run -m scripts.experiments.probes.regimes_mixture       # the register-mixture rows
+./run -m scripts.experiments.probes.sections.regimes_mixture       # the register-mixture rows
 ```
 
 Concentration is explained by lexical heterogeneity. The vocabulary, length and
@@ -443,8 +443,8 @@ how that compares with the manuscript's herbal section (records:
 **How to reproduce the table.**
 
 ```bash
-./run -m scripts.experiments.cribs.word_cipher              # “word cipher” row
-./run -m scripts.experiments.cribs.word_cipher chain        # “+ 10% chain” row
+./run -m scripts.experiments.cribs.codes.schemes.word_cipher              # “word cipher” row
+./run -m scripts.experiments.cribs.codes.schemes.word_cipher chain        # “+ 10% chain” row
 ./run -m scripts.mechanisms.generators.constructor_null     # “constructor with null cores” row
 ./run -m scripts.analysis.numbers.herbal_target             # “herbal (target)” and “manuscript (canon)” rows
 ```
@@ -474,7 +474,7 @@ is also in the dictionary (`results/structure/hypotheses/null_cleanup.md`):
 **How to reproduce the table.**
 
 ```bash
-./run -m scripts.analysis.text.null_cleanup                 # every row
+./run -m scripts.analysis.text.grammar.null_cleanup                 # every row
 ```
 
 `ke/ky/e/y` are not decoration: without them the boundary falls from 0.138 to
@@ -575,7 +575,7 @@ mechanisms can be compared and mutations in labels can be searched for.
 ./run -m scripts.analysis.numbers.glyph_rebase
 ./run -m scripts.analysis.numbers.core_acceptance
 ./run -m scripts.experiments.schemes.substitution_bounds
-./run -m scripts.experiments.probes.regimes_mixture
+./run -m scripts.experiments.probes.sections.regimes_mixture
 ./run -m scripts.experiments.schemes.benchmark
 ./run -m scripts.tools.canon_doc --check
 ./run -m tests.run_all

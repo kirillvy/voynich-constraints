@@ -9,4 +9,4 @@
 | фармацевтика | 78.4% | 47.3% | 18.0% | 13.1% | 21.6% |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.ps_clean` · *HEAD:* `e4178b9abd89cd4df9d474b8bbe02504c6634206` · *Дата:* `2026-12-04T10:10:32+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.grammar.ps_clean` · *HEAD:* `e4178b9abd89cd4df9d474b8bbe02504c6634206` · *Дата:* `2026-12-04T10:10:32+03:00` · *Восстановлено:* по git

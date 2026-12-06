@@ -99,4 +99,4 @@
 - `oteol` = `ot` + `eol` (ядра нет).
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.grammar_table` · *HEAD:* `208059168440d91ae5b1caa3c286ec1eae6f2094` · *Дата:* `2026-12-04T10:49:54+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.grammar.grammar_table` · *HEAD:* `208059168440d91ae5b1caa3c286ec1eae6f2094` · *Дата:* `2026-12-04T10:49:54+03:00` · *Восстановлено:* по git

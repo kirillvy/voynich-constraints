@@ -82,4 +82,4 @@
 | `k` | 16 | 16 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.conversions` · *HEAD:* `f52206839490890f8c88bdcb0e2bedbc957337e3` · *Дата:* `2026-12-06T17:13:16+03:00`
+*Команда:* `./run -m scripts.experiments.probes.tools.conversions` · *HEAD:* `f52206839490890f8c88bdcb0e2bedbc957337e3` · *Дата:* `2026-12-06T17:13:16+03:00`

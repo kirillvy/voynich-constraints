@@ -44,4 +44,4 @@
   консервативнее.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.toolkit_checks` · *HEAD:* `bc1790cedc8002ae82a49584b713da47883d8f6c` · *Дата:* `2026-12-03T14:41:54+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.tools.toolkit_checks` · *HEAD:* `bc1790cedc8002ae82a49584b713da47883d8f6c` · *Дата:* `2026-12-03T14:41:54+03:00` · *Восстановлено:* по git

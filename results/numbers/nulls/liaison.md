@@ -58,4 +58,4 @@
 - `ok`/`ot` — та же картина: `ok` 2029/2033 токенов перед гласным/ch/sh, `ot` 1840/1850; вне этого — единицы. Значит, `ok/ot` скорее `o+k/t`, чем самостоятельные слоги.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.liaison` · *HEAD:* `43bc9041a1af649941a616df1a81025b38de0f49` · *Дата:* `2026-12-06T17:06:05+03:00`
+*Команда:* `./run -m scripts.experiments.probes.sections.liaison` · *HEAD:* `43bc9041a1af649941a616df1a81025b38de0f49` · *Дата:* `2026-12-06T17:06:05+03:00`

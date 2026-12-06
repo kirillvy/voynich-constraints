@@ -137,4 +137,4 @@
 кандидата (`results/structure/labels/crib_pool.md`).
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.latin_pools` · *HEAD:* `a6ba56ccb11c8c295eeacf8dc0ac6c110635c249` · *Дата:* `2026-12-03T19:05:39+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.labels.latin_pools` · *HEAD:* `a6ba56ccb11c8c295eeacf8dc0ac6c110635c249` · *Дата:* `2026-12-03T19:05:39+03:00` · *Восстановлено:* по git

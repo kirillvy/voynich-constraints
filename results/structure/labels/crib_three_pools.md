@@ -55,4 +55,4 @@
 содержательных: дословной пары нет.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.crib_three_pools` · *HEAD:* `cd51d22afad3aed854344a605d9d10966982ffaa` · *Дата:* `2026-12-03T19:24:57+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.control.crib_three_pools` · *HEAD:* `cd51d22afad3aed854344a605d9d10966982ffaa` · *Дата:* `2026-12-03T19:24:57+03:00` · *Восстановлено:* по git

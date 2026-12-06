@@ -16,7 +16,7 @@
 **Как воспроизвести таблицу.**
 
 ```bash
-./run -m scripts.experiments.cribs.word_cipher  # столбец «шифртекст» (все строки-меры)
+./run -m scripts.experiments.cribs.codes.schemes.word_cipher  # столбец «шифртекст» (все строки-меры)
 ./run -m scripts.analysis.numbers.herbal_target  # столбцы «травник» и «рукопись» (рукопись = canon.EVA)
 ```
 
@@ -51,4 +51,4 @@
 | nux | okol |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.word_cipher` · *HEAD:* `cb6b937005a6f2caf7c47e3420a6156cfef43594` · *Дата:* `2026-12-04T11:15:58+03:00`
+*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.word_cipher` · *HEAD:* `cb6b937005a6f2caf7c47e3420a6156cfef43594` · *Дата:* `2026-12-04T11:15:58+03:00`

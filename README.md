@@ -70,12 +70,12 @@ words, 442 articles; §2) gives, next to the manuscript's herbal section (record
 How to reproduce the table:
 
 ```bash
-./run -m scripts.experiments.cribs.word_cipher          # word cipher row
-./run -m scripts.experiments.cribs.word_cipher chain    # + 10% chain row
+./run -m scripts.experiments.cribs.codes.schemes.word_cipher          # word cipher row
+./run -m scripts.experiments.cribs.codes.schemes.word_cipher chain    # + 10% chain row
 ./run -m scripts.mechanisms.generators.constructor_null # constructor with null cores
 ./run -m scripts.analysis.numbers.herbal_target          # herbal row (manuscript row = canon.EVA)
 ./run -m scripts.mechanisms.nullable_cypher.constructor  # the same apparatus as a decoder
-./run -m scripts.experiments.cribs.parse_back             # 96.8% / 86.8% / 87.0% decoding rows
+./run -m scripts.experiments.cribs.control.parse_back             # 96.8% / 86.8% / 87.0% decoding rows
 ```
 
 The constructor is a cipher apparatus rather than a text generator: its output
@@ -228,7 +228,7 @@ Then everything runs through `./run` from the repository root:
 
 ```bash
 ./run -m scripts.mechanisms.generators.section_gen   # section generator
-./run -m scripts.analysis.text.paragraphs            # statistics within a recipe
+./run -m scripts.analysis.text.grammar.paragraphs            # statistics within a recipe
 ./run -m scripts.mechanisms.generators.list_gen      # two-level device
 ./run -m scripts.mechanisms.wheels.wheel_final       # wheel
 ./run -m scripts.experiments.schemes.cipher_schemes data/third_party/pliny.txt

@@ -36,4 +36,4 @@
 карта классов, но нет словаря.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.word_classes` · *HEAD:* `a30985ebbee504e62701f9bb1107e1e7d5ea488a` · *Дата:* `2026-12-03T19:11:56+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.lexicon.word_classes` · *HEAD:* `a30985ebbee504e62701f9bb1107e1e7d5ea488a` · *Дата:* `2026-12-03T19:11:56+03:00` · *Восстановлено:* по git

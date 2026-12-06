@@ -14,4 +14,4 @@ k знаков; у рукописи знаков в 2 раза больше, ч�
 несовместимости — длина и сохранение статистики подстановкой.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.dictionary_attack` · *HEAD:* `05cec1e7bfda7d313fcf26073837a3a12401d0bd` · *Дата:* `2026-12-03T23:24:49+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.control.dictionary_attack` · *HEAD:* `05cec1e7bfda7d313fcf26073837a3a12401d0bd` · *Дата:* `2026-12-03T23:24:49+03:00` · *Восстановлено:* по git

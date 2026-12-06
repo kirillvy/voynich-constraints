@@ -257,8 +257,8 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 
 ```bash
 ./run -m scripts.mechanisms.generators.timm               # строка Timm & Schinner
-./run -m scripts.experiments.probes.montemurro_section_mi  # строка Montemurro & Zanette
-./run -m scripts.experiments.probes.currier_within_section  # строка Currier (0 из 6)
+./run -m scripts.experiments.probes.sections.montemurro_section_mi  # строка Montemurro & Zanette
+./run -m scripts.experiments.probes.sections.currier_within_section  # строка Currier (0 из 6)
 ```
 
 Остальные строки таблицы (Hauer, Cheshire, Rugg, Reddy) — записи в
@@ -327,7 +327,7 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 **Как воспроизвести таблицу.**
 
 ```bash
-./run -m scripts.experiments.probes.regimes_mixture       # строки «смесь регистров»
+./run -m scripts.experiments.probes.sections.regimes_mixture       # строки «смесь регистров»
 ```
 
 Концентрация объясняется лексической неоднородностью. Словарь, длина и стык —
@@ -433,8 +433,8 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 **Как воспроизвести таблицу.**
 
 ```bash
-./run -m scripts.experiments.cribs.word_cipher              # строка «шифр словами»
-./run -m scripts.experiments.cribs.word_cipher chain        # строка «+ цепочка 10%»
+./run -m scripts.experiments.cribs.codes.schemes.word_cipher              # строка «шифр словами»
+./run -m scripts.experiments.cribs.codes.schemes.word_cipher chain        # строка «+ цепочка 10%»
 ./run -m scripts.mechanisms.generators.constructor_null     # строка «конструктор с null-ядрами»
 ./run -m scripts.analysis.numbers.herbal_target             # строки «травник (цель)» и «рукопись (канон)»
 ```
@@ -463,7 +463,7 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 **Как воспроизвести таблицу.**
 
 ```bash
-./run -m scripts.analysis.text.null_cleanup                 # все строки таблицы
+./run -m scripts.analysis.text.grammar.null_cleanup                 # все строки таблицы
 ```
 
 Видно, что `ke/ky/e/y` — не украшение: без них стык падает с 0,138 до
@@ -563,7 +563,7 @@ Meditazioni и Данте даёт внутри 0,40–0,52 и стык 0,02–0
 ./run -m scripts.analysis.numbers.glyph_rebase
 ./run -m scripts.analysis.numbers.core_acceptance
 ./run -m scripts.experiments.schemes.substitution_bounds
-./run -m scripts.experiments.probes.regimes_mixture
+./run -m scripts.experiments.probes.sections.regimes_mixture
 ./run -m scripts.experiments.schemes.benchmark
 ./run -m scripts.tools.canon_doc --check
 ./run -m tests.run_all

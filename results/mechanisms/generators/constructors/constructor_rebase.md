@@ -27,4 +27,4 @@
 | +вставки | 8759.000 | 54.8 | 4.88 | 3.487 | 16.18 | 14.1 | 0.60 | 0.078 |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.constructor_rebase` · *HEAD:* `4ffeb9227c5ac4f949ddf163d6d083bdff52777d` · *Дата:* `2026-12-04T08:55:26+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.generators.constructor_rebase` · *HEAD:* `4ffeb9227c5ac4f949ddf163d6d083bdff52777d` · *Дата:* `2026-12-04T08:55:26+03:00` · *Восстановлено:* по git

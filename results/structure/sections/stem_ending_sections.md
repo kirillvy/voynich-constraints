@@ -16,4 +16,4 @@
 | `qo|k|a` | biological: `in`; cosmological: `iin`; herbal: `iin`; stars: `iin`; text_only: `iin` |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.stem_ending_sections` · *HEAD:* `859ae592ddf201dae4fca97fef6e8e18c9a2b6bb` · *Дата:* `2026-12-03T18:02:10+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.sections.stem_ending_sections` · *HEAD:* `859ae592ddf201dae4fca97fef6e8e18c9a2b6bb` · *Дата:* `2026-12-03T18:02:10+03:00` · *Восстановлено:* по git

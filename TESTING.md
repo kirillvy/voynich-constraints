@@ -77,7 +77,7 @@
 ```bash
 ./run -m scripts.mechanisms.wheels.wheel
 ./run -m scripts.mechanisms.disks.disk_v3
-./run -m scripts.analysis.text.segment
+./run -m scripts.analysis.text.lexicon.segment
 ./run -m scripts.analysis.numbers.baseline
 ./run -m scripts.analysis.blind.blind_device self   # ~40 минут
 ```

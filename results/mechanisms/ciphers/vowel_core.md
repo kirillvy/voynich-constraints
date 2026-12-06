@@ -22,4 +22,4 @@
 «Основа» из прошлого разбора распадается: `che` — это префикс `ch` + ядро `e`.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.vowel_core` · *HEAD:* `c1aad963375fc175d5b0f0db1f92de36a00106c6` · *Дата:* `2026-12-03T23:59:06+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.vowel_core` · *HEAD:* `c1aad963375fc175d5b0f0db1f92de36a00106c6` · *Дата:* `2026-12-03T23:59:06+03:00` · *Восстановлено:* по git

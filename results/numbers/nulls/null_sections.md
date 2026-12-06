@@ -26,4 +26,4 @@
 Вывод: если направление сдвига одинаково во всех разделах, это свойство текста; если нет — локальная привычка писца.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.null_sections` · *HEAD:* `59f248977c2a437c86b87e022b306b62a6ccd42f` · *Дата:* `2026-12-06T17:00:03+03:00`
+*Команда:* `./run -m scripts.experiments.probes.sections.null_sections` · *HEAD:* `59f248977c2a437c86b87e022b306b62a6ccd42f` · *Дата:* `2026-12-06T17:00:03+03:00`

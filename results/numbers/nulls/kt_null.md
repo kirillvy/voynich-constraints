@@ -52,4 +52,4 @@
 Вывод: удаление k/t-слогов повышает долю известных слов, но не делает текст похожим на конкретный корпус; это проверка нулл-слоя, а не доказательство. qok/qot — только последовательности qo+k/qo+t, не слоги.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.kt_null` · *HEAD:* `975f94c0d3dcbb9caed5c3a5fb5e373e2be5e3d3` · *Дата:* `2026-12-06T16:53:40+03:00`
+*Команда:* `./run -m scripts.experiments.probes.letters.kt_null` · *HEAD:* `975f94c0d3dcbb9caed5c3a5fb5e373e2be5e3d3` · *Дата:* `2026-12-06T16:53:40+03:00`

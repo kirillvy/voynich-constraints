@@ -43,4 +43,4 @@
 отдельный прогон с контролем позиции и случайной перестановкой меток.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.gallows_collapse` · *HEAD:* `79c5c426c77979430f44b06c4038d7cf65355ebb` · *Дата:* `2026-12-06T16:10:50+03:00`
+*Команда:* `./run -m scripts.experiments.probes.letters.gallows_collapse` · *HEAD:* `79c5c426c77979430f44b06c4038d7cf65355ebb` · *Дата:* `2026-12-06T16:10:50+03:00`

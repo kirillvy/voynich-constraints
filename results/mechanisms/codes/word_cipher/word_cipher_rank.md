@@ -35,4 +35,4 @@
 | talis | cthcthy |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.word_cipher` · *HEAD:* `c7168ba75d6adea46a5b4834f95e84079c2e106a` · *Дата:* `2026-12-04T09:06:46+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.word_cipher` · *HEAD:* `c7168ba75d6adea46a5b4834f95e84079c2e106a` · *Дата:* `2026-12-04T09:06:46+03:00` · *Восстановлено:* по git

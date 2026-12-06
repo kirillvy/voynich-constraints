@@ -17,7 +17,7 @@
 import random
 from collections import Counter
 
-from scripts.analysis.text.section_transitions import lines_by_section, table
+from scripts.analysis.text.sections.section_transitions import lines_by_section, table
 from scripts.lib.core import canon
 from scripts.lib.core import metrics as C
 from scripts.lib.out import results as R

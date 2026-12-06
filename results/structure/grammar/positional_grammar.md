@@ -48,4 +48,4 @@
 `iin`, `in`, `dy`, `am`, `om`, `im` — почти всегда конечные (93–99%); `al`, `ol` бывают и внутри.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.positional_grammar` · *HEAD:* `8939cc4b104f6432647fb6e966bc45ee01da651d` · *Дата:* `2026-12-04T10:44:06+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.grammar.positional_grammar` · *HEAD:* `8939cc4b104f6432647fb6e966bc45ee01da651d` · *Дата:* `2026-12-04T10:44:06+03:00` · *Восстановлено:* по git

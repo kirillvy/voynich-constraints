@@ -1,6 +1,6 @@
 # Currier A и B: два режима?
 
-Скрипт: `scripts/experiments/probes/currier_split.py`. Глифы.
+Скрипт: `scripts/experiments/probes/sections/currier_split.py`. Глифы.
 Всего: A 10527 токенов, B 21550 токенов; сравнение на равном объёме 10527.
 Разброс «половин» — две половины страниц каждого почерка по порядку.
 
@@ -41,4 +41,4 @@
 внутри раздела.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.currier_split` · *HEAD:* `cfcab1bb83e9cc8437f11348630dd7c04e9f570b` · *Дата:* `2026-12-03T13:46:52+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.sections.currier_split` · *HEAD:* `cfcab1bb83e9cc8437f11348630dd7c04e9f570b` · *Дата:* `2026-12-03T13:46:52+03:00` · *Восстановлено:* по git

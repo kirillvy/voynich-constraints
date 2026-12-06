@@ -27,8 +27,8 @@ SLOW = {
     "scripts.mechanisms.generators.twolevel",
     "scripts.mechanisms.generators.trie_gen",
     "scripts.mechanisms.generators.twocomp",
-    "scripts.experiments.probes.nn_probe",
-    "scripts.experiments.probes.lm_probe",
+    "scripts.experiments.probes.tools.nn_probe",
+    "scripts.experiments.probes.tools.lm_probe",
     "scripts.corpora.fetch_all",
     "scripts.corpora.build_emlap",
 }

@@ -11,4 +11,4 @@
 Частые концы: рукопись — dy, in, ey, ol, ar; Cucina — e, li, re, di, to; Tractatus — et, um, is, us, em; Meditazioni — to, te, la, re, io.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.morphemes` · *HEAD:* `76597e76b4b49e9ca49c76bd11497573cb49366b` · *Дата:* `2026-12-03T17:54:16+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.grammar.morphemes` · *HEAD:* `76597e76b4b49e9ca49c76bd11497573cb49366b` · *Дата:* `2026-12-03T17:54:16+03:00` · *Восстановлено:* по git

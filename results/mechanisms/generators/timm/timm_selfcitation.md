@@ -1,6 +1,6 @@
 # Timm & Schinner: генератор «самоцитирования»
 
-Скрипт: `scripts/experiments/probes/timm_selfcitation.py`.
+Скрипт: `scripts/experiments/probes/letters/timm_selfcitation.py`.
 Текст: официальный Java-генератор Timm v1.0.1 (MIT), настройки по умолчанию;
 взято 34960 слов из 38833.
 
@@ -22,4 +22,4 @@
 То есть генератор воспроизводит «форму» слова, но не связь на стыке, которая и отличает рукопись.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.probes.timm_selfcitation` · *HEAD:* `c1d0259a9f2fea591c4a8c0f04efe06bef8da0ae` · *Дата:* `2026-12-03T15:31:11+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.probes.letters.timm_selfcitation` · *HEAD:* `c1d0259a9f2fea591c4a8c0f04efe06bef8da0ae` · *Дата:* `2026-12-03T15:31:11+03:00` · *Восстановлено:* по git

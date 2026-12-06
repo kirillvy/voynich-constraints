@@ -6,7 +6,7 @@
 
 Прогон: ./run -m scripts.mechanisms.nullable_cypher.top3
 """
-from scripts.experiments.cribs.word_cipher import latin_words
+from scripts.experiments.cribs.codes.schemes.word_cipher import latin_words
 from scripts.lib.core import metrics as M
 from scripts.lib.out import results as R
 from scripts.lib.text import syllables as SY

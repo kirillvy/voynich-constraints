@@ -47,4 +47,4 @@
 а не одна тема.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.text.genre_words` · *HEAD:* `e1ac924c4e3bf99d963302d18eeb6973a7ef86d9` · *Дата:* `2026-12-03T19:02:01+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.analysis.text.sections.genre_words` · *HEAD:* `e1ac924c4e3bf99d963302d18eeb6973a7ef86d9` · *Дата:* `2026-12-03T19:02:01+03:00` · *Восстановлено:* по git

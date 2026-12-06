@@ -8,4 +8,4 @@
 Повторы: у имён 3,6%, у зачинов 3,5% — детерминированная замена это сохраняет; но по длине она не сходится.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.one_glyph` · *HEAD:* `afb955661faaf1fe3b9cc82bd7061fd0ce3eb6be` · *Дата:* `2026-12-03T17:16:47+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.control.one_glyph` · *HEAD:* `afb955661faaf1fe3b9cc82bd7061fd0ce3eb6be` · *Дата:* `2026-12-03T17:16:47+03:00` · *Восстановлено:* по git
