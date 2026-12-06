@@ -503,6 +503,10 @@ class TestRoots(unittest.TestCase):
         self.assertEqual(V.image_for_page("f88r"), "yale-1037112.jpg")
         self.assertIn("yale-pages/yale-1037112.jpg", V.image_src("yale-1037112.jpg"))
 
+    def test_astrid_order_fallback(self):
+        self.assertEqual(V.image_for_page("f4v"), "010.jpg")
+        self.assertEqual(V.image_order()["f88r"], "161.jpg")
+
     def test_overlay_draws_red_box(self):
         html = V.overlay_html("001.jpg", {"x": "10", "y": "20", "w": "30", "h": "5"})
         self.assertIn("/files/data/third_party/voynich-images/001.jpg", html)

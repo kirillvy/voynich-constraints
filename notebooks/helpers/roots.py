@@ -26,6 +26,7 @@ IMAGE_DIR = REPO / "data" / "third_party" / "voynich-images"
 YALE_DIR = REPO / "data" / "third_party" / "yale-pages"
 IMAGE_DIRS = (IMAGE_DIR, YALE_DIR)
 IMAGE_PAGES = REPO / "data" / "annotations" / "image_pages.tsv"
+IMAGE_ORDER = REPO / "data" / "annotations" / "image_order.tsv"
 JAR_BOXES = REPO / "data" / "annotations" / "jar_boxes.tsv"
 ROOT_MATCHES = REPO / "data" / "annotations" / "root_matches.tsv"
 
@@ -71,8 +72,27 @@ def page_images() -> dict[str, str]:
     return {row["page"]: row["image"] for row in _read(IMAGE_PAGES) if row.get("page") and row.get("image")}
 
 
+def image_order() -> dict[str, str]:
+    """Фолио/разворот → номер скана Astrid64 (001.jpg … 208.jpg)."""
+    return {row["page"]: row["image"] for row in _read(IMAGE_ORDER) if row.get("page") and row.get("image")}
+
+
 def image_for_page(page: str) -> str:
-    return page_images().get(page, "")
+    """Сначала явная привязка (Yale), затем порядок сканов Astrid64."""
+    explicit = page_images().get(page, "")
+    if explicit:
+        return explicit
+    order = image_order()
+    if page in order:
+        return order[page]
+    base = page.rstrip("0123456789")
+    if base in order:
+        return order[base]
+    # разворот вида f88v-89r содержит нужную страницу
+    for name, image in order.items():
+        if "-" in name and page in name.split("-"):
+            return image
+    return ""
 
 
 def save_page_image(page: str, image: str, note: str = "") -> None:

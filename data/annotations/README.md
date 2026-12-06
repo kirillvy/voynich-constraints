@@ -88,7 +88,8 @@ source, pages, updated`. Пишется ноутбуком `notebooks/01_diction
 ## Корни банок (`image_pages.tsv`, `jar_boxes.tsv`, `root_matches.tsv`)
 
 `image_pages.tsv`: `page, image, note, updated` — какая страница рукописи
-какому файлу скана соответствует. `jar_boxes.tsv`: `label, image, x, y, w, h,
+какому файлу скана соответствует (явная привязка). `image_order.tsv`: `image, page,
+note, updated` — порядок 208 сканов Astrid64; используется как fallback для страниц без явной привязки. `jar_boxes.tsv`: `label, image, x, y, w, h,
 note, updated` — красная рамка подписи в процентах от картинки. `root_matches.tsv`:
 `label, base, page, verdict, note, updated` — ручной вердикт «похоже / не похоже».
 Пишет `notebooks/03_roots.ipynb`; координаты в опубликованных данных не
