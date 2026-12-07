@@ -15,6 +15,9 @@
     ./run -m scripts.experiments.classes.german --write
 """
 
+import csv
+import functools
+import random
 import re
 import sys
 
@@ -65,6 +68,31 @@ def units_share():
     return out
 
 
+def syllable_coverage():
+    """Доля токенов, целиком разложимых на 63 ручные единицы (и контроль)."""
+    units = set()
+    with open(corpus.path(corpus.DECOMPOSITIONS), encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            units.update(u for u in row["decomposition"].split("\u00b7") if u)
+
+    @functools.cache
+    def ok(w):
+        if not w:
+            return True
+        return any(w.startswith(u) and ok(w[len(u):]) for u in units if w.startswith(u))
+
+    def share(words):
+        return 100.0 * sum(1 for w in words if ok(w)) / len(words)
+
+    out = {}
+    for key, (_where, name) in TEXTS.items():
+        out[key] = share(read_words(name, 10**9))
+    rng = random.Random(1)
+    shuffled = ["".join(rng.sample(list(w), len(w))) for w in read_words("OSWALD_TYROL", 10**9)]
+    out["oswald-перемешанные буквы"] = share(shuffled)
+    return out
+
+
 def render():
     table = rows()
     add = ["# Немецкий и тирольский диалект против восьми мер рукописи", "",
@@ -89,7 +117,13 @@ def render():
     units = units_share()
     add.append("Слоговой инвентарь рукописи (63 единицы) как подстроки в немецком:")
     for key, (hit, total) in units.items():
-        add.append(f"- `{key}`: {hit} из {total}")
+        add.append(f"- `{key}`: {hit} из {total} (но единицы короткие: 174 вхождения")
+        add.append("  односимвольных, 316 двусимвольных — на подстроках это шум)")
+    add.append("")
+    cov = syllable_coverage()
+    add.append("Разложимость токенов на 63 рукописные единицы (жадно, с возвратом):")
+    for name, share in cov.items():
+        add.append(f"- `{name}`: {share:.1f}%")
     add.append("")
     add.append("## Итог")
     add.append("")
