@@ -571,6 +571,17 @@ class TestRoots(unittest.TestCase):
         self.assertIn("soraly", html)
         self.assertNotIn("sairaly", html)
 
+    def test_crops_have_magnifier(self):
+        """У лупы на кропах контейнер не обрезает её (overflow)."""
+        row = V.crop_occurrences("odory", "f89r2")[0]
+        html = V.word_crop_html(row, width=560)
+        self.assertIn("v-crop-wrap", html)
+        self.assertIn("vLensMove", html)
+        region = V.region_crop_html("yale-1006233.jpg", [{"x": 61, "y": 12, "w": 10, "h": 4}],
+                                    width=560, aspect=2.4)
+        self.assertIn("v-crop-wrap", region)
+        self.assertIn("v-lens", region)
+
     def test_candidate_bases_and_pages(self):
         bases = V.candidate_bases("otorchety")
         self.assertIn("otor+chety", bases)
