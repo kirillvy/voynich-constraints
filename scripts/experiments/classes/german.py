@@ -115,6 +115,7 @@ def render():
     add.append("## Как воспроизвести таблицу")
     add.append("")
     add.append("```")
+    add.append("./run -m scripts.corpora.german            # скачать тексты в data/third_party/")
     add.append("./run -m scripts.experiments.classes.german")
     add.append("```")
     return "\n".join(add) + "\n"

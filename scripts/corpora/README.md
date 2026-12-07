@@ -11,3 +11,4 @@
 | `extract.py` | ALTO-разметка HTRomance → текст (medit.txt / medlat.txt) |
 | `fetch_all.py` | скачать всё, что качается автоматически; печатает список ручного |
 | `fetch_tractatus.py` | страницы ancientlibrary.net → data/tractatus.txt |
+| `german.py` | библиотека Augustana → data/third_party/oswald_tyrol.txt, mhg_parzival.txt (немецкий/тирольский тест) |

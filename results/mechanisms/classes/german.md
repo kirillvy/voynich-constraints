@@ -58,8 +58,9 @@ MHG (Парцифаль) — 1 из 7 (только длина). Ключева�
 ## Как воспроизвести таблицу
 
 ```
+./run -m scripts.corpora.german            # скачать тексты в data/third_party/
 ./run -m scripts.experiments.classes.german
 ```
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.classes.german --write` · *HEAD:* `90f352268d7f27ce20e5d1359a4feba2a8f8c23c` · *Дата:* `2026-12-07T09:19:09+03:00`
+*Команда:* `./run -m scripts.experiments.classes.german --write` · *HEAD:* `4300a415e7a1dbef6e5e297645e3672b3d66fb2c` · *Дата:* `2026-12-07T09:35:08+03:00`
