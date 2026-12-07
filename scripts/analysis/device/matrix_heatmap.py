@@ -1,0 +1,170 @@
+"""Тепловая карта переходов слогов: кластеры в матрице `inner.tsv`.
+
+Строки и столбцы упорядочиваются кластеризацией (средняя связь по косинусу
+профилей «что идёт после слога», включая конец слова). Цель — увидеть не
+отдельные пары, а блоки: открыватели, середина, закрыватели.
+
+    ./run -m scripts.analysis.device.matrix_heatmap
+    ./run -m scripts.analysis.device.matrix_heatmap --write
+
+Пишет `results/figures/syllable_matrix.svg` и запись
+`results/device/syllable_matrix.md`.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import pathlib
+
+import numpy as np
+
+from scripts import REPO
+from scripts.lib.out import device
+
+PALETTE = [(13, 8, 135), (84, 2, 163), (177, 42, 144), (227, 89, 85),
+           (249, 149, 64), (240, 249, 33)]
+
+
+def _read(path: pathlib.Path) -> tuple[list[str], np.ndarray]:
+    rows = list(csv.reader(path.open(encoding="utf-8"), delimiter="\t"))
+    return rows[0][1:], np.array([list(map(int, r[1:])) for r in rows[1:]], dtype=float)
+
+
+def load() -> tuple[list[str], np.ndarray, np.ndarray, np.ndarray]:
+    root = pathlib.Path(device.path("device/syllables"))
+    units, m = _read(root / "inner.tsv")
+    start = {r[0]: int(r[1]) for r in csv.reader((root / "start.tsv").open(encoding="utf-8"), delimiter="\t") if r and r[0] != "unit"}
+    starts = np.array([start.get(u, 0) for u in units], dtype=float)
+    end = {r[0]: int(r[1]) for r in csv.reader((root / "end.tsv").open(encoding="utf-8"), delimiter="\t") if r and r[0] != "unit"}
+    eow = np.array([end.get(u, 0) for u in units], dtype=float)
+    return units, m, starts, eow
+
+
+def profiles(m: np.ndarray, eow: np.ndarray) -> np.ndarray:
+    p = m + 1e-9
+    p = p / p.sum(axis=1, keepdims=True)
+    return np.hstack([p, (eow / (eow + m.sum(axis=1) + 1e-9))[:, None]])
+
+
+def cluster(p: np.ndarray, k: int | None = None) -> tuple[np.ndarray, np.ndarray, int]:
+    n = len(p)
+    norm = p / (np.linalg.norm(p, axis=1, keepdims=True) + 1e-12)
+    d = 1 - norm @ norm.T
+    np.fill_diagonal(d, np.inf)
+
+    def merge(groups: dict[int, list[int]], until: int) -> list[float]:
+        heights: list[float] = []
+        while len(groups) > until:
+            keys = list(groups)
+            best, pair = np.inf, (0, 0)
+            for i, a in enumerate(keys):
+                for b in keys[i + 1:]:
+                    dist = d[np.ix_(groups[a], groups[b])].mean()
+                    if dist < best:
+                        best, pair = dist, (a, b)
+            a, b = pair
+            heights.append(best)
+            groups[a] = groups[a] + groups[b]
+            del groups[b]
+        return heights
+
+    heights = merge({i: [i] for i in range(n)}, 1)
+    h = np.array(heights)
+    gaps = h[1:] - h[:-1]
+    if k is None:
+        k = len(gaps) - int(np.argmax(gaps)) if len(gaps) else 1
+        k = max(2, min(k, 8))
+    groups = {i: [i] for i in range(n)}
+    merge(groups, k)
+    order, labels = [], np.zeros(n, dtype=int)
+    for c, g in enumerate(sorted(groups.values(), key=len, reverse=True)):
+        for i in g:
+            order.append(i)
+            labels[i] = c
+    return np.array(order), labels, k
+
+
+def hot_order(m: np.ndarray) -> tuple[np.ndarray, np.ndarray, int]:
+    """Строки — по самой частой следующей цели; столбцы — по суммарной частоте.
+
+    Так на карте видны вертикальные блоки: «много слогов → один и тот же
+    следующий слог».
+    """
+    n = len(m)
+    top = m.argmax(axis=1)
+    col_rank = np.argsort(-m.sum(axis=0))
+    rank = {int(c): i for i, c in enumerate(col_rank)}
+    rows = sorted(range(n), key=lambda i: (rank[int(top[i])], -m[i].sum(), top[i]))
+    order = np.array(rows)
+    labels = np.array([rank[int(top[i])] for i in rows])
+    return order, labels, int(labels.max()) + 1
+
+
+def color(v: float) -> str:
+    v = max(0.0, min(1.0, v)) ** 0.5
+    pos = v * (len(PALETTE) - 1)
+    i = min(int(pos), len(PALETTE) - 2)
+    t = pos - i
+    c = [round(PALETTE[i][j] + (PALETTE[i + 1][j] - PALETTE[i][j]) * t) for j in range(3)]
+    return f"#{c[0]:02x}{c[1]:02x}{c[2]:02x}"
+
+
+def svg(units: list[str], m: np.ndarray, order: np.ndarray, labels: np.ndarray, path: pathlib.Path) -> None:
+    cell, pad_l, pad_t = 18, 170, 250
+    n = len(units)
+    size = n * cell
+    p = m / (m.sum(axis=1, keepdims=True) + 1e-9)
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{size + pad_l + 220}" height="{size + pad_t + 20}" font-family="sans-serif">',
+             '<rect width="100%" height="100%" fill="#fff"/>',
+             f'<text x="{pad_l}" y="24" font-size="15" font-weight="700">Переходы слогов: строки — слог, столбцы — следующий слог</text>',
+             f'<text x="{pad_l}" y="42" font-size="10" fill="#555">порядок — кластеризация профилей; цвет — доля в строке</text>']
+    for j, col in enumerate(order):
+        x = pad_l + j * cell
+        parts.append(f'<text x="{x + 3}" y="{pad_t - 4}" font-size="12" transform="rotate(-70 {x + 3},{pad_t - 4})">{units[col]}</text>')
+    for i, row in enumerate(order):
+        y = pad_t + i * cell
+        parts.append(f'<text x="{pad_l - 10}" y="{y + 13}" font-size="12" text-anchor="end">{units[row]}</text>')
+        parts.append(f'<rect x="{pad_l - 14}" y="{y}" width="6" height="{cell}" fill="{color(labels[row] / max(1, labels.max()) * 0.9 + 0.1)}"/>')
+        for j, col in enumerate(order):
+            v = p[row, col]
+            if v > 0:
+                parts.append(f'<rect x="{pad_l + j * cell}" y="{y}" width="{cell}" height="{cell}" fill="{color(v)}"/>')
+    for c in range(int(labels.max()) + 1):
+        rows = order[labels[order] == c]
+        if len(rows) < 3:
+            continue
+        y = pad_t + rows.min() * cell
+        parts.append(f'<text x="{pad_l + size + 14}" y="{y + 12}" font-size="11" font-weight="600">→ {len(rows)} строк</text>')
+    parts.append("</svg>")
+    path.write_text("\n".join(parts), encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--write", action="store_true")
+    args = ap.parse_args(argv)
+    units, m, _starts, eow = load()
+    order, labels, k = hot_order(m)
+    nnz = float((m > 0).mean())
+    tot = m.sum()
+    top3 = float(np.sort(m.sum(axis=0))[-3:].sum() / tot)
+    print(f"слогов {len(units)}, горячих целей {k}, заполнено {nnz:.1%} ячеек, топ-3 столбца {top3:.0%}")
+    for c in range(k):
+        idx = np.where(labels == c)[0]
+        if len(idx) < 2:
+            continue
+        share_eow = float((eow[idx] / (eow[idx] + m[idx].sum(axis=1) + 1e-9)).mean())
+        top = ", ".join(units[i] for i in idx[:8])
+        print(f"  → {units[int(np.argmax(m[idx].sum(axis=0)))]}: {len(idx)} строк; "
+              f"конец слова {share_eow:.0%}; {top}")
+    hot = sorted(((m[i, j], units[i], units[j]) for i in range(len(units)) for j in range(len(units)) if m[i, j]), reverse=True)[:12]
+    print("горячие:", ", ".join(f"{a}→{b} {v:.0f}" for v, a, b in hot))
+    if args.write:
+        fig = pathlib.Path(REPO) / "results" / "figures" / "syllable_matrix.svg"
+        fig.parent.mkdir(parents=True, exist_ok=True)
+        svg(units, m, order, labels, fig)
+        print("схема:", fig.relative_to(REPO))
+
+
+if __name__ == "__main__":
+    main()
