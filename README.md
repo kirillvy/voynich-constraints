@@ -66,7 +66,7 @@ The manuscript can be described at the level of parts, not meaning:
   a core can stand anywhere in the word and may be absent;
 - a constructor of *prefix + optional core + suffix* with ~24% missing cores,
   3% rare extensions (`EXT`) and 5% prefix drift (`BOUND`) reproduces the herbal section
-  within 4.3% on all eight measures (table below; types coincide);
+  within 4.3% on all eight measures of the herbal section it was tuned on (table below; the 3,324 types coincide by construction — same inventory);
 - no ordinary language tested sits in the corridor of within-word association
   (1.40–1.72): Occitan 0.77, Lombard 0.90, Middle English 0.84–1.26, Tyrolean 1.04,
   Middle High German 0.98, medical Latin 0.66; the closest, Middle English recipes (1.26), fails
