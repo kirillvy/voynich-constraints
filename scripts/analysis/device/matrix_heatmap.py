@@ -100,6 +100,21 @@ def hot_order(m: np.ndarray) -> tuple[np.ndarray, np.ndarray, int]:
     return order, labels, int(labels.max()) + 1
 
 
+def corner_order(m: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+    """Самые горячие переходы — в левом верхнем углу.
+
+    Столбцы — по суммарной частоте, строки — по суммарной частоте. Самые
+    частые слоги оказываются у левого и верхнего края, а их пересечения —
+    самые горячие ячейки — в углу.
+    """
+    n = len(m)
+    cols = np.argsort(-m.sum(axis=0))
+    # строка поднимается наверх, если её переходы идут в самые горячие столбцы
+    rows = np.argsort(-m[:, cols[:10]].sum(axis=1))
+    labels = np.array([0] * n)
+    return rows, cols, labels, 1
+
+
 def color(v: float) -> str:
     v = max(0.0, min(1.0, v)) ** 0.5
     pos = v * (len(PALETTE) - 1)
@@ -109,7 +124,8 @@ def color(v: float) -> str:
     return f"#{c[0]:02x}{c[1]:02x}{c[2]:02x}"
 
 
-def svg(units: list[str], m: np.ndarray, order: np.ndarray, labels: np.ndarray, path: pathlib.Path) -> None:
+def svg(units: list[str], m: np.ndarray, rows: np.ndarray, cols: np.ndarray,
+        labels: np.ndarray, path: pathlib.Path) -> None:
     cell, pad_l, pad_t = 18, 170, 250
     n = len(units)
     size = n * cell
@@ -117,24 +133,19 @@ def svg(units: list[str], m: np.ndarray, order: np.ndarray, labels: np.ndarray, 
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{size + pad_l + 220}" height="{size + pad_t + 20}" font-family="sans-serif">',
              '<rect width="100%" height="100%" fill="#fff"/>',
              f'<text x="{pad_l}" y="24" font-size="15" font-weight="700">Переходы слогов: строки — слог, столбцы — следующий слог</text>',
-             f'<text x="{pad_l}" y="42" font-size="10" fill="#555">порядок — кластеризация профилей; цвет — доля в строке</text>']
-    for j, col in enumerate(order):
+             f'<text x="{pad_l}" y="42" font-size="10" fill="#555">столбцы — по частоте; строки — по массе в горячих столбцах; цвет — доля в строке</text>']
+    for j, col in enumerate(cols):
         x = pad_l + j * cell
         parts.append(f'<text x="{x + 3}" y="{pad_t - 4}" font-size="12" transform="rotate(-70 {x + 3},{pad_t - 4})">{units[col]}</text>')
-    for i, row in enumerate(order):
+    for i, row in enumerate(rows):
         y = pad_t + i * cell
         parts.append(f'<text x="{pad_l - 10}" y="{y + 13}" font-size="12" text-anchor="end">{units[row]}</text>')
         parts.append(f'<rect x="{pad_l - 14}" y="{y}" width="6" height="{cell}" fill="{color(labels[row] / max(1, labels.max()) * 0.9 + 0.1)}"/>')
-        for j, col in enumerate(order):
+        for j, col in enumerate(cols):
             v = p[row, col]
             if v > 0:
                 parts.append(f'<rect x="{pad_l + j * cell}" y="{y}" width="{cell}" height="{cell}" fill="{color(v)}"/>')
-    for c in range(int(labels.max()) + 1):
-        rows = order[labels[order] == c]
-        if len(rows) < 3:
-            continue
-        y = pad_t + rows.min() * cell
-        parts.append(f'<text x="{pad_l + size + 14}" y="{y + 12}" font-size="11" font-weight="600">→ {len(rows)} строк</text>')
+
     parts.append("</svg>")
     path.write_text("\n".join(parts), encoding="utf-8")
 
@@ -144,7 +155,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args(argv)
     units, m, _starts, eow = load()
-    order, labels, k = hot_order(m)
+    rows, cols, labels, k = corner_order(m)
     nnz = float((m > 0).mean())
     tot = m.sum()
     top3 = float(np.sort(m.sum(axis=0))[-3:].sum() / tot)
@@ -162,7 +173,7 @@ def main(argv: list[str] | None = None) -> None:
     if args.write:
         fig = pathlib.Path(REPO) / "results" / "figures" / "syllable_matrix.svg"
         fig.parent.mkdir(parents=True, exist_ok=True)
-        svg(units, m, order, labels, fig)
+        svg(units, m, rows, cols, labels, fig)
         print("схема:", fig.relative_to(REPO))
 
 
