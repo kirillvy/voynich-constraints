@@ -1,4 +1,15 @@
 line_id	label	left_page	right_page	base	verdict	note	updated
-f88r:2	osal	f88r	f41v	okal	похоже		2026-12-06T19:40:00Z
-f88r:3	orald	f88r	f36r	oral	похоже		2026-12-06T19:40:00Z
 f102v2:29	os	f102v2	f72v2	sheos	похоже		2026-12-06T19:40:00Z
+f88r:3	orald	f88r	f47v	otald	похоже	справа	2026-12-06T19:40:00Z
+f88r:2	osal	f88r	f41v	okal	похоже	справа	2026-12-06T19:40:00Z
+f88r:4	oldar	f88r	f34v	qoldar	похоже	слева	2026-12-06T19:40:00Z
+f88r:14	dary	f88r	f26v	qodary	похоже	слева	2026-12-06T19:40:00Z
+f88r:17	otyda	f88r	f45r	otydal	похоже	слева	2026-12-06T19:40:00Z
+f88r:24	otor/am	f88r	f33r	otardam	похоже	слева	2026-12-06T19:40:00Z
+f88r:25	ofaldo	f88r	f37v	ofal+do	похоже	слева	2026-12-06T19:40:00Z
+f88v:3	cpheor	f88v	f87r	cpheo	похоже	слева	2026-12-06T19:40:00Z
+f88v:29	otdordy	f88v	f22r	otoldy	похоже	слева	2026-12-06T19:40:00Z
+f89r1:2	qkol	f89r1	f41v	qokol	похоже	слева	2026-12-06T19:40:00Z
+f89r1:3	oldam	f89r1	f54r	ldam	похоже	слева	2026-12-06T19:40:00Z
+f89r1:25	saldam	f89r1	f87r	saldal	похоже	слева	2026-12-06T19:40:00Z
+f89r1:27	ydcpody	f89r1	f51r	ydchody	похоже	слева	2026-12-06T19:40:00Z
