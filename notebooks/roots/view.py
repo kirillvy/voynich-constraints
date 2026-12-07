@@ -229,6 +229,8 @@ def region_crop_html(image: str, boxes: list[dict[str, object]], width: int = 56
     """
     if not image:
         return "<p class='v-muted'>скан не выбран</p>"
+    if isinstance(width, str):
+        width = int(str(width).rstrip("px"))
     xs, ys, xe, ye = [], [], [], []
     for box in boxes:
         try:
