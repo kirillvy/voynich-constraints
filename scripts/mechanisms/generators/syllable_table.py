@@ -23,6 +23,9 @@ from .encoder import hand_tokens
 LEAK = 0.4  # доля слов, где первая пара не берётся из стыковой таблицы
 CHAINS = 0.7  # доля составленных цепочек; остальное — настоящие слова с этим началом
 
+# калибровка по диалектам: у A стык слабее, у B — сильнее
+DIALECT = {"A": (0.40, 0.50), "B": (0.20, 0.60)}
+
 
 class Tables:
     """Счётчики четырёх таблиц и репертуар слов диалекта."""
@@ -103,16 +106,19 @@ def main(argv=None) -> int:
     ap.add_argument("--hand", choices=("A", "B"), default=None)
     ap.add_argument("--count", type=int, default=30000)
     ap.add_argument("--seed", type=int, default=1)
-    ap.add_argument("--leak", type=float, default=LEAK)
-    ap.add_argument("--chains", type=float, default=CHAINS)
+    ap.add_argument("--leak", type=float, default=None)
+    ap.add_argument("--chains", type=float, default=None)
     args = ap.parse_args(argv)
 
     words = hand_tokens(args.hand)
+    leak, chains = DIALECT.get(args.hand or "", (LEAK, CHAINS))
+    leak = args.leak if args.leak is not None else leak
+    chains = args.chains if args.chains is not None else chains
     tables = Tables(words)
     real = M.metrics([T.to_glyphs(w) for w in words])
-    gen = M.metrics([T.to_glyphs(w) for w in sample(tables, args.count, args.seed, args.leak, args.chains)])
+    gen = M.metrics([T.to_glyphs(w) for w in sample(tables, args.count, args.seed, leak, chains)])
     hits = [k for k in C.CORE_BAND if C.CORE_BAND[k][0] <= gen[k] <= C.CORE_BAND[k][1]]
-    print(f"слой {args.hand or 'A+B'}: слов {len(words)}, таблиц: внутренних пар {len(tables.inner)}, стыковых {len(tables.bound)}")
+    print(f"слой {args.hand or 'A+B'}: слов {len(words)}, внутренних пар {len(tables.inner)}, стыковых {len(tables.bound)}, leak {leak}, chains {chains}")
     print(f"  {len(hits)}/7 {hits}")
     for k in ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"):
         band = C.CORE_BAND.get(k)
