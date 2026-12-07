@@ -225,7 +225,8 @@ def overlay_eva_html(image: str, labels: list[dict[str, str]], width: str = "560
 
 
 def region_crop_html(image: str, boxes: list[dict[str, object]], width: int = 560,
-                     aspect: float = 1.0, caption: str = "") -> str:
+                     aspect: float = 1.0, caption: str = "", eva: str = "",
+                     full_height: bool = False) -> str:
     """Вырезка области вокруг рамок (проценты): если у подписи нет своего bbox.
 
     `aspect` — отношение ширины к высоте скана (ширина/высота), чтобы посчитать
@@ -249,9 +250,9 @@ def region_crop_html(image: str, boxes: list[dict[str, object]], width: int = 56
         return "<p class='v-muted'>рамок нет</p>"
     pad = 6.0
     x0 = max(0.0, min(xs) - pad)
-    y0 = max(0.0, min(ys) - pad)
     x1 = min(100.0, max(xe) + pad)
-    y1 = min(100.0, max(ye) + pad)
+    y0 = 0.0 if full_height else max(0.0, min(ys) - pad)
+    y1 = 100.0 if full_height else min(100.0, max(ye) + pad)
     if x1 <= x0 or y1 <= y0:
         return "<p class='v-muted'>пустая область</p>"
     src = image_src(image)
@@ -260,7 +261,8 @@ def region_crop_html(image: str, boxes: list[dict[str, object]], width: int = 56
     region_h = full_h * (y1 - y0) / 100.0
     left = -full_w * x0 / 100.0
     top = -full_h * y0 / 100.0
-    note = f"<figcaption>{caption}</figcaption>" if caption else ""
+    word = f"<span class='v-eva-word'>{eva}</span>" if eva else ""
+    note = f"<figcaption>{word}{caption}</figcaption>" if (caption or eva) else ""
     return _LENS + (f"<figure class='v-crop-card'><div class='v-crop-wrap' style='position:relative;width:{width}px'>"
             f"<div class='v-crop' style='width:{width}px;height:{region_h:.1f}px'>"
             f"<img src='{src}' style='width:{full_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'"
