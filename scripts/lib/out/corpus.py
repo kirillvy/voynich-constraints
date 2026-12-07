@@ -38,6 +38,7 @@ ALMAGESTI = "almagesti_minor.txt"
 DECOMPOSITIONS = "decompositions.tsv"
 TWO_COOKERY_BOOKS = "two_cookery_books.txt"
 OSWALD_TYROL = "oswald_tyrol.txt"
+LANGE_LATIN = "lange_epistolae.txt"
 MHG_PARZIVAL = "mhg_parzival.txt"
 
 LABELS = "labels.tsv"

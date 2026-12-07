@@ -38,6 +38,9 @@
 - **Немецкий** (тирольский диалект XV в. и MHG) — 1 мера из 7, внутри
   0,95–0,99: подстановкой его тоже не поднять
   ([german.md](../../results/mechanisms/classes/german.md)).
+- **Латынь медицинских писем** (Ланге, 1605, 189 тыс. слов чистого TEI) —
+  0 из 7, внутри 0,66: эпистолярный регистр — та же проза, что Плиний (0,63)
+  ([latin_letters.md](../../results/mechanisms/classes/latin_letters.md)).
 - Слоговой профиль регистра тоже не совпадает (длина, концентрация,
   согласные единицы `ch/sh/cth`):
   [syllable_profile.md](../../results/mechanisms/classes/syllable_profile.md).
