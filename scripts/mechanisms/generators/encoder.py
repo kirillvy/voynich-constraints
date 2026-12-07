@@ -338,7 +338,7 @@ def encode(
         word = "·".join(units) + ("·" if len(units) == 1 else "")
         out.append(word)
         if defects and rng.random() < defects:
-            out.append(_zero(w, rng) + "'")
+            out.append(_zero(word, rng) + "'")
     return " ".join(out)
 
 
