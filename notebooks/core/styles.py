@@ -22,6 +22,8 @@ STYLE = """
 .v-crop{position:relative;overflow:hidden;border:1px solid #d8cfb8;background:#f7f2e6}
 .v-crop img{position:absolute;max-width:none}
 .v-crop-card{margin:0;flex:0 0 auto}
-.v-crop-card figcaption{font:12px/1.3 ui-monospace,monospace;color:#555;max-width:220px}
+.v-crop-card figcaption{font:12px/1.3 ui-monospace,monospace;color:#555;max-width:560px}
+.v-eva-inline{font:26px/1.2 'Voynich EVA','VoynichEVA','Voynich Unicode',serif;color:#3b2f13}
+.v-eva-word{display:block;font:24px/1.2 'Voynich EVA','VoynichEVA','Voynich Unicode',serif;color:#3b2f13}
 </style>
 """
