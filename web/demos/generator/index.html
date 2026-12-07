@@ -22,10 +22,12 @@
 <div class="grid">
  <div class="card">
   <h3>Механизм</h3>
+  <label>механизм <select id="mode"><option value="chain">слоговые цепочки (5/7)</option><option value="morph">морфология: стем+окончание (4/7)</option></select></label>
   <label>слов <input id="count" type="number" value="30000" min="100" max="100000" step="1000"></label>
   <label>доля «с нуля» (start вместо стыка) <input id="leak" type="number" value="0.4" min="0" max="1" step="0.05"></label>
   <label>доля цепочек (остальное — настоящие слова) <input id="chains" type="number" value="0.7" min="0" max="1" step="0.05"></label>
   <label>seed <input id="seed" type="number" value="1" min="0" max="9999"></label>
+  <label>правило хвостов q <input id="q" type="number" value="0.07" min="0" max="0.3" step="0.01"></label>
   <button id="run">Сгенерировать</button>
   <button id="again" style="background:#555;margin-left:8px">Другой seed</button>
   <div id="status" style="color:#777;margin-top:8px"></div>
@@ -48,7 +50,7 @@ const BAND = {hapax:[67.4,72.4], length:[4.11,4.75], h2:[2.26,2.65], succ:[8.28,
 const GLYPH = [["cth","C"],["ckh","K"],["cfh","F"],["cph","P"],["ch","H"],["sh","S"]];
 const glyph = w => GLYPH.reduce((s,[a,b])=>s.split(a).join(b), w);
 let T=null;
-fetch('../tables.json').then(r=>r.json()).then(d=>{T=d; run();});
+fetch('../tables.json').then(r=>r.json()).then(d=>{T=d; const mp=new URLSearchParams(location.search).get('mode'); if(mp) document.getElementById('mode').value=mp; run();});
 function mulberry(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
 function pick(counter, rng){
   const keys=Object.keys(counter); let total=0; for(const k of keys) total+=counter[k];
@@ -62,7 +64,26 @@ function decompose(w){
   while(s.length){ let hit=null; for(const u of us){ if(s.startsWith(u)){ hit=u; break; } } if(!hit) return null; out.push(hit); s=s.slice(hit.length); }
   return out;
 }
+function sampleMorph(){
+  const count=+document.getElementById('count').value, leak=+document.getElementById('leak').value, q=+document.getElementById('q').value;
+  const rng=mulberry(+document.getElementById('seed').value||1);
+  const words=[]; let prev=null;
+  for(let i=0;i<count;i++){
+    let unit;
+    if(prev===null || rng()<leak) unit=pick(T.first,rng);
+    else { const t=rowOf(prev,T.bound); unit=Object.keys(t).length?pick(t,rng):pick(T.first,rng); }
+    const pool=T.stems_by_unit[unit];
+    if(!pool){ const w=pick(T.by_start[unit],rng)||unit; const parts=decompose(w); prev=parts?parts[parts.length-1]:unit; words.push(w); continue; }
+    const stem=pick(pool,rng);
+    let w;
+    if(q>0 && rng()<q) w=stem+pick(T.tails,rng);
+    else { const key=stem.slice(-2); w=stem+pick(T.end_by_key[key]||T.end_by_key[key[1]]||{y:1},rng); }
+    const parts=decompose(w); prev=parts?parts[parts.length-1]:unit; words.push(w);
+  }
+  return words;
+}
 function sample(){
+  const mode=document.getElementById('mode').value; if(mode==='morph') return sampleMorph();
   const count=+document.getElementById('count').value, leak=+document.getElementById('leak').value, chains=+document.getElementById('chains').value;
   const rng=mulberry(+document.getElementById('seed').value||1);
   const words=[]; let prev=null;
