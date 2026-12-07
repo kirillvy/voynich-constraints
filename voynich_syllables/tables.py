@@ -19,6 +19,7 @@ class Tables:
 
     def __init__(self) -> None:
         self.first: collections.Counter[str] = collections.Counter()
+        self.last: collections.Counter[str] = collections.Counter()
         self.lens: collections.Counter[int] = collections.Counter()
         self.bound: collections.Counter[tuple[str, str]] = collections.Counter()
         self.start_end: collections.Counter[tuple[str, str]] = collections.Counter()
@@ -29,6 +30,8 @@ class Tables:
     def _load(self) -> None:
         for row in _rows("start.tsv"):
             self.first[row["unit"]] = int(row["count"])
+        for row in _rows("end.tsv"):
+            self.last[row["unit"]] = int(row["count"])
         for row in _rows("lengths.tsv"):
             self.lens[int(row["syllables"])] = int(row["words"])
         for name, target in (
