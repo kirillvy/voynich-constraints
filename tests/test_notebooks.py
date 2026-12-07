@@ -581,6 +581,12 @@ class TestRoots(unittest.TestCase):
                                     width=560, aspect=2.4)
         self.assertIn("v-crop-wrap", region)
         self.assertIn("v-lens", region)
+        full = V.region_crop_html("yale-1006233.jpg", [{"x": 61, "y": 12, "w": 10, "h": 4}],
+                                  width=560, aspect=2.4, eva="saloiinsheol",
+                                  full_height=True, caption="окрестность")
+        self.assertIn("v-eva-word", full)
+        self.assertIn("saloiinsheol", full)
+        self.assertRegex(full, r"height:10\d\d\.\dpx")
 
     def test_candidate_bases_and_pages(self):
         bases = V.candidate_bases("otorchety")
