@@ -74,11 +74,12 @@
 
 ## Открытые задачи
 
-- [ ] `scripts/tools/playground_bundle.py` + `tests/test_playground_bundle.py`.
-- [ ] `bundle/playground.py` и `playground_devices.py` (реестр устройств).
-- [ ] vendored Pyodide + Web Worker + прогресс загрузки.
-- [ ] `index.html` / `js/ui.js` / `style.css`.
-- [ ] Деплой на gh-pages (workflow или ручной push).
+- [x] `scripts/tools/playground_bundle.py` (83 КБ архив) + `tests/test_playground_bundle.py` (паритет с репозиторием).
+- [x] `adapter/playground.py` → `bundle/playground.py`, `devices()` для реестра.
+- [x] `index.html` / `js/ui.js` / `style.css` — Pyodide с CDN, сэмпл, таблица чисел, экспорт.
+- [ ] `playground_devices.py`: конструктор с нулями, два колеса, Timm & Schinner.
+- [ ] Web Worker + прогресс загрузки (сейчас расчёт в главном потоке).
+- [ ] Проверка в реальном браузере и деплой на gh-pages.
 - [ ] Ссылки в README и ноутбуке 04.
 
 ## Риски

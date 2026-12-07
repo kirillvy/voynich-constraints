@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>voynich-playground — собери свой механизм</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>voynich-playground</h1>
+  <p>Собери механизм, посмотри сэмпл и восемь чисел. Метрики считает
+     <code>metrics.py</code> — тот же Python, что в репозитории, в браузере через Pyodide.</p>
+  <p class="warn">Это витрина, а не автоподгонщик: 7 из 7 достижимо копированием
+     частот (ADR-0034). Коридор <code>CORE_BAND</code> — приёмка, а не доказательство.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Механизм</h2>
+    <label>Модель
+      <select id="model">
+        <option value="decompositions">чтения из decompositions.tsv (237)</option>
+        <option value="vocabulary">prefix/core/ending (215)</option>
+        <option value="wheel">колесо (PRE/CORE/SUF)</option>
+        <option value="learned">полный разбор корпуса</option>
+      </select>
+    </label>
+    <label>Порядок <select id="order"><option>1</option><option>0</option></select></label>
+    <label>Длина от <input id="lmin" type="number" min="1" max="10" value="2"></label>
+    <label>Длина до <input id="lmax" type="number" min="1" max="10" value="4"></label>
+    <label>Буфер <input id="buffer" type="range" min="0" max="1" step="0.05" value="0.75"></label>
+    <label>k/t <input id="kt" type="range" min="0" max="1" step="0.05" value="0.65"></label>
+    <label>Контроль
+      <select id="control">
+        <option value="none">нет</option>
+        <option value="shuffle">перемешанные слоги</option>
+        <option value="uniform">равномерные слоги</option>
+      </select>
+    </label>
+    <label>Веса <select id="weights"><option>tokens</option><option>types</option></select></label>
+    <label>Слов <input id="count" type="number" min="100" max="30000" step="100" value="30000"></label>
+    <label>Seed <input id="seed" type="number" min="1" value="1"></label>
+    <div class="buttons">
+      <button id="run" disabled>Запустить</button>
+      <button id="export" disabled>Экспорт JSON</button>
+    </div>
+    <p id="status" class="status">загрузка Python…</p>
+  </section>
+
+  <section class="panel wide">
+    <h2>Сэмпл</h2>
+    <pre id="sample">—</pre>
+    <h2>Восемь чисел на глифах</h2>
+    <table id="metrics"><thead><tr><th>мера</th><th>получено</th><th>канон</th><th>Δ</th><th>коридор</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+
+<script src="js/ui.js" type="module"></script>
+</body>
+</html>

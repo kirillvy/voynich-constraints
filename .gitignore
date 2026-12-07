@@ -25,3 +25,6 @@ Untitled*.ipynb
 
 # macOS
 .DS_Store
+
+# сгенерированный бандл площадки (собирается playground_bundle)
+web/voynich-playground/bundle/
