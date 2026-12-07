@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import itertools
 import sys
 from dataclasses import dataclass
 
@@ -351,6 +352,59 @@ def render(stream: str) -> str:
     return stream.replace("·", "")
 
 
+def hand_tokens(hand: str) -> list[str]:
+    """Слова одной руки (Currier A или B) из строк абзацев."""
+    import json
+
+    from scripts.lib.out import corpus
+
+    out: list[str] = []
+    with open(corpus.path(corpus.EVA_LINES), encoding="utf-8") as f:
+        for raw in f:
+            r = json.loads(raw)
+            if r.get("line_type") != "paragraph":
+                continue
+            if r.get("currier_language") != hand:
+                continue
+            out.extend(t for t in r["text_clean"].split(".") if t)
+    return out
+
+
+def load_hand(hand: str, name: str = "decompositions.tsv") -> Model:
+    """Модель одной руки: слоги, переходы, концы, таблица слов — только её."""
+    readings_list = INV.readings(name)
+    manual = sorted({u for r in readings_list for u in r.units})
+    starts: collections.Counter[str] = collections.Counter()
+    trans: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
+    lengths: collections.Counter[str] = collections.Counter()
+    after: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
+    words: collections.Counter[str] = collections.Counter()
+    prev_final = None
+    for word in hand_tokens(hand):
+        seg = LIB.decompose(word, manual)
+        if not seg:
+            continue
+        words[word] += 1
+        starts[seg[0]] += 1
+        lengths[str(len(seg))] += 1
+        for a, b in itertools.pairwise(seg):
+            trans[a][b] += 1
+        if prev_final is not None:
+            after[prev_final][seg[0]] += 1
+        prev_final = seg[-1]
+    return Model(
+        starts=_table(starts),
+        trans={a: _table(row) for a, row in trans.items()},
+        after={a: _table(row) for a, row in after.items()},
+        letters={},
+        lengths=_table(lengths),
+        digits=_digits(),
+        words=_table(words),
+        by_letter={},
+        letter_after={},
+    )
+
+
 def _main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Закодировать текст в войничеподобный поток.")
     ap.add_argument("--text", required=True)
@@ -358,8 +412,9 @@ def _main(argv: list[str] | None = None) -> int:
     ap.add_argument("--decode", metavar="FILE")
     ap.add_argument("--threshold", type=float, default=0.9)
     ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--hand", choices=("A", "B"))
     args = ap.parse_args(argv)
-    model = load()
+    model = load_hand(args.hand) if args.hand else load()
     if args.decode:
         data = decode(open(args.decode, encoding="utf-8").read(), model, args.threshold)
         sys.stdout.write(data.decode("utf-8", "replace"))
