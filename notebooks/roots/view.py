@@ -192,3 +192,25 @@ def word_crops_html(base: str, page: str, limit: int = 8) -> str:
         return "<p class='v-muted'>кропов нет: для этой страницы/слова нет bbox в LeafHandForensics</p>"
     cards = "".join(word_crop_html(row, width=220) for row in rows)
     return f"<div class='v-crops'><p>кропы: {len(rows)}</p>{cards}</div>"
+
+
+def overlay_eva_html(image: str, labels: list[dict[str, str]], width: str = "560px",
+                     caption: str = "", active: str = "") -> str:
+    """Скан с EVA-подписями без рамок: расставлены по порядку (условно).
+
+    Нужен там, где нет bbox: координат нет, поэтому подписи идут сверху вниз
+    равномерно, чтобы было видно, какое слово искать в каком месте страницы.
+    """
+    if not image:
+        return "<p class='v-muted'>скан не выбран</p>"
+    src = image_src(image)
+    n = max(1, len(labels))
+    items = ""
+    for i, row in enumerate(labels):
+        y = (i + 0.5) / n * 100.0
+        color = "color:#b00;border-color:#b00" if row.get("line_id") == active else ""
+        items += (f"<span class='v-box-label' style='left:1%;top:{y:.2f}%;{color}'>"
+                  f"{row.get('label', '')}</span>")
+    note = f"<p class='v-muted'>{caption}</p>" if caption else ""
+    return (f"<div style='position:relative;display:inline-block;width:{width}'>"
+            f"<img src='{src}' style='width:{width};display:block'>{items}</div>{note}")

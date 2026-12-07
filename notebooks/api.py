@@ -126,6 +126,7 @@ from notebooks.jars.objects import (
     save_object_match,
 )
 from notebooks.roots.tables import labels_on_page
+from notebooks.roots.view import overlay_eva_html
 from notebooks.roots.roots import (
     candidate_bases,
     candidate_pages,
@@ -211,6 +212,7 @@ __all__ = [
     "image_uri",
     "interpretations",
     "labels_on_page",
+    "overlay_eva_html",
     "jar_box",
     "jar_boxes",
     "jar_labels",
