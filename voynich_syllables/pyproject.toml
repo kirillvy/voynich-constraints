@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voynich-syllables"
+version = "0.1.0"
+description = "Слоговый генератор текста «как в рукописи Войнича» (только stdlib)"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["voynich_syllables"]
+
+[tool.setuptools.package-data]
+voynich_syllables = ["data/*.tsv"]

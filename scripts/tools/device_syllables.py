@@ -46,14 +46,23 @@ def main() -> int:
     write(
         "inner.tsv",
         ("prev", "next", "count"),
-        sorted(tb.inner.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1])),
+        [(a, b, n) for (a, b), n in sorted(tb.inner.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1]))],
     )
     write(
         "boundary.tsv",
         ("prev_unit", "next_unit", "count"),
-        sorted(tb.bound.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1])),
+        [(a, b, n) for (a, b), n in sorted(tb.bound.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1]))],
     )
     write("lengths.tsv", ("syllables", "words"), sorted(tb.lens.items()))
+    write(
+        "by_start.tsv",
+        ("unit", "word", "count"),
+        [
+            (unit, word, count if count > 10 else 1)
+            for unit, bag in sorted(tb.by_start.items())
+            for word, count in sorted(bag.items(), key=lambda kv: (-kv[1], kv[0]))
+        ],
+    )
 
     print(f"единиц {len(units)}, внутренних пар {len(tb.inner)}, стыковых пар {len(tb.bound)}")
     print(f"словоформ {len(tb.words)}; записано в {OUT}")
