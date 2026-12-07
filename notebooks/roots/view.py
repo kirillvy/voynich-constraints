@@ -178,9 +178,11 @@ def word_crop_html(row: dict[str, object], width: int = 220) -> str:
     top = -display_w * y / ih
     src = image_src(str(box.get("image") or ""))
     caption = f"{row.get('line_id', '')}:{row.get('token_index', '')} · {row.get('text', '')}"
-    return (
+    return _LENS + (
         f"<figure class='v-crop-card'><div class='v-crop' style='width:{width}px;height:{display_h:.1f}px'>"
-        f"<img src='{src}' style='width:{display_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'>"
+        f"<img src='{src}' style='width:{display_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'"
+        f" onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
+        f"<div class='v-lens'></div>"
         f"</div><figcaption>{caption}</figcaption></figure>"
     )
 
@@ -257,7 +259,9 @@ def region_crop_html(image: str, boxes: list[dict[str, object]], width: int = 56
     left = -full_w * x0 / 100.0
     top = -full_h * y0 / 100.0
     note = f"<figcaption>{caption}</figcaption>" if caption else ""
-    return (f"<figure class='v-crop-card'><div class='v-crop' "
+    return _LENS + (f"<figure class='v-crop-card'><div class='v-crop' "
             f"style='width:{width}px;height:{region_h:.1f}px'>"
-            f"<img src='{src}' style='width:{full_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'>"
+            f"<img src='{src}' style='width:{full_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'"
+            f" onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
+            f"<div class='v-lens'></div>"
             f"</div>{note}</figure>")
