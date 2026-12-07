@@ -31,12 +31,14 @@ def _read(path: pathlib.Path) -> tuple[list[str], np.ndarray]:
     return rows[0][1:], np.array([list(map(int, r[1:])) for r in rows[1:]], dtype=float)
 
 
-def load() -> tuple[list[str], np.ndarray, np.ndarray, np.ndarray]:
-    root = pathlib.Path(device.path("device/syllables"))
+def load(subset: str = "") -> tuple[list[str], np.ndarray, np.ndarray, np.ndarray]:
+    root = pathlib.Path(device.path("device/syllables")) / subset
     units, m = _read(root / "inner.tsv")
     start = {r[0]: int(r[1]) for r in csv.reader((root / "start.tsv").open(encoding="utf-8"), delimiter="\t") if r and r[0] != "unit"}
     starts = np.array([start.get(u, 0) for u in units], dtype=float)
-    end = {r[0]: int(r[1]) for r in csv.reader((root / "end.tsv").open(encoding="utf-8"), delimiter="\t") if r and r[0] != "unit"}
+    end_path = root / "end.tsv"
+    end = ({r[0]: int(r[1]) for r in csv.reader(end_path.open(encoding="utf-8"), delimiter="\t")
+            if r and r[0] != "unit"} if end_path.exists() else {})
     eow = np.array([end.get(u, 0) for u in units], dtype=float)
     return units, m, starts, eow
 
@@ -157,27 +159,24 @@ def svg(units: list[str], m: np.ndarray, rows: np.ndarray, cols: np.ndarray,
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--write", action="store_true")
+    ap.add_argument("--subset", default="", help="merged — схлопнутый набор 64×64")
+    ap.add_argument("--no-eow", action="store_true", help="не добавлять столбец конца слова")
     args = ap.parse_args(argv)
-    units, m, _starts, eow = load()
-    units = units + ["·"]                 # · = конец слова
-    m = np.hstack([m, eow[:, None]])
+    units, m, _starts, eow = load(args.subset)
+    if not args.no_eow:
+        units = units + ["·"]             # · = конец слова
+        m = np.hstack([m, eow[:, None]])
     rows, cols, labels, k = corner_order(m)
     nnz = float((m > 0).mean())
     tot = m.sum()
     top3 = float(np.sort(m.sum(axis=0))[-3:].sum() / tot)
-    print(f"слогов {len(units) - 1} (+ конец слова), заполнено {nnz:.1%} ячеек, топ-3 столбца {top3:.0%}")
-    for c in range(k):
-        idx = np.where(labels == c)[0]
-        if len(idx) < 2:
-            continue
-        share_eow = float((eow[idx] / (eow[idx] + m[idx].sum(axis=1) + 1e-9)).mean())
-        top = ", ".join(units[i] for i in idx[:8])
-        print(f"  → {units[int(np.argmax(m[idx].sum(axis=0)))]}: {len(idx)} строк; "
-              f"конец слова {share_eow:.0%}; {top}")
+    print(f"слогов {len(units) if args.no_eow else len(units) - 1}"
+          f"{'' if args.no_eow else ' (+ конец слова)'}, заполнено {nnz:.1%} ячеек, топ-3 столбца {top3:.0%}")
     hot = sorted(((m[i, j], units[i], units[j]) for i in range(m.shape[0]) for j in range(m.shape[1]) if m[i, j]), reverse=True)[:12]
     print("горячие:", ", ".join(f"{a}→{b} {v:.0f}" for v, a, b in hot))
     if args.write:
-        fig = pathlib.Path(REPO) / "results" / "figures" / "syllable_matrix.svg"
+        name = "syllable_matrix" + (f"_{args.subset}" if args.subset else "") + ".svg"
+        fig = pathlib.Path(REPO) / "results" / "figures" / name
         fig.parent.mkdir(parents=True, exist_ok=True)
         svg(units, m, rows, cols, labels, fig)
         print("схема:", fig.relative_to(REPO))
