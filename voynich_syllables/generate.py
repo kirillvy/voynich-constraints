@@ -11,8 +11,8 @@ import random
 
 from .tables import Tables
 
-LEAK = 0.4
-CHAINS = 0.8
+LEAK = 0.0
+CHAINS = 0.0
 
 
 def pick(counter, rng: random.Random):
