@@ -182,6 +182,11 @@ async function encode() {
 
 async function decode() {
   const stream = $("stream").dataset.stream || "";
+  if (!stream) {
+    $("roundtrip").textContent = lang === "ru" ? "сначала «Закодировать»" : "encode first";
+    $("roundtrip").className = "badge bad";
+    return;
+  }
   const th = $("stream").dataset.th || "0.5";
   const mode = $("stream").dataset.mode || "compact";
   const call = mode === "compact"
