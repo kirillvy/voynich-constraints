@@ -573,7 +573,56 @@ close), a syllable code from ligatures (5 of 7 in the corridor), the rotation
 cipher (5 of 6, but it hits the continuation measure). All of them are
 descriptions, not proofs of origin.
 
-## 11. Crib from jars: mutated names
+## 11. Seven model families: only capacity gives 7 of 7
+
+The eight numbers can be fitted; the question is what remains after fitting.
+We ran seven model families through one ruler (cross-entropy, bits per word on
+a held-out half) and checked them against the core band (`ADR-0034`,
+`results/mechanisms/generators/ce_models.md`).
+
+| family | CE, bits/word | measures in band (of 7) |
+|---|---|---|
+| letter Markov, k=2 | 2.002 (10.01) | 4 |
+| positional syllables (order 1) | 11.908 | 3 |
+| phonotactics on attested pairs | — | 3 |
+| Latin paradigm (stem + ending) | — | 0 |
+| topics by sections | 10.257 | 5 |
+| capacity encoder (cipher) | 10.2 = H(word) | **7** |
+| CV skeleton + vowels | — | 0 |
+
+The only 7 of 7 is the encoder whose capacity equals the entropy of the
+manuscript's vocabulary (10.2 bits per word; 30,000 words fit in 37.4 KB). It
+reproduces the text because it carries the manuscript's own frequencies. On a
+real text (Pliny, 1,500 characters) the same encoder gives 2 of 7:
+`results/mechanisms/generators/capacity/`. This is not an explanation but a
+demonstration that the whole number set is obtained by copying — the eight
+numbers describe form, they do not identify a mechanism.
+
+Topics turned out to be the only family that lands in the band without tuning
+numbers: the section is predicted from a page's bag of words at 67% (shuffled
+labels 19–32%, majority 34%), a core of 1,747 types covers 82.5% of tokens, and
+the topic drifts across pages (cosine of neighbouring pages 0.380 versus 0.221
+for distant ones). The "topic + drift" model takes 4 of 7 and lands h2 and
+length, but hapax collapses (42–44 versus 67–72): the page reuses words, and
+the manuscript turns out more repetitive than the model.
+`results/mechanisms/generators/section_predictive.md`, `section_core.md`,
+`section_drift.md`.
+
+The same gap shows in chain order: for the manuscript Δ1 = 1.52 bits and
+Δ2 = −0.06 (pairs of syllables suffice), for prose Δ2 = 0.29–0.39 — language
+needs second order, the manuscript does not
+(`results/mechanisms/generators/order_chain.md`). And the vocabulary is closed
+from within: a book of adjacent syllable pairs and boundary links, built on
+half the words, explains 95.4% of tokens of the other half (the 4.6% residual
+is rare combinations, not missing data;
+`results/mechanisms/generators/codebook_exhaustion.md`).
+
+Together this gives what was not there before: not "one more model" but a
+scale of comparison — one CE across families, and the point where matching
+eight numbers stops proving anything.
+
+
+## 12. Crib from jars: mutated names
 
 A crib from jar labels can be built only with allowance for the fact that the
 names are **deliberately mutated**. Mutations are of two kinds:
@@ -596,7 +645,7 @@ labels) — an upper bound, not a solution. Second, once the vocabulary from §1
 is known, mutations can be localised: label and paragraph word share a base,
 and the edge differences and insertions show where the marker was applied.
 
-## 12. Conclusion
+## 13. Conclusion
 
 The manuscript's statistics are reproduced with deviations of a few percent,
 and three ingredients suffice: two-part words, null cores (entropy anywhere in
@@ -608,6 +657,26 @@ which units are real prefixes and suffixes, which are null markers, and which
 are whole words. Without it one can neither choose a mechanism (several give
 close numbers) nor build a crib (the labels are mutated). This is manual work,
 not a matter of statistics.
+
+### What is new (2026-12-07)
+
+Not "one more number", but three things that were not there before:
+
+1. **A scale of comparison.** Seven model families run through one CE. For
+   prose the best is 4 of 7; 7 of 7 is achieved only by capacity equal to the
+   vocabulary's entropy. So matching eight numbers does not separate an
+   explanation from a copy.
+2. **Structure is real but does not explain.** Sections are predicted from a
+   page's words at 67%, a core covers 82.5% of tokens, the topic drifts across
+   pages — and all of it gives 4 of 7: hapax and the boundary stay outside the
+   picture.
+3. **The difference from language is quantitative.** The manuscript's chain is
+   first order (Δ2 −0.06), prose is second order (Δ2 0.29–0.39); the vocabulary
+   is closed from within (95.4% of tokens from observed pairs). This is a
+   signature of the "generator" class, not of a language.
+
+And an honest limit: none of these families yields a mechanism; the data name
+the class but not the choice inside it.
 
 ### What could refute this
 
@@ -645,7 +714,7 @@ Not a new mechanism but a vocabulary: manual annotation of word units into
 real prefixes/suffixes and null markers, tested on held-out pages. After that
 mechanisms can be compared and mutations in labels can be searched for.
 
-## 13. Reproduction
+## 14. Reproduction
 
 ```bash
 ./bootstrap.sh
@@ -655,6 +724,9 @@ mechanisms can be compared and mutations in labels can be searched for.
 ./run -m scripts.experiments.schemes.substitution_bounds
 ./run -m scripts.experiments.probes.sections.regimes_mixture
 ./run -m scripts.experiments.schemes.benchmark
+./run -m scripts.experiments.generators.order_chain
+./run -m scripts.experiments.generators.codebook_exhaustion
+./run -m scripts.experiments.generators.ce_models
 ./run -m scripts.tools.canon_doc --check
 ./run -m tests.run_all
 ```
