@@ -566,7 +566,7 @@ def _reweight(table: Table, alpha: float) -> Table:
 
 def _main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Закодировать текст в войничеподобный поток.")
-    ap.add_argument("--text", required=True)
+    ap.add_argument("--text", help="файл с текстом; не нужен при --decode")
     ap.add_argument("--out")
     ap.add_argument("--decode", metavar="FILE")
     ap.add_argument("--threshold", type=float, default=0.9)
@@ -580,6 +580,8 @@ def _main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rare-end", type=float, default=0.0, help="доля слов с редкой концовкой")
     ap.add_argument("--entropy", type=float, default=0.0, help="доля шагов мимо таблицы стыка")
     args = ap.parse_args(argv)
+    if not args.decode and not args.text:
+        ap.error("нужен --text (или --decode FILE)")
     model = (
         load_stratum(hand=args.hand, section=args.section)
         if (args.hand or args.section)
