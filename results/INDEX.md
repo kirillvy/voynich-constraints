@@ -341,6 +341,7 @@
 |---|---|---|
 | `generators/constructors/constructor_null.md` | пустое ядро + редкий хвост: 3 324 / 69,1 / 4,88 / 2,41 / 8,32 / 35,57 / 1,59 / 0,119 | итог |
 | `generators/constructors/constructor_pcs.md` | конструктор P/C/S из травника: 6 мер из 8, стык 0,052 | итог |
+| `generators/letter_markov.md` | буквенный Марков k=1..4, слово как отрезок: h2 2,41 / гапакс 70,7 / топ-10 37,7 / within 1,65 в коридоре, стык 0 (слова независимы) | опыт |
 | `generators/constructors/constructor_rate.md` | нужная доля вставок: рукопись 0,10 (типы) / 0,20 (гапакс), латынь 0,04–0,10 | опыт |
 | `generators/constructors/constructor_rebase.md` | конструктор на Cucina/Tractatus/Medit: форма сходится, типы +30–45% | опыт |
 
