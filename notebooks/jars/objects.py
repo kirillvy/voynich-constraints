@@ -9,9 +9,15 @@ from __future__ import annotations
 import csv
 import os
 import tempfile
+from datetime import UTC, datetime
 from pathlib import Path
 
 from notebooks.core.config import LABELS_PATH
+
+
+def _now() -> str:
+    """UTC-таймштамп записи; не константа, иначе `updated` у всех строк одинаков."""
+    return datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 OBJECT_BOXES = "object_labels.tsv"
 OBJECT_BOXES_PATH = Path(LABELS_PATH).parent / OBJECT_BOXES
@@ -81,7 +87,7 @@ def save_object_box(line_id: str, image: str, x: float, y: float,
         "row": row.get("row", ""), "order": row.get("order", ""),
         "line_id": line_id, "image": image,
         "x": f"{x:.2f}", "y": f"{y:.2f}", "w": f"{w:.2f}", "h": f"{h:.2f}",
-        "note": note, "updated": "2026-12-06T19:40:00Z",
+        "note": note, "updated": _now(),
     }
     replaced = False
     for i, current in enumerate(rows):
@@ -107,7 +113,7 @@ def save_object_match(line_id: str, right_page: str, base: str,
         "line_id": line_id, "label": row.get("label", ""),
         "left_page": row.get("page", ""), "right_page": right_page,
         "base": base, "verdict": verdict, "note": note,
-        "updated": "2026-12-06T19:40:00Z",
+        "updated": _now(),
     }
     rows = [r for r in object_matches() if r.get("line_id") != line_id]
     rows.append(record)
