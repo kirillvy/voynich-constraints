@@ -302,7 +302,7 @@ def encode(
         if kind == "T":
             lt = model.letter_after.get(prev[-1:] if prev else "", model.starts)
             if _coin(prev or "", entropy):
-                lt = model.starts
+                lt = _flat(model)
             letter = _sample(lt, rng)[:1]
             wt = model.by_letter.get(letter) or model.words
             pair = _pair(wt, threshold) if pos < len(bits) else None
@@ -322,7 +322,7 @@ def encode(
         for _ in range(size):
             table = _context(model, prev or "", first)
             if _coin(prev or "", entropy):
-                table = model.starts
+                table = _flat(model)
             pair = _pair(table, threshold) if pos < len(bits) else None
             if pair is not None:
                 u = pair[bits[pos]]
@@ -358,7 +358,7 @@ def decode(stream: str, model: Model, threshold: float = 0.9, entropy: float = 0
         for u in units:
             table = _context(model, prev or "", first)
             if _coin(prev or "", entropy):
-                table = model.starts
+                table = _flat(model)
             pair = _pair(table, threshold)
             if pair is not None:
                 bits.append("1" if u == pair[1] else "0")
@@ -445,6 +445,14 @@ def load_stratum(
         by_letter={k: _table(v) for k, v in word_letter.items()},
         letter_after={k: _table(v) for k, v in letter_counts.items()},
     )
+
+
+FLAT = 0.0
+
+
+def _flat(model: Model) -> Table:
+    """Стёртое распределение стартов: редкие продолжения почти равновероятны."""
+    return _reweight(model.starts, FLAT)
 
 
 def _coin(prev: str, entropy: float) -> bool:
