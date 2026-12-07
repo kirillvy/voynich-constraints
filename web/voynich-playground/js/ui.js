@@ -22,7 +22,7 @@ function applyLang() {
     control: { "": ["нет", "none"], plain: ["plain (без буфера)", "plain (no buffer)"],
                shuffle: ["shuffle (перемешать)", "shuffle"], uniform: ["uniform (случайные)", "uniform"] },
     "enc-mode": { compact: ["компактный · 10 бит на слово", "compact · 10 bits per word"],
-                  two: ["1–3 слова · только a–z и пробел", "1–3 words · a–z and space only"],
+                  two: ["4–6 настоящих слов · только a–z и пробел", "4–6 real words · a–z and space only"],
                   bits: ["битовый · ~6,5 бит на слово (демо)", "bit mode · ~6.5 bits per word (demo)"] },
     "enc-th": { "0.4": ["короче · ~6,8 бита/слово", "shorter · ~6.8 bits/word"],
                 "0.5": ["обычно · ~6,6 бита/слово", "usual · ~6.6 bits/word"],
