@@ -1,5 +1,4 @@
 line_id	label	left_page	right_page	base	verdict	note	updated
-f102v2:29	os	f102v2	f72v2	sheos	похоже		2026-12-06T19:40:00Z
 f88r:3	orald	f88r	f47v	otald	похоже	справа	2026-12-06T19:40:00Z
 f88r:2	osal	f88r	f41v	okal	похоже	справа	2026-12-06T19:40:00Z
 f88r:4	oldar	f88r	f34v	qoldar	похоже	слева	2026-12-06T19:40:00Z
@@ -14,3 +13,11 @@ f89r1:3	oldam	f89r1	f54r	ldam	похоже	слева	2026-12-06T19:40:00Z
 f89r1:25	saldam	f89r1	f87r	saldal	похоже	слева	2026-12-06T19:40:00Z
 f89r1:27	ydcpody	f89r1	f51r	ydchody	похоже	слева	2026-12-06T19:40:00Z
 f89r2:2	doly	f89r2	f34r	dody	похоже		2026-12-07T10:24:23Z
+f89r2:5	opcheor	f89r2	f90v1	pcheor	похоже		2026-12-07T10:35:26Z
+f89r2:11	opchoroiin	f89r2	f49r	op+choroiin	похоже		2026-12-07T10:37:04Z
+f89r2:18	cheys	f89r2	f41v	cheos	похоже		2026-12-07T10:37:58Z
+f89r2:19	cheody	f89r2	f51r	tcheody	похоже		2026-12-07T10:45:02Z
+f89r2:21	okshdchos	f89r2	f57r	oksh+dchos	похоже		2026-12-07T10:45:59Z
+f89r2:30	yorain	f89r2	f41v	orain	похоже		2026-12-07T10:46:12Z
+f89r2:33	ytarem	f89r2	f34r	ytar	похоже		2026-12-07T10:47:06Z
+f89v1:3	otchar	f89v1	f24v	tchar	похоже		2026-12-07T10:47:39Z
