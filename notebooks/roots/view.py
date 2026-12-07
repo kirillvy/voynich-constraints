@@ -37,10 +37,11 @@ border-radius:3px;box-shadow:0 2px 12px #0008;pointer-events:none;z-index:9;
 background-repeat:no-repeat;background-color:#fff}
 </style>
 <script>
-function vLensHide(img){var l=img.parentElement.querySelector('.v-lens'); if(l){l.style.display='none';}}
+function vLensWrap(img){return img.closest('.v-crop-wrap')||img.parentElement;}
+function vLensHide(img){var l=vLensWrap(img).querySelector('.v-lens'); if(l){l.style.display='none';}}
 function vLensMove(e,img){
-  var l=img.parentElement.querySelector('.v-lens'); if(!l){return;}
-  var r=img.getBoundingClientRect(); var wr=img.parentElement.getBoundingClientRect();
+  var w=vLensWrap(img); var l=w.querySelector('.v-lens'); if(!l){return;}
+  var r=img.getBoundingClientRect(); var wr=w.getBoundingClientRect();
   var x=e.clientX-r.left, y=e.clientY-r.top;
   var lw=l.offsetWidth||320, lh=l.offsetHeight||220, zoom=3.0;
   l.style.display='block';
@@ -179,11 +180,12 @@ def word_crop_html(row: dict[str, object], width: int = 220) -> str:
     src = image_src(str(box.get("image") or ""))
     caption = f"{row.get('line_id', '')}:{row.get('token_index', '')} · {row.get('text', '')}"
     return _LENS + (
-        f"<figure class='v-crop-card'><div class='v-crop' style='width:{width}px;height:{display_h:.1f}px'>"
+        f"<figure class='v-crop-card'><div class='v-crop-wrap' style='position:relative;width:{width}px'>"
+        f"<div class='v-crop' style='width:{width}px;height:{display_h:.1f}px'>"
         f"<img src='{src}' style='width:{display_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'"
-        f" onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
-        f"<div class='v-lens'></div>"
-        f"</div><figcaption>{caption}</figcaption></figure>"
+        f" onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'></div>"
+        f"<div class='v-lens'></div></div>"
+        f"<figcaption>{caption}</figcaption></figure>"
     )
 
 
@@ -259,9 +261,8 @@ def region_crop_html(image: str, boxes: list[dict[str, object]], width: int = 56
     left = -full_w * x0 / 100.0
     top = -full_h * y0 / 100.0
     note = f"<figcaption>{caption}</figcaption>" if caption else ""
-    return _LENS + (f"<figure class='v-crop-card'><div class='v-crop' "
-            f"style='width:{width}px;height:{region_h:.1f}px'>"
+    return _LENS + (f"<figure class='v-crop-card'><div class='v-crop-wrap' style='position:relative;width:{width}px'>"
+            f"<div class='v-crop' style='width:{width}px;height:{region_h:.1f}px'>"
             f"<img src='{src}' style='width:{full_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'"
-            f" onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
-            f"<div class='v-lens'></div>"
-            f"</div>{note}</figure>")
+            f" onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'></div>"
+            f"<div class='v-lens'></div></div>{note}</figure>")
