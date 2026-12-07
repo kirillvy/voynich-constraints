@@ -291,7 +291,9 @@ def encode(text: str, model: Model, threshold: float = 0.9, seed: int = 1) -> st
         kind = "T" if bits[pos] == 0 else "G"
         pos += 1
         if kind == "T":
-            wt = model.words
+            lt = model.letter_after.get(prev[-1:] if prev else "", model.starts)
+            letter = _sample(lt, rng)
+            wt = model.by_letter.get(letter) or model.words
             pair = _pair(wt, threshold) if pos < len(bits) else None
             if pair is not None:
                 w = pair[bits[pos]]
@@ -326,7 +328,7 @@ def decode(stream: str, model: Model, threshold: float = 0.9) -> bytes:
     for word in stream.split():
         if "·" not in word:
             bits.append("0")
-            wt = model.words
+            wt = model.by_letter.get(word[0]) or model.words
             pair = _pair(wt, threshold)
             if pair is not None:
                 bits.append("1" if word == pair[1] else "0")
@@ -379,12 +381,21 @@ def load_hand(hand: str, name: str = "decompositions.tsv") -> Model:
     lengths: collections.Counter[str] = collections.Counter()
     after: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
     words: collections.Counter[str] = collections.Counter()
+    word_letter: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
+    letter_counts: collections.defaultdict[str, collections.Counter[str]] = collections.defaultdict(
+        collections.Counter
+    )
     prev_final = None
+    prev_letter = None
     for word in hand_tokens(hand):
         seg = LIB.decompose(word, manual)
         if not seg:
             continue
         words[word] += 1
+        word_letter[word[0]][word] += 1
+        if prev_letter is not None:
+            letter_counts[prev_letter][word[0]] += 1
+        prev_letter = word[-1]
         starts[seg[0]] += 1
         lengths[str(len(seg))] += 1
         for a, b in itertools.pairwise(seg):
@@ -400,8 +411,8 @@ def load_hand(hand: str, name: str = "decompositions.tsv") -> Model:
         lengths=_table(lengths),
         digits=_digits(),
         words=_table(words),
-        by_letter={},
-        letter_after={},
+        by_letter={k: _table(v) for k, v in word_letter.items()},
+        letter_after={k: _table(v) for k, v in letter_counts.items()},
     )
 
 
