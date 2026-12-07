@@ -99,29 +99,22 @@ def _segment_or_singles(word: str, units: list[str]) -> list[str]:
         return out
 
 
-def words(sylls: list[str]) -> list[str]:
-    """Слова по 2–3 слога, как в рукописи (в среднем 2,58)."""
-    out, word, target = [], [], 2
-    for i, s in enumerate(sylls):
-        word.append(s)
-        if len(word) >= target:
-            out.append("".join(word))
-            word = []
-            target = 3 if (i // 2) % 2 == 0 else 2
-    if word:
-        out.append("".join(word))
-    return out
+def words(sylls: list[str], size: int = 2) -> list[str]:
+    """Слова по `size` слогов (в рукописи чаще всего 3)."""
+    return ["".join(sylls[i: i + size]) for i in range(0, len(sylls), size)]
 
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--text", default="hello voynich")
     ap.add_argument("--units", type=int, default=UNITS)
+    ap.add_argument("--syllables", type=int, default=3,
+                    help="слогов в слове (в рукописи чаще всего 3)")
     args = ap.parse_args(argv)
 
     units = build_units(args.units)
     seg = [u for w in args.text.split() for u in segment(w, units)]
-    ws = words([syllables()[i % 64] for i, _ in enumerate(seg)])
+    ws = words([syllables()[i % 64] for i, _ in enumerate(seg)], args.syllables)
 
     # глобальные числа на всём корпусе, а не на демо-фразе
     corp = latin_words()
@@ -131,13 +124,13 @@ def main(argv: list[str] | None = None) -> None:
     print(f"единиц: {len(units)}; на корпусе: букв/единицу {n_letters / n_units:.2f}, "
           f"единиц/слово {n_units / len(corp):.2f}")
     print(f"{args.text!r}: {len(seg)} единиц → {len(ws)} слов: {' '.join(ws)}")
-    letters_word = 2.58 * n_letters / n_units
+    letters_word = args.syllables * n_letters / n_units
     print(f"одно слово рукописи несёт ≈ {letters_word:.1f} латинских букв")
 
     per_page = 168.9  # слов рукописи на страницу (параграфы)
     print(f"\nстраница рукописи = {per_page:.0f} слов; латинских букв на странице:")
-    for name, per_word in (("Naibbe 1,5", 1.5), ("64 единицы", letters_word),
-                           ("256 единиц", 2.58 * 1.92), ("label 2 слов.", 6.5)):
+    for name, per_word in (("Naibbe 1,5", 1.5), ("64 ед. × 3 слога", letters_word),
+                           ("256 ед. × 6 слогов", 3 * 1.92), ("label 2 слов.", 6.5)):
         print(f"  {name:12s}: {per_page * per_word:5.0f} букв ≈ "
               f"{per_page * per_word / 4.8:4.0f} латинских слов")
 
