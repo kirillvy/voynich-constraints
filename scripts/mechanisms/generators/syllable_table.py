@@ -15,7 +15,6 @@ import random
 
 from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T
-from scripts.lib.core.canon import CORE_BAND as CORE_RANGE
 from scripts.lib.text import syllables as S
 
 from . import dialect_bands as DB
@@ -110,7 +109,7 @@ def sample(tables: Tables, count: int, seed: int = 1, leak: float = LEAK, chains
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--hand", choices=("A", "B"), default=None)
-    ap.add_argument("--count", type=int, default=30000)
+    ap.add_argument("--count", type=int, default=None, help="по умолчанию — объём слоя, как в каноне")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--leak", type=float, default=None)
     ap.add_argument("--chains", type=float, default=None)
@@ -131,15 +130,19 @@ def main(argv=None) -> int:
     chains = args.chains if args.chains is not None else chains
     shorten = args.shorten if args.shorten is not None else shorten
     tables = Tables(words, args.min_pairs)
-    gen = M.metrics([T.to_glyphs(w) for w in sample(tables, args.count, args.seed, leak, chains, shorten)])
+    count = args.count if args.count is not None else sum(len(ln["toks"]) for ln in part)
+    gen = M.metrics([T.to_glyphs(w) for w in sample(tables, count, args.seed, leak, chains, shorten)])
     hits = [k for k in DB.KEYS if k in band and band[k]["lo"] <= gen[k] <= band[k]["hi"]]
     print(f"слой {args.hand or 'A+B'}: слов {len(words)}, внутренних пар {len(tables.inner)}, стыковых {len(tables.bound)}, leak {leak}, chains {chains}, shorten {shorten}")
     print(f"  {len(hits)}/{len(band)} по коридору слоя {hits}")
     for k in ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"):
-        core = CORE_RANGE.get(k)
-        marker = ""
-        if core:
-            marker = " в полосе" if core[0] <= gen[k] <= core[1] else f" (полоса {core[0]:.2f}..{core[1]:.2f})"
+        cor = band.get(k)
+        if not cor:
+            marker = ""
+        elif cor["lo"] <= gen[k] <= cor["hi"]:
+            marker = " в коридоре слоя"
+        else:
+            marker = f" (коридор {cor['lo']:.2f}..{cor['hi']:.2f})"
         print(f"  {k:8s} {gen[k]:8.3f}  настоящее {real[k]:8.3f}{marker}")
     return 0
 
