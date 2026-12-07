@@ -218,3 +218,44 @@ def overlay_eva_html(image: str, labels: list[dict[str, str]], width: str = "560
             f"<img src='{src}' style='width:100%;height:auto;display:block' "
             "onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
             f"{items}<div class='v-lens'></div></div>{note}")
+
+
+def region_crop_html(image: str, boxes: list[dict[str, object]], width: int = 560,
+                     aspect: float = 1.0, caption: str = "") -> str:
+    """Вырезка области вокруг рамок (проценты): если у подписи нет своего bbox.
+
+    `aspect` — отношение ширины к высоте скана (ширина/высота), чтобы посчитать
+    высоту вырезки без чтения пикселей.
+    """
+    if not image:
+        return "<p class='v-muted'>скан не выбран</p>"
+    xs, ys, xe, ye = [], [], [], []
+    for box in boxes:
+        try:
+            x, y, w, h = (float(str(box[k])) for k in ("x", "y", "w", "h"))
+        except (KeyError, TypeError, ValueError):
+            continue
+        xs.append(x)
+        ys.append(y)
+        xe.append(x + w)
+        ye.append(y + h)
+    if not xs:
+        return "<p class='v-muted'>рамок нет</p>"
+    pad = 6.0
+    x0 = max(0.0, min(xs) - pad)
+    y0 = max(0.0, min(ys) - pad)
+    x1 = min(100.0, max(xe) + pad)
+    y1 = min(100.0, max(ye) + pad)
+    if x1 <= x0 or y1 <= y0:
+        return "<p class='v-muted'>пустая область</p>"
+    src = image_src(image)
+    full_w = width * 100.0 / (x1 - x0)
+    full_h = full_w / aspect if aspect else full_w
+    region_h = full_h * (y1 - y0) / 100.0
+    left = -full_w * x0 / 100.0
+    top = -full_h * y0 / 100.0
+    note = f"<figcaption>{caption}</figcaption>" if caption else ""
+    return (f"<figure class='v-crop-card'><div class='v-crop' "
+            f"style='width:{width}px;height:{region_h:.1f}px'>"
+            f"<img src='{src}' style='width:{full_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'>"
+            f"</div>{note}</figure>")

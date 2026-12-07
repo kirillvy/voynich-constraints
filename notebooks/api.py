@@ -153,7 +153,7 @@ from notebooks.roots.roots import (
     word_crops_html,
 )
 from notebooks.roots.tables import labels_on_page
-from notebooks.roots.view import overlay_eva_html
+from notebooks.roots.view import overlay_eva_html, region_crop_html
 
 __all__ = [
     "COLUMNS",
@@ -247,6 +247,7 @@ __all__ = [
     "progress_html",
     "readings",
     "records",
+    "region_crop_html",
     "remove_decision",
     "remove_entry",
     "remove_interpretation",
