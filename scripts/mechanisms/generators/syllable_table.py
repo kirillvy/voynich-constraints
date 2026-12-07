@@ -23,8 +23,9 @@ from .encoder import hand_tokens
 LEAK = 0.4  # доля слов, где первая пара не берётся из стыковой таблицы
 CHAINS = 0.7  # доля составленных цепочек; остальное — настоящие слова с этим началом
 
-# калибровка по диалектам: у A стык слабее, у B — сильнее
-DIALECT = {"A": (0.40, 0.50), "B": (0.20, 0.60)}
+# калибровка по диалектам: у A стык слабее, у B — сильнее;
+# shorten — доля слов, у которых длина берётся на слог меньше
+DIALECT = {"A": (0.40, 0.85, 0.00), "B": (0.20, 0.88, 0.05)}
 
 
 class Tables:
@@ -74,7 +75,7 @@ def row(counter, key):
     return {b: n for (a, b), n in counter.items() if a == key}
 
 
-def sample(tables: Tables, count: int, seed: int = 1, leak: float = LEAK, chains: float = CHAINS) -> list[str]:
+def sample(tables: Tables, count: int, seed: int = 1, leak: float = LEAK, chains: float = CHAINS, shorten: float = 0.0) -> list[str]:
     """Поток слов: стык из таблицы, внутри — цепочки слогов."""
     rng = random.Random(seed)
     out = []
@@ -92,6 +93,8 @@ def sample(tables: Tables, count: int, seed: int = 1, leak: float = LEAK, chains
             out.append(word)
             continue
         size = pick(tables.lens, rng)
+        if rng.random() < shorten:
+            size = max(1, size - 1)
         parts = [unit]
         for _ in range(size - 1):
             table = row(tables.inner, parts[-1])
@@ -111,17 +114,19 @@ def main(argv=None) -> int:
     ap.add_argument("--leak", type=float, default=None)
     ap.add_argument("--chains", type=float, default=None)
     ap.add_argument("--min-pairs", type=int, default=1, help="отсев внутренних пар реже этого")
+    ap.add_argument("--shorten", type=float, default=None, help="доля укороченных слов")
     args = ap.parse_args(argv)
 
     words = hand_tokens(args.hand)
-    leak, chains = DIALECT.get(args.hand or "", (LEAK, CHAINS))
+    leak, chains, shorten = DIALECT.get(args.hand or "", (LEAK, CHAINS, 0.0))
     leak = args.leak if args.leak is not None else leak
     chains = args.chains if args.chains is not None else chains
+    shorten = args.shorten if args.shorten is not None else shorten
     tables = Tables(words, args.min_pairs)
     real = M.metrics([T.to_glyphs(w) for w in words])
-    gen = M.metrics([T.to_glyphs(w) for w in sample(tables, args.count, args.seed, leak, chains)])
+    gen = M.metrics([T.to_glyphs(w) for w in sample(tables, args.count, args.seed, leak, chains, shorten)])
     hits = [k for k in C.CORE_BAND if C.CORE_BAND[k][0] <= gen[k] <= C.CORE_BAND[k][1]]
-    print(f"слой {args.hand or 'A+B'}: слов {len(words)}, внутренних пар {len(tables.inner)}, стыковых {len(tables.bound)}, leak {leak}, chains {chains}")
+    print(f"слой {args.hand or 'A+B'}: слов {len(words)}, внутренних пар {len(tables.inner)}, стыковых {len(tables.bound)}, leak {leak}, chains {chains}, shorten {shorten}")
     print(f"  {len(hits)}/7 {hits}")
     for k in ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"):
         band = C.CORE_BAND.get(k)
