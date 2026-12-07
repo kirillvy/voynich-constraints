@@ -13,11 +13,12 @@ import collections
 import itertools
 import random
 
-from scripts.lib.core import canon as C
 from scripts.lib.core import metrics as M
 from scripts.lib.core import target as T
+from scripts.lib.core.canon import CORE_BAND as CORE_RANGE
 from scripts.lib.text import syllables as S
 
+from . import dialect_bands as DB
 from .encoder import hand_tokens
 
 LEAK = 0.4  # доля слов, где первая пара не берётся из стыковой таблицы
@@ -118,22 +119,28 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
 
     words = hand_tokens(args.hand)
+    lines = DB.load_lines()
+    part = [ln for ln in lines if args.hand is None or ln["currier"] == args.hand]
+    real = M.metrics([tok for ln in part for tok in ln["toks"]])
+    by_section: dict[str, list[str]] = {}
+    for ln in part:
+        by_section.setdefault(ln["section"], []).extend(ln["toks"])
+    band = DB.corridor(by_section)
     leak, chains, shorten = DIALECT.get(args.hand or "", (LEAK, CHAINS, 0.0))
     leak = args.leak if args.leak is not None else leak
     chains = args.chains if args.chains is not None else chains
     shorten = args.shorten if args.shorten is not None else shorten
     tables = Tables(words, args.min_pairs)
-    real = M.metrics([T.to_glyphs(w) for w in words])
     gen = M.metrics([T.to_glyphs(w) for w in sample(tables, args.count, args.seed, leak, chains, shorten)])
-    hits = [k for k in C.CORE_BAND if C.CORE_BAND[k][0] <= gen[k] <= C.CORE_BAND[k][1]]
+    hits = [k for k in DB.KEYS if k in band and band[k]["lo"] <= gen[k] <= band[k]["hi"]]
     print(f"слой {args.hand or 'A+B'}: слов {len(words)}, внутренних пар {len(tables.inner)}, стыковых {len(tables.bound)}, leak {leak}, chains {chains}, shorten {shorten}")
-    print(f"  {len(hits)}/7 {hits}")
+    print(f"  {len(hits)}/{len(band)} по коридору слоя {hits}")
     for k in ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary"):
-        band = C.CORE_BAND.get(k)
-        mark = ""
-        if band:
-            mark = " в полосе" if band[0] <= gen[k] <= band[1] else f" (полоса {band[0]:.2f}..{band[1]:.2f})"
-        print(f"  {k:8s} {gen[k]:8.3f}  настоящее {real[k]:8.3f}{mark}")
+        core = CORE_RANGE.get(k)
+        marker = ""
+        if core:
+            marker = " в полосе" if core[0] <= gen[k] <= core[1] else f" (полоса {core[0]:.2f}..{core[1]:.2f})"
+        print(f"  {k:8s} {gen[k]:8.3f}  настоящее {real[k]:8.3f}{marker}")
     return 0
 
 
