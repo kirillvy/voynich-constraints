@@ -1,7 +1,8 @@
-"""Слоговый аппарат: 70 слогов и матрицы переходов (64×64 по краям).
+"""Слоговый аппарат: 64 абстрактных слога и матрицы переходов 64×64.
 
-Пишет `data/device/syllables/*.tsv`. Первыми и последними слогами слова
-бывают только 64 из 70 — отсюда отдельные наборы строк и колонок.
+58 слогов стоят в любой позиции; шесть — парами (начальная/конечная форма):
+`te/in`, `cph/edy`, `q/ir`, `fch/ed`, `cfh/eky`, `fsh/eb`. В середине
+допустима любая форма пары (по умолчанию — начальная).
 
     ./run -m scripts.tools.device_syllables
 """
@@ -19,6 +20,9 @@ from scripts.mechanisms.generators import syllable_table as ST
 
 OUT = pathlib.Path(REPO) / "data" / "device" / "syllables"
 
+#: Конечная форма → начальная. Гипотеза, не факт.
+PAIRS = {"in": "te", "edy": "cph", "ir": "q", "ed": "fch", "eky": "cfh", "eb": "fsh"}
+
 
 def write_rows(name: str, head: tuple[str, ...], rows: list[tuple]) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
@@ -30,53 +34,59 @@ def write_rows(name: str, head: tuple[str, ...], rows: list[tuple]) -> None:
 
 def write_matrix(name: str, rows: list[str], cols: list[str],
                  counts: collections.Counter) -> None:
-    """Срез матрицы: строки rows, колонки cols, отсутствие — ноль."""
     body = [[a] + [counts.get((a, b), 0) for b in cols] for a in rows]
     write_rows(name, ("unit", *cols), body)
 
 
-def main() -> int:
-    words = corpus.manuscript()
+def write_set(words, pairs: dict[str, str], out: pathlib.Path) -> int:
+    """Пишет один набор таблиц; возвращает число единиц."""
+    global OUT
+    OUT = out
+    abstract = lambda u: pairs.get(u, u)  # noqa: E731
     tb = ST.Tables(words)
+    units = sorted({abstract(u) for u in set(tb.first) | set(tb.last)})
 
-    first = collections.Counter({u: 0 for u in tb.first})
-    last = collections.Counter({u: 0 for u in tb.last})
-    starts = sorted(tb.first)
-    ends = sorted(tb.last)
-    units = sorted(set(starts) | set(ends))
-
+    first = collections.Counter()
+    lens = collections.Counter()
     joint = collections.Counter()
     inner = collections.Counter()
     end_after = collections.Counter()
-    lens = collections.Counter()
     for w in words:
         parts = ST.S.decompose(w, ST.S.learned_units())
         if not parts or "".join(parts) != w:
             continue
+        parts = [abstract(u) for u in parts]
         lens[len(parts)] += 1
+        first[parts[0]] += 1
         joint[(parts[0], parts[-1])] += 1
         for a, b in zip(parts, parts[1:]):
             inner[(a, b)] += 1
         if len(parts) >= 2:
             end_after[(parts[-2], parts[-1])] += 1
 
-    first = collections.Counter({a: n for (a, _), n in joint.items()})
-    for (_, b), n in joint.items():
-        last[b] += n
-
+    if pairs:
+        write_rows("pairs.tsv", ("start", "end"), sorted((v, k) for k, v in pairs.items()))
     write_rows("start.tsv", ("unit", "count"), sorted(first.items(), key=lambda kv: (-kv[1], kv[0])))
-    write_rows("end.tsv", ("unit", "count"), sorted(last.items(), key=lambda kv: (-kv[1], kv[0])))
     write_rows("lengths.tsv", ("syllables", "words"), sorted(lens.items()))
+    starts = sorted({abstract(u) for u in {p[0] for p in joint}})
+    ends = sorted({abstract(u) for u in {p[1] for p in joint}})
     write_matrix("boundary.tsv", ends, starts, collections.Counter(tb.bound))
     write_matrix("start_end.tsv", starts, ends, joint)
     write_matrix("inner.tsv", units, units, inner)
     write_matrix("end_after.tsv", units, ends, end_after)
+    print(f"  {len(units)} единиц; boundary {len(ends)}×{len(starts)}, "
+          f"start_end {len(starts)}×{len(ends)}, inner {len(units)}×{len(units)}, "
+          f"end_after {len(units)}×{len(ends)}; пар {len(pairs)}")
+    return len(units)
 
-    print(f"слогов {len(units)}; старт {len(starts)}, конец {len(ends)}; "
-          f"пересечение {len(set(starts) & set(ends))}")
-    print(f"boundary {len(ends)}×{len(starts)}, start_end {len(starts)}×{len(ends)}, "
-          f"inner {len(units)}×{len(units)}, end_after {len(units)}×{len(ends)}")
-    print(f"словоформ {len(tb.words)}; {OUT}")
+
+def main() -> int:
+    words = corpus.manuscript()
+    print("набор 70 слогов (по умолчанию):")
+    n70 = write_set(words, {}, OUT)
+    print("набор 64 слога (склейка краевых пар):")
+    n64 = write_set(words, PAIRS, OUT / "merged")
+    print(f"словоформ {len(ST.Tables(words).words)}; {OUT} (70: {n70}, 64: {n64})")
     return 0
 
 

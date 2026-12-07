@@ -22,9 +22,16 @@ def generate(
     count: int = 1000,
     seed: int = 1,
     leak: float = 0.0,
+    merged: bool = False,
+    p_mid: float = 0.0,
 ) -> list[str]:
-    """Поток из `count` слов."""
-    tables = tables or Tables()
+    """Поток из `count` слов.
+
+    Края — своя форма пары (`te` в начале, `in` в конце); в середине с
+    вероятностью `p_mid` берётся конечная форма, иначе начальная.
+    """
+    tables = tables or Tables(merged=merged)
+    end_of = {a: b for b, a in tables.pairs.items()}
     rng = random.Random(seed)
     out: list[str] = []
     prev = None
@@ -39,17 +46,25 @@ def generate(
         if size <= 2:
             row = tables.row(tables.start_end, unit)
             last = pick(row, rng) if row else unit
-            out.append(unit + last)
+            out.append(unit + tables.pairs.get(last, last))
             prev = last
             continue
 
         parts = [unit]
-        for i in range(size - 1):
-            last_step = i == size - 2
+        for i in range(1, size):
+            last_step = i == size - 1
             row = tables.row(tables.end_after if last_step else tables.inner, parts[-1])
             if not row:
                 row = tables.row(tables.start_end, parts[-1]) or {parts[-1]: 1}
             parts.append(pick(row, rng))
-        out.append("".join(parts))
+        surface = [parts[0]]
+        for i, p in enumerate(parts[1:], start=1):
+            if i == len(parts) - 1:
+                surface.append(tables.pairs.get(p, p))
+            elif p in end_of and rng.random() < p_mid:
+                surface.append(end_of[p])
+            else:
+                surface.append(p)
+        out.append("".join(surface))
         prev = parts[-1]
     return out
