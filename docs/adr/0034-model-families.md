@@ -72,6 +72,10 @@
 
 | что | где | статус |
 |---|---|---|
-| модель 5: темы, CE и меры | `scripts/experiments/generators/topic_hmm.py`, `results/mechanisms/generators/topic_hmm.md` | следующее |
-| модель 4: парадигма латыни | `scripts/experiments/generators/paradigm_gen.py` | не начато |
-| CE для слоговых цепочек и слотов (сравнить по одной линейке) | — | не начато |
+| модель 1: буквенный Марков | `scripts/experiments/generators/letter_markov.py` | проверено: 4/7, CE 2,002 |
+| модель 2: слоги с позицией | `scripts/experiments/generators/ppm_syllables.py` | проверено: 3/7, стык 0 |
+| модель 4: парадигма латыни | `scripts/experiments/generators/paradigm_latin.py` | проверено: 0/7 |
+| модель 5: темы по разделам | `scripts/experiments/generators/topic_layers.py` | проверено: 5/7, CE 10,257 |
+| модель 3: фонотактика (CV-шаблоны) | — | не начато |
+| модель 6: шифр на готовых словах | — | не начато |
+| CE для слоговых цепочек и слотов (одна линейка) | — | не начато |
