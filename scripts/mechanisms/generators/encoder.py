@@ -275,10 +275,13 @@ def _kind_pair() -> tuple[str, str]:
     return "T", "G"
 
 
-def encode(text: str, model: Model, threshold: float = 0.9, seed: int = 1) -> str:
+def encode(
+    text: str, model: Model, threshold: float = 0.9, seed: int = 1, share: float = 0.5
+) -> str:
     """Текст → слова; биты едут в выборе «первый/второй» там, где модель не решила.
 
     Слова двух слоёв: табличные (без `·`) и собранные из слогов (с `·`).
+    `share` — доля слоговых слов; слой виден по `·`, поэтому бита не стоит.
     """
     import random
     rng = random.Random(seed)
@@ -288,11 +291,10 @@ def encode(text: str, model: Model, threshold: float = 0.9, seed: int = 1) -> st
     out: list[str] = []
     prev = None
     while pos < len(bits):
-        kind = "T" if bits[pos] == 0 else "G"
-        pos += 1
+        kind = "G" if rng.random() < share else "T"
         if kind == "T":
             lt = model.letter_after.get(prev[-1:] if prev else "", model.starts)
-            letter = _sample(lt, rng)
+            letter = _sample(lt, rng)[:1]
             wt = model.by_letter.get(letter) or model.words
             pair = _pair(wt, threshold) if pos < len(bits) else None
             if pair is not None:
@@ -327,14 +329,12 @@ def decode(stream: str, model: Model, threshold: float = 0.9) -> bytes:
     prev = None
     for word in stream.split():
         if "·" not in word:
-            bits.append("0")
             wt = model.by_letter.get(word[0]) or model.words
             pair = _pair(wt, threshold)
             if pair is not None:
                 bits.append("1" if word == pair[1] else "0")
             prev = word[-1:]
             continue
-        bits.append("1")
         units = [u for u in word.split("·") if u]
         first = True
         for u in units:
@@ -416,6 +416,16 @@ def load_hand(hand: str, name: str = "decompositions.tsv") -> Model:
     )
 
 
+def _reweight(table: Table, alpha: float) -> Table:
+    """Вес символа ∝ f^alpha: alpha < 1 вытягивает редкие слова."""
+    weights = [table.cum[i + 1] - table.cum[i] for i in range(len(table.symbols))]
+    scaled = [w**alpha for w in weights]
+    cum: list[int] = [0]
+    for w in scaled:
+        cum.append(cum[-1] + max(1, round(w * 1000)))
+    return Table(symbols=list(table.symbols), cum=cum)
+
+
 def _main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Закодировать текст в войничеподобный поток.")
     ap.add_argument("--text", required=True)
@@ -424,14 +434,19 @@ def _main(argv: list[str] | None = None) -> int:
     ap.add_argument("--threshold", type=float, default=0.9)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--hand", choices=("A", "B"))
+    ap.add_argument("--alpha", type=float, default=1.0, help="вес слова ∝ f^alpha")
+    ap.add_argument("--share", type=float, default=0.5, help="доля слоговых слов")
     args = ap.parse_args(argv)
     model = load_hand(args.hand) if args.hand else load()
+    if args.alpha != 1.0:
+        model.words = _reweight(model.words, args.alpha)
+        model.by_letter = {k: _reweight(v, args.alpha) for k, v in model.by_letter.items()}
     if args.decode:
         data = decode(open(args.decode, encoding="utf-8").read(), model, args.threshold)
         sys.stdout.write(data.decode("utf-8", "replace"))
         return 0
     text = open(args.text, encoding="utf-8").read()
-    stream = encode(text, model, args.threshold, args.seed)
+    stream = encode(text, model, args.threshold, args.seed, args.share)
     print(f"слов: {len(stream.split())}, знаков: {len(render(stream))}")
     print(render(stream)[:300])
     if args.out:
