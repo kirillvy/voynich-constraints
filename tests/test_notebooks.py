@@ -571,6 +571,14 @@ class TestRoots(unittest.TestCase):
         self.assertIn("soraly", html)
         self.assertNotIn("sairaly", html)
 
+    def test_candidate_bases_and_pages(self):
+        bases = V.candidate_bases("otorchety")
+        self.assertIn("otor+chety", bases)
+        pages = V.candidate_pages("otor")
+        self.assertTrue(pages)
+        self.assertIn("page", pages[0])
+
+class TestRootsNotebook(unittest.TestCase):
     def test_crops_have_magnifier(self):
         """У лупы на кропах контейнер не обрезает её (overflow)."""
         row = V.crop_occurrences("odory", "f89r2")[0]
@@ -588,14 +596,6 @@ class TestRoots(unittest.TestCase):
         self.assertIn("saloiinsheol", full)
         self.assertRegex(full, r"height:10\d\d\.\dpx")
 
-    def test_candidate_bases_and_pages(self):
-        bases = V.candidate_bases("otorchety")
-        self.assertIn("otor+chety", bases)
-        pages = V.candidate_pages("otor")
-        self.assertTrue(pages)
-        self.assertIn("page", pages[0])
-
-class TestRootsNotebook(unittest.TestCase):
     def _run(self, notebook):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "executed.ipynb"
