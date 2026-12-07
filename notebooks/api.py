@@ -125,8 +125,6 @@ from notebooks.jars.objects import (
     save_object_box,
     save_object_match,
 )
-from notebooks.roots.tables import labels_on_page
-from notebooks.roots.view import overlay_eva_html
 from notebooks.roots.roots import (
     candidate_bases,
     candidate_pages,
@@ -154,6 +152,8 @@ from notebooks.roots.roots import (
     word_crop_html,
     word_crops_html,
 )
+from notebooks.roots.tables import labels_on_page
+from notebooks.roots.view import overlay_eva_html
 
 __all__ = [
     "COLUMNS",
@@ -211,13 +211,12 @@ __all__ = [
     "image_src",
     "image_uri",
     "interpretations",
-    "labels_on_page",
-    "overlay_eva_html",
     "jar_box",
     "jar_boxes",
     "jar_labels",
     "jar_stats",
     "label_tokens",
+    "labels_on_page",
     "layout_fix",
     "learned_parts",
     "learned_units",
@@ -236,6 +235,7 @@ __all__ = [
     "object_labels",
     "object_matches",
     "overlay_boxes_html",
+    "overlay_eva_html",
     "overlay_html",
     "page_ids",
     "page_images",
