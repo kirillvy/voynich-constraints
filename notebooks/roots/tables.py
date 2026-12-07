@@ -7,6 +7,7 @@ import csv
 from datetime import UTC, datetime
 from pathlib import Path
 
+from notebooks.core.config import LABELS_PATH
 from notebooks.jars.labels import jar_labels
 
 REPO = Path(__file__).resolve().parents[2]
@@ -169,7 +170,9 @@ def label_pages(label: str) -> list[str]:
 
 
 def labels_on_page(page: str) -> list[dict[str, str]]:
-    return [item for item in jar_labels() if item["page"] == page]
+    """Все подписи страницы (объекты и банки) по порядку строк."""
+    rows = _read(Path(LABELS_PATH))
+    return [item for item in rows if item.get("page") == page]
 
 
 def foldout_panels() -> dict[str, dict[str, str]]:
