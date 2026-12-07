@@ -16,7 +16,7 @@
 | боксы рисунков | `data/images/word_boxes.tsv` | 8 874 |
 | внешние определения растений | `data/external/plant_identifications.tsv` | 291 строка, 3 источника |
 | латынь с эталонным делением | `data/third_party/HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` | 5 758 слов |
-| ME-рецепты | `data/third_party/two_cookery_books.txt` | 51 897 слов |
+| среднеанглийские рецепты (ME-рецепты) | `data/third_party/two_cookery_books.txt` | 51 897 слов |
 | шифры | `scripts/lib/cipher/`, `scripts/mechanisms/generators/` | обратимость 99,4% букв, 95% слов |
 
 ### 0. Ограничение, которое должен объяснить любой язык
