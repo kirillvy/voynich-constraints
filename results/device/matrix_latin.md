@@ -25,9 +25,6 @@
 | cucina | 15.1% | 79% | 10.6 |
 | dante | 22.7% | 74% | 15.9 |
 
-Схема для сравнения: `results/figures/syllable_matrix_medlat.svg` (латынь,
-те же 70 слогов и то же упорядочение, что у рукописи).
-
 ## Итог
 
 Плотность матрицы — свойство единицы, а не текста: у латинских слогов
@@ -35,4 +32,4 @@
 классы (суффиксы уходят в конец слова, а не в следующий слог).
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.classes.matrix_latin --write` · *HEAD:* `87aedaaf0e1fa3b136a29b08f4babe87c492aff0` · *Дата:* `2026-12-07T22:18:28+03:00`
+*Команда:* `./run -m scripts.experiments.classes.matrix_latin --write` · *HEAD:* `3f6db04456a53cb33c5cde2f5f8dd34dbf90946c` · *Дата:* `2026-12-07T22:21:52+03:00`

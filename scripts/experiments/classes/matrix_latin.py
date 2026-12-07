@@ -11,6 +11,7 @@
 from __future__ import annotations
 
 import collections
+import itertools
 
 import numpy as np
 
@@ -57,7 +58,7 @@ def fill(parts: list[list[str]], k: int = 70) -> tuple[float, float, float]:
     m = np.zeros((k, k))
     for p in parts:
         ids = [idx[s] for s in p if s in idx]
-        for a, b in zip(ids, ids[1:]):
+        for a, b in itertools.pairwise(ids):
             m[a, b] += 1
     cov = sum(freq[s] for s in top) / max(1, sum(freq.values()))
     return float((m > 0).mean()), cov, float(np.mean((m > 0).sum(axis=1)))
