@@ -35,6 +35,9 @@
   (и это дешёвый стык), Плиний и венецианские рецептарии — 0 из 7
   ([register_measures.md](../../results/mechanisms/classes/register_measures.md)).
   «Обычные механизмы» исчерпаны: остаётся новый корпус или ключ.
+- **Немецкий** (тирольский диалект XV в. и MHG) — 1 мера из 7, внутри
+  0,95–0,99: подстановкой его тоже не поднять
+  ([german.md](../../results/mechanisms/classes/german.md)).
 - Слоговой профиль регистра тоже не совпадает (длина, концентрация,
   согласные единицы `ch/sh/cth`):
   [syllable_profile.md](../../results/mechanisms/classes/syllable_profile.md).
