@@ -123,7 +123,7 @@ def save_page_image(page: str, image: str, note: str = "") -> None:
     by_page[page] = {
         "page": page,
         "image": image,
-        "note": note,
+        "note": note or by_page.get(page, {}).get("note", ""),
         "updated": _now(),
     }
     _write(IMAGE_PAGES, IMAGE_PAGE_COLUMNS, [by_page[p] for p in sorted(by_page)])

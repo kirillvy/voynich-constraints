@@ -14,12 +14,13 @@
 
 ## Числа
 
-Связей: 11; с независимым именем: 11.
+Связей: 12; с независимым именем: 11.
 
 | подпись | основа | страница | имя | независимо |
 |---|---|---|---|---|
 | osal | okal | f41v | Coriandrum sativum; Coriander | да |
 | orald | oral | f36r | Delphinium staphisagria; Delphinium | да |
+| os | sheos | f72v2 | — | нет |
 | choeesy | choees | f20r | Astragalus hypoglottis; Milk Vetch | да |
 | okain | chokain | f8v | Symphytum officinale; Comfrey | да |
 | okalyd | okaly | f41v | Coriandrum sativum; Coriander | да |
@@ -37,4 +38,4 @@
 ```
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.plants.anchors --write` · *HEAD:* `3fb0e4336232afac09fd5bbfa8b3bf6fe2851fc2` · *Дата:* `2026-12-07T10:13:47+03:00`
+*Команда:* `./run -m scripts.experiments.cribs.plants.anchors --write` · *HEAD:* `ab8503ffc1b1dfab889f644b3e05e60ca69d1dcd` · *Дата:* `2026-12-07T10:28:12+03:00`
