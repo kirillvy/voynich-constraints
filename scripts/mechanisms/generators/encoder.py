@@ -284,6 +284,7 @@ def encode(
     share: float = 0.5,
     zeros: float = 0.0,
     defects: float = 0.0,
+    rare_end: float = 0.0,
     entropy: float = 0.0,
 ) -> str:
     """Текст → слова; биты едут в выборе «первый/второй» там, где модель не решила.
@@ -337,6 +338,8 @@ def encode(
             units.append(u)
             prev = u
             first = False
+        if rare_end and rng.random() < rare_end:
+            units[-1] = _sample(_rare_table(model), rng)
         word = "·".join(units) + ("·" if len(units) == 1 else "")
         token = _spoil(word, rng) if defects and rng.random() < defects else word
         out.append(token)
@@ -472,6 +475,26 @@ def _coin(prev: str, entropy: float) -> bool:
     return zlib.crc32(prev.encode("utf-8")) % 1000 < int(entropy * 1000)
 
 
+def _rare_table(model: Model) -> Table:
+    """Пул слогов с весами, обратными частоте: редкие концовки слов."""
+    cached = model.__dict__.get("_rare")
+    if cached is not None:
+        return cached
+    t = model.starts
+    pdf = {}
+    prev = 0
+    for sym, cum in zip(t.symbols, t.cum):
+        pdf[sym] = (cum - prev) / t.cum[-1]
+        prev = cum
+    units = set(t.symbols)
+    for t in model.trans.values():
+        units.update(t.symbols)
+    weights = {u: max(1, int(1000.0 / (1.0 + pdf.get(u, 0.0) * 2000.0))) for u in units}
+    table = _table(collections.Counter(weights))
+    model.__dict__["_rare"] = table
+    return table
+
+
 def _pdf_value(table: Table, symbol: str) -> float:
     idx = table.symbols.index(symbol) if symbol in table.symbols else -1
     if idx < 0:
@@ -554,6 +577,7 @@ def _main(argv: list[str] | None = None) -> int:
     ap.add_argument("--share", type=float, default=0.5, help="доля слоговых слов")
     ap.add_argument("--zeros", type=float, default=0.0, help="доля слов с нулём (k/t, метка ')")
     ap.add_argument("--defects", type=float, default=0.0, help="доля молча испорченных слов")
+    ap.add_argument("--rare-end", type=float, default=0.0, help="доля слов с редкой концовкой")
     ap.add_argument("--entropy", type=float, default=0.0, help="доля шагов мимо таблицы стыка")
     args = ap.parse_args(argv)
     model = (
@@ -572,7 +596,7 @@ def _main(argv: list[str] | None = None) -> int:
         return 0
     text = open(args.text, encoding="utf-8").read()
     stream = encode(
-        text, model, args.threshold, args.seed, args.share, args.zeros, args.defects, args.entropy
+        text, model, args.threshold, args.seed, args.share, args.zeros, args.defects, args.entropy, args.rare_end
     )
     print(f"слов: {len(stream.split())}, знаков: {len(render(stream))}")
     print(render(stream)[:300])
