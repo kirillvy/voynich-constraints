@@ -21,3 +21,24 @@ table { width:100%; border-collapse:collapse; font-size:14px; }
 th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:right; }
 th:first-child, td:first-child { text-align:left; }
 td.ok { color:var(--ok); } td.bad { color:var(--bad); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin-bottom: .8rem; }
+.grid label { display: flex; flex-direction: column; gap: .2rem; font-size: .8rem; color: #4b5563; }
+.grid input, .grid select, select, textarea { font: inherit; padding: .3rem .4rem; border: 1px solid #d1d5db; border-radius: 6px; }
+textarea { width: 100%; box-sizing: border-box; margin: .4rem 0; }
+.badge { margin-left: .5rem; font-size: .85rem; }
+.badge.ok { color: #166534; }
+.badge.bad { color: #b91c1c; }
+.stream { white-space: pre-wrap; font-size: .85rem; background: #f9fafb; border-radius: 6px; padding: .6rem; max-height: 220px; overflow: auto; }
+tr.inside td { background: #ecfdf5; }
+.lang { position: absolute; top: 1rem; right: 1.2rem; display: flex; gap: .3rem; }
+.lang button { background: none; border: 1px solid #d1d5db; border-radius: 6px; padding: .15rem .5rem; cursor: pointer; font: inherit; }
+.lang button.on { background: #111827; color: #fff; border-color: #111827; }
+header { position: relative; }
+.enc-th { display:flex; flex-direction:column; align-items:stretch; gap:4px; margin:8px 0; font-size:.85rem; color:#6b7280; }
+.enc-th select { font:inherit; padding:6px 8px; border:1px solid #d1d5db; border-radius:6px; min-width: 230px; }
+.hint { font-size: .85rem; color: #6b7280; }
+.presets { display: flex; gap: .4rem; flex-wrap: wrap; }
+.presets button { flex: 0 0 auto; border: 1px solid #d1d5db; background: #fff; color: #1f2937; border-radius: 999px; padding: .3rem .8rem; cursor: pointer; font: inherit; font-size: .85rem; }
+.presets button:hover { background: #f3f4f6; }
+.presets[data-active="close"] button.close, .presets[data-active="baseline"] button.baseline, .presets[data-active="volume"] button.volume { background: #111827; color: #fff; border-color: #111827; }

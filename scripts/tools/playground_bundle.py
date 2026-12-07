@@ -27,6 +27,8 @@ PARTS = (
     "scripts/lib",
     "scripts/mechanisms/generators/syllables",
     "data/words",
+    "data/device",
+    "scripts/mechanisms/wheels",
 )
 
 
@@ -47,17 +49,18 @@ def build(dest: Path | None = None) -> None:
         src = ROOT / rel
         if not src.exists():
             raise SystemExit(f"нет {rel}")
-        _copy_tree(src, BUNDLE)
+        _copy_tree(src, bundle)
         for init in (src / "__init__.py",):
             if init.exists():
                 target = bundle / rel / "__init__.py"
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(init, target)
-    # data/words — не только *.py: копируем таблицы
-    for p in sorted((ROOT / "data" / "words").glob("*.tsv")):
-        target = bundle / "data" / "words" / p.name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(p, target)
+    # данные — таблицы, а не только *.py
+    for sub in ("words", "device"):
+        for p in sorted((ROOT / "data" / sub).glob("*.tsv")):
+            target = bundle / "data" / sub / p.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(p, target)
     # пакеты-обёртки
     for rel in ("scripts/__init__.py", "scripts/lib/__init__.py",
                 "scripts/lib/core/__init__.py", "scripts/lib/text/__init__.py",
@@ -68,7 +71,24 @@ def build(dest: Path | None = None) -> None:
         target.parent.mkdir(parents=True, exist_ok=True)
         if src.exists():
             shutil.copy2(src, target)
+    # рукопись: только токены, без разметки строк — частотам этого хватает
+    import json
+    eva = ROOT / "data" / "third_party" / "eva_lines.jsonl"
+    if eva.exists():
+        parts = []
+        with eva.open(encoding="utf-8") as f:
+            for line in f:
+                parts.append(json.loads(line).get("text_clean", ""))
+        rec = {"page_id": "p", "line_id": "p:1", "line_type": "paragraph",
+               "text_clean": " ".join(parts)}
+        target = bundle / "data" / "third_party" / "eva_lines.jsonl"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8")
     shutil.copy2(OUT / "adapter" / "playground.py", bundle / "playground.py")
+    shutil.copy2(ROOT / "scripts" / "mechanisms" / "generators" / "encoder.py",
+                 bundle / "scripts" / "mechanisms" / "generators" / "encoder.py")
+    shutil.copy2(ROOT / "scripts" / "mechanisms" / "generators" / "compact.py",
+                 bundle / "scripts" / "mechanisms" / "generators" / "compact.py")
     if dest is not None:
         return
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
