@@ -312,14 +312,13 @@ def encode(
                 pos += 1
             else:
                 w = _sample(wt, rng)
-            out.append(w)
+            token = _spoil(w, rng) if defects and rng.random() < defects else w
+            out.append(token)
             chance = zeros
             if zeros:
-                chance *= min(1.0, (_pdf_value(model.words, w) / 0.03) ** 0.5)
+                chance *= min(1.0, (_pdf_value(model.words, token) / 0.03) ** 0.5)
             if zeros and rng.random() < min(1.0, chance):
-                out.append(_zero(w, rng) + "'")
-            if defects and rng.random() < defects:
-                out.append(_spoil(w, rng))
+                out.append(_zero(token, rng) + "'")
             prev = w[-1:]
             continue
         size = int(model.lengths.pick(rng.randrange(model.lengths.total)))
@@ -339,11 +338,10 @@ def encode(
             prev = u
             first = False
         word = "·".join(units) + ("·" if len(units) == 1 else "")
-        out.append(word)
+        token = _spoil(word, rng) if defects and rng.random() < defects else word
+        out.append(token)
         if zeros and rng.random() < zeros:
-            out.append(_zero(word, rng) + "'")
-        if defects and rng.random() < defects:
-            out.append(_spoil(word, rng))
+            out.append(_zero(token, rng) + "'")
     return " ".join(out)
 
 
@@ -496,12 +494,21 @@ def _zero(word: str, rng) -> str:
 
 
 def _spoil(word: str, rng) -> str:
-    """Испортить слово молча: дефект, который мы не узнаём, — без метки."""
+    """Испортить слово молча: дефект, который мы не узнаём, — без метки.
+
+    Дефект — не обязательно лишний знак: знак может потеряться (qo → q),
+    замениться или удвоиться. Позиция любая, последствия неизвестны.
+    """
     letters = "aeiouycktlrshnpd"
     if not word:
         return rng.choice(letters)
     i = rng.randrange(len(word))
-    return word[:i] + rng.choice(letters) + word[i + 1 :]
+    kind = rng.random()
+    if kind < 0.45 and len(word) > 1:
+        return word[:i] + word[i + 1 :]
+    if kind < 0.8:
+        return word[:i] + rng.choice(letters) + word[i + 1 :]
+    return word[:i] + word[i] + word[i:]
 
 
 def _invent(model: Model, rng) -> str:
