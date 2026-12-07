@@ -213,5 +213,8 @@ def overlay_eva_html(image: str, labels: list[dict[str, str]], width: str = "560
         items += (f"<span class='v-box-label' style='left:1%;top:{y:.2f}%;{color}'>"
                   f"{row.get('label', '')}</span>")
     note = f"<p class='v-muted'>{caption}</p>" if caption else ""
-    return (f"<div style='position:relative;display:inline-block;width:{width}'>"
-            f"<img src='{src}' style='width:{width};display:block'>{items}</div>{note}")
+    return (f"{_LENS}<div class='v-scan' style='position:relative;display:inline-block;"
+            f"max-width:{width}'>"
+            f"<img src='{src}' style='width:100%;height:auto;display:block' "
+            "onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'>"
+            f"{items}<div class='v-lens'></div></div>{note}")

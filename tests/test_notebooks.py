@@ -563,6 +563,14 @@ class TestRoots(unittest.TestCase):
         self.assertIn("vLensMove", html)
         self.assertIn("height:720px", html)
 
+    def test_eva_overlay_has_magnifier(self):
+        rows = V.labels_on_page("f101v")
+        html = V.overlay_eva_html("179.jpg", rows[8:9], total=len(rows), index=8)
+        self.assertIn("v-lens", html)
+        self.assertIn("vLensMove", html)
+        self.assertIn("soraly", html)
+        self.assertNotIn("sairaly", html)
+
     def test_candidate_bases_and_pages(self):
         bases = V.candidate_bases("otorchety")
         self.assertIn("otor+chety", bases)
