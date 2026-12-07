@@ -76,6 +76,7 @@
 | модель 2: слоги с позицией | `scripts/experiments/generators/ppm_syllables.py` | проверено: 3/7, стык 0 |
 | модель 4: парадигма латыни | `scripts/experiments/generators/paradigm_latin.py` | проверено: 0/7 |
 | модель 5: темы по разделам | `scripts/experiments/generators/topic_layers.py` | проверено: 5/7, CE 10,257 |
-| модель 3: фонотактика (CV-шаблоны) | — | не начато |
-| модель 6: шифр на готовых словах | — | не начато |
+| модель 3: фонотактика | `scripts/experiments/generators/phonotactics.py` | проверено: 3/7, стык 0 |
+| модель 7: CV-шаблоны | `scripts/experiments/generators/cv_templates.py` | проверено: 0/7 |
+| модель 6: шифр на готовых словах | `scripts/experiments/generators/encoder.py` | проверено на ёмкости рукописи: 7/7; на настоящем тексте (1,8 бита/буква) — нет |
 | CE для слоговых цепочек и слотов (одна линейка) | — | не начато |
