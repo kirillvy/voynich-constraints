@@ -30,7 +30,7 @@ DIALECT = {"A": (0.40, 0.50), "B": (0.20, 0.60)}
 class Tables:
     """Счётчики четырёх таблиц и репертуар слов диалекта."""
 
-    def __init__(self, words: list[str]) -> None:
+    def __init__(self, words: list[str], min_pairs: int = 1) -> None:
         units = S.learned_units()
         self.first = collections.Counter()
         self.last = collections.Counter()
@@ -54,6 +54,8 @@ class Tables:
                 self.inner[(a, b)] += 1
         for a, b in itertools.pairwise(seqs):
             self.bound[(a[-1], b[0])] += 1
+        if min_pairs > 1:
+            self.inner = collections.Counter({k: n for k, n in self.inner.items() if n >= min_pairs})
 
 
 def pick(counter, rng):
@@ -108,13 +110,14 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--leak", type=float, default=None)
     ap.add_argument("--chains", type=float, default=None)
+    ap.add_argument("--min-pairs", type=int, default=1, help="отсев внутренних пар реже этого")
     args = ap.parse_args(argv)
 
     words = hand_tokens(args.hand)
     leak, chains = DIALECT.get(args.hand or "", (LEAK, CHAINS))
     leak = args.leak if args.leak is not None else leak
     chains = args.chains if args.chains is not None else chains
-    tables = Tables(words)
+    tables = Tables(words, args.min_pairs)
     real = M.metrics([T.to_glyphs(w) for w in words])
     gen = M.metrics([T.to_glyphs(w) for w in sample(tables, args.count, args.seed, leak, chains)])
     hits = [k for k in C.CORE_BAND if C.CORE_BAND[k][0] <= gen[k] <= C.CORE_BAND[k][1]]
