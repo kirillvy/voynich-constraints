@@ -226,7 +226,9 @@ def overlay_eva_html(image: str, labels: list[dict[str, str]], width: str = "560
 
 def region_crop_html(image: str, boxes: list[dict[str, object]], width: int = 560,
                      aspect: float = 1.0, caption: str = "", eva: str = "",
-                     full_height: bool = False, extend_right: bool = False) -> str:
+                     full_height: bool = False, extend_right: bool = False,
+                     overlay_text: str = "", overlay_x: float = 0.0,
+                     overlay_y: float = 0.0) -> str:
     """Вырезка области вокруг рамок (проценты): если у подписи нет своего bbox.
 
     `aspect` — отношение ширины к высоте скана (ширина/высота), чтобы посчитать
@@ -263,8 +265,15 @@ def region_crop_html(image: str, boxes: list[dict[str, object]], width: int = 56
     top = -full_h * y0 / 100.0
     word = f"<span class='v-eva-word'>{eva}</span>" if eva else ""
     note = f"<figcaption>{word}{caption}</figcaption>" if (caption or eva) else ""
+    tag = ""
+    if overlay_text:
+        lx = (overlay_x - x0) / (x1 - x0) * 100.0 if x1 > x0 else 0.0
+        ly = (overlay_y - y0) / (y1 - y0) * 100.0 if y1 > y0 else 0.0
+        lx = min(max(lx, 1.0), 55.0)
+        ly = min(max(ly, 2.0), 99.0)
+        tag = f"<div class='v-box-label' style='left:{lx:.1f}%;top:{ly:.1f}%'>{overlay_text}</div>"
     return _LENS + (f"<figure class='v-crop-card'><div class='v-crop-wrap' style='position:relative;width:{width}px'>"
             f"<div class='v-crop' style='width:{width}px;height:{region_h:.1f}px'>"
             f"<img src='{src}' style='width:{full_w:.1f}px;left:{left:.1f}px;top:{top:.1f}px'"
             f" onmousemove='vLensMove(event,this)' onmouseleave='vLensHide(this)'></div>"
-            f"<div class='v-lens'></div></div>{note}</figure>")
+            f"<div class='v-lens'></div>{tag}</div>{note}</figure>")
