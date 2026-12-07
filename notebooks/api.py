@@ -125,6 +125,7 @@ from notebooks.jars.objects import (
     save_object_box,
     save_object_match,
 )
+from notebooks.roots.tables import labels_on_page
 from notebooks.roots.roots import (
     candidate_bases,
     candidate_pages,
@@ -209,6 +210,7 @@ __all__ = [
     "image_src",
     "image_uri",
     "interpretations",
+    "labels_on_page",
     "jar_box",
     "jar_boxes",
     "jar_labels",
