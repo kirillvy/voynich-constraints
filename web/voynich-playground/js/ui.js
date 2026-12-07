@@ -158,6 +158,16 @@ function run() {
 }
 
 async function encode() {
+  try {
+    await encodeInner();
+  } catch (e) {
+    $("status").textContent = "ошибка кодирования: " + e;
+    $("roundtrip").textContent = "ошибка";
+    $("roundtrip").className = "badge bad";
+  }
+}
+
+async function encodeInner() {
   $("roundtrip").textContent = "…";
   const text = $("plain").value;
   const mode = $("enc-mode").value;
