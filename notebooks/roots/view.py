@@ -195,7 +195,8 @@ def word_crops_html(base: str, page: str, limit: int = 8) -> str:
 
 
 def overlay_eva_html(image: str, labels: list[dict[str, str]], width: str = "560px",
-                     caption: str = "", active: str = "") -> str:
+                     caption: str = "", active: str = "", total: int = 0,
+                     index: int = 0) -> str:
     """Скан с EVA-подписями без рамок: расставлены по порядку (условно).
 
     Нужен там, где нет bbox: координат нет, поэтому подписи идут сверху вниз
@@ -204,10 +205,10 @@ def overlay_eva_html(image: str, labels: list[dict[str, str]], width: str = "560
     if not image:
         return "<p class='v-muted'>скан не выбран</p>"
     src = image_src(image)
-    n = max(1, len(labels))
+    n = max(1, total or len(labels))
     items = ""
     for i, row in enumerate(labels):
-        y = (i + 0.5) / n * 100.0
+        y = ((index + i) + 0.5) / n * 100.0
         color = "color:#b00;border-color:#b00" if row.get("line_id") == active else ""
         items += (f"<span class='v-box-label' style='left:1%;top:{y:.2f}%;{color}'>"
                   f"{row.get('label', '')}</span>")
