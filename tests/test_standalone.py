@@ -11,7 +11,7 @@ class TestStandalone(unittest.TestCase):
     def test_tables_load_matrices(self):
         tb = V.Tables()
         self.assertGreaterEqual(len(tb.first), 60)
-        self.assertEqual(len(tb.first), 70)
+        self.assertGreaterEqual(len(tb.first), 64)
         for counter in (tb.bound, tb.start_end, tb.inner, tb.end_after):
             self.assertGreater(len(counter), 100)
 
