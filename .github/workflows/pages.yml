@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "web/voynich-playground/**"
+      - "web/demos/**"
   workflow_dispatch:
 
 permissions:
@@ -25,8 +26,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - run: |
+          mkdir -p site
+          cp -r web/voynich-playground/. site/
+          mkdir -p site/demos
+          cp -r web/demos/. site/demos/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: web/voynich-playground
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор на слогах — Войнич</title>
+<style>
+ body{font:14px/1.55 -apple-system,Segoe UI,Roboto,sans-serif;margin:24px;color:#1a1a1a;max-width:1100px}
+ h1{font-size:20px;margin:0 0 4px} .sub{color:#666;margin-bottom:16px}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+ .card{border:1px solid #ddd;border-radius:8px;padding:14px}
+ label{display:block;margin:6px 0;color:#444}
+ input[type=number]{width:110px;padding:4px 6px;border:1px solid #bbb;border-radius:6px}
+ button{padding:8px 16px;border:0;border-radius:6px;background:#1a1a1a;color:#fff;font-size:14px;cursor:pointer}
+ textarea{width:100%;height:180px;font:12px/1.5 ui-monospace,Menlo,monospace;border:1px solid #ddd;border-radius:6px;padding:8px;box-sizing:border-box}
+ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+ th,td{padding:5px 8px;border-bottom:1px solid #eee;text-align:right;font-size:13px}
+ th:first-child,td:first-child{text-align:left}
+ .ok{background:#e8f5e9} .bad{background:#fdecea}
+ #note{color:#777;font-size:12px;margin-top:10px}
+</style></head><body>
+<h1>Генератор на слогах: слово из таблиц</h1>
+<div class="sub">тот же механизм, что в репозитории; числа и канон считаются в браузере</div>
+<div class="grid">
+ <div class="card">
+  <h3>Механизм</h3>
+  <label>слов <input id="count" type="number" value="30000" min="100" max="100000" step="1000"></label>
+  <label>доля «с нуля» (start вместо стыка) <input id="leak" type="number" value="0.4" min="0" max="1" step="0.05"></label>
+  <label>доля цепочек (остальное — настоящие слова) <input id="chains" type="number" value="0.7" min="0" max="1" step="0.05"></label>
+  <label>seed <input id="seed" type="number" value="1" min="0" max="9999"></label>
+  <button id="run">Сгенерировать</button>
+  <div id="note">первый слог — из start или стыка, дальше по матрице, последний — из end-строки</div>
+ </div>
+ <div class="card">
+  <h3>Сэмпл</h3>
+  <textarea id="sample" readonly></textarea>
+ </div>
+</div>
+<div class="card" style="margin-top:18px">
+ <h3>Числа</h3>
+ <table id="tbl"><thead><tr><th>мера</th><th>получено</th><th>канон</th><th>Δ</th><th>коридор</th></tr></thead><tbody></tbody></table>
+ <div id="verdict" style="margin-top:8px;color:#444"></div>
+</div>
+<script>
+const CANON = {hapax:68.02, length:4.456, h2:2.503, succ:9.699, top10:34.23, within:1.503, boundary:0.174};
+const BAND = {hapax:[67.4,72.4], length:[4.11,4.75], h2:[2.26,2.65], succ:[8.28,10.28], top10:[32.0,39.9], within:[1.4,1.72], boundary:[0.117,0.241]};
+const GLYPH = [["cth","C"],["ckh","K"],["cfh","F"],["cph","P"],["ch","H"],["sh","S"]];
+const glyph = w => GLYPH.reduce((s,[a,b])=>s.split(a).join(b), w);
+let T=null;
+fetch('../tables.json').then(r=>r.json()).then(d=>{T=d; run();});
+function mulberry(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function pick(counter, rng){
+  const keys=Object.keys(counter); let total=0; for(const k of keys) total+=counter[k];
+  let r=rng()*total; for(const k of keys){ r-=counter[k]; if(r<0) return k; } return keys[keys.length-1];
+}
+function rowOf(key, src){ const out={}; const pre=key+"|";
+  for(const k in src){ if(k.startsWith(pre)){ out[k.slice(pre.length)]=src[k]; } } return out; }
+const UNITS_DESC = () => T.units.slice().sort((a,b)=>b.length-a.length || (a<b?-1:1));
+function decompose(w){
+  const us=UNITS_DESC(); let s=w, out=[];
+  while(s.length){ let hit=null; for(const u of us){ if(s.startsWith(u)){ hit=u; break; } } if(!hit) return null; out.push(hit); s=s.slice(hit.length); }
+  return out;
+}
+function sample(){
+  const count=+document.getElementById('count').value, leak=+document.getElementById('leak').value, chains=+document.getElementById('chains').value;
+  const rng=mulberry(+document.getElementById('seed').value||1);
+  const words=[]; let prev=null;
+  for(let i=0;i<count;i++){
+    let unit;
+    if(prev===null || rng()<leak) unit=pick(T.first,rng);
+    else { const t=rowOf(prev,T.bound); unit=Object.keys(t).length?pick(t,rng):pick(T.first,rng); }
+    if(rng()>=chains && T.by_start[unit]){
+      const w=pick(T.by_start[unit],rng); const parts=decompose(w);
+      if(!parts){ prev=null; words.push(w); continue; }
+      prev=parts[parts.length-1]; words.push(w); continue;
+    }
+    let size=pick(T.lens,rng); const parts=[unit];
+    while(parts.length<size){ const t=rowOf(parts[parts.length-1],T.inner); if(!Object.keys(t).length) break; parts.push(pick(t,rng)); }
+    prev=parts[parts.length-1]; words.push(parts.join(''));
+  }
+  return words;
+}
+function metrics(toks){
+  const flat=toks.join(''); const n=toks.length;
+  const cnt={}; for(const w of toks) cnt[w]=(cnt[w]||0)+1;
+  const types=Object.keys(cnt).length, hap=Object.values(cnt).filter(c=>c===1).length;
+  const pairs={}; for(let i=0;i<flat.length-1;i++){ const k=flat[i]+flat[i+1]; pairs[k]=(pairs[k]||0)+1; }
+  const tot=Object.values(pairs).reduce((a,b)=>a+b,0);
+  const den={}; for(let i=0;i<flat.length-1;i++) den[flat[i]]=(den[flat[i]]||0)+1;
+  let h2=0; for(const k in pairs){ const c=pairs[k], p=c/tot; h2-=p*Math.log2(c/den[k[0]]); }
+  const bigramTop=Object.entries(pairs).sort((a,b)=>b[1]-a[1]).slice(0,10).reduce((s,x)=>s+x[1],0)/tot*100;
+  const b={}; for(let i=0;i+1<toks.length;i++){ const k=toks[i].slice(-1)+toks[i+1][0]; b[k]=(b[k]||0)+1; }
+  const tb=Object.values(b).reduce((a,c)=>a+c,0);
+  const ends={}; for(let i=0;i+1<toks.length;i++){ const x=toks[i].slice(-1); ends[x]=(ends[x]||0)+1; }
+  let cond=0; for(const k in b){ cond-=(b[k]/tb)*Math.log2(b[k]/ends[k[0]]); }
+  const wi={},wl={},wr={}; let wN=0;
+  for(const w of toks){ for(let i=0;i<w.length-1;i++){ const k=w[i]+w[i+1]; wi[k]=(wi[k]||0)+1; wl[w[i]]=(wl[w[i]]||0)+1; wr[w[i+1]]=(wr[w[i+1]]||0)+1; wN++; } }
+  let within=0; for(const k in wi){ const p=wi[k]/wN, pa=wl[k[0]]/wN, pb=wr[k[1]]/wN; within+=p*Math.log2(p/(pa*pb)); }
+  const pairsB=toks.slice(0,-1).map((w,i)=>[w.slice(-1),toks[i+1][0]]);
+  const bb={}; for(const [x,y] of pairsB){ bb[x+y]=(bb[x+y]||0)+1; }
+  const tbB=pairsB.length; const mi=(cntMap)=>{ const l={},r={}; for(const k in cntMap){ l[k[0]]=(l[k[0]]||0)+cntMap[k]; r[k[1]]=(r[k[1]]||0)+cntMap[k]; } let s=0; for(const k in cntMap){ const c=cntMap[k]/tbB; s+=c*Math.log2(c/((l[k[0]]/tbB)*(r[k[1]]/tbB))); } return s; };
+  let boundary=mi(bb)-0; let _raw=mi(bb), _null=0; window._dbg={raw:_raw};
+  if(tbB>200){ const rng=mulberry(17); const right=toks.slice(1).map(w=>w[0]); const nulls=[];
+    for(let s=0;s<6;s++){ for(let i=right.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [right[i],right[j]]=[right[j],right[i]]; }
+      const cm={}; toks.slice(0,-1).forEach((w,i)=>{ const k=w.slice(-1)+right[i]; cm[k]=(cm[k]||0)+1; }); nulls.push(mi(cm)); }
+    _null=nulls.reduce((a,b)=>a+b,0)/nulls.length; boundary-=_null; window._dbg={raw:_raw,null:_null}; }
+  return {types, hapax:100*hap/types, length:flat.length/n, h2, succ:2**cond, top10:bigramTop, within, boundary};
+}
+function run(){
+  if(!T) return;
+  try{
+  const words=sample();
+  document.getElementById('sample').value=words.slice(0,80).join(' ');
+  const m=metrics(words.map(glyph));
+  const rows=document.querySelector('#tbl tbody'); rows.innerHTML='';
+  let hits=0;
+  for(const k of ['hapax','length','h2','succ','top10','within','boundary']){
+    const [lo,hi]=BAND[k]; const ok=m[k]>=lo&&m[k]<=hi; if(ok) hits++;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${k}</td><td class="${ok?'ok':'bad'}">${k==='boundary'?m[k].toFixed(3):m[k].toFixed(2)}</td>
+      <td>${CANON[k]}</td><td>${(((m[k]-CANON[k])/CANON[k])*100).toFixed(1)}%</td><td>${lo}–${hi}</td>`;
+    rows.appendChild(tr);
+  }
+  document.getElementById('verdict').textContent=`в коридоре ${hits} из 7 · слов ${words.length} · типов ${m.types} (канон 7045)`;
+  }catch(e){ document.getElementById('verdict').textContent='ошибка: '+e.message; }
+}
+document.getElementById('run').onclick=run;
+</script></body></html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Матрица переходов слогов — Войнич</title>
+<style>
+ body{font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;margin:24px;color:#1a1a1a}
+ h1{font-size:20px;margin:0 0 4px} .sub{color:#666;margin-bottom:16px}
+ label{display:inline-flex;gap:6px;align-items:center;margin-right:18px}
+ canvas{max-width:100%;height:auto;image-rendering:pixelated}
+ #tip{min-height:20px;color:#333;font-variant-numeric:tabular-nums;margin-top:8px}
+ #stat{color:#444;margin-top:6px}
+</style></head><body>
+<h1>Переходы слогов: строки — слог, столбцы — следующий слог</h1>
+<div class="sub">цвет — доля перехода в строке (лог-шкала); порядок — по массе в горячих столбцах</div>
+<label><input type="checkbox" id="eow" checked> столбец «конец слова»</label>
+<label>порог редкости <select id="minc"><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+<label><input type="checkbox" id="sort" checked> сортировать</label>
+<canvas id="c" width="900" height="820"></canvas>
+<div id="tip">наведи на клетку</div>
+<div id="stat"></div>
+<script>
+const c = document.getElementById('c'), ctx = c.getContext('2d'), tip = document.getElementById('tip');
+let T = null;
+function load(){ return fetch('../tables.json').then(r=>r.json()).then(d=>{T=d; draw();}); }
+const PALETTE = ["#f7f7fa","#ececf4","#d9d4ea","#c3b6e0","#a893d2","#8a6fc0","#6a4ea8","#4a2f8a","#2b1466","#12003a"];
+function color(share){
+  if(share < 0.005) return PALETTE[0];
+  const x = Math.log1p(9*Math.min(1,share)) / Math.log(10);
+  return PALETTE[Math.min(9, 1+Math.floor(x*9))];
+}
+function build(){
+  const units = T.units.slice();
+  const eow = document.getElementById('eow').checked;
+  const minc = +document.getElementById('minc').value;
+  const cols = units.slice(); if(eow) cols.push('·');
+  const n = units.length, m = cols.length;
+  const M = Array.from({length:n},()=>new Float64Array(m));
+  for(const [k,v] of Object.entries(T.inner)){
+    const [a,b] = k.split('|'); const i = units.indexOf(a), j = units.indexOf(b);
+    if(i<0||j<0) continue;
+    if(v >= minc) M[i][j] = v;
+  }
+  if(eow){ const j = m-1; for(const u of units){ const v = T.last[u]||0; if(v>=minc) M[units.indexOf(u)][j] = v; } }
+  let rows = [...Array(n).keys()], cidx = [...Array(m).keys()];
+  if(document.getElementById('sort').checked){
+    const csum = cidx.map(j => rows.reduce((s,i)=>s+M[i][j],0));
+    cidx.sort((a,b)=>csum[b]-csum[a]);
+    const hot = cidx.slice(0,10);
+    rows.sort((a,b)=> hot.reduce((s,j)=>s+M[a][j],0) - hot.reduce((s,j)=>s+M[b][j],0));
+  }
+  return {units, cols, M, rows, cidx, n, m};
+}
+function draw(){
+  const {units, cols, M, rows, cidx, n, m} = build();
+  const S = 10, L = 130, TOP = 110;
+  c.width = L + m*S + 20; c.height = TOP + n*S + 30;
+  c.style.width = c.width+'px';
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height);
+  const rowSum = rows.map(i => cidx.reduce((s,j)=>s+M[i][j],0));
+  // колонки
+  ctx.save(); ctx.translate(0,TOP);
+  cidx.forEach((j,k)=>{
+    ctx.save(); ctx.translate(L+k*S+S-2,0); ctx.rotate(-Math.PI/2);
+    ctx.font='10px sans-serif'; ctx.fillStyle='#222'; ctx.textAlign='left';
+    ctx.fillText(cols[j],0,0); ctx.restore();
+  }); ctx.restore();
+  // строки и клетки
+  rows.forEach((i,r)=>{
+    ctx.font='10px sans-serif'; ctx.fillStyle='#222'; ctx.textAlign='right';
+    ctx.fillText(units[i], L-6, TOP+r*S+8);
+    cidx.forEach((j,k)=>{
+      const v = M[i][j], share = rowSum[r] ? v/rowSum[r] : 0;
+      ctx.fillStyle = color(share);
+      ctx.fillRect(L+k*S, TOP+r*S, S, S);
+    });
+  });
+  // заполненность
+  const filled = rows.reduce((s,i)=>s+cidx.filter(j=>M[i][j]>0).length,0);
+  const hot = [];
+  rows.forEach(i=>cidx.forEach(j=>{ if(M[i][j]>0) hot.push([units[i],cols[j],M[i][j]]); }));
+  hot.sort((a,b)=>b[2]-a[2]);
+  document.getElementById('stat').innerHTML =
+    `слогов ${n}, столбцов ${m}, заполнено ${(100*filled/(n*m)).toFixed(1)}% · горячие: ` +
+    hot.slice(0,8).map(h=>`${h[0]}→${h[1]} ${h[2]}`).join(', ');
+  const rect = c.getBoundingClientRect();
+  c.onmousemove = e=>{
+    const x = (e.clientX-rect.left)*(c.width/rect.width) - L, y = (e.clientY-rect.top)*(c.height/rect.height)-TOP;
+    const k = Math.floor(x/S), r = Math.floor(y/S);
+    if(k<0||r<0||k>=m||r>=n){ tip.textContent='наведи на клетку'; return; }
+    const i = rows[r], j = cidx[k], v = M[i][j], share = rowSum[r] ? v/rowSum[r] : 0;
+    tip.textContent = `${units[i]} → ${cols[j]}: ${v} (${(100*share).toFixed(1)}% строки)`;
+  };
+}
+document.querySelectorAll('input,select').forEach(el=>el.onchange=draw);
+load();
+</script></body></html>
