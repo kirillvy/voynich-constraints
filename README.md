@@ -43,7 +43,7 @@ description of the apparatus, but not its meaning.** We know how the text is bui
 do not know what it says. The reproduced numbers prove neither alchemy, nor a cipher,
 nor a hoax — they are equally compatible with all three.
 
-## Where it stands now (2026-12-04)
+## Where it stands now (2026-12-07)
 
 The manuscript can be described at the level of parts, not meaning:
 
@@ -54,6 +54,19 @@ The manuscript can be described at the level of parts, not meaning:
 - a constructor of *prefix + optional core + suffix* with ~24% missing cores,
   3% rare extensions (`EXT`) and 5% prefix drift (`BOUND`) reproduces the herbal section
   within 4.3% on all eight measures (table below; types coincide);
+- no ordinary language tested sits in the corridor of within-word association
+  (1.40–1.72): Occitan 0.77, Lombard 0.90, Middle English 0.84–1.26, Tyrolean 1.04,
+  MHG 0.98, medical Latin 0.66; the closest, Middle English recipes (1.26), fails
+  length and h2 as well. A 3,000-token Middle English recipe excerpt gives 1.33,
+  still below the corridor.
+- the boundary (cross-word association) is a cheap first-order measure, not a mystery:
+  a first-order letter table learned on the manuscript reproduces it, 0.164 vs 0.166,
+  while prose needs more than first order. On fewer than 30k tokens boundary is noisy,
+  so we report window medians (2,000-token windows): manuscript 0.160, Middle English
+  recipes 0.276, literary prose 0.06–0.13, medical Latin 0.026;
+- plant names do not work as a crib without a positional anchor: 577 names against
+  1,185 label words match on letter pattern at noise level (3,400 vs 3,394 expected),
+  with zero syllable-level matches and zero cross-folio repeats (`ADR-0031`).
 
 What encrypting the Latin *Tractatus de herbis* (a 15th-century herbal, ~85k
 words, 442 articles; §2) gives, next to the manuscript's herbal section (record:
@@ -92,8 +105,10 @@ herbal = the `herbal (target)` row in the table above (paragraphs only); the old
   types and single-occurrence words.
 
 What statistics do **not** settle: the vocabulary (which units are real
-prefixes/suffixes, which are null markers) and the encryption mechanism
-(several mechanisms give close numbers). Jar labels are deliberately mutated
+prefixes/suffixes, which are null markers), the encryption mechanism
+(several mechanisms give close numbers), and the position of a name in the
+text: plant names are known for 138 folios, but not which word on the folio
+is the name. Jar labels are deliberately mutated
 (null cores plus 0–2 edge changes), so a crib cannot be selected
 mathematically: the shift-and-strip rule gives 31% (78 of 250) as an upper
 bound.
