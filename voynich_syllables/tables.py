@@ -1,8 +1,8 @@
-"""Таблицы слогового генератора: инвентарь и счётчики переходов.
+"""Матрицы слогового генератора 70×70: только stdlib и TSV в `data/`.
 
-Данные лежат рядом, в `data/*.tsv` — это снимок устройства, собранного из
-рукописи. Ни корпуса, ни остального пакета здесь нет: только стандартная
-библиотека и эти файлы.
+Модель без словаря: слово = цепочка слогов, где начало берётся из матрицы
+стыка, конец — из матрицы «первый слог → последний», промежуточные слоги —
+из матрицы внутренних переходов.
 """
 
 from __future__ import annotations
@@ -14,41 +14,48 @@ import pathlib
 HERE = pathlib.Path(__file__).parent / "data"
 
 
-def _rows(name: str):
-    with (HERE / name).open(newline="", encoding="utf-8") as fh:
-        yield from csv.DictReader(fh, delimiter="\t")
-
-
 class Tables:
-    """Пять счётчиков, по которым сэмплируется поток слов."""
+    """Пять счётчиков; матрицы читаются как разреженные пары."""
 
     def __init__(self) -> None:
         self.first: collections.Counter[str] = collections.Counter()
-        self.last: collections.Counter[str] = collections.Counter()
-        self.inner: collections.Counter[tuple[str, str]] = collections.Counter()
-        self.bound: collections.Counter[tuple[str, str]] = collections.Counter()
         self.lens: collections.Counter[int] = collections.Counter()
-        self.by_start: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
-        self.words: collections.Counter[str] = collections.Counter()
+        self.bound: collections.Counter[tuple[str, str]] = collections.Counter()
+        self.start_end: collections.Counter[tuple[str, str]] = collections.Counter()
+        self.inner: collections.Counter[tuple[str, str]] = collections.Counter()
+        self.end_after: collections.Counter[tuple[str, str]] = collections.Counter()
+        self._load()
 
+    def _load(self) -> None:
         for row in _rows("start.tsv"):
             self.first[row["unit"]] = int(row["count"])
-        for row in _rows("end.tsv"):
-            self.last[row["unit"]] = int(row["count"])
-        for row in _rows("inner.tsv"):
-            self.inner[(row["prev"], row["next"])] = int(row["count"])
-        for row in _rows("boundary.tsv"):
-            self.bound[(row["prev_unit"], row["next_unit"])] = int(row["count"])
         for row in _rows("lengths.tsv"):
             self.lens[int(row["syllables"])] = int(row["words"])
-        for row in _rows("by_start.tsv"):
-            self.by_start[row["unit"]][row["word"]] = int(row["count"])
-            self.words[row["word"]] += int(row["count"])
+        for name, target in (
+            ("boundary.tsv", self.bound),
+            ("start_end.tsv", self.start_end),
+            ("inner.tsv", self.inner),
+            ("end_after.tsv", self.end_after),
+        ):
+            self._matrix(name, target)
 
-    def units(self) -> list[str]:
-        """Слоги в порядке разбора: длинные раньше коротких."""
-        return sorted(set(self.first) | set(self.last), key=lambda u: (-len(u), u))
+    @staticmethod
+    def _matrix(name: str, target: collections.Counter) -> None:
+        rows = list(_rows(name))
+        if not rows:
+            return
+        cols = [c for c in rows[0].keys() if c != "unit"]
+        for row in rows:
+            a = row["unit"]
+            for b in cols:
+                n = int(row[b])
+                if n:
+                    target[(a, b)] = n
 
-    def row(self, counter, key):
-        """Что может идти после `key` в счётчике пар."""
+    def row(self, counter: collections.Counter, key: str) -> dict[str, int]:
         return {b: n for (a, b), n in counter.items() if a == key}
+
+
+def _rows(name: str):
+    with (HERE / name).open(newline="", encoding="utf-8") as fh:
+        yield from csv.DictReader(fh, delimiter="\t")

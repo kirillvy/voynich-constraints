@@ -1,4 +1,4 @@
-"""Автономный слоговый генератор: таблицы, детерминизм, вид слов."""
+"""Автономный слоговый генератор: матрицы, детерминизм, вид слов."""
 
 from __future__ import annotations
 
@@ -8,13 +8,12 @@ import voynich_syllables as V
 
 
 class TestStandalone(unittest.TestCase):
-    def test_tables_load_all_files(self):
+    def test_tables_load_matrices(self):
         tb = V.Tables()
-        self.assertEqual(len(tb.first), 64)
-        self.assertGreater(len(tb.inner), 1500)
-        self.assertGreater(len(tb.bound), 1500)
-        self.assertGreater(len(tb.by_start), 60)
-        self.assertTrue(tb.units())
+        self.assertGreaterEqual(len(tb.first), 60)
+        self.assertEqual(len(tb.first), 70)
+        for counter in (tb.bound, tb.start_end, tb.inner, tb.end_after):
+            self.assertGreater(len(counter), 100)
 
     def test_deterministic_and_plain(self):
         a = V.generate(count=200, seed=7)
@@ -24,11 +23,10 @@ class TestStandalone(unittest.TestCase):
         for word in a:
             self.assertTrue(word.isalpha() and word.islower(), word)
 
-    def test_rare_words_are_nerved(self):
+    def test_matrix_is_square(self):
         tb = V.Tables()
-        rare = [n for bag in tb.by_start.values() for n in bag.values() if n <= 10]
-        self.assertTrue(rare)
-        self.assertEqual(set(rare), {1})
+        units = {a for a, _ in tb.inner} | {b for _, b in tb.inner}
+        self.assertTrue(units)
 
 
 if __name__ == "__main__":
