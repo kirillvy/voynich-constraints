@@ -15,6 +15,7 @@ import argparse
 import collections
 import itertools
 import sys
+import zlib
 from dataclasses import dataclass
 
 from scripts.lib.text import syllables as LIB
@@ -282,6 +283,7 @@ def encode(
     seed: int = 1,
     share: float = 0.5,
     defects: float = 0.0,
+    entropy: float = 0.0,
 ) -> str:
     """Текст → слова; биты едут в выборе «первый/второй» там, где модель не решила.
 
@@ -299,6 +301,8 @@ def encode(
         kind = "G" if rng.random() < share else "T"
         if kind == "T":
             lt = model.letter_after.get(prev[-1:] if prev else "", model.starts)
+            if _coin(prev or "", entropy):
+                lt = model.starts
             letter = _sample(lt, rng)[:1]
             wt = model.by_letter.get(letter) or model.words
             pair = _pair(wt, threshold) if pos < len(bits) else None
@@ -309,7 +313,7 @@ def encode(
                 w = _sample(wt, rng)
             out.append(w)
             if defects and rng.random() < defects:
-                out.append(_spoil(w, rng) + "'")
+                out.append(_invent(model, rng) + "'")
             prev = w[-1:]
             continue
         size = int(model.lengths.pick(rng.randrange(model.lengths.total)))
@@ -317,6 +321,8 @@ def encode(
         first = True
         for _ in range(size):
             table = _context(model, prev or "", first)
+            if _coin(prev or "", entropy):
+                table = model.starts
             pair = _pair(table, threshold) if pos < len(bits) else None
             if pair is not None:
                 u = pair[bits[pos]]
@@ -329,11 +335,11 @@ def encode(
         word = "·".join(units) + ("·" if len(units) == 1 else "")
         out.append(word)
         if defects and rng.random() < defects:
-            out.append(_spoil(word.replace("·", ""), rng) + "'")
+            out.append(_invent(model, rng) + "'")
     return " ".join(out)
 
 
-def decode(stream: str, model: Model, threshold: float = 0.9) -> bytes:
+def decode(stream: str, model: Model, threshold: float = 0.9, entropy: float = 0.0) -> bytes:
     """Слова → биты; `·` отличает собранное слово от табличного."""
     bits: list[str] = []
     prev = None
@@ -351,6 +357,8 @@ def decode(stream: str, model: Model, threshold: float = 0.9) -> bytes:
         first = True
         for u in units:
             table = _context(model, prev or "", first)
+            if _coin(prev or "", entropy):
+                table = model.starts
             pair = _pair(table, threshold)
             if pair is not None:
                 bits.append("1" if u == pair[1] else "0")
@@ -439,6 +447,26 @@ def load_stratum(
     )
 
 
+def _coin(prev: str, entropy: float) -> bool:
+    """Детерминированная монета «мимо таблицы» по предыдущей единице.
+
+    Обе стороны видят одно и то же слово, поэтому решение восстанавливается
+    без бита: crc32(prev) сравним с порогом.
+    """
+    if not entropy:
+        return False
+    return zlib.crc32(prev.encode("utf-8")) % 1000 < int(entropy * 1000)
+
+
+def _invent(model: Model, rng) -> str:
+    """Редкое слово из слогового запаса модели: правдоподобная, но новая форма."""
+    pool = [u for u in model.trans if u and "k" not in u or u in ("k",)]
+    if not pool:
+        return "y"
+    size = rng.choice((2, 3, 4))
+    return "".join(rng.choice(pool) for _ in range(size)).replace("·", "")
+
+
 def _spoil(word: str, rng) -> str:
     """Один знак слова заменяется на соседний в алфавите: редкая форма-дефект."""
     if not word:
@@ -472,6 +500,7 @@ def _main(argv: list[str] | None = None) -> int:
     ap.add_argument("--alpha", type=float, default=1.0, help="вес слова ∝ f^alpha")
     ap.add_argument("--share", type=float, default=0.5, help="доля слоговых слов")
     ap.add_argument("--defects", type=float, default=0.0, help="доля вставленных дефектов")
+    ap.add_argument("--entropy", type=float, default=0.0, help="доля шагов мимо таблицы стыка")
     args = ap.parse_args(argv)
     model = (
         load_stratum(hand=args.hand, section=args.section)
@@ -482,11 +511,15 @@ def _main(argv: list[str] | None = None) -> int:
         model.words = _reweight(model.words, args.alpha)
         model.by_letter = {k: _reweight(v, args.alpha) for k, v in model.by_letter.items()}
     if args.decode:
-        data = decode(open(args.decode, encoding="utf-8").read(), model, args.threshold)
+        data = decode(
+            open(args.decode, encoding="utf-8").read(), model, args.threshold, args.entropy
+        )
         sys.stdout.write(data.decode("utf-8", "replace"))
         return 0
     text = open(args.text, encoding="utf-8").read()
-    stream = encode(text, model, args.threshold, args.seed, args.share, args.defects)
+    stream = encode(
+        text, model, args.threshold, args.seed, args.share, args.defects, args.entropy
+    )
     print(f"слов: {len(stream.split())}, знаков: {len(render(stream))}")
     print(render(stream)[:300])
     if args.out:
