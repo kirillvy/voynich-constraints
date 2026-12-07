@@ -44,4 +44,4 @@ ME-рецепты: 1 из 7 — и это стык (0,223 при коридор�
 ```
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.classes.register_measures --write` · *HEAD:* `be5658821d074f58c86272bce4fb510fb8976c29` · *Дата:* `2026-12-07T09:12:14+03:00`
+*Команда:* `./run -m scripts.experiments.classes.register_measures --write` · *HEAD:* `030ee0cd7c831cff89a5b085d86ea1b5e14f3fe1` · *Дата:* `2026-12-07T09:18:29+03:00`
