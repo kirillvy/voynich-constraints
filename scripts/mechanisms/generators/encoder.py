@@ -282,6 +282,7 @@ def encode(
     threshold: float = 0.9,
     seed: int = 1,
     share: float = 0.5,
+    zeros: float = 0.0,
     defects: float = 0.0,
     entropy: float = 0.0,
 ) -> str:
@@ -312,11 +313,13 @@ def encode(
             else:
                 w = _sample(wt, rng)
             out.append(w)
-            chance = defects
-            if defects:
+            chance = zeros
+            if zeros:
                 chance *= min(1.0, (_pdf_value(model.words, w) / 0.03) ** 0.5)
-            if defects and rng.random() < min(1.0, chance):
+            if zeros and rng.random() < min(1.0, chance):
                 out.append(_zero(w, rng) + "'")
+            if defects and rng.random() < defects:
+                out.append(_spoil(w, rng))
             prev = w[-1:]
             continue
         size = int(model.lengths.pick(rng.randrange(model.lengths.total)))
@@ -337,8 +340,10 @@ def encode(
             first = False
         word = "·".join(units) + ("·" if len(units) == 1 else "")
         out.append(word)
-        if defects and rng.random() < defects:
+        if zeros and rng.random() < zeros:
             out.append(_zero(word, rng) + "'")
+        if defects and rng.random() < defects:
+            out.append(_spoil(word, rng))
     return " ".join(out)
 
 
@@ -490,6 +495,15 @@ def _zero(word: str, rng) -> str:
     return word[:i] + letter + word[i:]
 
 
+def _spoil(word: str, rng) -> str:
+    """Испортить слово молча: дефект, который мы не узнаём, — без метки."""
+    letters = "aeiouycktlrshnpd"
+    if not word:
+        return rng.choice(letters)
+    i = rng.randrange(len(word))
+    return word[:i] + rng.choice(letters) + word[i + 1 :]
+
+
 def _invent(model: Model, rng) -> str:
     """Редкое слово из слогового запаса модели: правдоподобная, но новая форма."""
     pool = [u for u in model.trans if u and "k" not in u or u in ("k",)]
@@ -531,7 +545,8 @@ def _main(argv: list[str] | None = None) -> int:
     ap.add_argument("--section")
     ap.add_argument("--alpha", type=float, default=1.0, help="вес слова ∝ f^alpha")
     ap.add_argument("--share", type=float, default=0.5, help="доля слоговых слов")
-    ap.add_argument("--defects", type=float, default=0.0, help="доля вставленных дефектов")
+    ap.add_argument("--zeros", type=float, default=0.0, help="доля слов с нулём (k/t, метка ')")
+    ap.add_argument("--defects", type=float, default=0.0, help="доля молча испорченных слов")
     ap.add_argument("--entropy", type=float, default=0.0, help="доля шагов мимо таблицы стыка")
     args = ap.parse_args(argv)
     model = (
@@ -550,7 +565,7 @@ def _main(argv: list[str] | None = None) -> int:
         return 0
     text = open(args.text, encoding="utf-8").read()
     stream = encode(
-        text, model, args.threshold, args.seed, args.share, args.defects, args.entropy
+        text, model, args.threshold, args.seed, args.share, args.zeros, args.defects, args.entropy
     )
     print(f"слов: {len(stream.split())}, знаков: {len(render(stream))}")
     print(render(stream)[:300])
