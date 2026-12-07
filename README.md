@@ -56,7 +56,7 @@ The manuscript can be described at the level of parts, not meaning:
   within 4.3% on all eight measures (table below; types coincide);
 - no ordinary language tested sits in the corridor of within-word association
   (1.40–1.72): Occitan 0.77, Lombard 0.90, Middle English 0.84–1.26, Tyrolean 1.04,
-  MHG 0.98, medical Latin 0.66; the closest, Middle English recipes (1.26), fails
+  Middle High German 0.98, medical Latin 0.66; the closest, Middle English recipes (1.26), fails
   length and h2 as well. A 3,000-token Middle English recipe excerpt gives 1.33,
   still below the corridor.
 - the boundary (cross-word association) is a cheap first-order measure, not a mystery:
