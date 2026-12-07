@@ -1,181 +1,56 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Генератор на слогах — Войнич</title>
+<title>Voynich syllable generator</title>
 <style>
  body{font:14px/1.55 -apple-system,Segoe UI,Roboto,sans-serif;margin:24px;color:#1a1a1a;max-width:1100px}
  h1{font-size:20px;margin:0 0 4px} .sub{color:#666;margin-bottom:16px}
  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
  .card{border:1px solid #ddd;border-radius:8px;padding:14px}
  label{display:block;margin:6px 0;color:#444}
- input[type=number]{width:110px;padding:4px 6px;border:1px solid #bbb;border-radius:6px}
+ input[type=number],select{padding:4px 6px;border:1px solid #bbb;border-radius:6px}
+ input[type=number]{width:110px}
  button{padding:8px 16px;border:0;border-radius:6px;background:#1a1a1a;color:#fff;font-size:14px;cursor:pointer}
+ #lang{float:right;background:#fff;color:#1a1a1a;border:1px solid #bbb;padding:4px 10px}
  textarea{width:100%;height:180px;font:12px/1.5 ui-monospace,Menlo,monospace;border:1px solid #ddd;border-radius:6px;padding:8px;box-sizing:border-box}
  table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
  th,td{padding:5px 8px;border-bottom:1px solid #eee;text-align:right;font-size:13px}
  th:first-child,td:first-child{text-align:left}
  .ok{background:#e8f5e9} .bad{background:#fdecea}
  #note{color:#777;font-size:12px;margin-top:10px}
+ a{color:#0645ad}
 </style></head><body>
-<h1>Генератор на слогах: слово из таблиц</h1>
-<div class="sub">тот же механизм, что в репозитории; числа и канон считаются в браузере</div>
+<button id="lang">EN</button>
+<h1 data-i18n="title">Генератор на слогах: слово из таблиц</h1>
+<div class="sub" data-i18n="sub">тот же механизм, что в репозитории; числа и канон считаются в браузере</div>
 <div class="grid">
  <div class="card">
-  <h3>Механизм</h3>
-  <label>механизм <select id="mode"><option value="chain">слоговые цепочки (5/7)</option><option value="morph">морфология: стем+окончание (4/7)</option></select></label>
-  <label>слов <input id="count" type="number" value="30000" min="100" max="100000" step="1000"></label>
-  <label>доля «с нуля» (start вместо стыка) <input id="leak" type="number" value="0.4" min="0" max="1" step="0.05"></label>
-  <label>доля цепочек (остальное — настоящие слова) <input id="chains" type="number" value="0.7" min="0" max="1" step="0.05"></label>
-  <label>seed <input id="seed" type="number" value="1" min="0" max="9999"></label>
-  <label>правило хвостов q <input id="q" type="number" value="0.07" min="0" max="0.3" step="0.01"></label>
-  <button id="run">Сгенерировать</button>
-  <button id="again" style="background:#555;margin-left:8px">Другой seed</button>
-  <button id="dl" style="background:#0b6;margin-left:8px">Скачать текст</button>
+  <h3 data-i18n="mechh">Механизм</h3>
+  <label><span data-i18n="mech">механизм</span> <select id="mode"><option value="chain" data-i18n="mchain">слоговые цепочки (5/7)</option><option value="morph" data-i18n="mmorph">морфология: стем+окончание (4/7)</option></select></label>
+  <label><span data-i18n="words">слов</span> <input id="count" type="number" value="30000" min="100" max="100000" step="1000"></label>
+  <label><span data-i18n="leak">доля «с нуля» (start вместо стыка)</span> <input id="leak" type="number" value="0.4" min="0" max="1" step="0.05"></label>
+  <label><span data-i18n="chains">доля цепочек (остальное — настоящие слова)</span> <input id="chains" type="number" value="0.7" min="0" max="1" step="0.05"></label>
+  <label><span data-i18n="seed">seed</span> <input id="seed" type="number" value="1" min="0" max="9999"></label>
+  <label><span data-i18n="q">правило хвостов q</span> <input id="q" type="number" value="0.07" min="0" max="0.3" step="0.01"></label>
+  <button id="run" data-i18n="run">Сгенерировать</button>
+  <button id="again" style="background:#555;margin-left:8px" data-i18n="again">Другой seed</button>
+  <button id="dl" style="background:#0b6;margin-left:8px" data-i18n="dl">Скачать текст</button>
   <div id="status" style="color:#777;margin-top:8px"></div>
-  <div style="margin-top:8px;color:#555">пресеты: <a href="#" id="p5">нуль-модель (leak 0,4)</a> · <a href="#" id="p6">угол (leak 0,9)</a> · <a href="#" id="p7">7/7: 5 000 слов, q 0,09</a> · <a href="#" id="p8">те же на 30 000 (6/7)</a> · <a href="#" id="p9">7/7 цепочки: 5 000, chains 0,5</a></div>
-  <div id="note">первый слог — из start или стыка, дальше по матрице, последний — из end-строки</div>
+  <div style="margin-top:8px;color:#555"><span data-i18n="presets">пресеты:</span>
+    <a href="#" id="p5">null model (0.4)</a> · <a href="#" id="p6">edge (0.9)</a> ·
+    <a href="#" id="p7">7/7: 5k, q 0.09</a> · <a href="#" id="p8">same at 30k (6/7)</a> ·
+    <a href="#" id="p9">7/7 chains: 5k, 0.5</a></div>
+  <div id="note" data-i18n="foot">первый слог — из start или стыка, дальше по матрице, последний — из end-строки</div>
  </div>
  <div class="card">
-  <h3>Сэмпл</h3>
+  <h3 data-i18n="sample">Сэмпл</h3>
   <textarea id="sample" readonly></textarea>
  </div>
 </div>
 <div class="card" style="margin-top:18px">
- <h3>Числа</h3>
- <table id="tbl"><thead><tr><th>мера</th><th>получено</th><th>канон</th><th>Δ</th><th>коридор</th></tr></thead><tbody></tbody></table>
+ <h3 data-i18n="nums">Числа</h3>
+ <table id="tbl"><thead><tr><th data-i18n="measure">мера</th><th data-i18n="got">получено</th><th data-i18n="canon">канон</th><th data-i18n="delta">Δ</th><th data-i18n="corridor">коридор</th></tr></thead><tbody></tbody></table>
  <div id="verdict" style="margin-top:8px;color:#444"></div>
 </div>
-<script>
-const CANON = {hapax:68.02, length:4.456, h2:2.503, succ:9.699, top10:34.23, within:1.503, boundary:0.174};
-const BAND = {hapax:[67.4,72.4], length:[4.11,4.75], h2:[2.26,2.65], succ:[8.28,10.28], top10:[32.0,39.9], within:[1.4,1.72], boundary:[0.117,0.241]};
-const GLYPH = [["cth","C"],["ckh","K"],["cfh","F"],["cph","P"],["ch","H"],["sh","S"]];
-const glyph = w => GLYPH.reduce((s,[a,b])=>s.split(a).join(b), w);
-let T=null, ROWS={}, PICKCACHE=new WeakMap(), LAST=[];
-function buildRows(){ for(const [src,dst] of [[T.inner,'inner'],[T.bound,'bound']]){ const rows={}; for(const k in src){ const i=k.indexOf('|'); (rows[k.slice(0,i)] ||= {})[k.slice(i+1)]=src[k]; } ROWS[dst]=rows; } }
-fetch('../tables.json').then(r=>r.json()).then(d=>{T=d; buildRows(); const q=new URLSearchParams(location.search); if(q.get('mode')) document.getElementById('mode').value=q.get('mode');
-  for(const k of ['count','leak','chains','q','seed']) if(q.get(k)) document.getElementById(k).value=q.get(k); syncMode(); run();});
-function mulberry(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
-function pick(counter, rng){
-  let c=PICKCACHE.get(counter);
-  if(!c){ const keys=Object.keys(counter); const cum=[]; let total=0; for(const k of keys){ total+=counter[k]; cum.push(total); } c={keys,cum,total}; PICKCACHE.set(counter,c); }
-  let r=rng()*c.total, lo=0, hi=c.keys.length-1;
-  while(lo<hi){ const mid=(lo+hi)>>1; if(c.cum[mid] < r) lo=mid+1; else hi=mid; }
-  return c.keys[lo];
-}
-function rowOf(key, src){ return ROWS[src===T.bound?'bound':'inner'][key] || {}; }
-const UNITS_DESC = () => T.units.slice().sort((a,b)=>b.length-a.length || (a<b?-1:1));
-function decompose(w){
-  const us=UNITS_DESC(); let s=w, out=[];
-  while(s.length){ let hit=null; for(const u of us){ if(s.startsWith(u)){ hit=u; break; } } if(!hit) return null; out.push(hit); s=s.slice(hit.length); }
-  return out;
-}
-function sampleMorph(){
-  const count=+document.getElementById('count').value, leak=+document.getElementById('leak').value, q=+document.getElementById('q').value;
-  const rng=mulberry(+document.getElementById('seed').value||1);
-  const words=[]; let prev=null;
-  for(let i=0;i<count;i++){
-    let unit;
-    if(prev===null || rng()<leak) unit=pick(T.first,rng);
-    else { const t=rowOf(prev,T.bound); unit=Object.keys(t).length?pick(t,rng):pick(T.first,rng); }
-    const pool=T.stems_by_unit[unit];
-    if(!pool){ const w=pick(T.by_start[unit],rng)||unit; const parts=decompose(w); prev=parts?parts[parts.length-1]:unit; words.push(w); continue; }
-    const stem=pick(pool,rng);
-    let w;
-    if(q>0 && rng()<q) w=stem+pick(T.tails,rng);
-    else { const key=stem.slice(-2); w=stem+pick(T.end_by_key[key]||T.end_by_key[key[1]]||{y:1},rng); }
-    const parts=decompose(w); prev=parts?parts[parts.length-1]:unit; words.push(w);
-  }
-  return words;
-}
-function sample(){
-  const mode=document.getElementById('mode').value; if(mode==='morph') return sampleMorph();
-  const count=+document.getElementById('count').value, leak=+document.getElementById('leak').value, chains=+document.getElementById('chains').value;
-  const rng=mulberry(+document.getElementById('seed').value||1);
-  const words=[]; let prev=null;
-  for(let i=0;i<count;i++){
-    let unit;
-    if(prev===null || rng()<leak) unit=pick(T.first,rng);
-    else { const t=rowOf(prev,T.bound); unit=Object.keys(t).length?pick(t,rng):pick(T.first,rng); }
-    if(rng()>=chains && T.by_start[unit]){
-      const w=pick(T.by_start[unit],rng); const parts=decompose(w);
-      if(!parts){ prev=null; words.push(w); continue; }
-      prev=parts[parts.length-1]; words.push(w); continue;
-    }
-    let size=pick(T.lens,rng); const parts=[unit];
-    while(parts.length<size){ const t=rowOf(parts[parts.length-1],T.inner); if(!Object.keys(t).length) break; parts.push(pick(t,rng)); }
-    prev=parts[parts.length-1]; words.push(parts.join(''));
-  }
-  return words;
-}
-function metrics(toks){
-  const flat=toks.join(''); const n=toks.length;
-  const cnt={}; for(const w of toks) cnt[w]=(cnt[w]||0)+1;
-  const types=Object.keys(cnt).length, hap=Object.values(cnt).filter(c=>c===1).length;
-  const pairs={}; for(let i=0;i<flat.length-1;i++){ const k=flat[i]+flat[i+1]; pairs[k]=(pairs[k]||0)+1; }
-  const tot=Object.values(pairs).reduce((a,b)=>a+b,0);
-  const den={}; for(let i=0;i<flat.length-1;i++) den[flat[i]]=(den[flat[i]]||0)+1;
-  let h2=0; for(const k in pairs){ const c=pairs[k], p=c/tot; h2-=p*Math.log2(c/den[k[0]]); }
-  const bigramTop=Object.entries(pairs).sort((a,b)=>b[1]-a[1]).slice(0,10).reduce((s,x)=>s+x[1],0)/tot*100;
-  const b={}; for(let i=0;i+1<toks.length;i++){ const k=toks[i].slice(-1)+toks[i+1][0]; b[k]=(b[k]||0)+1; }
-  const tb=Object.values(b).reduce((a,c)=>a+c,0);
-  const ends={}; for(let i=0;i+1<toks.length;i++){ const x=toks[i].slice(-1); ends[x]=(ends[x]||0)+1; }
-  let cond=0; for(const k in b){ cond-=(b[k]/tb)*Math.log2(b[k]/ends[k[0]]); }
-  const wi={},wl={},wr={}; let wN=0;
-  for(const w of toks){ for(let i=0;i<w.length-1;i++){ const k=w[i]+w[i+1]; wi[k]=(wi[k]||0)+1; wl[w[i]]=(wl[w[i]]||0)+1; wr[w[i+1]]=(wr[w[i+1]]||0)+1; wN++; } }
-  let within=0; for(const k in wi){ const p=wi[k]/wN, pa=wl[k[0]]/wN, pb=wr[k[1]]/wN; within+=p*Math.log2(p/(pa*pb)); }
-  const pairsB=toks.slice(0,-1).map((w,i)=>[w.slice(-1),toks[i+1][0]]);
-  const bb={}; for(const [x,y] of pairsB){ bb[x+y]=(bb[x+y]||0)+1; }
-  const tbB=pairsB.length; const mi=(cntMap)=>{ const l={},r={}; for(const k in cntMap){ l[k[0]]=(l[k[0]]||0)+cntMap[k]; r[k[1]]=(r[k[1]]||0)+cntMap[k]; } let s=0; for(const k in cntMap){ const c=cntMap[k]/tbB; s+=c*Math.log2(c/((l[k[0]]/tbB)*(r[k[1]]/tbB))); } return s; };
-  let boundary=mi(bb)-0; let _raw=mi(bb), _null=0; window._dbg={raw:_raw};
-  if(tbB>200){ const rng=mulberry(17); const right=toks.slice(1).map(w=>w[0]); const nulls=[];
-    for(let s=0;s<6;s++){ for(let i=right.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [right[i],right[j]]=[right[j],right[i]]; }
-      const cm={}; toks.slice(0,-1).forEach((w,i)=>{ const k=w.slice(-1)+right[i]; cm[k]=(cm[k]||0)+1; }); nulls.push(mi(cm)); }
-    _null=nulls.reduce((a,b)=>a+b,0)/nulls.length; boundary-=_null; window._dbg={raw:_raw,null:_null}; }
-  return {types, hapax:100*hap/types, length:flat.length/n, h2, succ:2**cond, top10:bigramTop, within, boundary};
-}
-function run(){
-  if(!T) return;
-  try{
-  const words=sample(); LAST=words;
-  document.getElementById('sample').value=words.slice(0,120).join(' ')+(words.length>120?' …':'');
-  const m=metrics(words.map(glyph));
-  const rows=document.querySelector('#tbl tbody'); rows.innerHTML='';
-  let hits=0;
-  for(const k of ['hapax','length','h2','succ','top10','within','boundary']){
-    const v = k==='boundary' ? Math.max(0,m[k]) : m[k];
-    const [lo,hi]=BAND[k]; const ok=v>=lo&&v<=hi; if(ok) hits++;
-    const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${k}</td><td class="${ok?'ok':'bad'}">${k==='boundary'?Math.max(0,m[k]).toFixed(3):m[k].toFixed(2)}</td>
-      <td>${CANON[k]}</td><td>${((( (k==='boundary'?Math.max(0,m[k]):m[k]) -CANON[k])/CANON[k])*100).toFixed(1)}%</td><td>${lo}–${hi}</td>`;
-    rows.appendChild(tr);
-  }
-  document.getElementById('verdict').textContent=`в коридоре ${hits} из 7 · слов ${words.length} · типов ${m.types} (канон 7045)`;
-  document.getElementById('status').textContent=`seed ${document.getElementById('seed').value} · слов ${words.length} · нажми «Другой seed», чтобы получить другой текст`;
-  }catch(e){ document.getElementById('verdict').textContent='ошибка: '+e.message; }
-}
-document.getElementById('run').onclick=()=>run();
-document.getElementById('p5').onclick=e=>{e.preventDefault();document.getElementById('leak').value=0.4;document.getElementById('chains').value=0.7;run();};
-document.getElementById('p6').onclick=e=>{e.preventDefault();document.getElementById('leak').value=0.9;document.getElementById('chains').value=0.5;run();};
-document.getElementById('p7').onclick=e=>{e.preventDefault();
-  document.getElementById('mode').value='morph'; document.getElementById('count').value=5000;
-  document.getElementById('leak').value=0.15; document.getElementById('q').value=0.09;
-  document.getElementById('seed').value=117; run();};
-document.getElementById('p8').onclick=e=>{e.preventDefault();
-  document.getElementById('mode').value='morph'; document.getElementById('count').value=30000;
-  document.getElementById('leak').value=0.15; document.getElementById('q').value=0.09;
-  document.getElementById('seed').value=117; run();};
-document.getElementById('p9').onclick=e=>{e.preventDefault();
-  document.getElementById('mode').value='chain'; document.getElementById('count').value=5000;
-  document.getElementById('leak').value=0.2; document.getElementById('chains').value=0.5;
-  document.getElementById('seed').value=173; syncMode(); run();};
-function syncMode(){ const morph=document.getElementById('mode').value==='morph';
-  document.getElementById('q').disabled=!morph; document.getElementById('chains').disabled=morph;
-  document.getElementById('q').parentElement.style.opacity=morph?1:0.45;
-  document.getElementById('chains').parentElement.style.opacity=morph?0.45:1; }
-document.getElementById('mode').onchange=syncMode;
-document.getElementById('dl').onclick=()=>{
-  const blob=new Blob([LAST.join(' ')+'\n'],{type:'text/plain;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download=`voynich-${LAST.length}-words.txt`; a.click(); URL.revokeObjectURL(a.href);};
-document.getElementById('again').onclick=()=>{const el=document.getElementById('seed'); el.value=(+el.value||1)+1; run();};
-</script></body></html>
+<script src="app.js"></script>
+</body></html>
