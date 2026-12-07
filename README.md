@@ -1,4 +1,4 @@
-# Voynich: the constructor with null cores
+# Voynich: fitting is not explaining
 
 *Russian version: [README.ru.md](README.ru.md).*
 
@@ -6,24 +6,19 @@ Interactive vocabulary map: **https://kirillvy.github.io/voynich-constraints/** 
 9,236 unique words, private words, bridges and clouds (Russian: [ru.html](https://kirillvy.github.io/voynich-constraints/ru.html)).
 
 A repository with a statistical analysis of the Voynich Manuscript text (Beinecke MS 408)
-and an attempt to reproduce its statistics with a generator available in the 15th century.
+and an attempt to find out what its eight numbers can and cannot say.
 
-The question the work answers: **can the Voynich text have been produced by a mechanical
-constructor of prefix + optional core + ending — rather than being either a language in
-the ordinary sense or a cipher.**
+The question the work answers: **can the Voynich text be produced by a mechanism whose
+output matches its statistics — and does such a match explain the manuscript?**
 
-The short answer: **there is neither plain text nor a simple cipher; the manuscript's
-profile is reproduced by a constructor of prefix + optional core + ending, and the same
-tables parse its output back (see “One mechanism: the constructor with null cores”).**
-The full report, all tables and limitations are in [RESULTS.md](RESULTS.md).
-
-We had two implementations. The first, naive one — list, wheel and table — is kept as
-history: [docs/mechanisms/device-history.en.md](docs/mechanisms/device-history.en.md). The second, scientific
-one — two wheels, built from assumptions in the literature — is here:
-[docs/mechanisms/second-device.en.md](docs/mechanisms/second-device.en.md). The current line is a synthesis of the
-strengths and weaknesses of both.
-
----
+The short answer: **no.** We deliberately tried to squeeze everything out of the eight
+numbers: seven families of mechanisms on one ruler (cross-entropy), the best-fit
+constructor, section structure, order chains, a codebook, an encoder. All eight numbers
+are reproducible — but only by a mechanism that copies the manuscript's own frequency
+tables, and only as an apparatus: it does not transfer to any other text and does not
+read the manuscript. Natural mechanisms stop at 3–5 of 7. **We did not replicate the
+manuscript; we measured where fitting stops being evidence.** The full report, tables
+and limitations are in [RESULTS.md](RESULTS.md); the article is [here](docs/papers/article.md).
 
 ## Overview
 
@@ -35,13 +30,31 @@ this is not Latin, not Italian, not a Venetian recipe book, not a simple substit
 cipher, not abbreviated writing. Each explanation fits part of the numbers, but then
 another part breaks — and it breaks on real texts, not on invented ones.
 
-Second, it found how the manuscript is built at the level of parts: a word is a prefix,
-an optional core and an ending, and a constructor with these tables reproduces the eight
-numbers and parses back 97% of the words it generates. The same tables on the manuscript
-cover 86.8% of herbal tokens. Hence the main thing to keep in mind: **we have a
-description of the apparatus, but not its meaning.** We know how the text is built and
-do not know what it says. The reproduced numbers prove neither alchemy, nor a cipher,
-nor a hoax — they are equally compatible with all three.
+Second, it pushed fitting to the limit instead of proposing yet another mechanism.
+Seven families were run through the same ruler: letter Markov, syllable n-grams,
+phonotactics, Latin paradigms, topic mixtures, capacity/codebook, CV skeletons. Only the
+encoder reaches 7 of 7 — and only because its capacity equals the entropy of the
+manuscript's word list (10.2 bits per word); on an outside text it gives 2 of 7. So the
+numbers describe a class ("generator"), never a single mechanism: statistics choose
+neither the vocabulary, nor the mechanism, nor the meaning.
+
+We had two implementations. The first, naive one — list, wheel and table — is kept as
+history: [docs/mechanisms/device-history.en.md](docs/mechanisms/device-history.en.md). The second, scientific
+one — two wheels, built from assumptions in the literature — is here:
+[docs/mechanisms/second-device.en.md](docs/mechanisms/second-device.en.md). We do not announce a third
+device: the current result is a measured boundary, not a new apparatus.
+
+## What is claimed, and what is not
+
+| claim | status |
+|---|---|
+| the eight numbers on one ruler (`canon.py`, `CORE_BAND`) | reproducible: `./run -m scripts.analysis.numbers.baseline` |
+| three constraints on classes of explanations (§6–8 of the article) | reproducible |
+| seven model families on one cross-entropy ruler | reproducible: `./run -m scripts.experiments.generators.ce_models` |
+| 7 of 7 only by an encoder whose capacity = H(word) | reproducible; on an outside text 2 of 7 |
+| “the constructor reproduces the numbers” | true only with tables learned from the manuscript, and only as an apparatus (no transfer, no reading) |
+| “we replicated the manuscript” | **false**: no transfer, no new testable consequences, no reading |
+| “we found the mechanism or the language” | **false** |
 
 ## Where it stands now (2026-12-07)
 
@@ -119,40 +132,21 @@ test them on held-out pages. Details — [article.md](docs/papers/article.md) §
 
 ---
 
-## One mechanism: the constructor with null cores
+## The constructor with null cores (a fitting apparatus, not a reading)
 
-The old division into an “encoder” and a “statistical device” is obsolete. The
-mechanism that reproduces the eight numbers and the mechanism that parses a word are
-one and the same: a word is *prefix + optional core + ending*, and the tables are
-learned from the herbal section. A core may be absent (24% of herbal words); 3% rare
-extensions (`EXT`) and 5% prefix drift (`BOUND`) create new combinations.
+The constructor reproduces the eight numbers because its tables are learned from the
+manuscript itself: prefix, optional core, ending — from the herbal section, with 24%
+missing cores, 3% rare extensions (`EXT`) and 5% prefix drift (`BOUND`). The same tables
+parse back 96.8% of the words it produces; that is an invertibility of the apparatus,
+not a meaning. On the manuscript the parser covers 86.8% of herbal tokens (87.0% of
+paragraph tokens).
 
-**Statistics.** See the `constructor with null cores` row in the table above: all
-eight measures are within 4.3% of the herbal target.
-
-**Decoding.** The inverse is closed-form, not a search. For a word, take the longest
-prefix, the longest ending, and the middle as the core; accept the parse if the core
-is in the learned table or empty. Of 11,587 words produced by the constructor, 11,218
-(96.8%, 97% rounded) parse back unambiguously into prefix + core + ending. The other
-3.2% are the `EXT`/`BOUND` forms absent from the tables — the price of the entropy that
-also gives the hapaxes.
-
-**Why 97% and not 100%.** The encoder can add a rare extension or glue the previous
-word to the next; the decoder sees only the surface and cannot always tell which rule
-fired. It recovers the units, not a meaning. The 97% is a full round-trip of the
-apparatus — the same tables in both directions — not a semantic translation. On the
-manuscript itself the same parser covers 86.8% of herbal tokens (87.0% of the paragraph
-tokens of the whole corpus): labels, hapaxes and rare forms fall outside the learned tables. The 97% is the
-invertibility of the mechanism, and that is what the result table calls “parses back
-97%”.
-
-**What it does not prove.** The 97% is structural: prefix, core, ending — not
-meanings. The constructor cannot predict a word absent from its tables; the earlier
-device check showed that a machine assembled from Cucina, Martino or Pliny gives
-ordinary prose (mean error 37–44%), so the tables must come from the manuscript.
-Acceptance still goes by the core corridor (`CORE_BAND`), not by the average.
-
----
+The price: the apparatus is not transferable. A machine assembled from Cucina, Martino
+or Pliny gives ordinary prose (mean error 37–44%); on an outside text it gives 2 of 7.
+Hence it is a description of an apparatus that could have produced the text — not an
+explanation of what the text says. The 97% round-trip must not be read as "we can read
+the manuscript". Acceptance still goes by the core corridor (`CORE_BAND`), not by the
+average.
 
 ## What has been tested and rejected
 
