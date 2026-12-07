@@ -19,9 +19,12 @@ from scripts.mechanisms.generators import syllable_table as ST
 OUT = pathlib.Path(REPO) / "data" / "device" / "syllables"
 
 
+KEEP = 200  # пары чаще — как есть; остальные — шум
+
+
 def weight(pair: tuple[str, str], count: int) -> int:
-    """Частота пары: >100 — как есть, редкие — детерминированный шум 0…100."""
-    if count > 100:
+    """Частота пары: >KEEP — как есть, редкие — детерминированный шум 0…100."""
+    if count > KEEP:
         return count
     digest = hashlib.md5(f"{pair[0]}|{pair[1]}".encode()).hexdigest()
     return int(digest[:8], 16) % 101
