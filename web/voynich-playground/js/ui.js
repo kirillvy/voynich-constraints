@@ -127,7 +127,7 @@ async function load() {
   }
   if (q.has("text")) {
     $("plain").value = q.get("text");
-    encode();
+    encode().then(() => { if (q.has("dec")) decode(); });
   }
 }
 
@@ -166,9 +166,11 @@ async function encode() {
   const r = JSON.parse(pyodide.runPython(`import json, playground; ${call}`));
   $("density-wrap").style.display = mode === "compact" ? "none" : "";
   $("stream").textContent = r.stream;
+  const tail = mode === "compact" ? ""
+    : (lang === "ru" ? ` (порог ${r.threshold})` : ` (threshold ${r.threshold})`);
   $("enc-info").textContent = (lang === "ru"
-    ? `${r.chars} символов → ${r.words} слов · ${r.bits_per_word} бита на слово (порог ${r.threshold})`
-    : `${r.chars} characters → ${r.words} words · ${r.bits_per_word} bits per word (threshold ${r.threshold})`);
+    ? `${r.chars} символов → ${r.words} слов · ${r.bits_per_word} бита на слово${tail}`
+    : `${r.chars} characters → ${r.words} words · ${r.bits_per_word} bits per word${tail}`);
   $("stream").dataset.stream = r.raw;
   $("stream").dataset.th = r.threshold;
   $("stream").dataset.mode = ($("enc-mode") || {}).value || "bits";
