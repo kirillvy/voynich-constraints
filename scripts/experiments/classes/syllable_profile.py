@@ -25,8 +25,27 @@ from scripts.lib.out import corpus, results
 TOP = 63
 COUNT = 30000
 VOW = set("aeiouy")
-CLUSTERS = {"pr", "tr", "br", "dr", "cr", "gr", "fr", "pl", "bl", "cl",
-            "gl", "fl", "sp", "st", "sc", "sl", "sm", "sn", "sq"}
+CLUSTERS = {
+    "pr",
+    "tr",
+    "br",
+    "dr",
+    "cr",
+    "gr",
+    "fr",
+    "pl",
+    "bl",
+    "cl",
+    "gl",
+    "fl",
+    "sp",
+    "st",
+    "sc",
+    "sl",
+    "sm",
+    "sn",
+    "sq",
+}
 
 
 def syll(word):
@@ -82,8 +101,15 @@ def profile(counter):
         "tokens": n,
         "mean_len": round(sum(len(s) * v for s, v in c.items()) / n, 2),
         "open": round(sum(v for s, v in c.items() if s[-1] in VOW) / n, 2),
-        "cluster": round(sum(v for s, v in c.items()
-                             if len(s) > 1 and s[0] not in VOW and s[1] not in VOW) / n, 2),
+        "cluster": round(
+            sum(
+                v
+                for s, v in c.items()
+                if len(s) > 1 and s[0] not in VOW and s[1] not in VOW
+            )
+            / n,
+            2,
+        ),
         "top5": round(sum(v for _, v in c.most_common(5)) / n, 2),
     }
 
@@ -101,7 +127,9 @@ def manual_units():
 
 def me_words():
     t = open(corpus.path(corpus.TWO_COOKERY_BOOKS), encoding="utf-8").read().lower()
-    return [w.replace("þ", "th").replace("ȝ", "g") for w in re.findall(r"[a-z]+", t)][:COUNT]
+    return [w.replace("þ", "th").replace("ȝ", "g") for w in re.findall(r"[a-z]+", t)][
+        :COUNT
+    ]
 
 
 def rows():
@@ -133,8 +161,10 @@ def render(table):
     add.append("")
     add.append("| текст | длина | открытых | кластер | топ-5 |\n|---|---|---|---|---|")
     for name, p in table:
-        add.append(f"| {name} | {p['mean_len']:.2f} | {p['open']:.2f} | "
-                   f"{p['cluster']:.2f} | {p['top5']:.2f} |")
+        add.append(
+            f"| {name} | {p['mean_len']:.2f} | {p['open']:.2f} | "
+            f"{p['cluster']:.2f} | {p['top5']:.2f} |"
+        )
     add.append("")
     add.append("## Итог")
     add.append("")
@@ -161,8 +191,10 @@ def render(table):
 def main(argv):
     table = rows()
     for name, p in table:
-        print(f"{name:12s} длина={p['mean_len']:.2f} открытых={p['open']:.2f} "
-              f"кластер={p['cluster']:.2f} топ-5={p['top5']:.2f}")
+        print(
+            f"{name:12s} длина={p['mean_len']:.2f} открытых={p['open']:.2f} "
+            f"кластер={p['cluster']:.2f} топ-5={p['top5']:.2f}"
+        )
     if "--write" in argv:
         results.write("mechanisms", "classes/syllable_profile.md", render(table))
         print("записано: results/mechanisms/classes/syllable_profile.md")

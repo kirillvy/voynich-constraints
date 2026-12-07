@@ -70,13 +70,19 @@ def predict(pair: collections.Counter, first: collections.Counter) -> None:
         rows[a] += c
     top_real = {}
     for a in rows:
-        target = max(((b, c) for (x, b), c in pair.items() if x == a), default=(None, 0))[0]
+        target = max(
+            ((b, c) for (x, b), c in pair.items() if x == a), default=(None, 0)
+        )[0]
         top_real[a] = target
     agree = 0
     ranks = []
     for a in rows:
-        ranked = [b for b, _ in
-                  sorted(((b, c) for (x, b), c in pair.items() if x == a), key=lambda x: -x[1])]
+        ranked = [
+            b
+            for b, _ in sorted(
+                ((b, c) for (x, b), c in pair.items() if x == a), key=lambda x: -x[1]
+            )
+        ]
         real = top_real[a]
         if real is None:
             continue

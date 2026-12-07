@@ -137,11 +137,15 @@ def main(argv):
 
     print(f"рукопись (глифы, {COUNT} слов): внутри={ref['within']:.3f}")
     print(f"максимальное расхождение после 3 случайных биекций: {worst:.2e}")
-    print(f"внутри по корпусам: {min(m['within'] for _, m in rows):.3f}..{foreign_max:.3f} "
-          f"(коридор {within_lo:.2f}..)")
-    print("подстановка не может поднять ни один корпус в коридор"
-          if foreign_max < within_lo
-          else "ВНИМАНИЕ: хотя бы один корпус попадает в коридор — проверить вручную")
+    print(
+        f"внутри по корпусам: {min(m['within'] for _, m in rows):.3f}..{foreign_max:.3f} "
+        f"(коридор {within_lo:.2f}..)"
+    )
+    print(
+        "подстановка не может поднять ни один корпус в коридор"
+        if foreign_max < within_lo
+        else "ВНИМАНИЕ: хотя бы один корпус попадает в коридор — проверить вручную"
+    )
 
     if "--write" in argv:
         results.write("mechanisms", "classes/class_limit.md", render(ref, worst, rows))

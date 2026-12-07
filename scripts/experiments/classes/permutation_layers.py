@@ -22,8 +22,12 @@ def main(argv: list[str] | None = None) -> None:
     p = m[keep] / m.sum(axis=1)[keep][:, None]
     s = np.sort(p, axis=1)[:, ::-1]
     capture = {k: float(s[:, :k].sum() / len(s)) for k in (1, 2, 3, 5, 10, 20)}
-    need90 = int(np.median([int(np.searchsorted(np.cumsum(row), 0.9) + 1) for row in s]))
-    need95 = int(np.median([int(np.searchsorted(np.cumsum(row), 0.95) + 1) for row in s]))
+    need90 = int(
+        np.median([int(np.searchsorted(np.cumsum(row), 0.9) + 1) for row in s])
+    )
+    need95 = int(
+        np.median([int(np.searchsorted(np.cumsum(row), 0.95) + 1) for row in s])
+    )
     print("захват массы: " + ", ".join(f"top-{k} {v:.1%}" for k, v in capture.items()))
     print(f"целей на 90% массы: {need90}; на 95%: {need95}")
 

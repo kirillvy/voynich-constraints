@@ -36,7 +36,7 @@ def windows(toks):
     toks = toks[:CAP]
     out = []
     for i in range(0, len(toks) - SIZE + 1, SIZE):
-        out.append(M.metrics(toks[i:i + SIZE]))
+        out.append(M.metrics(toks[i : i + SIZE]))
     return out
 
 
@@ -53,8 +53,13 @@ TEXTS = (
     ("рукопись", corpus.manuscript()),
     ("окситанский", CO.load("occit")),
     ("ломбардский", words_of(corpus.BONVESIN)),
-    ("ME-рецепты", [w.replace("þ", "th").replace("ȝ", "g")
-                    for w in words_of(corpus.TWO_COOKERY_BOOKS)]),
+    (
+        "ME-рецепты",
+        [
+            w.replace("þ", "th").replace("ȝ", "g")
+            for w in words_of(corpus.TWO_COOKERY_BOOKS)
+        ],
+    ),
     ("ME, 1130–1250", words_of(corpus.MIDDLE_ENGLISH)),
     ("тирольский", words_of(corpus.OSWALD_TYROL)),
     ("MHG", words_of(corpus.MHG_PARZIVAL)),
@@ -70,23 +75,37 @@ def rows():
 
 
 def render(rows):
-    add = ["# Языки на окнах по 2 000 токенов", "",
-           "## Вопрос", "",
-           "Одно число на книгу размывает язык (смесь диалектов и жанров).",
-           "Если считать меры на выборках — окнах по 2 000 токенов — видно,",
-           "где язык лежит на самом деле и сближается ли он с рукописью.", "",
-           "## Предсказание", "",
-           "Ни один язык не подходит к рукописи по внутрисловной связи: у всех",
-           "0,8–1,2 против 1,4–1,7; по стыку проза ниже рукописи.", "",
-           "## Числа", "",
-           f"Окна по {SIZE:,} токенов, до {CAP:,}; EVA. В скобках — 10–90%.".replace(",", " "),
-           ""]
-    add.append("| язык | окон | внутри, медиана (10–90%) | стык, медиана (10–90%) | длина |")
+    add = [
+        "# Языки на окнах по 2 000 токенов",
+        "",
+        "## Вопрос",
+        "",
+        "Одно число на книгу размывает язык (смесь диалектов и жанров).",
+        "Если считать меры на выборках — окнах по 2 000 токенов — видно,",
+        "где язык лежит на самом деле и сближается ли он с рукописью.",
+        "",
+        "## Предсказание",
+        "",
+        "Ни один язык не подходит к рукописи по внутрисловной связи: у всех",
+        "0,8–1,2 против 1,4–1,7; по стыку проза ниже рукописи.",
+        "",
+        "## Числа",
+        "",
+        f"Окна по {SIZE:,} токенов, до {CAP:,}; EVA. В скобках — 10–90%.".replace(
+            ",", " "
+        ),
+        "",
+    ]
+    add.append(
+        "| язык | окон | внутри, медиана (10–90%) | стык, медиана (10–90%) | длина |"
+    )
     add.append("|---|---|---|---|---|")
     for name, w in rows:
-        add.append(f"| {name} | {len(w)} | {cell([x['within'] for x in w])} | "
-                   f"{cell([x['boundary'] for x in w])} | "
-                   f"{statistics.median([x['length'] for x in w]):.2f} |")
+        add.append(
+            f"| {name} | {len(w)} | {cell([x['within'] for x in w])} | "
+            f"{cell([x['boundary'] for x in w])} | "
+            f"{statistics.median([x['length'] for x in w]):.2f} |"
+        )
     add.append("")
     add.append("## Итог")
     add.append("")
@@ -108,9 +127,11 @@ def render(rows):
 def main(argv):
     r = rows()
     for name, w in r:
-        print(f"{name:16s} окон={len(w):2d} "
-              f"внутри={cell([x['within'] for x in w])} "
-              f"стык={cell([x['boundary'] for x in w])}")
+        print(
+            f"{name:16s} окон={len(w):2d} "
+            f"внутри={cell([x['within'] for x in w])} "
+            f"стык={cell([x['boundary'] for x in w])}"
+        )
     if "--write" in argv:
         results.write("mechanisms", "classes/language_windows.md", render(r))
         print("записано: results/mechanisms/classes/language_windows.md")

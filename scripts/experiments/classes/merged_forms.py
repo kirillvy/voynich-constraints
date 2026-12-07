@@ -29,9 +29,11 @@ def hits(m: dict[str, float]) -> list[str]:
 
 def line(name: str, m: dict[str, float]) -> str:
     h = hits(m)
-    return (f"{name}: {len(h)}/7 {h} | длина {m['length']:.2f} гапакс {m['hapax']:.1f} "
-            f"h2 {m['h2']:.2f} продолж {m['succ']:.2f} топ {m['top10']:.1f} "
-            f"внутри {m['within']:.2f} стык {m['boundary']:.3f}")
+    return (
+        f"{name}: {len(h)}/7 {h} | длина {m['length']:.2f} гапакс {m['hapax']:.1f} "
+        f"h2 {m['h2']:.2f} продолж {m['succ']:.2f} топ {m['top10']:.1f} "
+        f"внутри {m['within']:.2f} стык {m['boundary']:.3f}"
+    )
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -44,7 +46,12 @@ def main(argv: list[str] | None = None) -> None:
     for p_mid in (0.0, 0.5, 1.0, 0.25):
         words = generate(Tables(merged=True), count=COUNT, seed=SEED, p_mid=p_mid)
         m = measure(words)
-        rows.append((f"64 слога, середина: {'начальная' if p_mid == 0 else 'конечная' if p_mid == 1 else f'монетка {p_mid:.0%}'}", m))
+        rows.append(
+            (
+                f"64 слога, середина: {'начальная' if p_mid == 0 else 'конечная' if p_mid == 1 else f'монетка {p_mid:.0%}'}",
+                m,
+            )
+        )
         print(line(rows[-1][0], m))
 
     best = max(rows, key=lambda r: len(hits(r[1])))
@@ -52,12 +59,27 @@ def main(argv: list[str] | None = None) -> None:
 
     if "--write" in sys.argv[1:]:
         text = "\n".join(
-            "| " + name + " | " + f"{len(hits(m))}/7 | " +
-            " | ".join(f"{m[k]:.3f}" if k == "boundary" else f"{m[k]:.2f}" for k in
-                       ("length", "hapax", "h2", "succ", "top10", "within", "boundary")) + " |"
+            "| "
+            + name
+            + " | "
+            + f"{len(hits(m))}/7 | "
+            + " | ".join(
+                f"{m[k]:.3f}" if k == "boundary" else f"{m[k]:.2f}"
+                for k in (
+                    "length",
+                    "hapax",
+                    "h2",
+                    "succ",
+                    "top10",
+                    "within",
+                    "boundary",
+                )
+            )
+            + " |"
             for name, m in rows
         )
         from scripts.lib.out import results
+
         doc = f"""# 64 слога: позиционная форма вместо монетки
 
 ## Вопрос

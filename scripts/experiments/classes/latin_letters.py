@@ -25,9 +25,16 @@ from scripts.lib.out import corpus, results
 
 COUNT = 9900
 ORDER = ("types", "hapax", "length", "h2", "succ", "top10", "within", "boundary")
-TITLES = {"types": "типы", "hapax": "гапакс", "length": "длина", "h2": "h2",
-         "succ": "продолжения", "top10": "топ-10", "within": "внутри",
-         "boundary": "стык"}
+TITLES = {
+    "types": "типы",
+    "hapax": "гапакс",
+    "length": "длина",
+    "h2": "h2",
+    "succ": "продолжения",
+    "top10": "топ-10",
+    "within": "внутри",
+    "boundary": "стык",
+}
 
 
 def latin_letters():
@@ -56,11 +63,13 @@ def windows(words):
 
 
 def table():
-    return [("рукопись (эталон)", T.GLYPH),
-            ("Ланге, письма", measures(latin_letters())),
-            ("Pliny", measures(CO.load("pliny", n=COUNT))),
-            ("medlat", measures(CO.load("medlat", n=COUNT))),
-            ("cucina", measures(CO.load("cucina", n=COUNT)))]
+    return [
+        ("рукопись (эталон)", T.GLYPH),
+        ("Ланге, письма", measures(latin_letters())),
+        ("Pliny", measures(CO.load("pliny", n=COUNT))),
+        ("medlat", measures(CO.load("medlat", n=COUNT))),
+        ("cucina", measures(CO.load("cucina", n=COUNT))),
+    ]
 
 
 def hits(m):
@@ -69,31 +78,44 @@ def hits(m):
 
 def render():
     rows = table()
-    add = ["# Латынь писем против восьми мер рукописи", "",
-           "## Вопрос", "",
-           "Может ли регистр медицинских писем дать внутрисловную связь,",
-           "как у рукописи? Корпус — Johannes Lange, «Epistolarum medicinalium",
-           "volumen tripartitum» (CAMENA, TEI, издание 1605): гуманистическая",
-           "латынь XVI–XVII вв., 189 тыс. слов, чистый текст без OCR.", "",
-           "## Предсказание", "",
-           "Нет. Латинская проза (Плиний, рукописная латынь) даёт внутри",
-           "0,45–0,63 при коридоре рукописи 1,40–1,72; письма — та же проза.", "",
-           "## Числа", "",
-           "Все корпуса на 9 900 словах, глифы.", "",
-           "| мера | рукопись | Ланге | Pliny | medlat | cucina |",
-           "|---|---|---|---|---|---|"]
+    add = [
+        "# Латынь писем против восьми мер рукописи",
+        "",
+        "## Вопрос",
+        "",
+        "Может ли регистр медицинских писем дать внутрисловную связь,",
+        "как у рукописи? Корпус — Johannes Lange, «Epistolarum medicinalium",
+        "volumen tripartitum» (CAMENA, TEI, издание 1605): гуманистическая",
+        "латынь XVI–XVII вв., 189 тыс. слов, чистый текст без OCR.",
+        "",
+        "## Предсказание",
+        "",
+        "Нет. Латинская проза (Плиний, рукописная латынь) даёт внутри",
+        "0,45–0,63 при коридоре рукописи 1,40–1,72; письма — та же проза.",
+        "",
+        "## Числа",
+        "",
+        "Все корпуса на 9 900 словах, глифы.",
+        "",
+        "| мера | рукопись | Ланге | Pliny | medlat | cucina |",
+        "|---|---|---|---|---|---|",
+    ]
     for key in ORDER:
         if key == "types":
             continue
-        cells = " | ".join(f"{r[key]:.3f}" if isinstance(r[key], float) else str(r[key])
-                           for _, r in rows)
+        cells = " | ".join(
+            f"{r[key]:.3f}" if isinstance(r[key], float) else str(r[key])
+            for _, r in rows
+        )
         add.append(f"| {TITLES[key]} | {cells} |")
     add.append("")
     add.append("Попадания в коридор ядра (без типов):")
     add.append("")
     for name, m in rows[1:]:
-        add.append(f"- `{name}`: {len(hits(m))}/7 — "
-                   f"{', '.join(TITLES[k] for k in hits(m)) or 'нет'}")
+        add.append(
+            f"- `{name}`: {len(hits(m))}/7 — "
+            f"{', '.join(TITLES[k] for k in hits(m)) or 'нет'}"
+        )
     add.append("")
     add.append("## Итог")
     add.append("")
@@ -110,17 +132,23 @@ def render():
     add.append("")
     add.append("| корпус | окон | медиана | 10–90% | min–max |")
     add.append("|---|---|---|---|---|")
-    for name, words in (("рукопись", corpus.manuscript()), ("Ланге", all_letters()),
-                        ("Pliny", CO.load("pliny")), ("medlat", CO.load("medlat")),
-                        ("cucina", CO.load("cucina"))):
+    for name, words in (
+        ("рукопись", corpus.manuscript()),
+        ("Ланге", all_letters()),
+        ("Pliny", CO.load("pliny")),
+        ("medlat", CO.load("medlat")),
+        ("cucina", CO.load("cucina")),
+    ):
         v = sorted(windows(words))
         if not v:
             add.append(f"| {name} | 0 | — | — | — |")
             continue
         q10 = v[max(0, int(0.1 * (len(v) - 1)))]
         q90 = v[min(len(v) - 1, int(0.9 * (len(v) - 1)))]
-        add.append(f"| {name} | {len(v)} | {statistics.median(v):.3f} | "
-                   f"{q10:.3f}–{q90:.3f} | {v[0]:.3f}–{v[-1]:.3f} |")
+        add.append(
+            f"| {name} | {len(v)} | {statistics.median(v):.3f} | "
+            f"{q10:.3f}–{q90:.3f} | {v[0]:.3f}–{v[-1]:.3f} |"
+        )
     add.append("")
     add.append("## Как воспроизвести таблицу")
     add.append("")
@@ -135,9 +163,13 @@ def main(argv):
     for k in ORDER:
         if k == "types":
             continue
-        print(f"{k:9s} " + " ".join(
-            f"{name}={m[k]:.3f}" if isinstance(m[k], float) else f"{name}={m[k]}"
-            for name, m in rows))
+        print(
+            f"{k:9s} "
+            + " ".join(
+                f"{name}={m[k]:.3f}" if isinstance(m[k], float) else f"{name}={m[k]}"
+                for name, m in rows
+            )
+        )
     if "--write" in argv:
         results.write("mechanisms", "classes/latin_letters.md", render())
         print("записано: results/mechanisms/classes/latin_letters.md")

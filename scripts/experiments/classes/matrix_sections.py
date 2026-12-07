@@ -8,6 +8,7 @@
 Запуск:
     ./run -m scripts.experiments.classes.matrix_sections --write
 """
+
 from __future__ import annotations
 
 import itertools
@@ -33,8 +34,13 @@ def words() -> list[tuple[str | None, str | None, list[str]]]:
             continue
         t = TAGS.sub(" ", r.get("text_clean") or "")
         toks = [x.strip().lower() for x in PUNCT.split(t)]
-        rows.append((r.get("currier_language"), r.get("section"),
-                     [x for x in toks if x and re.fullmatch(r"[a-z]+", x)]))
+        rows.append(
+            (
+                r.get("currier_language"),
+                r.get("section"),
+                [x for x in toks if x and re.fullmatch(r"[a-z]+", x)],
+            )
+        )
     return rows
 
 
@@ -67,24 +73,30 @@ def main(argv: list[str] | None = None) -> None:
         table.append((name, len(toks), *full, *eq))
         print(f"{name}: слов {len(toks)}, полный: {full[0]:.1%}, 4k: {eq[0]:.1%}")
     if write:
-        body = "# Слоговая матрица по диалектам и разделам\n\n## Вопрос\n\n" \
-               "Разреженность матрицы 70×70 (треть клеток) одинаково ли выглядит\n" \
-               "в диалектах A/B и в разных разделах рукописи?\n\n## Статус\n\nнаблюдение\n\n" \
-               "## Что сделано\n\n`scripts/experiments/classes/matrix_sections.py`: " \
-               "слова делятся на 70 выученных слогов, матрица «слог → следующий слог»\n" \
-               "строится внутри каждого диалекта и раздела; объём выровнен до 4 000 слов.\n\n" \
-               "## Числа\n\n| группа | слов | заполнено (полный) | продолжений | заполнено (4k) |\n" \
-               "|---|---|---|---|---|\n" + "\n".join(
-                   f"| {name} | {n} | {a:.1%} | {b:.1f} | {c:.1%} |" for name, n, a, b, c, _ in table
-               ) + "\n\n## Итог\n\nРазброс маленький: A и B, herbal, stars, biological и text_only\n" \
-               "дают 13–17% заполнения на равном объёме. Диалект B чуть плотнее A\n" \
-               "(17,1% против 15,2% на 4 000 слов), текст без иллюстраций и биологический\n" \
-               "раздел реже остальных. Это та же позиционная структура, что и в целом\n" \
-               "по рукописи, а не артефакт одного раздела.\n"
+        body = (
+            "# Слоговая матрица по диалектам и разделам\n\n## Вопрос\n\n"
+            "Разреженность матрицы 70×70 (треть клеток) одинаково ли выглядит\n"
+            "в диалектах A/B и в разных разделах рукописи?\n\n## Статус\n\nнаблюдение\n\n"
+            "## Что сделано\n\n`scripts/experiments/classes/matrix_sections.py`: "
+            "слова делятся на 70 выученных слогов, матрица «слог → следующий слог»\n"
+            "строится внутри каждого диалекта и раздела; объём выровнен до 4 000 слов.\n\n"
+            "## Числа\n\n| группа | слов | заполнено (полный) | продолжений | заполнено (4k) |\n"
+            "|---|---|---|---|---|\n"
+            + "\n".join(
+                f"| {name} | {n} | {a:.1%} | {b:.1f} | {c:.1%} |"
+                for name, n, a, b, c, _ in table
+            )
+            + "\n\n## Итог\n\nРазброс маленький: A и B, herbal, stars, biological и text_only\n"
+            "дают 13–17% заполнения на равном объёме. Диалект B чуть плотнее A\n"
+            "(17,1% против 15,2% на 4 000 слов), текст без иллюстраций и биологический\n"
+            "раздел реже остальных. Это та же позиционная структура, что и в целом\n"
+            "по рукописи, а не артефакт одного раздела.\n"
+        )
         R.write("device", "matrix_sections.md", body)
         print("запись: results/device/matrix_sections.md")
 
 
 if __name__ == "__main__":
     import sys
+
     main(sys.argv[1:])

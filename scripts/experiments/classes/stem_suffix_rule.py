@@ -54,7 +54,9 @@ def main(argv: list[str] | None = None) -> None:
     words = corpus.manuscript()
     stem: collections.Counter = collections.Counter()
     suffix: collections.Counter = collections.Counter()
-    by_class: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    by_class: dict[str, collections.Counter] = collections.defaultdict(
+        collections.Counter
+    )
     for word in words:
         got = split(word, units)
         if not got:
@@ -85,9 +87,23 @@ def main(argv: list[str] | None = None) -> None:
     suffix_mass = sum(1 for (a, b), _ in gen_pairs)
     print(f"стем {len(stem)}, окончаний {len(suffix)}, классов {len(by_class)}")
     print(f"{len(hits)}/7 {hits}")
-    print("реальные:", {k: f"{real[k]:.2f}" for k in ("length", "hapax", "h2", "succ", "top10", "within", "boundary")})
-    print("модель:  ", {k: f"{gen[k]:.2f}" for k in ("length", "hapax", "h2", "succ", "top10", "within", "boundary")})
-    print(f"общих горячих пар в топ-20: {overlap}; суффиксных пар в топ-20 модели: {suffix_mass}")
+    print(
+        "реальные:",
+        {
+            k: f"{real[k]:.2f}"
+            for k in ("length", "hapax", "h2", "succ", "top10", "within", "boundary")
+        },
+    )
+    print(
+        "модель:  ",
+        {
+            k: f"{gen[k]:.2f}"
+            for k in ("length", "hapax", "h2", "succ", "top10", "within", "boundary")
+        },
+    )
+    print(
+        f"общих горячих пар в топ-20: {overlap}; суффиксных пар в топ-20 модели: {suffix_mass}"
+    )
 
     if "--write" in sys.argv[1:]:
         table = "| число | рукопись | модель | коридор |\n|---|---|---|---|\n"
@@ -116,7 +132,7 @@ def main(argv: list[str] | None = None) -> None:
 
 ## Итог
 
-Модель даёт {len(hits)}/7 ({', '.join(hits)}). Форма таблицы сохраняется:
+Модель даёт {len(hits)}/7 ({", ".join(hits)}). Форма таблицы сохраняется:
 18 из 20 горячих пар совпали с реальными, `within` 1,50 против 1,50,
 топ-10 34,75 против 34,23. Но гапакс ниже (62,8 против 68,0), продолжения
 выше (10,6 против 9,7), длина на самой границе (4,75 против 4,46 на

@@ -59,6 +59,7 @@ def units_share():
     units = set()
     with open(corpus.path(corpus.DECOMPOSITIONS), encoding="utf-8") as f:
         import csv
+
         for row in csv.DictReader(f, delimiter="\t"):
             units.update(u for u in row["decomposition"].split("\u00b7") if u)
     out = {}
@@ -80,7 +81,9 @@ def syllable_coverage():
     def ok(w):
         if not w:
             return True
-        return any(w.startswith(u) and ok(w[len(u):]) for u in units if w.startswith(u))
+        return any(
+            w.startswith(u) and ok(w[len(u) :]) for u in units if w.startswith(u)
+        )
 
     def share(words):
         return 100.0 * sum(1 for w in words if ok(w)) / len(words)
@@ -89,24 +92,34 @@ def syllable_coverage():
     for key, (_where, name) in TEXTS.items():
         out[key] = share(read_words(name, 10**9))
     rng = random.Random(1)
-    shuffled = ["".join(rng.sample(list(w), len(w))) for w in read_words("OSWALD_TYROL", 10**9)]
+    shuffled = [
+        "".join(rng.sample(list(w), len(w))) for w in read_words("OSWALD_TYROL", 10**9)
+    ]
     out["oswald-перемешанные буквы"] = share(shuffled)
     return out
 
 
 def render():
     table = rows()
-    add = ["# Немецкий и тирольский диалект против восьми мер рукописи", "",
-           "## Вопрос", "",
-           "Если рукопись — немецкий текст (тирольский диалект XV в. или",
-           "средневерхненемецкий), его числа на буквах должны лечь в коридор ядра.",
-           "",
-           "## Предсказание", "",
-           "Гипотеза «немецкий» проверяется так же, как остальные: 7 мер",
-           "из 7 в коридоре; иначе класс исключён.", "",
-           "## Числа", "",
-           f"Равные объёмы: {N:,} слов, первое окно. Линейка — EVA (буквы),",
-           "глифовая не применяется к немецкому: в ней `ch` — один знак.", ""]
+    add = [
+        "# Немецкий и тирольский диалект против восьми мер рукописи",
+        "",
+        "## Вопрос",
+        "",
+        "Если рукопись — немецкий текст (тирольский диалект XV в. или",
+        "средневерхненемецкий), его числа на буквах должны лечь в коридор ядра.",
+        "",
+        "## Предсказание",
+        "",
+        "Гипотеза «немецкий» проверяется так же, как остальные: 7 мер",
+        "из 7 в коридоре; иначе класс исключён.",
+        "",
+        "## Числа",
+        "",
+        f"Равные объёмы: {N:,} слов, первое окно. Линейка — EVA (буквы),",
+        "глифовая не применяется к немецкому: в ней `ch` — один знак.",
+        "",
+    ]
     add.append(TB.table(table))
     add.append("")
     add.append("Попадания в коридор ядра (7 мер, без типов):")
@@ -133,14 +146,19 @@ def render():
     add.append("")
     add.append("| корпус | окон | медиана | 10–90% |")
     add.append("|---|---|---|---|")
-    for name, toks in (("рукопись", corpus.manuscript()),
-                       ("oswald", read_words("OSWALD_TYROL", 30000)),
-                       ("parzival", read_words("MHG_PARZIVAL", 30000)),
-                       ("cucina", CO.load("cucina")), ("pliny", CO.load("pliny"))):
+    for name, toks in (
+        ("рукопись", corpus.manuscript()),
+        ("oswald", read_words("OSWALD_TYROL", 30000)),
+        ("parzival", read_words("MHG_PARZIVAL", 30000)),
+        ("cucina", CO.load("cucina")),
+        ("pliny", CO.load("pliny")),
+    ):
         v = sorted(M.boundary_windows(toks, size=2000))
         q10 = v[max(0, int(0.1 * (len(v) - 1)))]
         q90 = v[min(len(v) - 1, int(0.9 * (len(v) - 1)))]
-        add.append(f"| {name} | {len(v)} | {statistics.median(v):.3f} | {q10:.3f}–{q90:.3f} |")
+        add.append(
+            f"| {name} | {len(v)} | {statistics.median(v):.3f} | {q10:.3f}–{q90:.3f} |"
+        )
     add.append("")
     add.append("## Итог")
     add.append("")
@@ -159,14 +177,20 @@ def render():
     add.append("## Источники")
     add.append("")
     add.append("- Тироль: Oswald von Wolkenstein, Handschrift B")
-    add.append("  (https://www.tha.de/~harsch/germanica/Chronologie/15Jh/Wolkenstein/wol_b001.html)")
+    add.append(
+        "  (https://www.tha.de/~harsch/germanica/Chronologie/15Jh/Wolkenstein/wol_b001.html)"
+    )
     add.append("- MHG: Wolfram von Eschenbach, Parzival")
-    add.append("  (https://www.tha.de/~harsch/germanica/Chronologie/13Jh/Wolfram/wol_pa01.html)")
+    add.append(
+        "  (https://www.tha.de/~harsch/germanica/Chronologie/13Jh/Wolfram/wol_pa01.html)"
+    )
     add.append("")
     add.append("## Как воспроизвести таблицу")
     add.append("")
     add.append("```")
-    add.append("./run -m scripts.corpora.german            # скачать тексты в data/third_party/")
+    add.append(
+        "./run -m scripts.corpora.german            # скачать тексты в data/third_party/"
+    )
     add.append("./run -m scripts.experiments.classes.german")
     add.append("```")
     return "\n".join(add) + "\n"
@@ -174,8 +198,13 @@ def render():
 
 def main(argv):
     for name, m in rows():
-        print(f"{name:10s} " + " ".join(f"{k}={v:.2f}" if isinstance(v, float) else f"{k}={v}"
-                                        for k, v in m.items()))
+        print(
+            f"{name:10s} "
+            + " ".join(
+                f"{k}={v:.2f}" if isinstance(v, float) else f"{k}={v}"
+                for k, v in m.items()
+            )
+        )
     if "--write" in argv:
         results.write("mechanisms", "classes/german.md", render())
         print("записано: results/mechanisms/classes/german.md")
