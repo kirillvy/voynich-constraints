@@ -15,6 +15,7 @@ import itertools
 
 import numpy as np
 
+from scripts.experiments.generators.paradigm_latin import split
 from scripts.lib.out import corpora, corpus
 from scripts.lib.out import results as R
 from scripts.mechanisms.generators.syllables import readings
@@ -64,6 +65,20 @@ def fill(parts: list[list[str]], k: int = 70) -> tuple[float, float, float]:
     return float((m > 0).mean()), cov, float(np.mean((m > 0).sum(axis=1)))
 
 
+def morphemes(words: list[str]) -> tuple[int, int, int, float, float]:
+    """Стем + окончание: заполненность пары и доля слов без окончания."""
+    stems, ends, pairs = collections.Counter(), collections.Counter(), set()
+    empty = 0
+    for w in words:
+        stem, end = split(w)
+        stems[stem] += 1
+        ends[end] += 1
+        pairs.add((stem, end))
+        empty += not end
+    fill = len(pairs) / (len(stems) * len(ends))
+    return len(stems), len(ends), len(pairs), fill, empty / len(words)
+
+
 def main(argv: list[str] | None = None) -> None:
     write = argv is not None and "--write" in argv
     hand = {r.type: list(r.units) for r in readings()}
@@ -75,6 +90,10 @@ def main(argv: list[str] | None = None) -> None:
     for name, (dense, cov, follow) in rows:
         print(f"{name}: заполнено {dense:.1%}, покрытие топ-70 {cov:.0%}, "
               f"продолжений на слог {follow:.1f}")
+    ws = [w for w in corpora.load("medlat") if w.isalpha()][:N]
+    stems, ends, pairs, mfill, empty = morphemes(ws)
+    print(f"medlat морфемы: стемов {stems}, окончаний {ends}, пар {pairs} "
+          f"({mfill:.2%}), без окончания {empty:.0%}")
     if write:
         table = "\n".join(
             f"| {name} | {dense:.1%} | {cov:.0%} | {follow:.1f} |"
@@ -102,6 +121,17 @@ def main(argv: list[str] | None = None) -> None:
 | текст | заполнено | покрытие топ-70 | продолжений на слог |
 |---|---|---|---|
 {table}
+
+## Латинские морфемы
+
+Если у латыни взять морфемы (стем + окончание), матрица становится *реже*,
+чем у слогов: у 2 123 стемов и 33 окончаний встретилось 2 652 пары из
+70 059 возможных — **3,8%**. В среднем топ-стем берёт 2,2 окончания,
+а 48% словоформ остались без окончания (стемы без флексии).
+
+У рукописи та же блочная картина: 42 «не-финала» × 28 «финалов» дают
+53% массы (основа → суффикс), а блок «финал → финал» — 4%. То есть
+разреженность рукописи ближе к морфемной матрице латыни, чем к слоговой.
 
 ## Итог
 
