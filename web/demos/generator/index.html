@@ -29,6 +29,7 @@
   <button id="run">Сгенерировать</button>
   <button id="again" style="background:#555;margin-left:8px">Другой seed</button>
   <div id="status" style="color:#777;margin-top:8px"></div>
+  <div style="margin-top:8px;color:#555">пресеты: <a href="#" id="p5">нуль-модель (5/7)</a> · <a href="#" id="p6">лучший угол (6/7)</a></div>
   <div id="note">первый слог — из start или стыка, дальше по матрице, последний — из end-строки</div>
  </div>
  <div class="card">
@@ -126,5 +127,7 @@ function run(){
   }catch(e){ document.getElementById('verdict').textContent='ошибка: '+e.message; }
 }
 document.getElementById('run').onclick=()=>run();
+document.getElementById('p5').onclick=e=>{e.preventDefault();document.getElementById('leak').value=0.4;document.getElementById('chains').value=0.7;run();};
+document.getElementById('p6').onclick=e=>{e.preventDefault();document.getElementById('leak').value=0.9;document.getElementById('chains').value=0.5;run();};
 document.getElementById('again').onclick=()=>{const el=document.getElementById('seed'); el.value=(+el.value||1)+1; run();};
 </script></body></html>
