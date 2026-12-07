@@ -40,5 +40,10 @@ ME-рецепты и ломбардский (медиана 1,1–1,2 проти
 ./run -m scripts.experiments.classes.language_windows
 ```
 
+## Сокращения
+
+- **ME** — среднеанглийский (Middle English); **ME-рецепты** — рецептурные сборники на нём (Forme of Cury, Quinte Essence и др.).
+- **MHG** — средневерхненемецкий (Middle High German), здесь «Парцифаль».
+
 <!-- provenance -->
 *Команда:* `./run -m scripts.experiments.classes.language_windows --write` · *HEAD:* `21daf8eedf4388cababc255d79352039bdf3f48e` · *Дата:* `2026-12-07T09:57:42+03:00`

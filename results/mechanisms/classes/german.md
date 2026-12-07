@@ -82,5 +82,9 @@ MHG (Парцифаль) — 1 из 7 (только длина). Ключева�
 ./run -m scripts.experiments.classes.german
 ```
 
+## Сокращения
+
+- **MHG** — средневерхненемецкий (Middle High German); здесь «Парцифаль» Вольфрама.
+
 <!-- provenance -->
 *Команда:* `./run -m scripts.experiments.classes.german --write` · *HEAD:* `3ba8934a68e7ebf06d29af6fd5f229e7c8859edb` · *Дата:* `2026-12-07T09:44:55+03:00`
