@@ -99,6 +99,7 @@ def encode_text(text: str = "", threshold: str = "0.5") -> str:
         "raw": stream,
         "roundtrip": back == text,
         "chars": len(text),
+        "normalized": W.normalize(text),
         "words": words,
         "bits": len(stream),
         "bits_per_word": round(len(stream) / max(1, words), 2),
@@ -118,11 +119,39 @@ def compact_encode(text: str = "") -> str:
         "raw": stream,
         "roundtrip": back == text,
         "chars": len(text),
+        "normalized": W.normalize(text),
         "words": len(stream.split()),
         "bits": 10 * len(stream.split()),
         "bits_per_word": 10.0,
         "threshold": 0.0,
     }, ensure_ascii=False)
+
+
+def two_encode(text: str) -> str:
+    """Фраза → 1–3 слова рукописи (только a–z и пробел)."""
+    from scripts.mechanisms.generators import twowords as W
+
+    words = W.encode(text)
+    return json.dumps({
+        "stream": " ".join(words),
+        "raw": " ".join(words),
+        "chars": len(text),
+        "normalized": W.normalize(text),
+        "words": len(words),
+        "bits_per_word": round(len(text) * 5.0 / len(words), 1),
+        "roundtrip": W.roundtrip(text),
+        "threshold": 0.0,
+    })
+
+
+def two_decode(stream: str) -> str:
+    """Слова → фраза."""
+    from scripts.mechanisms.generators import twowords as W
+
+    try:
+        return json.dumps({"text": W.decode(stream.split())})
+    except ValueError as exc:
+        return json.dumps({"error": str(exc)})
 
 
 def compact_decode(stream: str = "") -> str:

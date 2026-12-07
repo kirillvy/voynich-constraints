@@ -22,6 +22,7 @@ function applyLang() {
     control: { "": ["нет", "none"], plain: ["plain (без буфера)", "plain (no buffer)"],
                shuffle: ["shuffle (перемешать)", "shuffle"], uniform: ["uniform (случайные)", "uniform"] },
     "enc-mode": { compact: ["компактный · 10 бит на слово", "compact · 10 bits per word"],
+                  two: ["1–3 слова · только a–z и пробел", "1–3 words · a–z and space only"],
                   bits: ["битовый · ~6,5 бит на слово (демо)", "bit mode · ~6.5 bits per word (demo)"] },
     "enc-th": { "0.4": ["короче · ~6,8 бита/слово", "shorter · ~6.8 bits/word"],
                 "0.5": ["обычно · ~6,6 бита/слово", "usual · ~6.6 bits/word"],
@@ -125,6 +126,7 @@ async function load() {
       run();
     }
   }
+  if (q.has("mode")) $("enc-mode").value = q.get("mode");
   if (q.has("text")) {
     $("plain").value = q.get("text");
     encode().then(() => { if (q.has("dec")) decode(); });
@@ -160,13 +162,15 @@ async function encode() {
   const text = $("plain").value;
   const mode = $("enc-mode").value;
   const th = $("enc-th").value;
-  const call = mode === "compact"
+  const call = mode === "two"
+    ? `playground.two_encode(${JSON.stringify(text)})`
+    : mode === "compact"
     ? `playground.compact_encode(${JSON.stringify(text)})`
     : `playground.encode_text(${JSON.stringify(text)}, ${JSON.stringify(th)})`;
   const r = JSON.parse(pyodide.runPython(`import json, playground; ${call}`));
-  $("density-wrap").style.display = mode === "compact" ? "none" : "";
+  $("density-wrap").style.display = mode === "bits" ? "" : "none";
   $("stream").textContent = r.stream;
-  const tail = mode === "compact" ? ""
+  const tail = mode !== "bits" ? ""
     : (lang === "ru" ? ` (порог ${r.threshold})` : ` (threshold ${r.threshold})`);
   $("enc-info").textContent = (lang === "ru"
     ? `${r.chars} символов → ${r.words} слов · ${r.bits_per_word} бита на слово${tail}`
@@ -174,6 +178,11 @@ async function encode() {
   $("stream").dataset.stream = r.raw;
   $("stream").dataset.th = r.threshold;
   $("stream").dataset.mode = ($("enc-mode") || {}).value || "bits";
+  if (mode === "two" && r.normalized !== undefined && r.normalized !== text.toLowerCase()) {
+    $("enc-info").textContent = (lang === "ru"
+      ? `${r.chars} символов → ${r.words} слов · регистр и знаки не сохраняются`
+      : `${r.chars} characters → ${r.words} words · case and punctuation dropped`);
+  }
   $("roundtrip").textContent = r.roundtrip
     ? (lang === "ru" ? "обратимо ✓" : "reversible ✓")
     : (lang === "ru" ? "не сошлось" : "mismatch");
@@ -189,7 +198,9 @@ async function decode() {
   }
   const th = $("stream").dataset.th || "0.5";
   const mode = $("stream").dataset.mode || "compact";
-  const call = mode === "compact"
+  const call = mode === "two"
+    ? `playground.two_decode(${JSON.stringify(stream)})`
+    : mode === "compact"
     ? `playground.compact_decode(${JSON.stringify(stream)})`
     : `playground.decode_text(${JSON.stringify(stream)}, ${JSON.stringify(th)})`;
   const r = JSON.parse(pyodide.runPython(`import json, playground; ${call}`));

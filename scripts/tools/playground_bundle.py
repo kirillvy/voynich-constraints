@@ -89,6 +89,8 @@ def build(dest: Path | None = None) -> None:
                  bundle / "scripts" / "mechanisms" / "generators" / "encoder.py")
     shutil.copy2(ROOT / "scripts" / "mechanisms" / "generators" / "compact.py",
                  bundle / "scripts" / "mechanisms" / "generators" / "compact.py")
+    shutil.copy2(ROOT / "scripts" / "mechanisms" / "generators" / "twowords.py",
+                 bundle / "scripts" / "mechanisms" / "generators" / "twowords.py")
     if dest is not None:
         return
     with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
