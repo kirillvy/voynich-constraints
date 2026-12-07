@@ -1,4 +1,4 @@
-# Three Constraints on Explanations of the Voynich Manuscript
+# Fitting is not explaining: what can be squeezed out of the eight numbers of the Voynich Manuscript
 
 **Draft paper.** Every number is reproduced by the commands in Section 12;
 experiment records are in `results/`, the canon is in
@@ -9,10 +9,19 @@ experiment records are in `results/`, the canon is in
 
 The Voynich Manuscript (Beinecke MS 408) has been explained in dozens of ways:
 as a cipher, as shorthand, as a lost language, as a hoax. The argument is
-usually about how plausible an explanation is, not about which explanations
-are compatible with the numbers at all. We state three constraints on classes
-of mechanisms; each is tested independently of the others and reproduced by a
-single command.
+usually about how plausible an explanation is, not about what is testable at
+all. We tried the opposite: **to squeeze out of the eight numbers everything
+they can give** — seven model families through one ruler (cross-entropy on a
+held-out half), unconstrained fitting, transfer to prose, structural
+decomposition (sections, core, drift, chain order).
+
+The result is negative and precise. Matching all eight numbers is achievable
+only for a model whose capacity equals the entropy of the manuscript's
+vocabulary (10.2 bits per word): it is an encoder that copies frequencies, and
+on a real text it gives 2 of 7. Natural families — topics, syllables,
+phonotactics — give 3–5 of 7 and do not close hapax and the boundary. We
+therefore say honestly: **we have not replicated the manuscript**. We can say
+what cannot give its profile, and cannot say what did.
 
 1. **A substitution with an alphabet of at most 31 symbols is impossible.**
    A letter-to-symbol bijection preserves the within-word association of
@@ -30,7 +39,10 @@ single command.
 
 Together the constraints narrow the field to mechanisms that change the
 structure of the word, and show that the statistics of the manuscript yield no
-external key for reading. A constructive result is added to the constraints (Section 9): the statistics
+external key for reading. On top of that come three things not present before:
+a scale for comparing families, a quantitative difference between the
+manuscript's chain and language, and a vocabulary closed from within.
+A constructive result is added to the constraints (Section 9): the statistics
 are reproduced with a deviation of a few percent by a model of "two-part word +
 null cores anywhere in the word + rare layer". But this is form, not content:
 statistics choose neither the vocabulary (which units are real, which are null
@@ -50,9 +62,13 @@ hoax.
 
 Such hypotheses are hard to test: each has many free parameters, and fitting
 can produce almost any number. Our strategy is not to propose a new mechanism
-but to **constrain classes** of mechanisms: if a mechanism of class X cannot
-mathematically produce the manuscript's profile, it can be discarded without
-knowing the details.
+but to **squeeze the maximum out of the numbers and name the boundary**: which
+classes of mechanisms cannot mathematically produce the manuscript's profile,
+and in what sense we may speak of replication. Replication is defined strictly
+here (Section 11): a mechanism must both give all eight numbers, and transfer
+to a foreign text, and yield new testable consequences. We pass only the first
+criterion — and only at the price of copying frequencies; hence "fitting", not
+"explanation".
 
 Contributions:
 
@@ -621,6 +637,23 @@ Together this gives what was not there before: not "one more model" but a
 scale of comparison — one CE across families, and the point where matching
 eight numbers stops proving anything.
 
+
+### What it would mean to "replicate the manuscript"
+
+We use four criteria and honestly mark which ones we meet.
+
+| criterion | what it requires | how we fare |
+|---|---|---|
+| 1. numbers | all eight measures in `CORE_BAND` | only the encoder whose capacity equals vocabulary entropy (10.2 bits/word) |
+| 2. transfer | a mechanism tuned on the manuscript gives prose on a foreign text | not met: the encoder gives 2 of 7 on Pliny |
+| 3. consequences | the mechanism predicts a number that was not in the fit | not met: every prediction was tested and closed |
+| 4. reading | an arbitrary fragment decodes into meaningful text | not met: there is no vocabulary |
+
+Criterion 1 without 2–4 is fitting: a model with capacity equal to the
+entropy of the data reproduces any eight numbers by construction. So "we
+replicated the manuscript" would be false; the correct claim is "we exhausted
+the statistical class of explanations and showed where matching stops being
+proof".
 
 ## 12. Crib from jars: mutated names
 
