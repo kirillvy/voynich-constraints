@@ -28,6 +28,7 @@ jobs:
       - run: |
           mkdir -p site/demos
           cp -r web/demos/. site/demos/
+          printf '%s\n' '<meta http-equiv="refresh" content="0; url=demos/generator/">' > site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
