@@ -1,7 +1,7 @@
-"""Слоговый аппарат: инвентарь и матрицы переходов (64×64).
+"""Слоговый аппарат: 70 слогов и матрицы переходов (64×64 по краям).
 
-Пишет `data/device/syllables/*.tsv`: маленькие матрицы, по которым можно
-сэмплировать текст «как в рукописи» без словаря-репертуара.
+Пишет `data/device/syllables/*.tsv`. Первыми и последними слогами слова
+бывают только 64 из 70 — отсюда отдельные наборы строк и колонок.
 
     ./run -m scripts.tools.device_syllables
 """
@@ -20,10 +20,6 @@ from scripts.mechanisms.generators import syllable_table as ST
 OUT = pathlib.Path(REPO) / "data" / "device" / "syllables"
 
 
-def units_of(tb: ST.Tables) -> list[str]:
-    return sorted(set(tb.first) | set(tb.last))
-
-
 def write_rows(name: str, head: tuple[str, ...], rows: list[tuple]) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / name).open("w", newline="", encoding="utf-8") as fh:
@@ -32,20 +28,23 @@ def write_rows(name: str, head: tuple[str, ...], rows: list[tuple]) -> None:
         w.writerows(rows)
 
 
-def write_matrix(name: str, units: list[str], counts: collections.Counter) -> None:
-    """Матрица 64×64: пустые пары — нули."""
-    rows = []
-    for a in units:
-        rows.append([a] + [counts.get((a, b), 0) for b in units])
-    write_rows(name, ("unit", *units), rows)
+def write_matrix(name: str, rows: list[str], cols: list[str],
+                 counts: collections.Counter) -> None:
+    """Срез матрицы: строки rows, колонки cols, отсутствие — ноль."""
+    body = [[a] + [counts.get((a, b), 0) for b in cols] for a in rows]
+    write_rows(name, ("unit", *cols), body)
 
 
 def main() -> int:
     words = corpus.manuscript()
     tb = ST.Tables(words)
-    units = units_of(tb)
 
-    first = collections.Counter({u: tb.first.get(u, 0) for u in units if tb.first.get(u)})
+    first = collections.Counter({u: 0 for u in tb.first})
+    last = collections.Counter({u: 0 for u in tb.last})
+    starts = sorted(tb.first)
+    ends = sorted(tb.last)
+    units = sorted(set(starts) | set(ends))
+
     joint = collections.Counter()
     inner = collections.Counter()
     end_after = collections.Counter()
@@ -61,16 +60,23 @@ def main() -> int:
         if len(parts) >= 2:
             end_after[(parts[-2], parts[-1])] += 1
 
-    write_rows("start.tsv", ("unit", "count"), sorted(first.items(), key=lambda kv: (-kv[1], kv[0])))
-    write_rows("lengths.tsv", ("syllables", "words"), sorted(lens.items()))
-    write_matrix("boundary.tsv", units, collections.Counter(tb.bound))
-    write_matrix("start_end.tsv", units, joint)
-    write_matrix("inner.tsv", units, inner)
-    write_matrix("end_after.tsv", units, end_after)
+    first = collections.Counter({a: n for (a, _), n in joint.items()})
+    for (_, b), n in joint.items():
+        last[b] += n
 
-    print(f"единиц {len(units)}; матрицы start_end/inner/end_after/boundary {len(units)}×{len(units)}")
+    write_rows("start.tsv", ("unit", "count"), sorted(first.items(), key=lambda kv: (-kv[1], kv[0])))
+    write_rows("end.tsv", ("unit", "count"), sorted(last.items(), key=lambda kv: (-kv[1], kv[0])))
+    write_rows("lengths.tsv", ("syllables", "words"), sorted(lens.items()))
+    write_matrix("boundary.tsv", ends, starts, collections.Counter(tb.bound))
+    write_matrix("start_end.tsv", starts, ends, joint)
+    write_matrix("inner.tsv", units, units, inner)
+    write_matrix("end_after.tsv", units, ends, end_after)
+
+    print(f"слогов {len(units)}; старт {len(starts)}, конец {len(ends)}; "
+          f"пересечение {len(set(starts) & set(ends))}")
+    print(f"boundary {len(ends)}×{len(starts)}, start_end {len(starts)}×{len(ends)}, "
+          f"inner {len(units)}×{len(units)}, end_after {len(units)}×{len(ends)}")
     print(f"словоформ {len(tb.words)}; {OUT}")
-    print("генератор: ./run -m scripts.mechanisms.generators.syllables --model learned")
     return 0
 
 
