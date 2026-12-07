@@ -366,8 +366,8 @@ def render(stream: str) -> str:
     return stream.replace("·", "")
 
 
-def hand_tokens(hand: str) -> list[str]:
-    """Слова одной руки (Currier A или B) из строк абзацев."""
+def hand_tokens(hand: str | None = None, section: str | None = None) -> list[str]:
+    """Слова слоя: рука и/или раздел; None — все."""
     import json
 
     from scripts.lib.out import corpus
@@ -378,7 +378,9 @@ def hand_tokens(hand: str) -> list[str]:
             r = json.loads(raw)
             if r.get("line_type") != "paragraph":
                 continue
-            if r.get("currier_language") != hand:
+            if hand is not None and r.get("currier_language") != hand:
+                continue
+            if section is not None and r.get("section") != section:
                 continue
             out.extend(t for t in r["text_clean"].split(".") if t)
     return out
@@ -386,6 +388,15 @@ def hand_tokens(hand: str) -> list[str]:
 
 def load_hand(hand: str, name: str = "decompositions.tsv") -> Model:
     """Модель одной руки: слоги, переходы, концы, таблица слов — только её."""
+    return load_stratum(hand=hand, name=name)
+
+
+def load_stratum(
+    hand: str | None = None,
+    section: str | None = None,
+    name: str = "decompositions.tsv",
+) -> Model:
+    """Модель слоя «раздел × рука»: таблицы только из его слов."""
     readings_list = INV.readings(name)
     manual = sorted({u for r in readings_list for u in r.units})
     starts: collections.Counter[str] = collections.Counter()
@@ -399,7 +410,7 @@ def load_hand(hand: str, name: str = "decompositions.tsv") -> Model:
     )
     prev_final = None
     prev_letter = None
-    for word in hand_tokens(hand):
+    for word in hand_tokens(hand, section):
         seg = LIB.decompose(word, manual)
         if not seg:
             continue
@@ -457,11 +468,16 @@ def _main(argv: list[str] | None = None) -> int:
     ap.add_argument("--threshold", type=float, default=0.9)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--hand", choices=("A", "B"))
+    ap.add_argument("--section")
     ap.add_argument("--alpha", type=float, default=1.0, help="вес слова ∝ f^alpha")
     ap.add_argument("--share", type=float, default=0.5, help="доля слоговых слов")
     ap.add_argument("--defects", type=float, default=0.0, help="доля вставленных дефектов")
     args = ap.parse_args(argv)
-    model = load_hand(args.hand) if args.hand else load()
+    model = (
+        load_stratum(hand=args.hand, section=args.section)
+        if (args.hand or args.section)
+        else load()
+    )
     if args.alpha != 1.0:
         model.words = _reweight(model.words, args.alpha)
         model.by_letter = {k: _reweight(v, args.alpha) for k, v in model.by_letter.items()}
