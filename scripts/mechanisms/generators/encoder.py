@@ -312,8 +312,11 @@ def encode(
             else:
                 w = _sample(wt, rng)
             out.append(w)
-            if defects and rng.random() < defects:
-                out.append(_invent(model, rng) + "'")
+            chance = defects
+            if defects:
+                chance *= min(1.0, (_pdf_value(model.words, w) / 0.03) ** 0.5)
+            if defects and rng.random() < min(1.0, chance):
+                out.append(_zero(w, rng) + "'")
             prev = w[-1:]
             continue
         size = int(model.lengths.pick(rng.randrange(model.lengths.total)))
@@ -335,7 +338,7 @@ def encode(
         word = "·".join(units) + ("·" if len(units) == 1 else "")
         out.append(word)
         if defects and rng.random() < defects:
-            out.append(_invent(model, rng) + "'")
+            out.append(_zero(w, rng) + "'")
     return " ".join(out)
 
 
@@ -464,6 +467,27 @@ def _coin(prev: str, entropy: float) -> bool:
     if not entropy:
         return False
     return zlib.crc32(prev.encode("utf-8")) % 1000 < int(entropy * 1000)
+
+
+def _pdf_value(table: Table, symbol: str) -> float:
+    idx = table.symbols.index(symbol) if symbol in table.symbols else -1
+    if idx < 0:
+        return 0.0
+    lo = table.cum[idx - 1] if idx else 0
+    return (table.cum[idx] - lo) / table.cum[-1]
+
+
+def _zero(word: str, rng) -> str:
+    """Вставить нулевой знак (k или t) в настоящее слово — так рождается редкая форма."""
+    if not word:
+        return "k"
+    pos = [i for i, ch in enumerate(word) if ch in "aeiouy"]
+    if pos:
+        i = rng.choice(pos) + 1
+    else:
+        i = rng.randrange(len(word) + 1)
+    letter = "k" if rng.random() < 0.65 else "t"
+    return word[:i] + letter + word[i:]
 
 
 def _invent(model: Model, rng) -> str:
