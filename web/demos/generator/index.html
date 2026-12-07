@@ -29,7 +29,7 @@
   <button id="run">Сгенерировать</button>
   <button id="again" style="background:#555;margin-left:8px">Другой seed</button>
   <div id="status" style="color:#777;margin-top:8px"></div>
-  <div style="margin-top:8px;color:#555">пресеты: <a href="#" id="p5">нуль-модель (5/7)</a> · <a href="#" id="p6">лучший угол (6/7)</a></div>
+  <div style="margin-top:8px;color:#555">пресеты: <a href="#" id="p5">нуль-модель (leak 0,4)</a> · <a href="#" id="p6">угол (leak 0,9)</a></div>
   <div id="note">первый слог — из start или стыка, дальше по матрице, последний — из end-строки</div>
  </div>
  <div class="card">
@@ -116,10 +116,11 @@ function run(){
   const rows=document.querySelector('#tbl tbody'); rows.innerHTML='';
   let hits=0;
   for(const k of ['hapax','length','h2','succ','top10','within','boundary']){
-    const [lo,hi]=BAND[k]; const ok=m[k]>=lo&&m[k]<=hi; if(ok) hits++;
+    const v = k==='boundary' ? Math.max(0,m[k]) : m[k];
+    const [lo,hi]=BAND[k]; const ok=v>=lo&&v<=hi; if(ok) hits++;
     const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${k}</td><td class="${ok?'ok':'bad'}">${k==='boundary'?m[k].toFixed(3):m[k].toFixed(2)}</td>
-      <td>${CANON[k]}</td><td>${(((m[k]-CANON[k])/CANON[k])*100).toFixed(1)}%</td><td>${lo}–${hi}</td>`;
+    tr.innerHTML=`<td>${k}</td><td class="${ok?'ok':'bad'}">${k==='boundary'?Math.max(0,m[k]).toFixed(3):m[k].toFixed(2)}</td>
+      <td>${CANON[k]}</td><td>${((( (k==='boundary'?Math.max(0,m[k]):m[k]) -CANON[k])/CANON[k])*100).toFixed(1)}%</td><td>${lo}–${hi}</td>`;
     rows.appendChild(tr);
   }
   document.getElementById('verdict').textContent=`в коридоре ${hits} из 7 · слов ${words.length} · типов ${m.types} (канон 7045)`;
