@@ -108,6 +108,22 @@ def boundary_pairs(pairs, shuffles=6, seed=17):
     return bound
 
 
+def boundary_windows(toks, size=2000, cap=30000):
+    """Стык по окнам: список boundary на непересекающихся окнах.
+
+    Статистика меры по выборкам: одно число на книгу «размывает» различия
+    (смесь трудов, смена режима), а распределение по окнам 1–2 тыс. токенов
+    показывает, где реально лежит корпус. Токены передаются в той же линейке,
+    в какой их считают (глифы — после `target.to_glyphs`).
+    """
+    toks = toks[:cap]
+    out = []
+    for i in range(0, len(toks) - size + 1, size):
+        part = toks[i:i + size]
+        out.append(boundary_pairs([(a[-1], b[0]) for a, b in itertools.pairwise(part)]))
+    return out
+
+
 def metrics(toks):
     flat = "".join(toks)
     n = len(toks)

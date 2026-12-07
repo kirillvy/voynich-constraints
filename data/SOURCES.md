@@ -19,6 +19,7 @@
 |---|---|---|---|
 | `HANDBOOK_OF_LATIN_PHONETICS_LAS.txt` | T. Spinelli, *Handbook of Latin Phonetics* (2023), DOI [10.17630/19ce37ba-2d35-4920-bd7f-6287977de369](https://doi.org/10.17630/19ce37ba-2d35-4920-bd7f-6287977de369); словарь с делением на слоги в `[áb-di-co]` | CC BY (подтверждено владельцем) | файл от владельца, в git не идёт; 5 758 слов с эталонным делением |
 
+| `bonvesin.txt` | Bonvesin de la Riva, «Liber di Tre Scritti» (ломбардский, XIII в.), локальная копия текста | public domain; источник — локальная копия (`/tmp/bonvesin.txt`), в git не входит | — |
 | `middle_english.txt` | «Selections from Early Middle English, 1130–1250», ред. J. Hall (Project Gutenberg 26413, public domain); тексты для проверки версии Vatne — это среднеанглийский или нет | public domain (Gutenberg) | `curl -sL https://www.gutenberg.org/files/26413/26413-8.txt`, затем `me_letters.py` разворачивает `[Gh]`/`[þ/]` |
 | `quinte_essence.txt` | «The Book of Quinte Essence» (XV в., `lang="enm"`), Project Gutenberg 17179 | public domain (Gutenberg) | `curl -sL https://www.gutenberg.org/cache/epub/17179/pg17179-images.html`, текст из `class="maintext"`; 16 611 слов |
 | `two_cookery_books.txt` | «Two Fifteenth-Century Cookery-Books» (Harleian MS 279, ок. 1420; MS 4016, ок. 1450), изд. T. Austin, 1888; Corpus of Middle English Prose and Verse (Мичиганский университет) | public domain (издание 1888) | PDF сохранён в `docs/research/papers/`; разбор pypdf, 51 897 слов |

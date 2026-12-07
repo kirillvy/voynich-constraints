@@ -13,6 +13,7 @@
 """
 
 import re
+import statistics
 import sys
 
 from scripts.lib.core import metrics as M
@@ -32,6 +33,21 @@ def me_register():
     text = open(corpus.path(corpus.TWO_COOKERY_BOOKS), encoding="utf-8").read().lower()
     return [w.replace("þ", "th").replace("ȝ", "g")
             for w in re.findall(r"[a-z]+", text)][:COUNT]
+
+
+def windows(words):
+    """Стык по окнам 2 000: распределение, а не одно число на книгу."""
+    glyphs = T.to_glyphs(" ".join(words)).split()
+    return M.boundary_windows(glyphs, size=2000)
+
+
+def sorted_stats(values):
+    v = sorted(values)
+    if not v:
+        return "—"
+    q10 = v[max(0, int(0.1 * (len(v) - 1)))]
+    q90 = v[min(len(v) - 1, int(0.9 * (len(v) - 1)))]
+    return f"{statistics.median(v):.3f} | {q10:.3f}–{q90:.3f} | {v[0]:.3f}–{v[-1]:.3f}"
 
 
 def measures(words):
@@ -84,6 +100,21 @@ def render():
     add.append("(3,96), h2 и продолжения выше (3,38 / 13,82), топ-10 и внутри")
     add.append("ниже (22,1% / 1,19). Плиний и венецианские рецептарии — 0 из 7.")
     add.append("Гипотеза «текст того же регистра» исключена.")
+    add.append("")
+    add.append("## Стык по окнам 2 000 токенов")
+    add.append("")
+    add.append("Одно число на книгу размывает различия; ниже — стык на")
+    add.append("непересекающихся окнах: медиана, 10–90% и края.")
+    add.append("")
+    add.append("| корпус | окон | медиана | 10–90% | min–max |")
+    add.append("|---|---|---|---|---|")
+    man = corpus.manuscript()
+    for name, words in (("рукопись", man), ("ME-рецепты", me_register()),
+                        ("Pliny", CO.load("pliny", n=COUNT)),
+                        ("cucina", CO.load("cucina", n=COUNT)),
+                        ("martino", CO.load("martino", n=COUNT))):
+        v = windows(words)
+        add.append(f"| {name} | {len(v)} | {sorted_stats(v)} |")
     add.append("")
     add.append("## Как воспроизвести таблицу")
     add.append("")

@@ -58,6 +58,16 @@ class TestMetrics(unittest.TestCase):
         self.assertAlmostEqual(m["hapax"], 50.0)      # из двух типов один одиночный
         self.assertAlmostEqual(m["length"], 1.0)
 
+
+    def test_boundary_windows_splits_evenly(self):
+        """Окна: не больше cap, кратно size, каждый кусок отдельно."""
+        toks = ["ab"] * 10 + ["cd"] * 10 + ["ab"] * 10
+        vals = C.boundary_windows(toks, size=10, cap=30)
+        self.assertEqual(len(vals), 3)
+        self.assertTrue(all(isinstance(v, float) for v in vals))
+
+    def test_boundary_windows_empty_short(self):
+        self.assertEqual(C.boundary_windows(["ab"] * 5, size=10), [])
     def test_top10_range(self):
         m = C.metrics(["ab"] * 100 + ["cd"] * 100)
         self.assertGreaterEqual(m["top10"], 0.0)

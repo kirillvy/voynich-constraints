@@ -39,6 +39,8 @@ DECOMPOSITIONS = "decompositions.tsv"
 TWO_COOKERY_BOOKS = "two_cookery_books.txt"
 OSWALD_TYROL = "oswald_tyrol.txt"
 LANGE_LATIN = "lange_epistolae.txt"
+BONVESIN = "bonvesin.txt"
+MIDDLE_ENGLISH = "middle_english.txt"
 MHG_PARZIVAL = "mhg_parzival.txt"
 
 LABELS = "labels.tsv"

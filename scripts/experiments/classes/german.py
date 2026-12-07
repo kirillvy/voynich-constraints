@@ -19,6 +19,7 @@ import csv
 import functools
 import random
 import re
+import statistics
 import sys
 
 from scripts.lib.core import metrics as M
@@ -124,6 +125,22 @@ def render():
     add.append("Разложимость токенов на 63 рукописные единицы (жадно, с возвратом):")
     for name, share in cov.items():
         add.append(f"- `{name}`: {share:.1f}%")
+    add.append("")
+    add.append("## Стык по окнам 2 000 токенов")
+    add.append("")
+    add.append("Одно число на книгу размывает различия; ниже — стык на")
+    add.append("непересекающихся окнах (EVA, до 30 000 слов): медиана, 10–90%.")
+    add.append("")
+    add.append("| корпус | окон | медиана | 10–90% |")
+    add.append("|---|---|---|---|")
+    for name, toks in (("рукопись", corpus.manuscript()),
+                       ("oswald", read_words("OSWALD_TYROL", 30000)),
+                       ("parzival", read_words("MHG_PARZIVAL", 30000)),
+                       ("cucina", CO.load("cucina")), ("pliny", CO.load("pliny"))):
+        v = sorted(M.boundary_windows(toks, size=2000))
+        q10 = v[max(0, int(0.1 * (len(v) - 1)))]
+        q90 = v[min(len(v) - 1, int(0.9 * (len(v) - 1)))]
+        add.append(f"| {name} | {len(v)} | {statistics.median(v):.3f} | {q10:.3f}–{q90:.3f} |")
     add.append("")
     add.append("## Итог")
     add.append("")
