@@ -276,7 +276,12 @@ def _kind_pair() -> tuple[str, str]:
 
 
 def encode(
-    text: str, model: Model, threshold: float = 0.9, seed: int = 1, share: float = 0.5
+    text: str,
+    model: Model,
+    threshold: float = 0.9,
+    seed: int = 1,
+    share: float = 0.5,
+    defects: float = 0.0,
 ) -> str:
     """Текст → слова; биты едут в выборе «первый/второй» там, где модель не решила.
 
@@ -303,6 +308,8 @@ def encode(
             else:
                 w = _sample(wt, rng)
             out.append(w)
+            if defects and rng.random() < defects:
+                out.append(_spoil(w, rng) + "'")
             prev = w[-1:]
             continue
         size = int(model.lengths.pick(rng.randrange(model.lengths.total)))
@@ -319,7 +326,10 @@ def encode(
             units.append(u)
             prev = u
             first = False
-        out.append("·".join(units) + ("·" if len(units) == 1 else ""))
+        word = "·".join(units) + ("·" if len(units) == 1 else "")
+        out.append(word)
+        if defects and rng.random() < defects:
+            out.append(_spoil(word.replace("·", ""), rng) + "'")
     return " ".join(out)
 
 
@@ -328,6 +338,8 @@ def decode(stream: str, model: Model, threshold: float = 0.9) -> bytes:
     bits: list[str] = []
     prev = None
     for word in stream.split():
+        if word.endswith("'"):
+            continue
         if "·" not in word:
             wt = model.by_letter.get(word[0]) or model.words
             pair = _pair(wt, threshold)
@@ -416,6 +428,17 @@ def load_hand(hand: str, name: str = "decompositions.tsv") -> Model:
     )
 
 
+def _spoil(word: str, rng) -> str:
+    """Один знак слова заменяется на соседний в алфавите: редкая форма-дефект."""
+    if not word:
+        return "y"
+    i = rng.randrange(len(word))
+    ch = word[i]
+    pool = "aeiouy" if ch in "aeiouy" else "kltchshdy"
+    repl = rng.choice(pool)
+    return word[:i] + repl + word[i + 1:]
+
+
 def _reweight(table: Table, alpha: float) -> Table:
     """Вес символа ∝ f^alpha: alpha < 1 вытягивает редкие слова."""
     weights = [table.cum[i + 1] - table.cum[i] for i in range(len(table.symbols))]
@@ -436,6 +459,7 @@ def _main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hand", choices=("A", "B"))
     ap.add_argument("--alpha", type=float, default=1.0, help="вес слова ∝ f^alpha")
     ap.add_argument("--share", type=float, default=0.5, help="доля слоговых слов")
+    ap.add_argument("--defects", type=float, default=0.0, help="доля вставленных дефектов")
     args = ap.parse_args(argv)
     model = load_hand(args.hand) if args.hand else load()
     if args.alpha != 1.0:
@@ -446,7 +470,7 @@ def _main(argv: list[str] | None = None) -> int:
         sys.stdout.write(data.decode("utf-8", "replace"))
         return 0
     text = open(args.text, encoding="utf-8").read()
-    stream = encode(text, model, args.threshold, args.seed, args.share)
+    stream = encode(text, model, args.threshold, args.seed, args.share, args.defects)
     print(f"слов: {len(stream.split())}, знаков: {len(render(stream))}")
     print(render(stream)[:300])
     if args.out:
