@@ -53,7 +53,7 @@ KNOWN = {
                                        "simon_plants.txt", "tractatus_titles.tsv",
                                        "botanical_list.json", "v101_alphabet.tsv",
                                        "plant_identifications.tsv", "vatne_names.tsv",
-                                       "vatne_alphabet.tsv", "vatne_transliteration.tsv", "README.md"},
+                                       "vatne_alphabet.tsv", "vatne_transliteration.tsv", "nuovo_metodo.tsv", "README.md"},
     os.path.join("data", "corpora"): {"surzhyk.txt"},
     os.path.join("data", "notes"): {"summa_perfectionis.md"},
 }

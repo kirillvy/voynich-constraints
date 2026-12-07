@@ -45,3 +45,11 @@ Tucker & Talbert 2013 (37, HerbalGram 100) и `botanical_list.json`. Колон�
 нужные для слогов словаря (`ch → 1`, `sh → 2`, `iin → m`, `qo → 4o`). Редкие
 варианты одного знака не нужны: они различают почерк, а не слог. Сборка слогов —
 `scripts/analysis/annotations/v101_map.py` → `results/numbers/rebase/v101_map.md`.
+
+## Печатные страницы «Nuovo metodo» (`nuovo_metodo.tsv`)
+
+`folio, author, title, note` — что за текст на отсканированных печатных страницах
+(не растительные отождествления). 10 фолио: Canones universales (Псевдо-Мезуэ /
+Мезуэ), De simplicium medicamentorum (Гален), Antidotarium (Разес), фрагменты.
+`f12v` — текст есть, имени не видно. Сделано по текстовому слою PDF (AmFu 000633251);
+если есть факсимиле, сверяются четыре строки — `f9r`, `f12v`, `f17r`, `f18r`.
