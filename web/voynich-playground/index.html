@@ -20,13 +20,19 @@
 </header>
 
 <main>
-  <section class="card">
+  <div class="col">
+<section class="card">
     <h2 data-ru="Пресеты" data-en="Presets">Пресеты</h2>
     <div id="presets" class="presets"></div>
     <p id="preset-note" class="hint"></p>
   </section>
-
-  <section class="card">
+<section class="card">
+    <h2 data-ru="Сэмпл" data-en="Sample">Сэмпл</h2>
+    <pre id="sample">—</pre>
+  </section>
+  </div>
+  <div class="col">
+<section class="card">
     <h2 data-ru="Механизм" data-en="Mechanism">Механизм</h2>
     <div class="grid">
       <label><span data-ru="Модель" data-en="Model">Модель</span>
@@ -67,13 +73,7 @@
     </div>
     <button id="run" type="button" data-ru="Запустить" data-en="Run" disabled>Запустить</button>
   </section>
-
-  <section class="card">
-    <h2 data-ru="Сэмпл" data-en="Sample">Сэмпл</h2>
-    <pre id="sample">—</pre>
-  </section>
-
-  <section class="card">
+<section class="card">
     <h2 data-ru="Числа" data-en="Numbers">Числа</h2>
     <table id="metrics">
       <thead><tr>
@@ -86,8 +86,8 @@
       <tbody></tbody>
     </table>
   </section>
-
-  <section class="card" id="enc-card">
+  </div>
+<section class="card" id="enc-card">
     <h2 data-ru="Закодировать свой текст" data-en="Encode your own text">Закодировать свой текст</h2>
     <p class="hint" data-ru="Арифметический кодировщик: текст едет в битах через модель рукописи, поток читается обратно без потерь."
        data-en="Arithmetic encoder: the text travels as bits through the manuscript model; the stream decodes losslessly."></p>
