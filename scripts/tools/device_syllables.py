@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import pathlib
 
 from scripts import REPO
@@ -16,6 +17,14 @@ from scripts.lib.out import corpus
 from scripts.mechanisms.generators import syllable_table as ST
 
 OUT = pathlib.Path(REPO) / "data" / "device" / "syllables"
+
+
+def weight(pair: tuple[str, str], count: int) -> int:
+    """Частота пары: >100 — как есть, редкие — детерминированный шум 0…100."""
+    if count > 100:
+        return count
+    digest = hashlib.md5(f"{pair[0]}|{pair[1]}".encode()).hexdigest()
+    return int(digest[:8], 16) % 101
 
 
 def write(name: str, head: tuple[str, ...], rows: list[tuple]) -> None:
@@ -46,7 +55,10 @@ def main() -> int:
     write(
         "inner.tsv",
         ("prev", "next", "count"),
-        [(a, b, n) for (a, b), n in sorted(tb.inner.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1]))],
+        [
+            (a, b, weight((a, b), n))
+            for (a, b), n in sorted(tb.inner.items(), key=lambda kv: (-kv[1], kv[0][0], kv[0][1]))
+        ],
     )
     write(
         "boundary.tsv",
