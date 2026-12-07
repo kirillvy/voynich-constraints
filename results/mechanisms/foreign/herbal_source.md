@@ -43,4 +43,4 @@ da,ckhy.ckhockhy.shy.dksheey.cthy.kotchody.dal
 наш код почти не даёт «пустых» слов из одного знака.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.herbal.herbal_source` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Дата:* `2026-12-04T12:00:12+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.herbal.herbal_source` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

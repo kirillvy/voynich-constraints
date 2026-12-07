@@ -10,4 +10,4 @@
 Травник покрывает около четверти статей Трактата и около шестой части его текста: статья вдвое короче. Это согласуется с сокращённым каталогом, а не с копией Трактата.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.codes.catalog.catalog_density` · *HEAD:* `a8d211459c251639d49d9ed0dc87b1aa7f3ea598` · *Дата:* `2026-12-03T17:34:00+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.catalog.catalog_density` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

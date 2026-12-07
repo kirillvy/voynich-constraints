@@ -21,4 +21,4 @@
 в таблицах. На рукописи покрытие ниже: подписи и редкие формы вне таблиц.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.control.parse_back` · *HEAD:* `d649befc0bed0193b973a3aa5438e7d28badbb04` · *Дата:* `2026-12-04T12:52:01+03:00`
+*Команда:* `./run -m scripts.experiments.cribs.control.parse_back` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

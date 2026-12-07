@@ -64,4 +64,4 @@
 Типы совпадают при вставках ≈0.08; гапакс — при ≈0.00.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.generators.constructor_rate` · *HEAD:* `d7b0f0c4c3ebfeae536f2e5ee12de8cc16935436` · *Дата:* `2026-12-04T08:56:49+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.generators.constructor_rate` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

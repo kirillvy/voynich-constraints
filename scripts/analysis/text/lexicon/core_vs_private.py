@@ -4,7 +4,7 @@
 считаем длину, позиции (края строки, начало абзаца), начало на o/q,
 конец на dy/m, чтобы видеть, устойчив ли профиль слоёв.
 
-Запуск: ./run -m scripts.analysis.text.lexicon.lexicon.core_vs_private
+Запуск: ./run -m scripts.analysis.text.lexicon.core_vs_private
 """
 import collections
 import json

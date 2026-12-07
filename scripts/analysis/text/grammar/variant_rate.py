@@ -11,7 +11,7 @@ import json
 import re
 
 from scripts.analysis.text.labels import herbal_volume as hv
-from scripts.analysis.text.lexicon.lexicon.common_names import norm
+from scripts.analysis.text.lexicon.common_names import norm
 from scripts.lib.out import corpora
 from scripts.lib.out import corpus as C
 from scripts.lib.out import results as R

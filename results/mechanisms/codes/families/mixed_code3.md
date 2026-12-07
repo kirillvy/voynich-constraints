@@ -31,4 +31,4 @@
 Ближе всего: p=0.97, extra=1, q=0.03, вне 9.75 полуширины.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.mixed_code3` · *HEAD:* `4ada33d801b12c985bc6beb26882462bc98bd48b` · *Дата:* `2026-12-03T22:38:37+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.mixed_code3` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

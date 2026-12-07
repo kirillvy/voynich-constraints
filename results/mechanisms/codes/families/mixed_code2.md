@@ -34,4 +34,4 @@
 Ближе всего: p=0.95, hp=0.0, q=0.02, вне 8.44 полуширины.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.mixed_code2` · *HEAD:* `49db290c56dd3857190ea8ec9b1260a74c6d57a0` · *Дата:* `2026-12-03T22:36:58+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.mixed_code2` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

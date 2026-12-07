@@ -20,15 +20,15 @@
 
 | основа | типов |
 |---|---|
-| che | 12 |
-| sh | 12 |
 | ch | 12 |
 | she | 12 |
+| sh | 12 |
+| che | 12 |
 | d | 11 |
 | cth | 11 |
-| kch | 11 |
 | qok | 11 |
-| ych | 10 |
+| kch | 11 |
+| ok | 10 |
 | s | 10 |
 
 Примеры:
@@ -46,14 +46,14 @@
 
 Самые продуктивные основы:
 
-- `che` → 12 окончаний: al, am, ar, dy, es, ey, ky, od, ol, om, or, os
-- `sh` → 12 окончаний: al, am, ar, dy, es, ey, ky, od, ol, om, or, os
 - `ch` → 12 окончаний: al, am, ar, dy, es, ey, ky, od, ol, om, or, os
 - `she` → 12 окончаний: al, am, ar, dy, es, ey, ky, od, ol, om, or, os
+- `sh` → 12 окончаний: al, am, ar, dy, es, ey, ky, od, ol, om, or, os
+- `che` → 12 окончаний: al, am, ar, dy, es, ey, ky, od, ol, om, or, os
 - `d` → 11 окончаний: al, am, ar, dy, ey, ky, ly, od, ol, om, or
 - `cth` → 11 окончаний: al, am, ar, dy, ey, hy, od, ol, om, or, os
 
 Длина основы: 4–6 глифов (пик 5). Глифы в основах: o 1223, h 1131, c 1083, e 773, a 550, k 548, d 456, t 447.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.generators.stem_suffix` · *HEAD:* `f3d8e041ebd7098bf847913e0b1be0303ad374e3` · *Дата:* `2026-12-03T23:55:39+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.generators.stem_suffix` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

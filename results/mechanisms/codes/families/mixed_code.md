@@ -27,4 +27,4 @@
 Ближе всего: p=0.9, q=0.0, вне 10.15 полуширины.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.mixed_code` · *HEAD:* `484924dac87571ffaf86de50f84d2264f6171b7d` · *Дата:* `2026-12-03T22:35:47+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.mixed_code` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

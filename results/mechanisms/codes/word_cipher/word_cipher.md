@@ -51,4 +51,4 @@
 | nux | okol |
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.word_cipher` · *HEAD:* `cb6b937005a6f2caf7c47e3420a6156cfef43594` · *Дата:* `2026-12-04T11:15:58+03:00`
+*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.word_cipher` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

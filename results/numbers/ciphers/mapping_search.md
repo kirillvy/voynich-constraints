@@ -8,4 +8,4 @@
 Согласованной замены не находится: результат не отличается от контроля. Зачины травника не являются заменами имён Трактата один к одному.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.control.mapping_search` · *HEAD:* `b2ee0d3a6e48cccc651f9b0d68871081954cd9de` · *Дата:* `2026-12-03T17:18:22+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.control.mapping_search` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

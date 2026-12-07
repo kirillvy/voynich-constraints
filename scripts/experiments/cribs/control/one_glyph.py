@@ -12,7 +12,7 @@ import re
 import statistics
 
 from scripts.analysis.text.labels import herbal_volume as hv
-from scripts.analysis.text.lexicon.lexicon.common_names import norm
+from scripts.analysis.text.lexicon.common_names import norm
 from scripts.corpora import emlap_lemmas  # noqa: F401  (общий вход данных)
 from scripts.lib.out import corpora
 from scripts.lib.out import corpus as C

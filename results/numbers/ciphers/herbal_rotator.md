@@ -26,4 +26,4 @@
 Вне коридора канона: подобрано — 3 из 7, без подбора — 6 из 7.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.herbal.herbal_rotator` · *HEAD:* `8deb449032bad2bf9a87215f80d9325ced0b7170` · *Дата:* `2026-12-03T16:55:26+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.herbal.herbal_rotator` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

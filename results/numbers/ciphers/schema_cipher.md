@@ -35,4 +35,4 @@ agarico agaricus calidus siccus secundo gradu agaricus fungus crescens radicem a
 Лучший вариант — «замена, режим plus1»: вне ядра 2 из 7 (hapax, length). Телеграфный вход сам по себе числами рукопись не объясняет; главный блок — длина: наши коды дают 6,3–6,4 знака на слово против 4,98 у рукописи, а режим letter сдувает словарь (1 110 типов на 30 000 слов вместо 7 045). Чтобы длина сошлась, коды должны быть короче или несколько кодов сливаться в один знак — это уже не подстановка, а сжатие.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.schema_cipher` · *HEAD:* `e8ecb684e8a18978ecafd173d91ac848bd0f009a` · *Дата:* `2026-12-03T16:38:17+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.schema_cipher` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

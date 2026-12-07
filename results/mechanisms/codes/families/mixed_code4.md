@@ -36,4 +36,4 @@
 Статус: подгонка (варианты слова добавляют типы); это не объяснение.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.mixed_code4` · *HEAD:* `4ada33d801b12c985bc6beb26882462bc98bd48b` · *Дата:* `2026-12-03T22:38:37+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.schemes.mixed_code4` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

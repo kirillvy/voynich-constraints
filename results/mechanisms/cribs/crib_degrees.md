@@ -78,4 +78,4 @@ prefix2 по страницам 8–26, suffix2 9–20, а 30 выборок и�
    только вместе с внешней парой «название ↔ подпись» из другого источника.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.control.crib_degrees` · *HEAD:* `777e52f5170dcd62d0a946ada571cd774ec9c5cf` · *Дата:* `2026-12-03T12:10:39+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.control.crib_degrees` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

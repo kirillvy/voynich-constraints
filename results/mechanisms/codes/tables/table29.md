@@ -23,4 +23,4 @@
 Шифр при этом остаётся необратимым без ключа: знак не содержит слога.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.codes.tables.table29` · *HEAD:* `4dd0af1e22db7d068e175703eeb9f3c948dc6129` · *Дата:* `2026-12-04T12:00:12+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.tables.table29` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`

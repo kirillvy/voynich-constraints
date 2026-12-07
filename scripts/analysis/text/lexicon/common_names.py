@@ -5,7 +5,7 @@
 j→i, снятие латинских окончаний; совпадением считается равная основа
 или основа-префикс длиной ≥4.
 
-Запуск: ./run -m scripts.analysis.text.lexicon.lexicon.common_names
+Запуск: ./run -m scripts.analysis.text.lexicon.common_names
 """
 import csv
 import re

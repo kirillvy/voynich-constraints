@@ -8,4 +8,4 @@
 Причина: «тесные» слова — редкие длинные формы, чей паттерн повторов подходит случайно. `chdyshdy` (1 кандидат: tremorem) и `checkedy` (1: marmoris) несовместимы уже между собой: `ch` → `t` против `ch` → `m`. Это не криб, а ложная теснота.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.cribs.codes.tables.tight_csp` · *HEAD:* `40a7f99972d3d701332e9a4dd32d93aa2d7c9aef` · *Дата:* `2026-12-03T23:29:25+03:00` · *Восстановлено:* по git
+*Команда:* `./run -m scripts.experiments.cribs.codes.tables.tight_csp` · *HEAD:* `e8a6beb4de2e1a55f4d0f655efe80855d2a7f7c2` · *Дата:* `2026-12-07T00:07:28+03:00`
