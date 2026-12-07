@@ -161,8 +161,11 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--subset", default="", help="merged — схлопнутый набор 64×64")
     ap.add_argument("--no-eow", action="store_true", help="не добавлять столбец конца слова")
+    ap.add_argument("--min-count", type=int, default=1, help="отбросить переходы реже N раз")
     args = ap.parse_args(argv)
     units, m, _starts, eow = load(args.subset)
+    if args.min_count > 1:
+        m = np.where(m >= args.min_count, m, 0)
     if not args.no_eow:
         units = units + ["·"]             # · = конец слова
         m = np.hstack([m, eow[:, None]])
@@ -175,7 +178,8 @@ def main(argv: list[str] | None = None) -> None:
     hot = sorted(((m[i, j], units[i], units[j]) for i in range(m.shape[0]) for j in range(m.shape[1]) if m[i, j]), reverse=True)[:12]
     print("горячие:", ", ".join(f"{a}→{b} {v:.0f}" for v, a, b in hot))
     if args.write:
-        name = "syllable_matrix" + (f"_{args.subset}" if args.subset else "") + ".svg"
+        name = ("syllable_matrix" + (f"_{args.subset}" if args.subset else "")
+                + (f"_min{args.min_count}" if args.min_count > 1 else "") + ".svg")
         fig = pathlib.Path(REPO) / "results" / "figures" / name
         fig.parent.mkdir(parents=True, exist_ok=True)
         svg(units, m, rows, cols, labels, fig)
