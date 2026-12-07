@@ -17,6 +17,7 @@ import csv
 import pathlib
 
 import numpy as np
+import math
 
 from scripts import REPO
 from scripts.lib.out import device
@@ -116,7 +117,10 @@ def corner_order(m: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, int
 
 
 def color(v: float) -> str:
-    v = max(0.0, min(1.0, v)) ** 0.5
+    v = max(0.0, min(1.0, v))
+    if v < 0.005:
+        return "#f7f7fa"                      # пыль: <0,5% в строке
+    v = math.log1p(9.0 * v) / math.log(10.0)  # лог: видны и слабые переходы
     pos = v * (len(PALETTE) - 1)
     i = min(int(pos), len(PALETTE) - 2)
     t = pos - i
@@ -155,11 +159,13 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args(argv)
     units, m, _starts, eow = load()
+    units = units + ["·"]                 # · = конец слова
+    m = np.hstack([m, eow[:, None]])
     rows, cols, labels, k = corner_order(m)
     nnz = float((m > 0).mean())
     tot = m.sum()
     top3 = float(np.sort(m.sum(axis=0))[-3:].sum() / tot)
-    print(f"слогов {len(units)}, горячих целей {k}, заполнено {nnz:.1%} ячеек, топ-3 столбца {top3:.0%}")
+    print(f"слогов {len(units) - 1} (+ конец слова), заполнено {nnz:.1%} ячеек, топ-3 столбца {top3:.0%}")
     for c in range(k):
         idx = np.where(labels == c)[0]
         if len(idx) < 2:
@@ -168,7 +174,7 @@ def main(argv: list[str] | None = None) -> None:
         top = ", ".join(units[i] for i in idx[:8])
         print(f"  → {units[int(np.argmax(m[idx].sum(axis=0)))]}: {len(idx)} строк; "
               f"конец слова {share_eow:.0%}; {top}")
-    hot = sorted(((m[i, j], units[i], units[j]) for i in range(len(units)) for j in range(len(units)) if m[i, j]), reverse=True)[:12]
+    hot = sorted(((m[i, j], units[i], units[j]) for i in range(m.shape[0]) for j in range(m.shape[1]) if m[i, j]), reverse=True)[:12]
     print("горячие:", ", ".join(f"{a}→{b} {v:.0f}" for v, a, b in hot))
     if args.write:
         fig = pathlib.Path(REPO) / "results" / "figures" / "syllable_matrix.svg"
