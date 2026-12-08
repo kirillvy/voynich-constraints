@@ -10,6 +10,7 @@
 
 Фальсификация: гапакс не растёт или стык уходит выше 0,241.
 """
+import argparse
 import collections
 import random
 
@@ -90,7 +91,87 @@ def generate(tb, stem, tail, end, q: float, seed: int = SEED) -> list[str]:
     return out
 
 
+def split_pages():
+    """Две половины страниц: чётные и нечётные по порядку рукописи."""
+    pages = {}
+    for r in corpus.manuscript_records():
+        if r["line_type"] == "paragraph":
+            pages.setdefault(r["page_id"], []).extend(r["tokens"])
+    ids = sorted(pages)
+    return [w for i in ids[0::2] for w in pages[i]], [w for i in ids[1::2] for w in pages[i]]
+
+
+def holdout(argv=None) -> int:
+    """Отложенная половина: таблицы из одной половины, сравнение с другой."""
+    units = list(S.learned_units())
+    a, b = split_pages()
+    rows = []
+    for name, train, test in (("чёт→нечёт", a, b), ("нечёт→чёт", b, a)):
+        tb = ST.Tables(train)
+        stem, tail, end = tables(train, units)
+        w = generate(tb, stem, tail, end, 0.0)
+        m = M.metrics([T.to_glyphs(x) for x in w])
+        mtest = M.metrics([T.to_glyphs(x) for x in test])
+        hits = [k for k in C.CORE_BAND if C.CORE_BAND[k][0] <= m[k] <= C.CORE_BAND[k][1]]
+        near = [k for k in C.CORE_BAND if abs(m[k] - mtest[k]) <= 0.15]
+        rows.append((name, len(hits), m, mtest, near))
+        print(f"{name}: канон {len(hits)}/7 | к своей половине {len(near)}/7 | "
+              f"гапакс {m['hapax']:.1f}/{mtest['hapax']:.1f} "
+              f"длина {m['length']:.2f}/{mtest['length']:.2f} "
+              f"h2 {m['h2']:.2f}/{mtest['h2']:.2f} стык {m['boundary']:.3f}/{mtest['boundary']:.3f}")
+    body = ["| обучение→проверка | в коридоре канона | к метрикам половины | гапакс | длина | h2 | стык |",
+            "|---|---|---|---|---|---|---|"]
+    for name, hits, m, mtest, near in rows:
+        body.append(f"| {name} | {hits}/7 | {len(near)}/7 | {m['hapax']:.1f} / {mtest['hapax']:.1f} | "
+                    f"{m['length']:.2f} / {mtest['length']:.2f} | {m['h2']:.2f} / {mtest['h2']:.2f} | "
+                    f"{m['boundary']:.3f} / {mtest['boundary']:.3f} |")
+    record = f"""# Хвосты: отложенная половина страниц
+
+## Вопрос
+
+Держится ли `q0` (слоги + окончание по классу), если таблицы построены на одной
+половине страниц, а меряем на выпущенном тексте.
+
+## Предсказание
+
+Если класс→окончание — настоящее правило словообразования, а не подгонка,
+генератор с таблицами из половины A даст на отложенной половине B те же числа,
+что и на каноне (7 из 7), и близкие к метрикам самой половины B.
+
+## Фальсификация
+
+Числа съезжают: гапакс или длина вне коридора, стык падает/растёт в 2 раза —
+значит, таблица описывает конкретные слова, а не правило.
+
+## Статус
+
+наблюдение
+
+## Что сделано
+
+`scripts/experiments/classes/tail_matrix.py --holdout`: страницы делятся на
+чётные и нечётные; слоговые таблицы, классы и окончания строятся только на
+обучающей половине; генерируется 30 000 слов; меряются оба направления.
+
+## Числа
+
+{chr(10).join(body)}
+
+## Итог
+
+См. выше: сравнение с каноном и с метриками отложенной половины.
+"""
+    results.write(results.DEVICE, "tail_matrix_holdout.md", record)
+    print("запись: results/device/tail_matrix_holdout.md")
+    return 0
+
+
 def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--holdout", action="store_true", help="только проверка на отложенной половине")
+    args = ap.parse_args(argv)
+    if args.holdout:
+        return holdout()
     words = corpus.manuscript()
     units = list(S.learned_units())
     tb = ST.Tables(words)
