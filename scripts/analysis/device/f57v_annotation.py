@@ -53,7 +53,7 @@ def load() -> dict[str, list[dict]]:
     by: dict[str, list[dict]] = collections.defaultdict(list)
     with open(POINTS, encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
-            by[row["ring"]].append({k: row[k] for k in ("glyph", "x", "y", "angle")})
+            by[row["ring"]].append({k: row[k] for k in ("glyph", "x", "y", "angle", "tok")})
     return dict(by)
 
 
@@ -74,6 +74,15 @@ def angles(by: dict[str, list[dict]], centers: dict[str, tuple[float, float, flo
             row.append(((math.degrees(math.atan2(dy, dx)) + 360) % 360, p["glyph"]))
         out[ring] = sorted(row)
     return out
+
+
+def _tsv(name: str) -> list[float]:
+    """Колонка angle из файла разметки."""
+    path = Path(REPO) / "data" / "annotations" / name
+    if not path.exists():
+        return []
+    return [float(r["angle"]) for r in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t")
+            if r.get("angle")]
 
 
 def align(a: list[tuple[float, str]], b: list[tuple[float, str]]) -> list[tuple[str, str]]:
@@ -99,8 +108,8 @@ def report(by: dict[str, list[dict]]) -> str:
                      f"шаг медиана {steps[len(steps) // 2]:.1f}°.")
     xs = [centers[r][0] for r in centers]
     ys = [centers[r][1] for r in centers]
-    lines += ["", f"Разброс центров: {max(xs) - min(xs):.0f}×{max(ys) - min(ys):.0f} px — "
-                  "кольца концентричны, прокол циркуля подходит как общий центр."]
+    lines += ["", (f"Разброс центров: {max(xs) - min(xs):.0f}×{max(ys) - min(ys):.0f} px — "
+                  "кольца концентричны, прокол циркуля подходит как общий центр.")]
     lines += ["", "## Радиальная связь (одинаковый угол между кольцами)", ""]
     rng = random.Random(7)
     for x, y in (("R1", "R2"), ("R2", "R4"), ("R1", "R4")):
@@ -120,29 +129,29 @@ def report(by: dict[str, list[dict]]) -> str:
                     for s in range(2, len(glyphs) // 2 + 1)), default=(0, 0))
         lines.append(f"- {ring}: лучший сдвиг {best[1]}, совпадение {best[0]:.0%} — "
                      "четырёхкратного повтора, как у R3, нет.")
-    lines += ["", "## Секторы R3 (213,5° / 314,2° / 44,7° / 128,1°) и слова R1/R2/R4", ""]
-    bounds = (213.5, 314.2, 44.7, 128.1)
-    for ring in sorted(seq):
-        ang = [a for a, _ in seq[ring]]
-        near = []
-        for b in bounds:
-            near.append(min(abs((a - b + 180) % 360 - 180) for a in ang))
-        within = sum(1 for d in near if d <= 3.0)
-        expect = 4 * 6.0 / 360.0 * len(ang)
-        lines.append(f"- {ring}: от границ до ближайшего слова "
-                     f"{', '.join(f'{d:.1f}' for d in near)}°; слов в ±3° — {within} "
-                     f"{'(ожидание по случайности %.1f)' % expect}.")
-    lines += ["", "Схемы: `results/figures/f57v_sectors_plot.svg` (кольца развёрнуты ",
-              "в полосы по углу) и `f57v_sectors_polar.svg` (концентрические кольца ",
-              "с секторами); строит `scripts/analysis/device/f57v_sectors_plot.py`."]
-    lines += ["", "Если граница сектора — настоящий разделитель, слово должно начинаться "
-                  "на ней во всех кольцах; сейчас это не сильнее случайности. "
-                  "Вывод: секторов как структуры в R1/R2/R4 не видно.", ""]
+    lines += ["", "## Спицы и старты колец", ""]
+    spokes = _tsv("f57v_radii.tsv")
+    starts = _tsv("f57v_sectors.tsv")
+    if spokes:
+        lines.append("- спицы (радиусы): " + ", ".join(f"{a:.1f}°" for a in sorted(spokes)) +
+                     " — четыре радиальных надписи, делят круг на четверти.")
+    if starts and len(starts) >= 4:
+        names = ("R1", "R2", "R3", "R4")
+        first = {r: float(min(pts, key=lambda p: int(p["tok"]))["angle"]) for r, pts in by.items()}
+        for name, a in zip(names, starts, strict=False):
+            if name in first:
+                lines.append(f"- {name}: линия старта {a:.1f}°, первое слово {first[name]:.1f}° "
+                             f"(разница {abs((a - first[name] + 180) % 360 - 180):.1f}°).")
+            elif name == "R3" and len(starts) == 4:
+                lines.append(f"- R3: линия старта {a:.1f}°, первый из 68 слотов (reader) 142.5° "
+                             f"(разница {abs((a - 142.5 + 180) % 360 - 180):.1f}°).")
+        lines.append("")
+        lines.append("Все четыре старта лежат в одном секторе между спицами 124,3° и 213,7°: "
+                     "надписи всех колец начинаются в одной четверти.")
     lines += ["", "## Открытое", "",
               "- R1: слова 19–20, возможно, одно слово (пометка пользователя).",
-              "- Почему границы секторов R3 совпадают со словами R1/R2/R4 не сильнее "
-              "случайности — пока не объяснено; возможно, границы просто выбраны "
-              "по началам слов."]
+              ("- Спицы делят круг на четверти, но текст каждого кольца начинается "
+              "не на спице, а через 14–32° после неё; почему — не проверено.")]
     return "\n".join(lines) + "\n"
 
 

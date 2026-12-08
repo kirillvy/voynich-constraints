@@ -22,23 +22,29 @@ POINTS = Path(REPO) / "data" / "annotations" / "f57v_points3.tsv"
 SLOTS = Path(REPO) / "data" / "external" / "f57v_addressed_tokens.tsv"
 OUT = Path(REPO) / "results" / "figures" / "f57v_sectors_plot.svg"
 POLAR = Path(REPO) / "results" / "figures" / "f57v_sectors_polar.svg"
-SECT = Path(REPO) / "data" / "annotations" / "f57v_sectors.tsv"
+SECT = Path(REPO) / "data" / "annotations" / "f57v_sectors.tsv"  # старты колец
+SPOKES = Path(REPO) / "data" / "annotations" / "f57v_radii.tsv"  # спицы (радиусы)
 BOUNDS = (213.5, 314.2, 44.7, 128.1)  # запасные: из слотов R3
 W, X0, X1, BAND, TOP = 1500, 60, 1440, 170, 40
 FONT = "'Voynich EVA','VoynichEVA','Voynich Unicode',serif"
 
 
+def _angles(path: Path) -> list[float]:
+    """Углы из TSV в порядке файла."""
+    if not path.exists():
+        return []
+    return [float(r["angle"]) for r in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t")
+            if r.get("angle")]
+
+
 def bounds() -> tuple[float, ...]:
-    """Границы секторов: ручная разметка, если есть, иначе из слотов R3."""
-    if SECT.exists():
-        vals = []
-        with open(SECT, encoding="utf-8") as fh:
-            for row in csv.DictReader(fh, delimiter="\t"):
-                if row.get("angle"):
-                    vals.append(float(row["angle"]))
-        if len(vals) >= 2:
-            return tuple(sorted(vals))
-    return BOUNDS
+    """Спицы (радиусы) — если размечены; иначе реконструкция из слотов R3."""
+    return tuple(sorted(_angles(SPOKES))) or BOUNDS
+
+
+def starts() -> list[float]:
+    """Углы начал текста: R1, R2, R3, R4 — порядок кликов в ноутбуке."""
+    return _angles(SECT)
 
 
 def words() -> dict[str, list[tuple[float, str]]]:
@@ -73,6 +79,7 @@ def draw(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float, 
         return X0 + a / 360 * (X1 - X0)
 
     sb = list(bounds())
+    st = starts()
     for i, (a, b) in enumerate(zip(sb, sb[1:] + [sb[0] + 360])):
         if i % 2:
             el.append(f'<rect x="{x_of(a):.0f}" y="26" width="{x_of(b) - x_of(a):.0f}" '
@@ -82,6 +89,14 @@ def draw(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float, 
         el.append(f'<line x1="{x:.0f}" y1="26" x2="{x:.0f}" y2="{4 * BAND + 50}" '
                   'stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>')
         el.append(f'<text x="{x + 3:.0f}" y="20" font-size="12" fill="#c0392b">{b:.0f}°</text>')
+    st = starts()
+    for i, b in enumerate(st):
+        x = x_of(b)
+        y = TOP + i * BAND + 70
+        el.append(f'<line x1="{x:.0f}" y1="{y - 26}" x2="{x:.0f}" y2="{y + 26}" '
+                  'stroke="#1b7f3b" stroke-width="2"/>')
+        el.append(f'<text x="{x + 3:.0f}" y="{y - 30}" font-size="10" fill="#1b7f3b">'
+                  f'старт {b:.0f}°</text>')
 
     order = (("R1", "R1 — внутреннее"), ("R2", "R2"),
              ("R3", "R3 — 68 слотов (reader)"), ("R4", "R4 — внешнее"))
@@ -121,6 +136,7 @@ def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float,
         return cx + r * k * math.cos(t), cy - r * k * math.sin(t)
 
     sb = list(bounds())
+    st = starts()
     for i, (a, b) in enumerate(zip(sb, sb[1:] + [sb[0] + 360])):
         if i % 2:
             p1, p2 = pt(420, a), pt(420, b)
@@ -132,6 +148,13 @@ def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float,
         p = pt(420, b)
         el.append(f'<line x1="{cx}" y1="{cy}" x2="{p[0]:.0f}" y2="{p[1]:.0f}" '
                   'stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>')
+    for i, ring in enumerate(("R1", "R2", "R3", "R4")):
+        if i >= len(st):
+            break
+        r0 = rad[ring]
+        p1, p2 = pt(r0 - 10, st[i]), pt(r0 + 10, st[i])
+        el.append(f'<line x1="{p1[0]:.0f}" y1="{p1[1]:.0f}" x2="{p2[0]:.0f}" y2="{p2[1]:.0f}" '
+                  'stroke="#1b7f3b" stroke-width="2.4"/>')
     for ring, r in rad.items():
         el.append(f'<circle cx="{cx}" cy="{cy}" r="{r * k:.0f}" fill="none" stroke="#bbb"/>')
         el.append(f'<text x="{cx - r * k - 6:.0f}" y="{cy + 4:.0f}" font-size="11" fill="#666" '
