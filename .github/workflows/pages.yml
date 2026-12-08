@@ -31,7 +31,7 @@ jobs:
           # карта словаря: страницы и данные рядом, html тянет word_map.json
           cp results/structure/figures/word_map.en.html site/index.html
           cp results/structure/figures/word_map.html site/ru.html
-          cp results/structure/word_map.json site/word_map.json
+          cp results/structure/figures/word_map.json site/word_map.json
       - name: Опубликовать в gh-pages
         uses: peaceiris/actions-gh-pages@v4
         with:
