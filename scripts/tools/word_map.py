@@ -72,7 +72,7 @@ def main():
     data = [[w, [[s, n] for s, n in sorted(d.items())]]
             for w, d in sorted(words.items())]
     js = {"sections": ORDER, "words": data}
-    (pathlib.Path(REPO) / "results" / "structure" / "word_map.json").write_text(
+    (pathlib.Path(REPO) / "results" / "structure" / "figures" / "word_map.json").write_text(
         json.dumps(js, ensure_ascii=False), encoding="utf-8")
     page = (TEMPLATE
             .replace("__TEXTS__", json.dumps(TEXTS, ensure_ascii=False))
