@@ -1,7 +1,8 @@
-"""Heatmap таблицы «класс стема × хвост» (1–2 буквы), с сортировкой.
+"""Heatmaps таблицы «класс стема × хвост» — все три версии.
 
-Строки сгруппированы по самому частому хвосту (внутри — по массе),
-столбцы — по суммарной частоте. Цвет — доля в строке (лог-шкала).
+Строит три рисунка: хвосты в одну букву, в две и общий (1–2). Строки
+сгруппированы по главному хвосту (внутри — по массе), столбцы — по частоте.
+Справа — масса строки в лог-шкале: видно, насколько быстро падают классы.
 
 Запуск: ./run -m scripts.analysis.device.allomorph_heatmap --write
 """
@@ -10,7 +11,11 @@ import pathlib
 
 import numpy as np
 
-TABLE = pathlib.Path("results/device/allomorph/class_x_tail_all_wide.tsv")
+TABLES = {
+    "one": ("results/device/allomorph/class_x_tail_wide.tsv", "однобуквенные хвосты"),
+    "two": ("results/device/allomorph/class_x_tail2_wide.tsv", "двухбуквенные хвосты"),
+    "all": ("results/device/allomorph/class_x_tail_all_wide.tsv", "хвосты 1–2 буквы"),
+}
 OUT = pathlib.Path("results/figures")
 PALETTE = ["#f7f7fa", "#e6e6f0", "#cfcfe3", "#b3b3d4", "#9292c2", "#6f6fae", "#4b4b97", "#2a2a7d", "#0b0b5e"]
 
@@ -26,8 +31,7 @@ def color(v: float) -> str:
 def load(path):
     lines = path.read_text().splitlines()
     head = lines[0].split("\t")
-    tails, classes = head[1:-1], []
-    rows = []
+    tails, classes, rows = head[1:-1], [], []
     for line in lines[1:]:
         cells = line.split("\t")
         rows.append(cells)
@@ -36,40 +40,37 @@ def load(path):
     return classes, tails, m
 
 
-def main(argv=None) -> int:
-    classes, tails, m = load(TABLE)
-    if len(classes) > 40:
-        keep = np.argsort(-m.sum(axis=1))[:40]
-        classes = [classes[i] for i in keep]
-        m = m[keep]
+def draw(classes, tails, m, title, path):
+    keep = [i for i in range(len(classes)) if m[i].sum() > 0]
+    classes = [classes[i] for i in keep]
+    m = m[keep]
     cols = np.argsort(-m.sum(axis=0))
-    # строки группируются по своему главному хвосту, чтобы одинаковые классы шли рядом
     hot = np.array([int(cols.tolist().index(i)) for i in np.argmax(m[:, cols], axis=1)])
     rows = np.lexsort((-m.sum(axis=1), hot))
     m, classes = m[rows][:, cols], [classes[i] for i in rows]
     tails = [tails[i] for i in cols]
-
     share = m / np.maximum(m.sum(axis=1, keepdims=True), 1)
-    cw, ch = 34, 26
-    left, top = 96, 96
-    w, h = left + cw * len(tails) + 40, top + ch * len(classes) + 60
+
+    cw, ch, left, top, pad = 44, 26, 96, 96, 150
+    w, h = left + cw * len(tails) + pad + 40, top + ch * len(classes) + 50
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        (
-            '<text x="24" y="28" font-family="Helvetica" font-size="19" font-weight="bold">'
-            "Алломорфы: класс стема × хвост</text>"
-        ),
-        (
-            '<text x="24" y="48" font-family="Helvetica" font-size="12" fill="#666">'
-            "цвет — доля хвоста в строке (лог); строки сгруппированы по главному хвосту</text>"
-        ),
+        (f'<text x="24" y="28" font-family="Helvetica" font-size="19" font-weight="bold">{title}</text>'),
+        ('<text x="24" y="48" font-family="Helvetica" font-size="12" fill="#666">'
+         "цвет — доля хвоста в строке (лог); строки — по главному хвосту; справа — масса строки (лог)</text>"),
     ]
     for j, t in enumerate(tails):
-        out.append(f'<text x="{left + j * cw + cw / 2}" y="{top - 8}" font-size="10" '
-                   f'text-anchor="end" transform="rotate(-60 {left + j * cw + cw / 2} {top - 8})">{t}</text>')
+        out.append(f'<text x="{left + j * cw + cw / 2}" y="{top - 12}" font-size="10" '
+                   f'text-anchor="end" transform="rotate(-60 {left + j * cw + cw / 2} {top - 12})">{t}</text>')
     for i, c in enumerate(classes):
-        out.append(f'<text x="{left - 8}" y="{top + i * ch + ch * 0.7}" font-size="11" text-anchor="end">{c}</text>')
+        y = top + i * ch + ch * 0.72
+        out.append(f'<text x="{left - 8}" y="{y}" font-size="11" text-anchor="end">{c}</text>')
+        mass = m[i].sum()
+        bar = 0 if mass <= 0 else min(1.0, math.log10(1 + mass) / math.log10(1 + m.max()))
+        out.append(f'<rect x="{left + cw * len(tails) + 16}" y="{top + i * ch + 4}" '
+                   f'width="{max(1.5, bar * 100):.1f}" height="{ch - 8}" fill="#6f6fae" opacity="0.65"/>')
+        out.append(f'<text x="{left + cw * len(tails) + 122}" y="{y}" font-size="9" fill="#666">{int(mass)}</text>')
     for i in range(len(classes)):
         for j in range(len(tails)):
             v = share[i][j]
@@ -78,13 +79,18 @@ def main(argv=None) -> int:
             out.append(f'<rect x="{left + j * cw}" y="{top + i * ch}" width="{cw - 2}" height="{ch - 2}" '
                        f'fill="{color(v)}"><title>{classes[i]} → {tails[j]}: {int(m[i][j])}</title></rect>')
     out.append("</svg>")
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "allomorph_heatmap.svg").write_text("\n".join(out))
-    print(f"класcов {len(classes)}, хвостов {len(tails)}, hottest:",
-          ", ".join(f"{classes[i]}→{tails[j]} {int(m[i][j])}"
-                    for i, j in sorted(((i, j) for i in range(len(classes)) for j in range(len(tails))),
-                                       key=lambda ij: -m[ij])[:6]))
-    print("схема:", OUT / "allomorph_heatmap.svg")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(out))
+    top5 = sorted(range(len(classes)), key=lambda i: -m[i].sum())[:5]
+    print(f"{path.name}: классов {len(classes)}, хвостов {len(tails)}, топ:",
+          ", ".join(f"{classes[i]} {int(m[i].sum())}" for i in top5))
+
+
+def main(argv=None) -> int:
+    for key, (table, label) in TABLES.items():
+        classes, tails, m = load(pathlib.Path(table))
+        draw(classes, tails, m, f"Алломорфы: класс стема × хвост — {label}",
+             OUT / f"allomorph_heatmap_{key}.svg")
     return 0
 
 
