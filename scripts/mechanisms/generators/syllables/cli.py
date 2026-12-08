@@ -8,7 +8,7 @@ from scripts.lib.core.canon import FOR_CALIBRATION, HELD_OUT
 
 from .config import CONTROLS, MODELS, WEIGHTS, Config
 from .model import generate
-from .report import glyph_profile, sample_text, stats
+from .report import glyph_profile, glyph_profile_texts, sample_text, stats
 
 DESCRIPTION = "Генератор на слогах: слово = цепочка слогов, k/t — вставной буфер."
 
@@ -43,10 +43,29 @@ def main(argv=None):
     p.add_argument("--no-profile", action="store_true")
     p.add_argument("--show-tests", action="store_true",
                    help="показать тестовые меры (только для записи результата)")
+    p.add_argument("--paragraphs", type=int, default=0,
+                   help="собрать N абзацев по реальной раскладке (две популяции)")
     a = p.parse_args(argv)
     cfg = Config(model=a.model, order=a.order, length=a.length, buffer=a.buffer,
                  kt=a.kt, control=a.control, weights=a.weights, seed=a.seed,
                  count=a.count)
+    if a.paragraphs:
+        from .paragraphs import generate_paragraphs
+        from .paragraphs import text as ptext
+        paras = generate_paragraphs(cfg, a.paragraphs)
+        print(cfg)
+        print(ptext(paras))
+        flat = [w for p in paras for ln in p for w in ln]
+        m = glyph_profile_texts(flat)
+        print(f"\nабзацев {len(paras)}  строк {sum(map(len, paras))}  слов {len(flat)}")
+        print(f"  длина строки {sum(len(ln) for p in paras for ln in p) / max(1, sum(map(len, paras))):.2f}")
+        print(f"  типы {m['types']}  гапакс {m['hapax']:.1f}%  длина {m['length']:.2f}  "
+              f"h2 {m['h2']:.2f}  продолж {m['succ']:.1f}  топ-10 {m['top10']:.1f}%  "
+              f"внутри {m['within']:.2f}  стык {m['boundary']:.3f}")
+        if not a.no_profile:
+            from scripts.lib.core.target import report as trep
+            print(trep(m, unit="glyph", core=True))
+        return 0
     words = generate(cfg)
     print(cfg)
     print(sample_text(words, a.lines, a.per_line))

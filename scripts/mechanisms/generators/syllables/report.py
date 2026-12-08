@@ -36,3 +36,8 @@ def profile(words):
 def glyph_profile(words):
     """Восемь чисел на глифах: в этих единицах задан CORE_BAND (приёмка)."""
     return M.metrics([to_glyphs(w.text) for w in words])
+
+
+def glyph_profile_texts(texts):
+    """То же для готовых строк текста (например, плоского списка слов)."""
+    return M.metrics([to_glyphs(t) for t in texts])
