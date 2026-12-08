@@ -17,6 +17,8 @@
 | `class_x_tail_all_wide.tsv` | 40 классов × 30 хвостов длины 1–2: база — самый длинный стем, который можно отрезать |
 | `endings_by_class.tsv` | класс стема × окончание (последний слог) |
 
+Рисунок: [results/figures/allomorph_heatmap.png](../figures/allomorph_heatmap.png), сборка — `./run -m scripts.analysis.device.allomorph_heatmap --write`.
+
 Покрытие: классов 119; топ-40 дают 95,0% слов и 75,3% пар. Заполнение
 широкой таблицы 298 из 720 клеток (41,4%).
 
