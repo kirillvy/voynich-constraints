@@ -3,7 +3,7 @@
 *Русская версия. English: [README.md](README.md).*
 
 Интерактивная карта словаря: **https://kirillvy.github.io/voynich-constraints/?lang=ru** —
-9 236 уникальных слов, приватные слова, мостики и облака (English: [English](https://kirillvy.github.io/voynich-constraints/)).
+9 236 уникальных слов, приватные слова, мостики и облака (English: [English version](https://kirillvy.github.io/voynich-constraints/)).
 
 Репозиторий со статистическим анализом текста рукописи Войнича (Beinecke MS 408)
 и попыткой понять, что её восемь чисел могут и чего не могут сказать.
