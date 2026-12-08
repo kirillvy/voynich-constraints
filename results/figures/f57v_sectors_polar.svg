@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" font-family="Georgia,serif">
 <rect width="1240" height="920" fill="#fff"/>
-<path d="M 620 460 L 477 278 A 231 231 0 0 1 427 587 Z" fill="#f4f4f4" stroke="none"/>
 <path d="M 620 460 L 781 626 A 231 231 0 0 1 784 298 Z" fill="#f4f4f4" stroke="none"/>
-<line x1="620" y1="460" x2="784" y2="298" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="620" y1="460" x2="477" y2="278" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<path d="M 620 460 L 477 278 A 231 231 0 1 1 427 587 Z" fill="#f4f4f4" stroke="none"/>
 <line x1="620" y1="460" x2="427" y2="587" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
 <line x1="620" y1="460" x2="781" y2="626" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="620" y1="460" x2="784" y2="298" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="620" y1="460" x2="477" y2="278" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
 <circle cx="620" cy="460" r="202" fill="none" stroke="#bbb"/>
 <text x="620" y="254" font-size="11" fill="#666" text-anchor="middle">R1</text>
 <circle cx="620" cy="460" r="261" fill="none" stroke="#bbb"/>
@@ -322,8 +322,8 @@
 <text x="1034" y="523" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-261 1034 523)">s</text>
 <line x1="1018" y1="479" x2="1029" y2="479" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="1038" y="480" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-267 1038 480)">yty</text>
-<text x="789" y="293" font-size="12" fill="#c0392b">45°</text>
-<text x="473" y="273" font-size="12" fill="#c0392b">128°</text>
 <text x="422" y="591" font-size="12" fill="#c0392b">214°</text>
 <text x="786" y="630" font-size="12" fill="#c0392b">314°</text>
+<text x="789" y="293" font-size="12" fill="#c0392b">45°</text>
+<text x="473" y="273" font-size="12" fill="#c0392b">128°</text>
 </svg>

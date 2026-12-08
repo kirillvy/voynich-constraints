@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="770" font-family="Georgia,serif">
 <rect width="1500" height="770" fill="#fff"/>
-<rect x="551" y="26" width="327" height="704" fill="#f6f6f6"/>
-<rect x="1264" y="26" width="347" height="704" fill="#f6f6f6"/>
-<line x1="231" y1="26" x2="231" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
-<text x="234" y="20" font-size="12" fill="#c0392b">45°</text>
-<line x1="551" y1="26" x2="551" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
-<text x="554" y="20" font-size="12" fill="#c0392b">128°</text>
+<rect x="1264" y="26" width="-1033" height="704" fill="#f6f6f6"/>
+<rect x="551" y="26" width="1707" height="704" fill="#f6f6f6"/>
 <line x1="878" y1="26" x2="878" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
 <text x="881" y="20" font-size="12" fill="#c0392b">214°</text>
 <line x1="1264" y1="26" x2="1264" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
 <text x="1267" y="20" font-size="12" fill="#c0392b">314°</text>
+<line x1="231" y1="26" x2="231" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
+<text x="234" y="20" font-size="12" fill="#c0392b">45°</text>
+<line x1="551" y1="26" x2="551" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
+<text x="554" y="20" font-size="12" fill="#c0392b">128°</text>
 <line x1="60" y1="110" x2="1440" y2="110" stroke="#ccc"/>
 <text x="60" y="70" font-size="15" fill="#222">R1 — внутреннее</text>
 <text x="60" y="58" font-size="9" fill="#aaa">0</text>
