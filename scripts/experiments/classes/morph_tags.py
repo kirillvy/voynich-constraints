@@ -11,6 +11,7 @@
 Пишет `results/device/morph_tags.md`.
 """
 import collections
+import itertools
 import math
 import random
 
@@ -48,10 +49,10 @@ def entropy(seq) -> float:
 def chain_ce(train, test) -> float:
     """CE порядка 1 на тесте, с откатом к нулевому порядку."""
     uni = collections.Counter(train)
-    bi = collections.Counter(zip(train, train[1:]))
+    bi = collections.Counter(itertools.pairwise(train))
     v = len(uni) + 1
     total = 0.0
-    for a, b in zip(test, test[1:]):
+    for a, b in itertools.pairwise(test):
         num = bi[(a, b)] + 0.5
         den = uni[a] + 0.5 * v
         total -= math.log2(num / den)
@@ -100,8 +101,8 @@ def main() -> int:
         f"- H(тег): {entropy(tags):.2f} бита",
         f"- CE цепи 1-го порядка (вторая половина): {chain_ce(tags[:half], tags[half:]):.3f} бита",
         f"- CE перемешанного контроля: {chain_ce(shuffled[:half], shuffled[half:]):.3f} бита",
-        f"- корней 5+ вхождений: {len(multi)}; с единственным окончанием {same} "
-        f"({same / max(1, len(multi)):.1%}) против контроля {null_same / max(1, len(multi)):.1%}",
+        (f"- корней 5+ вхождений: {len(multi)}; с единственным окончанием {same} "
+        f"({same / max(1, len(multi)):.1%}) против контроля {null_same / max(1, len(multi)):.1%}"),
     ]
     record = f"""# Трёхслойный разбор и тег-анализ
 

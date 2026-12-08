@@ -10,6 +10,7 @@
 Пишет `results/device/stem_skeleton.md`.
 """
 import collections
+import itertools
 import math
 
 from scripts.experiments.classes import tail_matrix as TM
@@ -51,7 +52,7 @@ def main() -> int:
 
     # скелет: стем→стем переходы по соседним словам
     seq = [st for st, _e in pairs]
-    bi = collections.Counter(zip(seq, seq[1:]))
+    bi = collections.Counter(itertools.pairwise(seq))
     tot = sum(bi.values())
     mi = sum((n / tot) * math.log2((n / tot) / ((stems[a] / len(seq)) * (stems[b] / len(seq))))
              for (a, b), n in bi.items())

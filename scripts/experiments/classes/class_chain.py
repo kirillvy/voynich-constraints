@@ -10,6 +10,7 @@
 Пишет `results/device/class_chain.md`.
 """
 import collections
+import itertools
 import math
 import random
 
@@ -38,10 +39,10 @@ def word_class(w: str, units: list[str]) -> str | None:
 
 def chain_ce(train: list[str], test: list[str]) -> float:
     uni = collections.Counter(train)
-    bi = collections.Counter(zip(train, train[1:]))
+    bi = collections.Counter(itertools.pairwise(train))
     v = len(uni) + 1
     total = 0.0
-    for a, b in zip(test, test[1:]):
+    for a, b in itertools.pairwise(test):
         total -= math.log2((bi[(a, b)] + 0.5) / (uni[a] + 0.5 * v))
     return total / max(1, len(test) - 1)
 
@@ -67,8 +68,8 @@ def report(label: str, classes: list[str]) -> list[str]:
 
 
 def top_transitions(classes: list[str], n: int = 12) -> str:
-    bi = collections.Counter(zip(classes, classes[1:]))
-    uni = collections.Counter(classes)
+    bi = collections.Counter(itertools.pairwise(classes))
+    collections.Counter(classes)
     ranked = sorted(bi.items(), key=lambda kv: -kv[1])[:n]
     return ", ".join(f"{a}→{b}" for (a, b), _ in ranked)
 

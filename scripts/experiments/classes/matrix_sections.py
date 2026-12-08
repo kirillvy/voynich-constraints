@@ -19,8 +19,9 @@ import numpy as np
 
 from scripts.lib.out import corpus
 from scripts.lib.out import results as R
+from scripts.lib.text import ivtff
 from scripts.lib.text import syllables as S
-from scripts.lib.text.regexes import PUNCT, TAGS
+from scripts.lib.text.regexes import PUNCT
 
 N = 4_000
 SECTIONS = ("herbal", "stars", "biological", "text_only")
@@ -32,7 +33,7 @@ def words() -> list[tuple[str | None, str | None, list[str]]]:
         r = json.loads(line)
         if r.get("line_type") != "paragraph":
             continue
-        t = TAGS.sub(" ", r.get("text_clean") or "")
+        t = " ".join(ivtff.tokens(r.get("text_raw") or ""))
         toks = [x.strip().lower() for x in PUNCT.split(t)]
         rows.append(
             (

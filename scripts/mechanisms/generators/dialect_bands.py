@@ -25,7 +25,8 @@ def load_lines() -> list[dict]:
     import re
 
     from scripts.lib.core.target import to_glyphs
-    from scripts.lib.text.regexes import PUNCT, TAGS
+    from scripts.lib.text import ivtff
+    from scripts.lib.text.regexes import PUNCT
 
     out = []
     with open(corpus.path(corpus.EVA_LINES), encoding="utf-8") as fh:
@@ -33,11 +34,18 @@ def load_lines() -> list[dict]:
             d = json.loads(line)
             if d.get("line_type") != "paragraph":
                 continue
-            raw = TAGS.sub(" ", d.get("text_clean") or "")
+            raw = " ".join(ivtff.tokens(d.get("text_raw") or ""))
             toks = [to_glyphs(w.strip().lower()) for w in re.split(PUNCT, raw)]
             toks = [w for w in toks if w]
             if toks:
-                out.append({"hand": str(d.get("hand") or "?"), "currier": str(d.get("currier_language") or "?"), "section": d.get("section") or "?", "toks": toks})
+                out.append(
+                    {
+                        "hand": str(d.get("hand") or "?"),
+                        "currier": str(d.get("currier_language") or "?"),
+                        "section": d.get("section") or "?",
+                        "toks": toks,
+                    }
+                )
     return out
 
 
@@ -62,7 +70,13 @@ def corridor(groups: dict[str, list[str]], min_tokens: int = 500) -> dict:
             keep = xs
         else:
             keep = [x for x in xs if abs(x - med) <= 2.5 * mad]
-        out[k] = {"median": med, "mad": mad, "lo": min(keep), "hi": max(keep), "n": len(keep)}
+        out[k] = {
+            "median": med,
+            "mad": mad,
+            "lo": min(keep),
+            "hi": max(keep),
+            "n": len(keep),
+        }
     return out
 
 
@@ -85,7 +99,9 @@ def main(argv=None) -> int:
             b = band[k]
             core = CORE_BAND[k]
             inside = "да" if core[0] <= b["median"] <= core[1] else "нет"
-            print(f"| {hand} | {k} | {b['median']:.3f} | {b['lo']:.3f}–{b['hi']:.3f} | {inside} |")
+            print(
+                f"| {hand} | {k} | {b['median']:.3f} | {b['lo']:.3f}–{b['hi']:.3f} | {inside} |"
+            )
     return 0
 
 

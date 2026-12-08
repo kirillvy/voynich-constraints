@@ -9,6 +9,7 @@
 Пишет `results/device/paragraph_boundary.md`.
 """
 import collections
+import itertools
 import json
 import re
 
@@ -34,7 +35,7 @@ def prefix(word: str) -> str:
 
 def paragraphs() -> list[list[list[str]]]:
     """Список абзацев; каждый — список строк, каждая — список слов."""
-    out, cur, line = [], None, None
+    out, cur, _line = [], None, None
     with open(corpus.path(corpus.EVA_LINES), encoding="utf-8") as fh:
         for row in fh:
             d = json.loads(row)
@@ -61,9 +62,9 @@ def glyph_pairs(paras: list[list[list[str]]]) -> dict[str, list[tuple[str, str]]
     for para in paras:
         flat = [w for line in para for w in line]
         for line in para:
-            for a, b in zip(line, line[1:]):
+            for a, b in itertools.pairwise(line):
                 within.append((a, b))
-        for first, second in zip(para, para[1:]):
+        for first, second in itertools.pairwise(para):
             if first and second:
                 cross_line.append((first[-1], second[0]))
         if prev_last and flat:

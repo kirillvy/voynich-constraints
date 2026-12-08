@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import collections
 import csv
-
+import itertools
 import pathlib
 
 from scripts import REPO
@@ -42,7 +42,7 @@ def write_set(words, pairs: dict[str, str], out: pathlib.Path) -> int:
     """Пишет один набор таблиц; возвращает число единиц."""
     global OUT
     OUT = out
-    abstract = lambda u: pairs.get(u, u)  # noqa: E731
+    abstract = lambda u: pairs.get(u, u)
     tb = ST.Tables(words)
     units = sorted({abstract(u) for u in set(tb.first) | set(tb.last)})
 
@@ -59,7 +59,7 @@ def write_set(words, pairs: dict[str, str], out: pathlib.Path) -> int:
         lens[len(parts)] += 1
         first[parts[0]] += 1
         joint[(parts[0], parts[-1])] += 1
-        for a, b in zip(parts, parts[1:]):
+        for a, b in itertools.pairwise(parts):
             inner[(a, b)] += 1
         if len(parts) >= 2:
             end_after[(parts[-2], parts[-1])] += 1

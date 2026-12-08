@@ -30,7 +30,7 @@ def hits(words: list[str]) -> set[str]:
 
 def main() -> int:
     words = corpus.manuscript()
-    units = list(S.learned_units())
+    list(S.learned_units())
     st = ST.Tables(words)
 
     tm_units = list(S.learned_units())

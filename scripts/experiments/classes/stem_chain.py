@@ -9,6 +9,7 @@
 Пишет `results/device/stem_chain.md`.
 """
 import collections
+import itertools
 import math
 import random
 
@@ -22,10 +23,10 @@ TOP = 40
 
 def chain_ce(train: list[str], test: list[str], alpha: float = 0.5) -> float:
     uni = collections.Counter(train)
-    bi = collections.Counter(zip(train, train[1:]))
+    bi = collections.Counter(itertools.pairwise(train))
     v = len(uni) + 1
     total = 0.0
-    for a, b in zip(test, test[1:]):
+    for a, b in itertools.pairwise(test):
         total -= math.log2((bi[(a, b)] + alpha) / (uni[a] + alpha * v))
     return total / max(1, len(test) - 1)
 
@@ -55,7 +56,7 @@ def main() -> int:
     top = [st for st, _n in collections.Counter(seq).most_common(TOP)]
     seq_top = [st if st in set(top) else "<др>" for st in seq]
     rows = run("все стемы", seq) + run(f"топ-{TOP}", seq_top)
-    bi = collections.Counter(zip(seq, seq[1:]))
+    bi = collections.Counter(itertools.pairwise(seq))
     print("частые переходы:", ", ".join(f"{a}→{b}" for (a, b), _ in bi.most_common(10)))
 
     record = f"""# Цепь стемов соседних слов

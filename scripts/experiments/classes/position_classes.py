@@ -9,6 +9,7 @@
 
 Пишет `results/device/position_classes.md`.
 """
+
 import collections
 
 from scripts.experiments.classes import tail_matrix as TM
@@ -25,8 +26,8 @@ def split(word: str, units: list[str]):
     root, end = "".join(p[:-1]), p[-1]
     pre = "-"
     for u in PREFIXES:
-        if root.startswith(u) and root[len(u):]:
-            pre, root = u, root[len(u):]
+        if root.startswith(u) and root[len(u) :]:
+            pre, root = u, root[len(u) :]
             break
     return pre, root, end
 
@@ -42,8 +43,7 @@ def main() -> int:
         arr = [split(w, units) for w in ln]
         if any(a is None for a in arr):
             continue
-        for w in arr:
-            total.append(w)
+        total.extend(arr)
         slots["первое"].append(arr[0])
         slots["второе"].append(arr[1])
         slots["предпоследнее"].append(arr[-2])
@@ -62,11 +62,15 @@ def main() -> int:
         qo = pre["qo"] / len(arr)
         o = pre["o"] / len(arr)
         top_end = end.most_common(1)[0]
-        print(f"{name}: n={len(arr)} qo {qo:.1%} o {o:.1%} | топ-тег {top_end[0]} {top_end[1] / len(arr):.1%}")
-        rows.append(f"| {name} | {len(arr)} | {qo:.1%} | {o:.1%} | {top_end[0]} | {top_end[1] / len(arr):.1%} |")
+        print(
+            f"{name}: n={len(arr)} qo {qo:.1%} o {o:.1%} | топ-тег {top_end[0]} {top_end[1] / len(arr):.1%}"
+        )
+        rows.append(
+            f"| {name} | {len(arr)} | {qo:.1%} | {o:.1%} | {top_end[0]} | {top_end[1] / len(arr):.1%} |"
+        )
 
     firsts = [a[1] for a in slots["первое"]]
-    first_pre = collections.Counter(p for p, _r, _e in slots["первое"])
+    collections.Counter(p for p, _r, _e in slots["первое"])
     tops = collections.Counter(firsts)
     print("топ первых стемов:", ", ".join(f"{s}:{n}" for s, n in tops.most_common(8)))
     print(f"уникальных первых стемов: {len(tops)} из {len(firsts)}")

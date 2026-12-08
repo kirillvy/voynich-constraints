@@ -19,10 +19,10 @@ import random
 import re
 
 from scripts.lib.text import inventory as _inv  # единый инвентарь
+from scripts.lib.text import ivtff
 from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
     NOT_LOWER_PLUS,
     PUNCT,
-    TAGS,
 )
 
 MULTI, VOW = _inv.MULTI, _inv.VOWELS
@@ -105,7 +105,7 @@ if __name__ == "__main__":
     mw = []
     for r in recs:
         if r.get("line_type") != "paragraph": continue
-        t = TAGS.sub(" ", r.get("text_clean") or "")
+        t = " ".join(ivtff.tokens(r.get("text_raw") or ""))
         mw += [x.strip().lower() for x in re.split(PUNCT, t)
                if x.strip() and re.fullmatch(r"[A-Za-z]+", x.strip())]
     msy = analyse("рукопись", mw, VOW, MULTI, SON)
@@ -126,7 +126,7 @@ if __name__ == "__main__":
     pages = collections.defaultdict(list)
     for r in recs:
         if r.get("line_type") != "paragraph": continue
-        pages[r["page_id"]].extend(s for x in re.split(PUNCT, TAGS.sub(" ", r.get("text_clean") or ""))
+        pages[r["page_id"]].extend(s for x in re.split(PUNCT, " ".join(ivtff.tokens(r.get("text_raw") or "")))
                                    if x.strip() and re.fullmatch(r"[A-Za-z]+", x.strip()) for s in syllabify(x))
     ps = sorted(pages); random.Random(11).shuffle(ps)
     out = set(ps[:int(len(ps) * 0.1)])

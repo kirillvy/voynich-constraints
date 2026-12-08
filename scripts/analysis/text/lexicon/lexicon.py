@@ -17,11 +17,11 @@ import random
 import re
 
 from scripts.lib.out import report as rep  # вывод
+from scripts.lib.text import ivtff
 from scripts.lib.text import layout as _m_layout
 from scripts.lib.text.regexes import (  # именованные регулярки
     NOT_LOWER_PLUS,
     PUNCT,
-    TAGS,
 )
 
 
@@ -30,7 +30,7 @@ def load_manuscript():
     pages = collections.defaultdict(list)
     for r in recs:
         if r.get("line_type") != "paragraph": continue
-        t = TAGS.sub(" ", r.get("text_clean") or "")
+        t = " ".join(ivtff.tokens(r.get("text_raw") or ""))
         pages[r["page_id"]].extend(tok for tok in re.split(PUNCT, t)
                                    if tok.strip() and re.fullmatch(r"[a-z]+", tok.strip()))
     return pages

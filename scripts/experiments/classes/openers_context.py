@@ -14,7 +14,8 @@ import math
 import re
 
 from scripts.lib.out import corpus, results
-from scripts.lib.text.regexes import PUNCT, TAGS
+from scripts.lib.text import ivtff
+from scripts.lib.text.regexes import PUNCT
 
 TOP = 12
 
@@ -33,7 +34,7 @@ def main() -> int:
             d = json.loads(row)
             if d.get("line_type") != "paragraph":
                 continue
-            raw = TAGS.sub(" ", d.get("text_clean") or "").strip()
+            raw = " ".join(ivtff.tokens(d.get("text_raw") or "")).strip()
             words = [w for w in re.split(PUNCT, raw) if w]
             if len(words) >= 3:
                 lines.append(words)
