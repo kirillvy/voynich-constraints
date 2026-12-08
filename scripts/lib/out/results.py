@@ -70,7 +70,7 @@ THEMES = {
     "word_parts": "grammar",
     "fragments": "layout", "line_width": "layout", "reading_order": "layout",
     "soft_space": "layout", "geometry_key": "layout",
-    "word_map.html": "figures", "word_map.en.html": "figures",
+    "word_map.html": "figures",
     "word_map.json": "figures",
     # numbers
     "unified_baseline": "baseline", "compare": "baseline",

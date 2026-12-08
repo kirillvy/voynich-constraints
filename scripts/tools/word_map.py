@@ -57,6 +57,7 @@ TEXTS = {
 
 def main():
     lang = sys.argv[1] if len(sys.argv) > 1 else "ru"
+    lang = "en" if lang == "en" else "ru"
     T = TEXTS[lang]
     freq = collections.Counter()
     for r in map(json.loads, open(C.path(C.EVA_LINES))):
@@ -74,23 +75,16 @@ def main():
     (pathlib.Path(REPO) / "results" / "structure" / "word_map.json").write_text(
         json.dumps(js, ensure_ascii=False), encoding="utf-8")
     page = (TEMPLATE
-            .replace("__T__", json.dumps(T, ensure_ascii=False))
-            .replace("__TITLE__", T["title"])
-            .replace("__H1__", T["h1"])
-            .replace("__HINT__", T["hint"])
-            .replace("__PLACEHOLDER__", T["placeholder"])
-            .replace("__OTHER__", "word_map.html" if lang == "en" else "word_map.en.html")
-            .replace("__OTHER_LABEL__", T["lang_label"])
+            .replace("__TEXTS__", json.dumps(TEXTS, ensure_ascii=False))
             .replace("__LANG__", lang))
-    suffix = "" if lang == "ru" else ".en"
-    out = pathlib.Path(REPO) / "results" / "structure" / f"word_map{suffix}.html"
+    out = pathlib.Path(REPO) / "results" / "structure" / "figures" / "word_map.html"
     out.write_text(page, encoding="utf-8")
     print(out)
 
 
 TEMPLATE = """<!doctype html>
 <html lang="__LANG__"><meta charset="utf-8">
-<title>__TITLE__</title>
+<title></title>
 <style>
 html,body{height:100%;margin:0;overflow:hidden}
 body{font:13px/1.35 Georgia,serif;background:#f4efe2;color:#3a2a12}
@@ -108,16 +102,18 @@ a.lang{float:right;font-size:11px;color:#8a6a3a}
 <div id="wrap">
  <div id="c"><canvas id="cv"></canvas></div>
  <div id="side">
-  <a class="lang" href="__OTHER__">__OTHER_LABEL__</a>
-  <h1>__H1__</h1>
-  <small>__HINT__</small>
+  <a class="lang" href="#" id="lng"></a>
+  <h1 id="h1"></h1>
+  <small id="hint"></small>
   <input id="q" placeholder="__PLACEHOLDER__">
   <div id="card"></div>
   <div id="legend"></div>
  </div>
 </div>
 <script>
-const L = __T__;
+const TEXTS = __TEXTS__;
+let LANG = new URLSearchParams(location.search).get('lang') || "__LANG__";
+let L = TEXTS[LANG];
 let SECTIONS = [], DATA = [];
 const c = document.getElementById('cv'), ctx = c.getContext('2d');
 let W = 1400, H = 900, pts = [], hover = null, query = '';
@@ -324,6 +320,22 @@ c.addEventListener('click', e=>{
 document.getElementById('q').addEventListener('input', e=>{
   query = e.target.value.trim().toLowerCase(); draw();
 });
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.title = L.title;
+  document.getElementById('h1').textContent = L.h1;
+  document.getElementById('hint').textContent = L.hint;
+  document.getElementById('q').placeholder = L.placeholder;
+  document.getElementById('lng').textContent = L.lang_label;
+  document.getElementById('lng').onclick = (e)=>{
+    e.preventDefault();
+    LANG = LANG === 'ru' ? 'en' : 'ru';
+    const u = new URL(location); u.searchParams.set('lang', LANG); history.replaceState(null,'',u);
+    L = TEXTS[LANG]; applyLang(); finish(); draw();
+  };
+  if (DATA.length) { finish(); draw(); }
+}
+
 function finish(){
   const n1=DATA.filter(d=>d[1].length===1).length,
         n2=DATA.filter(d=>d[1].length===2).length,
@@ -343,7 +355,7 @@ function finish(){
 }
 fetch('word_map.json').then(r=>r.json()).then(d=>{
   SECTIONS = d.sections; DATA = d.words;
-  buildIndex(); finish();
+  buildIndex(); applyLang();
 }).catch(err=>{
   document.getElementById('card').innerHTML =
     '<p style="color:#a33">Не удалось прочитать <code>word_map.json</code>.<br>' +
