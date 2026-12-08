@@ -22,9 +22,23 @@ POINTS = Path(REPO) / "data" / "annotations" / "f57v_points3.tsv"
 SLOTS = Path(REPO) / "data" / "external" / "f57v_addressed_tokens.tsv"
 OUT = Path(REPO) / "results" / "figures" / "f57v_sectors_plot.svg"
 POLAR = Path(REPO) / "results" / "figures" / "f57v_sectors_polar.svg"
-BOUNDS = (213.5, 314.2, 44.7, 128.1)
+SECT = Path(REPO) / "data" / "annotations" / "f57v_sectors.tsv"
+BOUNDS = (213.5, 314.2, 44.7, 128.1)  # запасные: из слотов R3
 W, X0, X1, BAND, TOP = 1500, 60, 1440, 170, 40
 FONT = "'Voynich EVA','VoynichEVA','Voynich Unicode',serif"
+
+
+def bounds() -> tuple[float, ...]:
+    """Границы секторов: ручная разметка, если есть, иначе из слотов R3."""
+    if SECT.exists():
+        vals = []
+        with open(SECT, encoding="utf-8") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                if row.get("angle"):
+                    vals.append(float(row["angle"]))
+        if len(vals) >= 2:
+            return tuple(sorted(vals))
+    return BOUNDS
 
 
 def words() -> dict[str, list[tuple[float, str]]]:
@@ -50,14 +64,14 @@ def slots() -> list[float]:
 def draw(by: dict[str, list[tuple[float, str]]], slot_angles: list[float]) -> str:
     """SVG: четыре полосы с штрихами, подписями и границами секторов."""
     h = 4 * BAND + 90
-    el = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" '
-          'font-family="Georgia,serif">',
+    el = [(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" '
+          'font-family="Georgia,serif">'),
           f'<rect width="{W}" height="{h}" fill="#fff"/>']
 
     def x_of(a: float) -> float:
         return X0 + a / 360 * (X1 - X0)
 
-    sb = sorted(BOUNDS)
+    sb = list(bounds())
     for i, (a, b) in enumerate(zip(sb, sb[1:] + [sb[0] + 360])):
         if i % 2:
             el.append(f'<rect x="{x_of(a):.0f}" y="26" width="{x_of(b) - x_of(a):.0f}" '
@@ -95,15 +109,15 @@ def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[float]) -> s
     """Полярная схема: концентрические кольца, секторы, штрихи слов."""
     cx, cy, k = 620, 460, 0.55
     rad = {"R1": 367, "R2": 474, "R3": 616, "R4": 735}
-    el = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" '
-          'font-family="Georgia,serif">',
+    el = [('<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" '
+          'font-family="Georgia,serif">'),
           '<rect width="1240" height="920" fill="#fff"/>']
 
     def pt(r: float, a: float) -> tuple[float, float]:
         t = math.radians(a)
         return cx + r * k * math.cos(t), cy - r * k * math.sin(t)
 
-    sb = sorted(BOUNDS)
+    sb = list(bounds())
     for i, (a, b) in enumerate(zip(sb, sb[1:] + [sb[0] + 360])):
         if i % 2:
             p1, p2 = pt(420, a), pt(420, b)
