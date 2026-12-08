@@ -49,19 +49,20 @@ def words() -> dict[str, list[tuple[float, str]]]:
             by[row["ring"]].append((float(row["angle"]), row["glyph"]))
     return {k: sorted(v) for k, v in by.items()}
 
-def slots() -> list[float]:
-    """Углы 68 слотов R3 от центра reader'а."""
-    cx0, cy0, out = 1146.0, 954.0, set()
+def slots() -> list[tuple[float, str]]:
+    """Углы и знаки 68 слотов R3 от центра reader'а."""
+    cx0, cy0, out = 1146.0, 954.0, {}
     with open(SLOTS, encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
             if not row.get("cycle", "").strip():
                 continue
             dx = float(row["cx"]) - cx0
             dy = cy0 - float(row["cy"])
-            out.add(round((math.degrees(math.atan2(dy, dx)) + 360) % 360, 1))
-    return sorted(out)
+            a = round((math.degrees(math.atan2(dy, dx)) + 360) % 360, 1)
+            out[a] = row["raw"]
+    return sorted(out.items())
 
-def draw(by: dict[str, list[tuple[float, str]]], slot_angles: list[float]) -> str:
+def draw(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float, str]]) -> str:
     """SVG: четыре полосы с штрихами, подписями и границами секторов."""
     h = 4 * BAND + 90
     el = [(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" '
@@ -91,10 +92,12 @@ def draw(by: dict[str, list[tuple[float, str]]], slot_angles: list[float]) -> st
         for a in range(0, 360, 30):
             el.append(f'<text x="{x_of(a):.0f}" y="{y - 52}" font-size="9" fill="#aaa">{a}</text>')
         if ring == "R3":
-            for a in slot_angles:
+            for a, g in slot_angles:
                 x = x_of(a)
                 el.append(f'<line x1="{x:.0f}" y1="{y - 7}" x2="{x:.0f}" y2="{y + 7}" '
                           'stroke="#8a4b00" stroke-width="1"/>')
+                el.append(f'<text x="{x:.1f}" y="{y + 18}" font-size="8" fill="#5a3500" '
+                          f'font-family="{FONT}" transform="rotate(-62 {x:.1f} {y + 18})">{g}</text>')
             continue
         for a, g in by[ring]:
             x = x_of(a)
@@ -105,7 +108,7 @@ def draw(by: dict[str, list[tuple[float, str]]], slot_angles: list[float]) -> st
     el.append("</svg>")
     return "\n".join(el)
 
-def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[float]) -> str:
+def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float, str]]) -> str:
     """Полярная схема: концентрические кольца, секторы, штрихи слов."""
     cx, cy, k = 620, 460, 0.55
     rad = {"R1": 367, "R2": 474, "R3": 616, "R4": 735}
@@ -131,12 +134,16 @@ def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[float]) -> s
                   'stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>')
     for ring, r in rad.items():
         el.append(f'<circle cx="{cx}" cy="{cy}" r="{r * k:.0f}" fill="none" stroke="#bbb"/>')
-        el.append(f'<text x="{cx}" y="{cy - r * k - 4:.0f}" font-size="11" fill="#666" '
-                  f'text-anchor="middle">{ring}</text>')
-    for a in slot_angles:
+        el.append(f'<text x="{cx - r * k - 6:.0f}" y="{cy + 4:.0f}" font-size="11" fill="#666" '
+                  f'text-anchor="end">{ring}</text>')
+    for a, g in slot_angles:
         p1, p2 = pt(rad["R3"] - 8, a), pt(rad["R3"] + 8, a)
         el.append(f'<line x1="{p1[0]:.0f}" y1="{p1[1]:.0f}" x2="{p2[0]:.0f}" y2="{p2[1]:.0f}" '
                   'stroke="#8a4b00"/>')
+        q = pt(rad["R3"] + 22, a)
+        el.append(f'<text x="{q[0]:.0f}" y="{q[1]:.0f}" font-size="9" fill="#5a3500" '
+                  f'font-family="{FONT}" text-anchor="middle" '
+                  f'transform="rotate({-(a - 90):.0f} {q[0]:.0f} {q[1]:.0f})">{g}</text>')
     for ring in ("R1", "R2", "R4"):
         for a, g in by[ring]:
             p1, p2 = pt(rad[ring] - 10, a), pt(rad[ring] + 10, a)
