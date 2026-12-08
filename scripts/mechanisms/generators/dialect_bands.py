@@ -22,11 +22,9 @@ KEYS = ("hapax", "length", "h2", "succ", "top10", "within", "boundary")
 def load_lines() -> list[dict]:
     """Строки абзацев с глифами и рукой."""
     import json
-    import re
 
     from scripts.lib.core.target import to_glyphs
     from scripts.lib.text import ivtff
-    from scripts.lib.text.regexes import PUNCT
 
     out = []
     with open(corpus.path(corpus.EVA_LINES), encoding="utf-8") as fh:
@@ -35,7 +33,7 @@ def load_lines() -> list[dict]:
             if d.get("line_type") != "paragraph":
                 continue
             raw = " ".join(ivtff.tokens(d.get("text_raw") or ""))
-            toks = [to_glyphs(w.strip().lower()) for w in re.split(PUNCT, raw)]
+            toks = [to_glyphs(w) for w in raw.split()]
             toks = [w for w in toks if w]
             if toks:
                 out.append(

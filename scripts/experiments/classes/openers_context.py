@@ -11,11 +11,9 @@
 import collections
 import json
 import math
-import re
 
 from scripts.lib.out import corpus, results
 from scripts.lib.text import ivtff
-from scripts.lib.text.regexes import PUNCT
 
 TOP = 12
 
@@ -35,7 +33,7 @@ def main() -> int:
             if d.get("line_type") != "paragraph":
                 continue
             raw = " ".join(ivtff.tokens(d.get("text_raw") or "")).strip()
-            words = [w for w in re.split(PUNCT, raw) if w]
+            words = raw.split()
             if len(words) >= 3:
                 lines.append(words)
 
