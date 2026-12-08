@@ -22,7 +22,6 @@ from itertools import pairwise
 
 from scripts import REPO
 from scripts.lib.out import results
-from scripts.lib.out import tables as TB
 
 POINTS = pathlib.Path(REPO) / "data" / "annotations" / "f57v_points.tsv"
 RECORD = "f57v_radial.md"
