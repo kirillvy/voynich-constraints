@@ -26,7 +26,7 @@ def main():
     for line in open(corpus.path(corpus.EVA_LINES), encoding="utf-8"):
         r = json.loads(line)
         if r["page_id"] in PHARMA:
-            t = "/".join(ivtff.tokens(r.get("text_raw") or ""))
+            t = " ".join(ivtff.tokens(r.get("text_raw") or ""))
             recs[r["page_id"]].append((r["line_index"], r["line_type"], t))
 
     out = ["page\trow\torder\tline_id\tlabel\tkind\tconf"]

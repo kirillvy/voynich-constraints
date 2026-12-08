@@ -12,12 +12,12 @@ f88r	2	4	f88r:15	okol	object	rule
 f88r	2	5	f88r:16	sorory	object	rule
 f88r	2	6	f88r:17	otyda	object	rule
 f88r	3	1	f88r:23	ofyskydal	jar	rule
-f88r	3	2	f88r:24	otor/am	object	rule
+f88r	3	2	f88r:24	otor am	object	rule
 f88r	3	3	f88r:25	ofaldo	object	rule
 f88v	1	1	f88v:1	okalyd	jar	rule
 f88v	1	2	f88v:2	cheocthy	object	rule
 f88v	1	3	f88v:3	cpheor	object	rule
-f88v	1	4	f88v:4	otar/arody	object	rule
+f88v	1	4	f88v:4	otar arody	object	rule
 f88v	1	5	f88v:5	otokol	object	rule
 f88v	2	1	f88v:11	otoram	jar	rule
 f88v	2	2	f88v:12	otora	object	rule
@@ -33,9 +33,9 @@ f89r1	1	3	f89r1:3	oldam	object	rule
 f89r1	1	4	f89r1:4	otoldy	object	rule
 f89r1	1	5	f89r1:5	ararchodaiin	object	rule
 f89r1	2	1	f89r1:11	ykyd	jar	rule
-f89r1	2	2	f89r1:12	chol/ches	object	rule
+f89r1	2	2	f89r1:12	chol ches	object	rule
 f89r1	2	3	f89r1:13	otorain	object	rule
-f89r1	2	4	f89r1:14	okaiin/dan	object	rule
+f89r1	2	4	f89r1:14	okaiin dan	object	rule
 f89r1	3	1	f89r1:24	ykocfhy	jar	rule
 f89r1	3	2	f89r1:25	saldam	object	rule
 f89r1	3	3	f89r1:26	sydarary	object	rule
@@ -46,7 +46,7 @@ f89r2	1	3	f89r2:3	opchosam	object	rule
 f89r2	1	4	f89r2:4	saloiinsheol	object	rule
 f89r2	1	5	f89r2:5	opcheor	object	rule
 f89r2	2	1	f89r2:9	otoldy	jar	rule
-f89r2	2	2	f89r2:10	okol/shol/dy	object	rule
+f89r2	2	2	f89r2:10	okol shol dy	object	rule
 f89r2	2	3	f89r2:11	opchoroiin	object	rule
 f89r2	3	1	f89r2:16	korainy	jar	rule
 f89r2	3	2	f89r2:17	sodar	object	rule
@@ -66,7 +66,7 @@ f89v1	1	3	f89v1:3	otchar	object	rule
 f89v1	1	4	f89v1:4	darshody	object	rule
 f89v1	2	1	f89v1:21	koeeorain	jar	rule
 f89v1	2	2	f89v1:22	otorshos	object	rule
-f89v1	2	3	f89v1:23	opol/olaiin	object	rule
+f89v1	2	3	f89v1:23	opol olaiin	object	rule
 f89v1	2	4	f89v1:24	opaldaiin	object	rule
 f89v2	1	1	f89v2:1	choeesy	jar	rule
 f89v2	1	2	f89v2:2	okam	object	rule
@@ -75,7 +75,7 @@ f89v2	1	4	f89v2:4	chokaro	object	rule
 f89v2	1	5	f89v2:5	sheol	object	rule
 f89v2	1	6	f89v2:6	chokam	object	rule
 f89v2	2	1	f89v2:11	otory	jar	rule
-f89v2	2	2	f89v2:12	otair/chody	object	rule
+f89v2	2	2	f89v2:12	otair chody	object	rule
 f89v2	2	3	f89v2:13	dykaran	object	rule
 f89v2	2	4	f89v2:14	opcheedey	object	rule
 f89v2	3	1	f89v2:23	opaloiiry	jar	rule
@@ -84,7 +84,7 @@ f89v2	3	3	f89v2:25	chtchy	object	rule
 f89v2	3	4	f89v2:26	sada	object	rule
 f89v2	3	5	f89v2:27	daseky	object	rule
 f99r	1	1	f99r:1	okaradag	jar	visual
-f99r	1	2	f99r:2	okar/y	object	visual
+f99r	1	2	f99r:2	okar y	object	visual
 f99r	1	3	f99r:3	darar	object	visual
 f99r	1	4	f99r:4	oky	object	visual
 f99r	1	5	f99r:5	salo	object	visual
@@ -100,7 +100,7 @@ f99r	1	14	f99r:14	otoldy	object	visual
 f99r	2	1	f99r:19	oparal	jar	visual
 f99r	2	2	f99r:20	oaro	object	visual
 f99r	2	3	f99r:21	aloly	object	visual
-f99r	2	4	f99r:22	aora/r	object	visual
+f99r	2	4	f99r:22	aora r	object	visual
 f99r	2	5	f99r:23	choky	object	visual
 f99r	2	6	f99r:24	oky	object	visual
 f99r	2	7	f99r:25	okeoly	object	visual
@@ -111,7 +111,7 @@ f99r	3	2	f99r:33	okos	object	visual
 f99r	3	3	f99r:34	oekey	object	visual
 f99r	3	4	f99r:35	dar	object	visual
 f99r	3	5	f99r:36	chockhia	object	visual
-f99r	3	6	f99r:37	r/cheyet	object	visual
+f99r	3	6	f99r:37	r cheyet	object	visual
 f99r	3	7	f99r:38	saiiny	object	visual
 f99r	3	8	f99r:39	sory	object	visual
 f99r	3	9	f99r:40	dam	object	visual
@@ -119,9 +119,9 @@ f99r	4	1	f99r:45	yteoldy	jar	visual
 f99r	4	2	f99r:46	tolsasy	object	visual
 f99v	1	1	f99v:1	okaramy	jar	rule
 f99v	1	2	f99v:2	otoldy	object	rule
-f99v	1	3	f99v:3	otor/chy	object	rule
+f99v	1	3	f99v:3	otor chy	object	rule
 f99v	1	4	f99v:4	oldy	object	rule
-f99v	1	5	f99v:5	dar/ary	object	rule
+f99v	1	5	f99v:5	dar ary	object	rule
 f99v	1	6	f99v:6	otaly	object	rule
 f99v	1	7	f99v:7	olsy	object	rule
 f99v	1	8	f99v:8	arol	object	rule
@@ -136,7 +136,7 @@ f99v	2	7	f99v:20	osary	object	rule
 f99v	3	1	f99v:25	darolaly	jar	rule
 f99v	3	2	f99v:26	okechy	object	rule
 f99v	3	3	f99v:27	otal	object	rule
-f99v	3	4	f99v:28	chor/olekor	object	rule
+f99v	3	4	f99v:28	chor olekor	object	rule
 f99v	3	5	f99v:29	okeodor	object	rule
 f99v	3	6	f99v:30	olky	object	rule
 f99v	3	7	f99v:31	doldam	object	rule
@@ -146,7 +146,7 @@ f100r	1	1	f100r:1	chosaroshol	jar	visual
 f100r	1	2	f100r:2	sochorcfhy	object	visual
 f100r	1	3	f100r:3	otear	object	visual
 f100r	1	4	f100r:4	chofary	object	visual
-f100r	1	5	f100r:5	sar/char/daiindy	object	visual
+f100r	1	5	f100r:5	sar char daiindy	object	visual
 f100r	1	6	f100r:6	oraro	object	visual
 f100r	1	7	f100r:7	chalsain	object	visual
 f100r	1	8	f100r:8	soity	object	visual
@@ -171,7 +171,7 @@ f100v	1	9	f100v:9	dalsy	object	rule
 f100v	1	10	f100v:10	okcheor	object	rule
 f100v	1	11	f100v:11	ytchol	object	rule
 f100v	1	12	f100v:12	dykchal	object	rule
-f100v	1	13	f100v:13	chos/ctharal	object	rule
+f100v	1	13	f100v:13	chos ctharal	object	rule
 f101v	1	1	f101v:1	sairaly	jar	rule
 f101v	1	2	f101v:2	otaldy	object	rule
 f101v	1	3	f101v:3	otol	object	rule
@@ -195,7 +195,7 @@ f102r1	1	2	f102r1:2	otodeeodor	object	rule
 f102r1	2	1	f102r1:7	okolaly	jar	rule
 f102r1	3	1	f102r1:12	ddardsh	jar	rule
 f102r2	1	1	f102r2:1	kodaiig	jar	rule
-f102r2	2	1	f102r2:7	ok/o/rolda	jar	rule
+f102r2	2	1	f102r2:7	ok o rolda	jar	rule
 f102r2	3	1	f102r2:13	loeekadag	jar	rule
 f102r2	3	2	f102r2:14	osheal	object	rule
 f102r2	3	3	f102r2:15	sodch	object	rule
@@ -226,7 +226,7 @@ f102v2	1	12	f102v2:12	okoroeey	object	rule
 f102v2	1	13	f102v2:13	opchy	object	rule
 f102v2	1	14	f102v2:14	sarol	object	rule
 f102v2	1	15	f102v2:15	olrodar	object	rule
-f102v2	1	16	f102v2:16	to/d	object	rule
+f102v2	1	16	f102v2:16	to d	object	rule
 f102v2	2	1	f102v2:24	okolky	jar	rule
 f102v2	2	2	f102v2:25	osain	object	rule
 f102v2	2	3	f102v2:26	aiky	object	rule
