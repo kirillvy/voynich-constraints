@@ -14,27 +14,31 @@ import math
 import random
 
 from scripts.lib.out import report as rep  # вывод
-from scripts.lib.text.regexes import (  # именованные регулярки
-    BRACKETS,
-    NOT_LETTER_DOT,
-    TAGS,
-)
+from scripts.lib.text import ivtff
+from scripts.lib.text.regexes import BRACKETS, NOT_LETTER_DOT
 
 random.seed(3)
 
+
 def clean(t):
-    t = TAGS.sub("", t)
     t = BRACKETS.sub("", t)
     t = t.replace(",", ".").replace(";", ".").replace("?", ".")
     return [w.lower() for w in NOT_LETTER_DOT.sub(".", t).split(".") if w]
 
+
 rows = []
 for ln in open(corpus.path(corpus.EVA_LINES)):
     d = json.loads(ln)
-    ws = clean(d.get("text_clean") or d.get("text_raw") or "")
+    ws = ivtff.tokens(d.get("text_raw") or "")
     if len(ws) >= 2:
-        rows.append((d["page_id"], d.get("currier_language") or "?",
-                     d.get("section") or "?", ws))
+        rows.append(
+            (
+                d["page_id"],
+                d.get("currier_language") or "?",
+                d.get("section") or "?",
+                ws,
+            )
+        )
 
 groups = collections.defaultdict(lambda: collections.defaultdict(list))
 for page, cur, sec, ws in rows:
@@ -45,6 +49,7 @@ rep.note("доступные группы (язык, раздел): строки
 for k in sorted(groups, key=lambda x: -sum(len(v) for v in groups[x].values())):
     n = sum(len(v) for v in groups[k].values())
     print("  %-1s %-14s %5d строк  %3d стр." % (k[0], k[1], n, len(groups[k])))
+
 
 class CharLM:
     def __init__(self, order=6, D=0.75):
@@ -60,8 +65,8 @@ class CharLM:
             s = "\x00" * o + s
             for i in range(o, len(s)):
                 for k in range(o + 1):
-                    self.c[k][s[i - k:i + 1]] += 1
-                    self.ctx[k][s[i - k:i]] += 1
+                    self.c[k][s[i - k : i + 1]] += 1
+                    self.ctx[k][s[i - k : i]] += 1
         for k in range(o + 1):
             for g in self.c[k]:
                 self.dist[k][g[:-1]] += 1
@@ -75,7 +80,7 @@ class CharLM:
         for s in seqs:
             s = "\x00" * O + s
             for i in range(O, len(s)):
-                hist = s[max(0, i - o):i]
+                hist = s[max(0, i - o) : i]
                 p = (self.uni[s[i]] + 0.5) / (self.N + 0.5 * self.V)
                 for k in range(1, o + 1):
                     ctx = hist[-k:]
@@ -83,10 +88,14 @@ class CharLM:
                     if not ck:
                         continue
                     cwk = self.c[k].get(ctx + s[i], 0)
-                    p = max(cwk - self.D, 0) / ck + (self.D * self.dist[k].get(ctx, 1) / ck) * p
+                    p = (
+                        max(cwk - self.D, 0) / ck
+                        + (self.D * self.dist[k].get(ctx, 1) / ck) * p
+                    )
                 tot -= math.log2(max(p, 1e-12))
                 n += 1
         return tot / n
+
 
 def texts(pages, test_frac=0.5):
     ids = sorted(pages)
@@ -96,6 +105,7 @@ def texts(pages, test_frac=0.5):
     te = [" ".join(ws) for p in ids[cut:] for ws in pages[p]]
     return tr, te
 
+
 def show(target, sources, k=5):
     _tr, te = texts(groups[target])
     print("\nцель: %s %s — тест %d строк" % (target[0], target[1], len(te)))
@@ -104,8 +114,10 @@ def show(target, sources, k=5):
         m.train(texts(groups[src])[0])
         tag = "тот же язык" if src[0] == target[0] else "другой язык"
         tag2 = "тот же жанр" if src[1] == target[1] else "другой жанр"
-        print("   обучена на %s %-14s (%s, %s): %.2f бит/симв" %
-              (src[0], src[1], tag, tag2, m.bits(te, k)))
+        print(
+            "   обучена на %s %-14s (%s, %s): %.2f бит/симв"
+            % (src[0], src[1], tag, tag2, m.bits(te, k))
+        )
 
 
 show(("B", "herbal"), [("B", "herbal"), ("A", "herbal"), ("B", "biological")])
@@ -114,8 +126,10 @@ show(("B", "biological"), [("B", "biological"), ("B", "stars"), ("A", "herbal")]
 
 rep.note("\n=== глобально: кривые A и B ===")
 
+
 def all_text(pages):
     return [" ".join(ws) for p in pages for ws in pages[p]]
+
 
 Apage = collections.defaultdict(list)
 Bpage = collections.defaultdict(list)
@@ -126,8 +140,12 @@ for page, cur, sec, ws in rows:
         Bpage[page].append(ws)
 Atr, Ate = texts(Apage, 0.2)
 Btr, Bte = texts(Bpage, 0.2)
-for name, tr, te in (("A→A", Atr, Ate), ("B→B", Btr, Bte),
-                     ("A→B", Atr, Bte), ("B→A", Btr, Ate)):
+for name, tr, te in (
+    ("A→A", Atr, Ate),
+    ("B→B", Btr, Bte),
+    ("A→B", Atr, Bte),
+    ("B→A", Btr, Ate),
+):
     m = CharLM()
     m.train(tr)
     print("  %-5s " % name + " ".join(f"{m.bits(te, kk):.2f}" for kk in range(1, 7)))

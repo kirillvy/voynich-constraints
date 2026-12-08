@@ -9,6 +9,7 @@
     ./run -m scripts.analysis.numbers.subset_matrix              # таблица + запись results/
     ./run -m scripts.analysis.numbers.subset_matrix score <файл> # сравнить текст с матрицей
 """
+
 import json
 import re
 import statistics as st
@@ -26,10 +27,7 @@ from scripts.lib.out.tables import (  # единое оформление (scrip
     METRICS,
     MIN_TOK,
 )
-from scripts.lib.text.regexes import (  # именованные регулярки# именованные регулярки
-    PUNCT,
-    TAGS,
-)
+from scripts.lib.text import ivtff
 
 
 def load_lines():
@@ -39,14 +37,20 @@ def load_lines():
             d = json.loads(line)
             if d.get("line_type") != "paragraph":
                 continue
-            raw = TAGS.sub(" ", d.get("text_clean") or "")
-            toks = [w.strip().lower() for w in re.split(PUNCT, raw)]
+            toks = ivtff.tokens(d.get("text_raw") or "")
             toks = [to_glyphs(w) for w in toks if w and re.fullmatch(r"[a-z]+", w)]
             if not toks:
                 continue
-            out.append({"section": d.get("section") or "?", "hand": str(d.get("hand") or "?"),
-                        "currier": d.get("currier_language") or "?", "toks": toks})
+            out.append(
+                {
+                    "section": d.get("section") or "?",
+                    "hand": str(d.get("hand") or "?"),
+                    "currier": d.get("currier_language") or "?",
+                    "toks": toks,
+                }
+            )
     return out
+
 
 def groups(lines, key):
     g = {}
@@ -54,12 +58,14 @@ def groups(lines, key):
         g.setdefault(L[key], []).append(L)
     return {k: [w for L in v for w in L["toks"]] for k, v in g.items()}
 
+
 def compute(toks):
     if len(toks) < MIN_TOK:
         return None
     m = C.metrics(toks)
     m["tokens"] = len(toks)
     return m
+
 
 def matrix():
     lines = load_lines()
@@ -73,6 +79,7 @@ def matrix():
                 rows.append((title, k, m))
     return rows
 
+
 def envelope(rows):
     env = {}
     for k in METRICS:
@@ -80,42 +87,84 @@ def envelope(rows):
         lo, hi = min(vals), max(vals)
         mean = st.mean(vals)
         cv = 100 * st.pstdev(vals) / mean if mean else 0.0
-        env[k] = {"lo": lo, "hi": hi, "mean": mean, "sd": st.pstdev(vals), "cv": cv,
-                      "ratio": hi / lo if lo else float("inf")}
+        env[k] = {
+            "lo": lo,
+            "hi": hi,
+            "mean": mean,
+            "sd": st.pstdev(vals),
+            "cv": cv,
+            "ratio": hi / lo if lo else float("inf"),
+        }
     return env
+
 
 def fmt_row(name, m):
     if not m:
         return f"| {name} | | | | | | | | | |"
-    return "| %s | %d | " % (name, m["tokens"]) + " | ".join(FMT[k] % m[k] for k in METRICS) + " |"
+    return (
+        "| %s | %d | " % (name, m["tokens"])
+        + " | ".join(FMT[k] % m[k] for k in METRICS)
+        + " |"
+    )
+
 
 def write_md(rows, env):
-    head = ("| подмножество | токен | " + " | ".join(HEAD[k] for k in METRICS) + " |\n"
-            "|---|---|" + "---|" * len(METRICS))
+    head = (
+        "| подмножество | токен | " + " | ".join(HEAD[k] for k in METRICS) + " |\n"
+        "|---|---|" + "---|" * len(METRICS)
+    )
     body = []
     for title, key, m in rows:
         body.append(fmt_row(f"{title}: {key}", m))
     envrows = []
     for k in METRICS:
         e = env[k]
-        envrows.append("| {} | {} | {} | {} | {:.0f}% | {:.1f}× |".format(
-            HEAD[k], FMT[k] % e["lo"], FMT[k] % e["hi"], FMT[k] % e["mean"], e["cv"], e["ratio"]))
-    md = ("# Матрица восьми чисел по подмножествам\n\n"
-          "Глифовая линейка (31 знак), только строки абзацев, минимум %d токенов в группе.\n"
-          "Коридор — разброс между частями одной и той же рукописи.\n\n## Значения\n\n%s\n\n"
-          "## Коридор (минимум / максимум / среднее / коэффициент вариации / отношение)\n\n"
-          "| мерка | мин | макс | среднее | CV | макс/мин |\n|---|---|---|---|---|---|\n%s\n" % (
-              MIN_TOK, head + "\n" + "\n".join(body), "\n".join(envrows)))
+        envrows.append(
+            "| {} | {} | {} | {} | {:.0f}% | {:.1f}× |".format(
+                HEAD[k],
+                FMT[k] % e["lo"],
+                FMT[k] % e["hi"],
+                FMT[k] % e["mean"],
+                e["cv"],
+                e["ratio"],
+            )
+        )
+    md = (
+        "# Матрица восьми чисел по подмножествам\n\n"
+        "Глифовая линейка (31 знак), только строки абзацев, минимум %d токенов в группе.\n"
+        "Коридор — разброс между частями одной и той же рукописи.\n\n## Значения\n\n%s\n\n"
+        "## Коридор (минимум / максимум / среднее / коэффициент вариации / отношение)\n\n"
+        "| мерка | мин | макс | среднее | CV | макс/мин |\n|---|---|---|---|---|---|\n%s\n"
+        % (MIN_TOK, head + "\n" + "\n".join(body), "\n".join(envrows))
+    )
     R.write(R.NUMBERS, R.SUBSETS, md)
-    
-    payload = {"groups": [{"group": t, "key": k, **{x: (m[x] if m else None) for x in METRICS + ["tokens"]}}
-                          for t, k, m in rows], "_envelope": env}
-    json.dump(payload, open(R.raw_path(R.RAW_SUBSETS), "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1, default=str)
+
+    payload = {
+        "groups": [
+            {
+                "group": t,
+                "key": k,
+                **{x: (m[x] if m else None) for x in METRICS + ["tokens"]},
+            }
+            for t, k, m in rows
+        ],
+        "_envelope": env,
+    }
+    json.dump(
+        payload,
+        open(R.raw_path(R.RAW_SUBSETS), "w", encoding="utf-8"),
+        ensure_ascii=False,
+        indent=1,
+        default=str,
+    )
     print(md)
 
+
 def score(path):
-    toks = [to_glyphs(C.norm(w)) for w in open(path, encoding="utf-8", errors="ignore").read().split()]
+    toks = [
+        to_glyphs(C.norm(w))
+        for w in open(path, encoding="utf-8", errors="ignore").read().split()
+    ]
     toks = [w for w in toks if w][:40000]
     m = C.metrics(toks)
     rows = matrix()
@@ -125,20 +174,32 @@ def score(path):
     rep.note("|---|---|---|---|---|")
     for k in METRICS:
         z = (m[k] - env[k]["mean"]) / env[k]["sd"] if env[k]["sd"] else 0.0
-        print("| {} | {} | {} | {:+.1f} | {}–{} |".format(
-            HEAD[k], FMT[k] % m[k], FMT[k] % env[k]["mean"], z,
-            FMT[k] % env[k]["lo"], FMT[k] % env[k]["hi"]))
+        print(
+            "| {} | {} | {} | {:+.1f} | {}–{} |".format(
+                HEAD[k],
+                FMT[k] % m[k],
+                FMT[k] % env[k]["mean"],
+                z,
+                FMT[k] % env[k]["lo"],
+                FMT[k] % env[k]["hi"],
+            )
+        )
     # ближайшая группа по нормированному расстоянию
     best = []
     for title, key, mm in rows:
-        d = sum(((m[k] - mm[k]) / env[k]["sd"]) ** 2 for k in METRICS if env[k]["sd"]) ** 0.5
+        d = (
+            sum(((m[k] - mm[k]) / env[k]["sd"]) ** 2 for k in METRICS if env[k]["sd"])
+            ** 0.5
+        )
         best.append((d, f"{title}: {key}"))
     best.sort()
     rep.note("\nближайшие группы (нормированное расстояние по 8 меркам):")
     for d, name in best[:5]:
         print("  %-28s %.2f" % (name, d))
 
+
 RATIO = [k for k in METRICS if k != "types"]
+
 
 def robust(rows):
     """Коридор по «ядру»: выбрасываем группы, дальние от медианы (>2.5 MAD)."""
@@ -162,7 +223,9 @@ def robust(rows):
     rep.note("|---|---|---|")
     for d, mz, t, key, _ in scored:
         print(f"| {t}: {key} | {d:.1f} | {mz:.1f} |")
-    rep.note("\nвыброшено:", ", ".join(f"{t}: {key}" for _, _, t, key, _ in dropped) or "—")
+    rep.note(
+        "\nвыброшено:", ", ".join(f"{t}: {key}" for _, _, t, key, _ in dropped) or "—"
+    )
     rep.note("\n| мерка | полный коридор | коридор ядра | сжатие |")
     rep.note("|---|---|---|---|")
     full, coreenv = {}, {}
@@ -171,12 +234,20 @@ def robust(rows):
         cv = [m[k] for _, _, _, _, m in core]
         full[k] = (min(vals), max(vals))
         coreenv[k] = (min(cv), max(cv)) if cv else (None, None)
-        a, b = full[k]; c, d2 = coreenv[k]
-        print("| {} | {}–{} | {}–{} | {:.0f}% |".format(
-            HEAD[k], FMT[k] % a, FMT[k] % b,
-            FMT[k] % c if c is not None else "—", FMT[k] % d2 if d2 is not None else "—",
-            100 * (1 - (d2 - c) / (b - a)) if cv and b > a else 0))
+        a, b = full[k]
+        c, d2 = coreenv[k]
+        print(
+            "| {} | {}–{} | {}–{} | {:.0f}% |".format(
+                HEAD[k],
+                FMT[k] % a,
+                FMT[k] % b,
+                FMT[k] % c if c is not None else "—",
+                FMT[k] % d2 if d2 is not None else "—",
+                100 * (1 - (d2 - c) / (b - a)) if cv and b > a else 0,
+            )
+        )
     return coreenv, dropped
+
 
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "core":
