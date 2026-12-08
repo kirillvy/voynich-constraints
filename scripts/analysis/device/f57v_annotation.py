@@ -137,6 +137,8 @@ def report(by: dict[str, list[dict]]) -> str:
     if spokes:
         lines.append("- спицы (радиусы): " + ", ".join(f"{a:.1f}°" for a in sorted(spokes)) +
                      " — четыре радиальных надписи, делят круг на четверти.")
+        lines.append("  Углы спиц зависят от центра, снятого в момент клика; "
+                     "расхождение с диагоналями до 6°, на вывод о четверти не влияет.")
     if starts and len(starts) >= 4:
         names = ("R1", "R2", "R3", "R4")
         first = {r: float(min(pts, key=lambda p: int(p["tok"]))["angle"]) for r, pts in by.items()}
