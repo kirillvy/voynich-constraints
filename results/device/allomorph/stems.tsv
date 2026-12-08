@@ -1,0 +1,3566 @@
+stem	freq	endings	class	syllables	base	tail	sections
+che	1708	32	he	1	ch	e	stars:669,biological:410,herbal:353
+she	1308	25	he	1	s	he	biological:447,stars:418,herbal:207
+dai	1175	13	ai	1	d	ai	herbal:619,stars:218,biological:127
+qoka	970	11	ka	2	qo	ka	biological:408,stars:370,herbal:96
+ok	956	22	ok	1	o	k	stars:356,herbal:273,biological:167
+ot	913	21	ot	1	o	t	stars:379,herbal:250,biological:173
+cho	834	24	ho	1	ch	o	herbal:533,stars:138,pharmaceutical:100
+qokee	731	16	ee	2	qok	ee	stars:369,biological:241,herbal:48
+da	639	11	da	1	d	a	herbal:257,biological:135,stars:103
+a	626	8	a	1			stars:300,herbal:151,text_only:48
+qoke	532	16	ke	2	qo	ke	biological:204,stars:150,herbal:71
+qo	449	29	qo	1	q	o	biological:186,stars:119,herbal:90
+sho	389	22	ho	1	s	ho	herbal:241,stars:65,text_only:33
+ch	374	22	ch	1			herbal:154,stars:139,biological:40
+cth	356	17	th	1	ct	h	herbal:281,pharmaceutical:27,stars:16
+s	346	15	s	1			biological:117,herbal:95,stars:72
+qota	286	10	ta	2	qo	ta	stars:141,biological:79,herbal:32
+qote	276	16	te	2	qo	te	stars:115,biological:102,herbal:31
+d	273	21	d	1			herbal:167,biological:45,pharmaceutical:28
+oka	264	8	ka	2	o	ka	stars:123,herbal:86,biological:33
+qot	247	9	ot	2	q	ot	herbal:133,stars:53,biological:40
+qokch	232	16	ch	2	qok	ch	herbal:102,stars:85,biological:26
+ol	231	22	ol	1	o	l	biological:93,herbal:51,stars:48
+ka	230	10	ka	1	k	a	stars:100,herbal:69,biological:35
+sh	225	14	sh	1	s	h	herbal:114,stars:55,biological:28
+ota	216	8	ta	2	o	ta	stars:119,herbal:53,text_only:17
+lche	214	14	he	2	lch	e	stars:104,biological:84,text_only:15
+chckh	213	13	kh	2			herbal:70,stars:66,biological:55
+l	210	23	l	1			stars:95,biological:73,herbal:25
+okee	205	14	ee	2	ok	ee	stars:97,biological:41,herbal:34
+kee	186	17	ee	1	k	ee	stars:91,herbal:41,biological:28
+kch	165	15	ch	1	k	ch	herbal:119,stars:25,biological:9
+sa	163	7	sa	2	s	a	stars:49,herbal:48,biological:35
+qok	161	12	ok	2	q	ok	herbal:61,stars:36,biological:30
+o	149	24	o	1			herbal:52,stars:51,pharmaceutical:18
+ta	145	13	ta	1	t	a	stars:60,herbal:40,biological:23
+t	142	11	t	1			herbal:91,biological:18,stars:15
+otee	134	13	ee	2	ot	ee	stars:89,biological:23,herbal:11
+opch	133	13	ch	2	op	ch	stars:63,herbal:32,biological:18
+oke	129	8	ke	2	o	ke	pharmaceutical:48,stars:38,herbal:31
+ykee	128	13	ee	2	yk	ee	herbal:40,stars:37,biological:21
+lka	128	7	ka	2	l	ka	stars:103,text_only:12,biological:11
+ckh	127	15	kh	1			herbal:80,pharmaceutical:26,stars:12
+ke	123	10	ke	1	k	e	herbal:50,stars:34,biological:21
+yka	120	10	ka	2	y	ka	herbal:51,stars:29,text_only:25
+r	119	12	r	1			stars:62,biological:37,herbal:10
+chcth	116	14	th	2	chct	h	stars:38,herbal:36,biological:29
+te	115	12	te	1	t	e	stars:39,biological:34,herbal:27
+olkee	115	12	ee	2	olk	ee	stars:56,biological:36,text_only:12
+yte	112	12	te	2	y	te	herbal:49,stars:25,biological:14
+yta	108	9	ta	2	y	ta	herbal:33,stars:30,text_only:28
+olka	108	8	ka	2	ol	ka	biological:48,stars:32,text_only:15
+lkee	105	13	ee	2	lk	ee	stars:90,biological:6,herbal:5
+chee	98	11	ee	2	ch	ee	stars:45,herbal:26,pharmaceutical:13
+olche	96	12	he	2	olch	e	biological:43,stars:31,herbal:11
+yche	95	13	he	2	ych	e	stars:39,herbal:25,biological:11
+pch	94	13	ch	1	p	ch	stars:32,herbal:29,biological:23
+odai	85	6	ai	2	od	ai	herbal:36,stars:27,text_only:9
+shckh	85	11	kh	2			biological:34,stars:27,text_only:12
+qopch	85	10	ch	2	qop	ch	stars:47,herbal:14,text_only:13
+k	84	7	k	1			herbal:55,stars:13,pharmaceutical:7
+tche	84	10	he	2	tch	e	herbal:29,stars:25,biological:16
+cha	84	8	ha	2	ch	a	herbal:62,stars:15,text_only:3
+ai	83	7	ai	2	a	i	stars:46,herbal:12,text_only:12
+lshe	83	13	he	2	lsh	e	biological:37,stars:33,text_only:8
+ote	82	10	te	2	o	te	stars:42,herbal:19,pharmaceutical:12
+dche	82	12	he	2	dch	e	herbal:30,stars:23,biological:15
+ra	81	4	ra	2	r	a	stars:53,biological:16,herbal:4
+yt	79	9	yt	2	y	t	herbal:57,text_only:10,astronomical:4
+al	77	15	al	1	a	l	stars:40,herbal:17,biological:9
+otche	76	11	he	2	otch	e	stars:37,herbal:17,biological:10
+or	75	14	or	1	o	r	stars:27,biological:24,herbal:15
+dshe	73	9	he	2	dsh	e	biological:24,stars:19,herbal:18
+ar	70	10	ar	1	a	r	stars:36,herbal:12,biological:12
+checkh	67	8	kh	2			stars:27,biological:24,herbal:10
+chot	65	9	ot	2	ch	ot	herbal:46,stars:10,text_only:4
+cheo	64	9	eo	2	ch	eo	stars:24,herbal:22,pharmaceutical:13
+okche	63	7	he	2	okch	e	stars:32,herbal:20,biological:6
+cheda	63	5	da	2	che	da	stars:50,biological:7,herbal:4
+dal	61	13	al	2	d	al	herbal:20,stars:17,biological:10
+yke	61	10	ke	2	y	ke	herbal:27,pharmaceutical:13,stars:9
+ykch	60	9	ch	2	yk	ch	herbal:42,stars:5,text_only:4
+qotche	60	8	he	3	qotch	e	stars:34,herbal:16,biological:6
+y	59	19	y	1			herbal:38,stars:10,pharmaceutical:4
+cph	58	10	ph	1			herbal:30,text_only:7,stars:7
+qodai	58	5	ai	2	qod	ai	stars:28,herbal:19,cosmological:6
+qockh	58	11	kh	2			pharmaceutical:21,stars:14,herbal:13
+dcho	56	8	ho	2	dch	o	herbal:47,stars:4,biological:3
+chka	56	7	ka	2	ch	ka	stars:27,herbal:19,biological:7
+chodai	55	3	ai	2	chod	ai	herbal:28,stars:17,pharmaceutical:6
+otcho	54	7	ho	2	otch	o	herbal:44,pharmaceutical:3,stars:3
+tcho	54	8	ho	2	tch	o	herbal:45,stars:6,biological:1
+shee	54	12	ee	2	sh	ee	stars:20,herbal:13,pharmaceutical:8
+chedai	53	4	ai	2	ched	ai	stars:35,biological:7,herbal:6
+olshe	52	10	he	2	ols	he	biological:31,stars:10,herbal:5
+lke	51	10	ke	2	l	ke	stars:34,text_only:6,herbal:5
+olke	51	7	ke	2	ol	ke	biological:25,stars:10,text_only:5
+ola	50	4	la	2	o	la	stars:18,herbal:9,pharmaceutical:9
+chda	49	4	da	2	ch	da	stars:23,herbal:15,text_only:6
+oda	47	6	da	2	o	da	herbal:21,stars:16,text_only:3
+qoee	46	11	ee	2	qo	ee	stars:26,biological:9,pharmaceutical:4
+sheckh	45	5	kh	2			biological:29,stars:13,herbal:2
+shcth	44	6	th	2			biological:16,herbal:11,stars:10
+choka	43	8	ka	2	cho	ka	stars:20,herbal:16,text_only:3
+ora	43	3	ra	2	o	ra	stars:17,herbal:9,text_only:7
+yshe	42	10	he	2	ys	he	stars:17,biological:12,herbal:7
+p	39	6	p	1			stars:15,biological:12,herbal:8
+checth	38	6	th	2			biological:19,stars:12,herbal:6
+okcho	37	8	ho	2	okch	o	herbal:25,pharmaceutical:5,astronomical:2
+cheka	37	7	ka	2	che	ka	herbal:16,stars:10,text_only:4
+okal	36	9	al	2	ok	al	stars:20,herbal:8,biological:7
+sha	35	6	ha	2	s	ha	herbal:23,stars:10,text_only:1
+otch	35	7	ch	2	ot	ch	herbal:14,stars:11,text_only:4
+chol	35	11	ol	2	ch	ol	herbal:21,stars:7,pharmaceutical:5
+lch	35	8	ch	2	l	ch	stars:21,biological:7,herbal:4
+so	34	8	so	2	s	o	herbal:12,stars:9,biological:5
+ypch	34	9	ch	2	yp	ch	herbal:23,stars:4,text_only:3
+oee	34	12	ee	2	o	ee	stars:14,herbal:10,pharmaceutical:5
+dar	34	12	ar	2	d	ar	herbal:17,biological:7,stars:5
+ycho	33	8	ho	2	ych	o	herbal:26,pharmaceutical:3,stars:3
+sheo	33	8	eo	2	sh	eo	herbal:12,stars:12,pharmaceutical:5
+okch	33	6	ch	2	ok	ch	herbal:16,stars:8,biological:7
+qotcho	32	6	ho	3	qotch	o	herbal:31,stars:1
+op	32	8	op	2	o	p	stars:12,herbal:6,biological:5
+lkch	32	6	ch	2	lk	ch	stars:27,biological:3,text_only:2
+chota	31	7	ta	2	cho	ta	stars:17,herbal:10,text_only:2
+shodai	30	3	ai	2	shod	ai	herbal:17,stars:6,cosmological:4
+chockh	30	8	kh	2			stars:12,herbal:10,pharmaceutical:8
+qotch	30	5	ch	3	qot	ch	stars:14,herbal:10,text_only:3
+rche	30	7	he	2	rch	e	biological:19,stars:7,herbal:3
+yk	29	8	yk	2	y	k	herbal:22,astronomical:2,pharmaceutical:2
+oa	29	3	oa	2	o	a	herbal:14,stars:12,pharmaceutical:2
+ockh	29	6	kh	2			herbal:9,stars:9,pharmaceutical:8
+cthe	28	8	he	2	ct	he	herbal:12,pharmaceutical:12,stars:2
+kshe	28	8	he	2	ks	he	herbal:16,biological:4,stars:4
+chokch	28	7	ch	2	chok	ch	herbal:22,stars:5,pharmaceutical:1
+fch	28	10	ch	1			herbal:12,stars:12,biological:3
+qolche	28	6	he	3	qolch	e	biological:18,text_only:5,stars:5
+chor	27	10	or	2	ch	or	herbal:21,pharmaceutical:3,stars:3
+chocth	26	5	th	2	choct	h	herbal:17,stars:5,text_only:2
+chet	26	4	et	2	ch	et	herbal:17,biological:4,stars:3
+pche	26	5	he	2	pch	e	stars:13,herbal:5,biological:4
+do	26	8	do	2	d	o	herbal:20,pharmaceutical:4,astronomical:1
+qoa	26	3	oa	2	q	oa	stars:11,herbal:9,pharmaceutical:3
+ytche	26	6	he	3	ytch	e	herbal:14,stars:7,cosmological:4
+chdai	26	3	ai	2	chd	ai	stars:14,herbal:10,biological:1
+otal	26	10	al	2	ot	al	stars:13,biological:7,herbal:4
+ydai	25	3	ai	2	yd	ai	herbal:14,text_only:3,pharmaceutical:3
+cht	25	6	ht	2	ch	t	herbal:14,stars:6,biological:3
+qop	25	7	op	2	q	op	herbal:8,text_only:7,stars:5
+tshe	25	7	he	2	tsh	e	stars:8,herbal:7,biological:7
+cheok	25	9	ok	2	che	ok	stars:10,pharmaceutical:6,herbal:5
+octh	24	9	th	2	oct	h	herbal:11,stars:6,text_only:4
+shedai	24	4	ai	2	shed	ai	stars:13,herbal:4,biological:4
+ytcho	23	7	ho	3	ytch	o	herbal:20,stars:1,biological:1
+chcph	23	7	ph	2			stars:8,herbal:7,text_only:5
+choke	22	7	ke	2	cho	ke	herbal:11,stars:9,pharmaceutical:2
+choda	22	5	da	2	cho	da	herbal:13,stars:8,pharmaceutical:1
+qoda	22	3	da	2	qo	da	herbal:14,text_only:3,pharmaceutical:2
+cheodai	22	3	ai	3	cheod	ai	stars:12,herbal:6,pharmaceutical:2
+sheda	22	3	da	2	she	da	biological:9,stars:8,herbal:3
+alka	22	7	ka	2	al	ka	stars:19,text_only:2,herbal:1
+qokshe	21	4	he	3	qoksh	e	biological:9,stars:4,text_only:3
+ee	21	11	ee	1	e	e	herbal:11,stars:5,pharmaceutical:3
+qocth	21	8	th	2			herbal:11,text_only:3,stars:3
+oche	21	7	he	2	och	e	stars:9,herbal:6,biological:4
+dsho	21	5	ho	2	dsh	o	herbal:13,stars:2,biological:2
+shecth	21	3	th	2			biological:12,stars:4,text_only:3
+tch	21	5	ch	2	t	ch	biological:7,stars:7,herbal:5
+oi	21	4	oi	2	o	i	stars:8,pharmaceutical:5,herbal:4
+qokeo	20	6	eo	3	qok	eo	herbal:7,stars:6,pharmaceutical:5
+qotee	20	5	ee	3	qot	ee	stars:9,herbal:5,biological:2
+oko	20	8	ko	2	o	ko	herbal:11,stars:6,pharmaceutical:3
+kche	20	5	he	2	kch	e	stars:9,herbal:8,text_only:1
+ara	20	5	ra	2	a	ra	stars:12,herbal:4,biological:2
+qoko	20	8	ko	3	qo	ko	herbal:11,stars:5,biological:2
+la	20	4	la	2	l	a	stars:11,herbal:4,biological:3
+dair	19	11	ir	2	da	ir	stars:6,text_only:5,herbal:4
+pched	19	5	ed	2	pch	ed	stars:8,herbal:5,biological:5
+chd	19	9	hd	2	ch	d	stars:14,herbal:3,text_only:1
+lo	19	8	lo	2	l	o	stars:9,biological:6,herbal:2
+cfh	18	7	fh	1			herbal:11,text_only:2,pharmaceutical:2
+sche	18	6	he	2	sch	e	herbal:9,biological:6,stars:2
+daii	18	9	ii	2	da	ii	herbal:12,cosmological:2,biological:2
+sar	18	7	ar	2	s	ar	herbal:10,stars:3,biological:2
+od	18	7	od	2	o	d	herbal:9,stars:6,pharmaceutical:2
+sshe	18	6	he	2	ssh	e	biological:9,stars:5,herbal:1
+chokee	18	5	ee	2	chok	ee	stars:8,herbal:7,text_only:1
+otshe	18	5	he	2	otsh	e	stars:8,biological:4,text_only:4
+chta	17	5	ta	2	ch	ta	stars:10,herbal:4,biological:2
+dch	17	7	ch	2	d	ch	herbal:13,biological:3,text_only:1
+okai	17	6	ai	3	ok	ai	stars:6,herbal:5,biological:3
+chkee	17	4	ee	2	chk	ee	herbal:9,biological:3,pharmaceutical:3
+qol	17	9	ol	2	q	ol	biological:9,text_only:5,herbal:2
+qofch	17	6	ch	2	qof	ch	stars:8,herbal:5,biological:3
+oked	17	5	ed	2	ok	ed	stars:8,herbal:4,biological:3
+oted	17	6	ed	2	ot	ed	stars:13,biological:3,herbal:1
+ko	16	6	ko	2	k	o	herbal:11,text_only:2,pharmaceutical:2
+lk	16	6	lk	2	l	k	stars:10,herbal:2,biological:2
+ctho	16	7	ho	2	ct	ho	herbal:15,pharmaceutical:1
+qoksh	16	3	sh	3	qok	sh	stars:7,herbal:5,text_only:2
+shocth	16	5	th	2			herbal:10,cosmological:2,pharmaceutical:2
+okshe	16	5	he	2	oksh	e	stars:6,herbal:5,biological:4
+otar	16	7	ar	2	ot	ar	stars:9,herbal:4,text_only:2
+tsho	16	7	ho	2	tsh	o	herbal:13,stars:2,pharmaceutical:1
+ala	16	3	la	2	a	la	stars:13,herbal:2,astronomical:1
+qokal	16	5	al	3	qok	al	stars:8,herbal:3,text_only:3
+cheta	16	6	ta	2	che	ta	stars:8,herbal:5,biological:3
+opa	16	3	pa	3	o	pa	stars:13,cosmological:2,pharmaceutical:1
+ched	16	8	ed	2	ch	ed	stars:11,biological:4,text_only:1
+ctha	15	3	ha	2	ct	ha	herbal:13,text_only:1,stars:1
+ksh	15	4	sh	2	k	sh	herbal:8,text_only:3,stars:2
+ocho	15	5	ho	2	och	o	herbal:10,text_only:2,stars:2
+chea	15	5	ea	2	ch	ea	herbal:8,stars:5,pharmaceutical:2
+of	15	4	of	1	o	f	herbal:8,text_only:2,stars:2
+ckhe	15	6	he	2	ckh	e	herbal:10,pharmaceutical:4,stars:1
+opche	15	7	he	3	opch	e	stars:9,herbal:3,pharmaceutical:3
+rshe	15	7	he	2	rsh	e	biological:13,stars:2
+shol	14	6	ol	2	sh	ol	herbal:5,biological:3,text_only:2
+oldai	14	4	ai	2	old	ai	pharmaceutical:7,herbal:5,text_only:1
+dol	14	8	ol	2	d	ol	herbal:8,biological:3,text_only:1
+ct	14	6	ct	1			herbal:13,pharmaceutical:1
+qoche	14	7	he	2	qoch	e	stars:8,herbal:2,astronomical:1
+to	14	7	to	2	t	o	herbal:10,pharmaceutical:4
+chs	14	7	hs	2	ch	s	stars:4,biological:3,pharmaceutical:3
+okol	14	6	ol	2	ok	ol	pharmaceutical:7,herbal:4,stars:2
+olch	14	5	ch	2	ol	ch	stars:6,herbal:4,biological:3
+chke	14	4	ke	2	ch	ke	herbal:6,biological:3,pharmaceutical:3
+cheol	14	6	ol	2	che	ol	stars:6,pharmaceutical:5,biological:2
+sheka	14	7	ka	2	she	ka	stars:5,herbal:3,text_only:3
+tee	14	7	ee	2	t	ee	stars:8,biological:3,astronomical:1
+shda	14	4	da	2	sh	da	text_only:6,stars:6,biological:1
+chote	13	5	te	2	cho	te	herbal:7,cosmological:2,stars:2
+cheot	13	6	ot	2	che	ot	herbal:5,stars:4,cosmological:2
+chal	13	8	al	2	ch	al	stars:6,herbal:4,pharmaceutical:2
+shot	13	5	ot	2	sh	ot	herbal:10,stars:2,biological:1
+h	13	8	h	1			herbal:8,pharmaceutical:4,biological:1
+qokeda	13	3	da	3	qoke	da	stars:5,herbal:4,biological:3
+cheoda	13	3	da	3	cheo	da	herbal:5,pharmaceutical:4,stars:4
+pshe	13	7	he	2	psh	e	stars:6,herbal:3,text_only:2
+qolkee	13	2	ee	3	qolke	e	biological:10,stars:2,herbal:1
+alche	13	4	he	2	alch	e	stars:5,biological:5,herbal:2
+sheok	13	6	ok	2	she	ok	stars:6,herbal:2,biological:2
+qe	13	8	qe	1	q	e	biological:6,stars:6,text_only:1
+lte	13	3	te	2	l	te	stars:7,biological:5,text_only:1
+ychee	13	6	ee	3	ych	ee	stars:7,biological:2,pharmaceutical:2
+olkch	13	4	ch	2	olk	ch	stars:6,text_only:4,biological:2
+oteo	12	5	eo	3	ot	eo	herbal:4,stars:3,pharmaceutical:3
+chok	12	4	ok	2	ch	ok	herbal:7,pharmaceutical:3,stars:2
+chod	12	8	od	2	ch	od	herbal:7,stars:3,astronomical:1
+sol	12	9	ol	2	s	ol	biological:5,herbal:4,stars:2
+okar	12	4	ar	2	ok	ar	stars:7,herbal:4,text_only:1
+shka	12	5	ka	2	sh	ka	stars:7,herbal:3,cosmological:1
+pa	12	3	pa	2	p	a	stars:6,herbal:4,biological:1
+oksh	12	4	sh	2	ok	sh	herbal:8,stars:2,text_only:1
+dy	12	5	dy	1	d	y	herbal:6,biological:3,text_only:1
+dsh	12	3	sh	2	d	sh	herbal:9,cosmological:1,text_only:1
+cphe	12	5	he	2	cph	e	herbal:8,pharmaceutical:2,stars:2
+shoka	12	4	ka	2	sho	ka	stars:6,biological:3,herbal:2
+olda	12	3	da	2	ol	da	herbal:8,pharmaceutical:2,cosmological:1
+cheke	12	4	ke	2	che	ke	herbal:9,text_only:2,stars:1
+ytch	12	4	ch	3	yt	ch	herbal:9,cosmological:1,text_only:1
+olte	12	5	te	2	ol	te	biological:5,stars:3,herbal:2
+ytee	12	4	ee	3	yt	ee	herbal:5,stars:5,cosmological:2
+daiin	11	7	in	2	dai	in	herbal:7,stars:3,pharmaceutical:1
+yda	11	3	da	2	y	da	herbal:6,pharmaceutical:3,astronomical:1
+okeo	11	4	eo	3	ok	eo	pharmaceutical:6,herbal:4,astronomical:1
+qoe	11	4	oe	2	q	oe	herbal:4,pharmaceutical:4,stars:2
+shea	11	3	ea	2	sh	ea	herbal:9,pharmaceutical:1,stars:1
+chopch	11	8	ch	2	chop	ch	herbal:5,stars:4,biological:1
+olee	11	7	ee	2	ol	ee	stars:5,herbal:2,pharmaceutical:2
+ofche	11	4	he	2	ofch	e	biological:4,stars:3,herbal:2
+otol	11	3	ol	2	ot	ol	herbal:8,cosmological:1,biological:1
+olo	11	5	lo	2	o	lo	herbal:4,biological:4,stars:3
+sal	11	7	al	2	s	al	stars:5,herbal:2,biological:2
+cholka	11	4	ka	3	chol	ka	stars:4,herbal:3,text_only:2
+polche	11	4	he	3	polch	e	stars:7,biological:3,herbal:1
+lol	11	6	ol	2	l	ol	biological:9,herbal:1,stars:1
+pol	11	7	ol	2	p	ol	stars:8,biological:1,text_only:1
+oshe	11	6	he	2	os	he	stars:6,biological:4,cosmological:1
+shokch	10	3	ch	2	shok	ch	herbal:4,stars:4,text_only:1
+sht	10	4	ht	2	s	ht	herbal:3,biological:3,text_only:2
+shockh	10	5	kh	2			herbal:4,stars:3,pharmaceutical:3
+otsh	10	5	sh	2	ot	sh	herbal:6,biological:3,text_only:1
+kol	10	4	ol	2	k	ol	herbal:4,biological:4,pharmaceutical:1
+chcfh	10	7	fh	2			herbal:5,stars:3,text_only:2
+chkch	10	3	ch	2	chk	ch	herbal:8,pharmaceutical:1,stars:1
+lcho	10	4	ho	2	lch	o	biological:3,stars:3,herbal:2
+yfch	10	6	ch	2			herbal:7,biological:2,text_only:1
+dee	10	6	ee	2	d	ee	biological:3,stars:3,herbal:2
+cheeo	10	5	eo	3	che	eo	stars:6,herbal:3,cosmological:1
+chepch	10	6	ch	2	chep	ch	stars:5,herbal:2,cosmological:2
+chekee	10	3	ee	2	chek	ee	pharmaceutical:3,herbal:2,stars:2
+chek	10	5	ek	2	ch	ek	herbal:5,astronomical:2,cosmological:1
+kar	10	7	ar	2	k	ar	stars:4,herbal:3,text_only:2
+chep	10	3	ep	2	ch	ep	herbal:3,text_only:3,stars:2
+cheockh	10	2	kh	3			stars:4,pharmaceutical:3,herbal:2
+solche	10	3	he	3	solch	e	biological:8,text_only:1,stars:1
+dara	9	2	ra	3	da	ra	herbal:4,stars:2,text_only:1
+cpho	9	7	ho	2	cph	o	herbal:5,stars:2,text_only:1
+cthol	9	5	ol	2	cth	ol	herbal:7,text_only:1,stars:1
+scho	9	5	ho	2	sch	o	herbal:9
+lsh	9	5	sh	2	l	sh	biological:4,herbal:2,stars:2
+qoto	9	6	to	3	qo	to	herbal:7,cosmological:1,stars:1
+kcho	9	5	ho	2	kch	o	herbal:9
+ckho	9	7	ho	2	ckh	o	herbal:6,pharmaceutical:3
+char	9	4	ar	2	ch	ar	stars:4,herbal:3,biological:2
+tsh	9	3	sh	2	t	sh	herbal:5,text_only:2,stars:2
+dor	9	6	or	2	d	or	herbal:5,pharmaceutical:3,stars:1
+chpch	9	7	ch	2	chp	ch	stars:5,herbal:2,biological:1
+q	9	6	q	1			herbal:3,biological:2,cosmological:2
+chete	9	4	te	2	che	te	herbal:4,biological:4,stars:1
+todai	9	2	ai	3	tod	ai	herbal:7,astronomical:1,stars:1
+sheol	9	6	ol	2	she	ol	stars:3,biological:3,herbal:2
+podai	9	3	ai	3	pod	ai	herbal:5,stars:2,text_only:2
+qokeeda	9	2	da	3	qokee	da	stars:6,herbal:1,text_only:1
+tedai	9	3	ai	2	ted	ai	stars:5,herbal:3,text_only:1
+sheet	9	2	et	3	she	et	biological:6,herbal:1,pharmaceutical:1
+opchee	9	7	ee	3	opch	ee	stars:7,astronomical:1,biological:1
+alo	9	5	lo	2	a	lo	stars:7,biological:1,herbal:1
+shet	9	2	et	2	sh	et	biological:5,stars:2,herbal:1
+solshe	9	5	he	3			biological:5,text_only:2,herbal:1
+shor	8	4	or	2	sh	or	herbal:5,text_only:1,cosmological:1
+sai	8	4	ai	3	s	ai	herbal:3,text_only:2,biological:1
+chk	8	3	hk	2	ch	k	herbal:7,stars:1
+tol	8	7	ol	2	t	ol	herbal:6,stars:1,pharmaceutical:1
+doi	8	2	oi	3	d	oi	herbal:4,pharmaceutical:2,stars:2
+ykh	8	6	kh	3	y	kh	pharmaceutical:6,herbal:2
+eee	8	1	ee	2	e	ee	stars:4,herbal:3,text_only:1
+qotsh	8	2	sh	3	qot	sh	herbal:4,biological:2,stars:2
+olsh	8	3	sh	2	ol	sh	biological:4,herbal:2,pharmaceutical:1
+ofch	8	3	ch	2	of	ch	herbal:5,stars:2,biological:1
+otai	8	6	ai	3	ot	ai	stars:5,herbal:2,biological:1
+dalche	8	3	he	3	dalch	e	biological:4,stars:2,herbal:1
+keeo	8	4	eo	2	ke	eo	herbal:3,stars:3,cosmological:1
+qokai	8	5	ai	3	qok	ai	stars:4,biological:2,herbal:1
+pchdai	8	2	ai	2	pchd	ai	stars:4,herbal:2,text_only:2
+dala	8	2	la	3	da	la	stars:4,text_only:2,astronomical:1
+qopa	8	2	pa	3	qo	pa	stars:6,text_only:2
+okeeda	8	4	da	3	okee	da	stars:6,herbal:1,text_only:1
+lta	8	5	ta	2	l	ta	stars:6,biological:2
+qolshe	8	5	he	3	qols	he	biological:8
+lpch	8	3	ch	2	lp	ch	stars:6,biological:2
+pola	8	1	la	3	po	la	stars:6,biological:1,pharmaceutical:1
+olpch	8	4	ch	2			stars:3,biological:2,text_only:1
+air	8	4	ir	2	a	ir	stars:7,cosmological:1
+sora	8	1	ra	3	so	ra	stars:4,herbal:2,text_only:1
+ksho	7	4	ho	2	ks	ho	herbal:5,text_only:1,cosmological:1
+psho	7	4	ho	2	psh	o	herbal:3,text_only:2,biological:1
+chotche	7	4	he	3	chotch	e	herbal:6,stars:1
+dl	7	5	dl	2	d	l	herbal:3,stars:3,text_only:1
+chy	7	4	hy	1	ch	y	herbal:6,cosmological:1
+otcha	7	2	ha	3	otch	a	herbal:5,pharmaceutical:1,stars:1
+yto	7	4	to	3	y	to	herbal:6,stars:1
+cpha	7	2	ha	2	cph	a	herbal:5,stars:2
+choa	7	1	oa	2	ch	oa	stars:3,herbal:2,cosmological:1
+oto	7	4	to	2	o	to	herbal:5,stars:2
+qokcho	7	3	ho	3	qokch	o	herbal:7
+oeee	7	2	ee	3	oe	ee	herbal:4,text_only:1,pharmaceutical:1
+kai	7	4	ai	2	k	ai	herbal:3,stars:3,text_only:1
+qod	7	4	od	2	q	od	herbal:4,stars:2,biological:1
+sok	7	6	ok	2	s	ok	herbal:3,stars:3,biological:1
+qokche	7	4	he	3	qokch	e	herbal:4,pharmaceutical:2,stars:1
+chl	7	5	hl	2	ch	l	stars:5,herbal:2
+ysho	7	4	ho	2	ys	ho	herbal:4,stars:2,pharmaceutical:1
+pchodai	7	2	ai	3	pchod	ai	stars:4,herbal:2,pharmaceutical:1
+et	7	2	et	2	e	t	herbal:4,biological:1,pharmaceutical:1
+qopche	7	5	he	3	qopch	e	stars:5,herbal:1,biological:1
+olfch	7	3	ch	2			herbal:3,biological:2,cosmological:1
+pchda	7	3	da	2	pch	da	stars:5,herbal:2
+chte	7	5	te	2	ch	te	herbal:4,astronomical:1,biological:1
+tok	7	4	ok	2	t	ok	herbal:3,stars:3,biological:1
+qolka	7	2	ka	3	qol	ka	biological:4,stars:2,herbal:1
+ya	7	2	ya	2	y	a	stars:3,herbal:2,pharmaceutical:2
+sheke	7	2	ke	2	she	ke	herbal:2,biological:2,text_only:1
+solka	7	3	ka	3	sol	ka	herbal:2,biological:2,stars:2
+yp	7	3	yp	2	y	p	stars:3,herbal:2,text_only:2
+olal	7	4	al	2	ol	al	stars:5,herbal:1,pharmaceutical:1
+lot	7	4	ot	2	l	ot	stars:6,herbal:1
+alch	7	5	ch	2	al	ch	stars:4,herbal:1,text_only:1
+lda	7	3	da	2	l	da	herbal:3,stars:2,biological:1
+cheeke	7	3	ke	3	chee	ke	stars:3,herbal:2,biological:1
+cholkee	7	3	ee	3	cholk	ee	stars:5,biological:1,pharmaceutical:1
+ldai	7	3	ai	2	ld	ai	text_only:3,biological:1,herbal:1
+ro	7	4	ro	2	r	o	biological:4,stars:2,cosmological:1
+tar	7	4	ar	2	t	ar	stars:4,text_only:2,biological:1
+olta	7	5	ta	2	ol	ta	biological:5,text_only:2
+cheed	7	2	ed	2	che	ed	stars:6,biological:1
+qokedai	7	2	ai	3	qoked	ai	stars:7
+lkshe	7	3	he	3			stars:7
+rara	7	2	ra	3	ra	ra	stars:7
+e	6	4	e	1			text_only:2,astronomical:1,biological:1
+shoda	6	4	da	2	sho	da	herbal:4,text_only:1,stars:1
+dcha	6	2	ha	3	dch	a	herbal:3,text_only:1,stars:1
+ych	6	4	ch	2	y	ch	herbal:4,stars:2
+kcha	6	3	ha	2	kch	a	herbal:6
+fo	6	3	fo	1			herbal:3,pharmaceutical:2,stars:1
+ckha	6	2	ha	2	ckh	a	herbal:6
+qoteee	6	3	ee	3	qote	ee	herbal:3,stars:2,biological:1
+chop	6	4	op	2	ch	op	herbal:3,stars:2,pharmaceutical:1
+cheocth	6	3	th	3			stars:3,herbal:2,text_only:1
+orche	6	4	he	2	orch	e	stars:3,biological:2,herbal:1
+ykol	6	5	ol	3	yk	ol	herbal:5,stars:1
+kal	6	3	al	2	k	al	herbal:3,stars:2,biological:1
+soi	6	2	oi	3	s	oi	herbal:2,biological:2,pharmaceutical:1
+sodai	6	3	ai	3	soda	i	herbal:3,text_only:1,cosmological:1
+shdai	6	2	ai	2	shd	ai	herbal:2,text_only:2,stars:2
+qocph	6	4	ph	2			herbal:2,stars:2,text_only:1
+shekee	6	1	ee	2	shek	ee	herbal:2,astronomical:1,biological:1
+okeda	6	2	da	3	oke	da	stars:4,herbal:1,biological:1
+chefch	6	4	ch	2	chef	ch	herbal:3,text_only:2,stars:1
+lfch	6	4	ch	2			stars:4,herbal:1,text_only:1
+toda	6	3	da	3	to	da	herbal:4,stars:2
+cholche	6	4	he	3			stars:4,herbal:1,biological:1
+okea	6	3	ea	3	ok	ea	herbal:3,stars:2,pharmaceutical:1
+chp	6	4	hp	2	ch	p	herbal:3,stars:2,astronomical:1
+ycheo	6	5	eo	3	ych	eo	stars:5,herbal:1
+osa	6	1	sa	3	o	sa	stars:3,herbal:1,astronomical:1
+sheockh	6	3	kh	3			herbal:2,pharmaceutical:2,stars:2
+aka	6	5	ka	2	a	ka	stars:3,herbal:1,text_only:1
+oteodai	6	3	ai	4	oteod	ai	stars:4,herbal:2
+kor	6	4	or	2	k	or	biological:2,pharmaceutical:2,herbal:1
+oteeo	6	2	eo	3	ote	eo	stars:3,pharmaceutical:2,herbal:1
+qcth	6	3	th	2			stars:3,biological:2,herbal:1
+dalch	6	3	ch	3	dal	ch	stars:5,biological:1
+ska	6	4	ka	2	s	ka	stars:3,biological:3
+qokeeo	6	4	eo	3	qoke	eo	stars:4,herbal:1,pharmaceutical:1
+qoteda	6	2	da	3	qote	da	stars:3,text_only:1,biological:1
+oteda	6	3	da	3	ote	da	stars:3,biological:2,text_only:1
+solkee	6	2	ee	3	solke	e	biological:6
+tai	6	6	ai	2	t	ai	stars:4,biological:1,text_only:1
+salche	6	4	he	3			biological:6
+dalsh	6	3	sh	3	dal	sh	biological:3,pharmaceutical:1,herbal:1
+otara	6	4	ra	3	ota	ra	stars:5,biological:1
+aii	6	6	ii	3	a	ii	stars:5,herbal:1
+sair	6	4	ir	3	sa	ir	stars:5,pharmaceutical:1
+teee	6	3	ee	2	te	ee	stars:5,pharmaceutical:1
+okeche	6	3	he	3	okech	e	stars:6
+sor	5	3	or	2	s	or	text_only:1,herbal:1,cosmological:1
+dolche	5	4	he	3	dolch	e	herbal:2,biological:1,pharmaceutical:1
+shkch	5	3	ch	2	shk	ch	stars:3,herbal:2
+tor	5	3	or	2	t	or	herbal:3,biological:1,text_only:1
+cheeka	5	3	ka	3	chee	ka	stars:3,herbal:2
+os	5	2	os	2	o	s	herbal:2,stars:2,biological:1
+oty	5	3	ty	2	o	ty	herbal:3,stars:2
+chckha	5	3	ha	3	chckh	a	herbal:3,stars:2
+qotol	5	5	ol	3	qot	ol	herbal:2,stars:2,biological:1
+dyt	5	2	yt	2	d	yt	herbal:4,biological:1
+por	5	5	or	2	p	or	stars:3,herbal:2
+fsh	5	4	sh	1			herbal:3,biological:1,stars:1
+qoeee	5	3	ee	3	qoe	ee	stars:4,herbal:1
+qokeee	5	3	ee	3	qoke	ee	herbal:2,stars:2,pharmaceutical:1
+ocph	5	4	ph	2			herbal:2,stars:2,text_only:1
+dyka	5	3	ka	2	dy	ka	herbal:3,biological:2
+olol	5	3	ol	2	ol	ol	herbal:5
+qokol	5	4	ol	3	qok	ol	pharmaceutical:2,herbal:1,biological:1
+qoteed	5	3	ed	3	qote	ed	stars:4,herbal:1
+okeeo	5	3	eo	3	oke	eo	herbal:2,pharmaceutical:2,stars:1
+ysa	5	2	sa	3	y	sa	herbal:3,pharmaceutical:1,stars:1
+kchee	5	4	ee	2	kch	ee	stars:3,herbal:1,text_only:1
+shepch	5	3	ch	2	shep	ch	biological:3,herbal:2
+qotshe	5	2	he	3	qotsh	e	biological:3,herbal:1,stars:1
+shd	5	5	hd	2	s	hd	herbal:2,text_only:2,stars:1
+ysheo	5	3	eo	3	ysh	eo	stars:2,herbal:1,text_only:1
+qor	5	2	or	2	q	or	stars:3,herbal:1,text_only:1
+qka	5	4	ka	2	q	ka	stars:3,herbal:1,pharmaceutical:1
+lok	5	4	ok	2	l	ok	stars:3,herbal:1,biological:1
+qoeedai	5	2	ai	3			stars:4,herbal:1
+ofa	5	3	fa	2	o	fa	herbal:3,stars:1,pharmaceutical:1
+opshe	5	4	he	3	opsh	e	biological:2,herbal:1,text_only:1
+shed	5	5	ed	2	sh	ed	biological:2,herbal:1,cosmological:1
+soda	5	2	da	3	so	da	herbal:2,astronomical:1,biological:1
+chekch	5	4	ch	2	chek	ch	herbal:3,text_only:2
+ykshe	5	3	he	3	yksh	e	text_only:2,herbal:1,biological:1
+dyte	5	3	te	2	dy	te	biological:2,stars:2,herbal:1
+opal	5	5	al	3	op	al	herbal:2,stars:2,biological:1
+sheeka	5	4	ka	3	shee	ka	stars:3,herbal:2
+octhe	5	3	he	3	oct	he	herbal:2,biological:1,text_only:1
+qola	5	2	la	3	qo	la	stars:2,text_only:2,biological:1
+okeol	5	3	ol	3	oke	ol	pharmaceutical:3,stars:1,text_only:1
+sheoda	5	2	da	3	sheo	da	stars:2,text_only:1,pharmaceutical:1
+shkee	5	3	ee	2	shk	ee	stars:2,astronomical:1,herbal:1
+shke	5	4	ke	2	sh	ke	stars:2,cosmological:1,biological:1
+cheal	5	3	al	2	che	al	biological:3,stars:2
+teda	5	3	da	2	te	da	stars:3,biological:2
+olk	5	3	lk	2	o	lk	biological:3,herbal:2
+aiin	5	3	in	2	ai	in	stars:3,text_only:1,cosmological:1
+ror	5	3	or	2	r	or	stars:3,text_only:2
+chedy	5	5	dy	2	che	dy	biological:2,stars:2,text_only:1
+lcheckh	5	3	kh	3			biological:5
+shey	5	3	ey	2	sh	ey	biological:3,pharmaceutical:1,herbal:1
+dolshe	5	4	he	3	dols	he	biological:5
+polkee	5	4	ee	3	polk	ee	stars:3,biological:1,text_only:1
+qokeche	5	2	he	3	qokech	e	biological:3,stars:2
+lcheda	5	3	da	3	lche	da	biological:3,stars:2
+keche	5	2	he	2	kech	e	stars:4,biological:1
+otech	5	2	ch	3	ote	ch	stars:3,biological:1,text_only:1
+po	5	2	po	2	p	o	stars:2,biological:1,text_only:1
+cheoka	5	2	ka	3	cheo	ka	stars:3,text_only:1,pharmaceutical:1
+pcheda	5	2	da	3	pche	da	stars:3,cosmological:1,herbal:1
+cheeda	5	1	da	3	chee	da	stars:4,cosmological:1
+cheod	5	4	od	3	che	od	stars:3,herbal:1,pharmaceutical:1
+teed	5	2	ed	2	te	ed	stars:4,herbal:1
+pchol	5	3	ol	2	pch	ol	stars:4,pharmaceutical:1
+lkeche	5	3	he	3	lkech	e	stars:5
+ll	5	4	ll	2	l	l	stars:5
+qokeedai	5	3	ai	3	qokeed	ai	stars:5
+shoa	4	1	oa	2	sh	oa	text_only:1,herbal:1,cosmological:1
+ytol	4	1	ol	3	yt	ol	herbal:3,pharmaceutical:1
+ty	4	2	ty	2	t	y	herbal:4
+cheor	4	2	or	2	che	or	herbal:2,biological:1,pharmaceutical:1
+shta	4	3	ta	2	sh	ta	stars:2,herbal:1,biological:1
+fcho	4	4	ho	2	fch	o	herbal:2,pharmaceutical:1,stars:1
+yko	4	2	ko	3	y	ko	herbal:4
+shokee	4	3	ee	2	shok	ee	herbal:2,pharmaceutical:1,stars:1
+ctheo	4	2	eo	3	cth	eo	herbal:4
+cthoda	4	3	da	3	ctho	da	herbal:4
+qoo	4	3	oo	2	q	oo	herbal:2,pharmaceutical:1,stars:1
+oai	4	1	ai	3	o	ai	herbal:2,stars:2
+sheodai	4	1	ai	3	sheod	ai	herbal:2,text_only:1,stars:1
+lsho	4	3	ho	2	lsh	o	herbal:2,stars:2
+shes	4	3	es	2	sh	es	herbal:3,pharmaceutical:1
+sheal	4	4	al	2	she	al	herbal:1,text_only:1,biological:1
+qofo	4	3	fo	2	qo	fo	text_only:2,herbal:1,pharmaceutical:1
+chyt	4	1	yt	2	ch	yt	herbal:4
+dchckh	4	2	kh	3			herbal:3,biological:1
+poche	4	3	he	3	poch	e	herbal:2,stars:2
+yd	4	4	yd	2	y	d	herbal:4
+sch	4	2	ch	2	s	ch	herbal:2,biological:1,text_only:1
+yo	4	3	yo	2	y	o	herbal:1,text_only:1,pharmaceutical:1
+daro	4	2	ro	3	da	ro	stars:2,herbal:1,biological:1
+shosa	4	1	sa	3	sho	sa	herbal:3,stars:1
+chofch	4	4	ch	2	chof	ch	herbal:2,stars:1,text_only:1
+yckh	4	3	kh	2			herbal:2,biological:1,pharmaceutical:1
+keo	4	3	eo	2	k	eo	herbal:3,cosmological:1
+chocfh	4	4	fh	2			herbal:2,astronomical:1,stars:1
+oe	4	4	oe	2	o	e	herbal:2,astronomical:1,stars:1
+okesh	4	2	sh	3	oke	sh	biological:3,herbal:1
+shote	4	4	te	2	sho	te	stars:2,herbal:1,pharmaceutical:1
+chocph	4	3	ph	2			herbal:3,stars:1
+fche	4	2	he	2	fch	e	stars:2,herbal:1,pharmaceutical:1
+ches	4	2	es	2	ch	es	herbal:2,astronomical:1,biological:1
+qoeke	4	3	ke	3	qoe	ke	pharmaceutical:2,herbal:1,cosmological:1
+pchee	4	3	ee	2	pch	ee	stars:3,herbal:1
+oltche	4	3	he	3	oltch	e	herbal:1,biological:1,text_only:1
+am	4	4	am	2	a	m	stars:2,herbal:1,astronomical:1
+qokeea	4	3	ea	3	qoke	ea	herbal:3,stars:1
+yok	4	3	ok	2	y	ok	herbal:2,biological:1,pharmaceutical:1
+qokalch	4	3	ch	4	qokal	ch	stars:3,herbal:1
+okalche	4	3	he	3	okalch	e	stars:2,herbal:1,text_only:1
+pdai	4	2	ai	2	pd	ai	text_only:2,herbal:1,stars:1
+oral	4	3	al	2	or	al	herbal:2,astronomical:1,pharmaceutical:1
+olai	4	2	ai	3	ol	ai	herbal:2,pharmaceutical:1,stars:1
+tara	4	3	ra	3	ta	ra	stars:3,herbal:1
+ait	4	1	it	3	a	it	herbal:1,biological:1,pharmaceutical:1
+chckhe	4	3	he	3	chckh	e	herbal:1,biological:1,pharmaceutical:1
+qekch	4	2	ch	2	qek	ch	stars:2,herbal:1,biological:1
+oteoda	4	2	da	4	oteo	da	herbal:3,stars:1
+keda	4	2	da	2	ke	da	stars:3,herbal:1
+qoi	4	1	oi	2	q	oi	stars:3,herbal:1
+odee	4	3	ee	3	od	ee	stars:2,herbal:1,cosmological:1
+shod	4	2	od	2	sh	od	herbal:3,pharmaceutical:1
+alda	4	2	da	2	al	da	herbal:2,stars:2
+alke	4	4	ke	2	al	ke	stars:2,herbal:1,text_only:1
+tolshe	4	3	he	3	tolsh	e	biological:2,herbal:1,stars:1
+kchda	4	2	da	2	kch	da	stars:2,herbal:1,text_only:1
+sheot	4	4	ot	2	she	ot	stars:2,herbal:1,pharmaceutical:1
+sheeo	4	3	eo	3	she	eo	pharmaceutical:2,herbal:1,stars:1
+tchodai	4	2	ai	3	tchod	ai	herbal:3,stars:1
+qeka	4	3	ka	2	qe	ka	herbal:2,biological:1,stars:1
+cfhe	4	3	he	2	cfh	e	pharmaceutical:2,herbal:1,stars:1
+pcheoda	4	2	da	4	pcheo	da	stars:2,herbal:1,cosmological:1
+shal	4	3	al	2	sh	al	stars:4
+yteo	4	3	eo	3	yt	eo	astronomical:2,stars:1,pharmaceutical:1
+qotal	4	4	al	3	qot	al	stars:2,biological:2
+qeta	4	4	ta	2	qe	ta	stars:3,biological:1
+dka	4	4	ka	2	d	ka	stars:2,text_only:1,biological:1
+teoda	4	2	da	3	teo	da	herbal:3,pharmaceutical:1
+dalka	4	3	ka	3	dal	ka	stars:3,herbal:1
+opar	4	2	ar	3	op	ar	stars:2,astronomical:1,herbal:1
+cheete	4	1	te	3	chee	te	stars:2,astronomical:1,text_only:1
+polsh	4	2	sh	3	pol	sh	biological:3,stars:1
+solke	4	3	ke	3	sol	ke	biological:3,stars:1
+otala	4	3	la	3	ota	la	stars:2,text_only:1,herbal:1
+lor	4	4	or	2	l	or	stars:2,text_only:1,biological:1
+qopshe	4	1	he	3	qopsh	e	biological:3,stars:1
+rch	4	4	ch	2	r	ch	biological:2,stars:2
+qckh	4	2	kh	2			stars:2,biological:1,text_only:1
+shoik	4	1	ik	3	sho	ik	pharmaceutical:2,biological:1,stars:1
+sholkee	4	3	ee	3	sholk	ee	stars:3,biological:1
+yshee	4	3	ee	3	ysh	ee	stars:3,biological:1
+orshe	4	4	he	2	ors	he	biological:2,cosmological:1,stars:1
+polch	4	3	ch	3	pol	ch	stars:3,biological:1
+qekee	4	2	ee	2	qek	ee	stars:2,biological:1,herbal:1
+ral	4	2	al	2	r	al	stars:3,biological:1
+yteee	4	4	ee	3	yte	ee	stars:3,cosmological:1
+lkai	4	2	ai	3	lk	ai	stars:3,text_only:1
+pcheo	4	2	eo	3	pch	eo	stars:3,herbal:1
+sara	4	2	ra	3	sa	ra	stars:3,herbal:1
+dcheo	4	2	eo	3	dch	eo	stars:3,herbal:1
+kolche	4	4	he	3	kolch	e	pharmaceutical:2,stars:2
+shok	4	2	ok	2	sh	ok	herbal:2,pharmaceutical:1,stars:1
+keee	4	3	ee	2	ke	ee	stars:3,herbal:1
+opai	4	4	ai	4	op	ai	stars:3,herbal:1
+oteeda	4	3	da	3	otee	da	stars:3,herbal:1
+okeee	4	4	ee	3	oke	ee	stars:3,pharmaceutical:1
+olchee	4	4	ee	3	olch	ee	stars:3,pharmaceutical:1
+chara	4	3	ra	3	cha	ra	stars:4
+okchda	4	3	da	3	okch	da	stars:4
+opcheda	4	1	da	4	opche	da	stars:4
+alkee	4	3	ee	2	alke	e	stars:4
+sheed	4	4	ed	2	she	ed	stars:4
+aral	4	4	al	2	ar	al	stars:4
+ycheda	4	2	da	3	yche	da	stars:4
+tched	4	3	ed	3	tch	ed	stars:4
+ata	3	3	ta	2	a	ta	text_only:1,herbal:1,stars:1
+as	3	3	as	2	a	s	herbal:2,text_only:1
+cfha	3	2	ha	2	cfh	a	herbal:2,text_only:1
+kodai	3	1	ai	3	kod	ai	text_only:1,herbal:1,pharmaceutical:1
+koshe	3	2	he	3	kos	he	text_only:1,herbal:1,stars:1
+dkshe	3	2	he	3	dksh	e	herbal:2,biological:1
+choee	3	2	ee	2	cho	ee	herbal:2,astronomical:1
+chola	3	1	la	3	cho	la	herbal:1,stars:1,pharmaceutical:1
+cholol	3	2	ol	3	chol	ol	herbal:2,stars:1
+otalda	3	2	da	3	otal	da	herbal:1,cosmological:1,stars:1
+kea	3	2	ea	2	k	ea	herbal:2,stars:1
+chora	3	1	ra	3	cho	ra	herbal:2,pharmaceutical:1
+cthor	3	2	or	2	cth	or	herbal:3
+ols	3	3	ls	2	o	ls	herbal:3
+ith	3	3	th	3	i	th	herbal:2,biological:1
+cholda	3	3	da	3	chol	da	herbal:2,stars:1
+qk	3	3	qk	2	q	k	herbal:1,text_only:1,pharmaceutical:1
+otsho	3	2	ho	2	otsh	o	herbal:3
+chos	3	3	os	2	ch	os	herbal:3
+de	3	3	de	2	d	e	herbal:2,pharmaceutical:1
+choet	3	2	et	3	cho	et	herbal:3
+opydai	3	1	ai	4	opyd	ai	herbal:2,stars:1
+chykch	3	1	ch	2			herbal:2,astronomical:1
+eta	3	2	ta	2	e	ta	herbal:2,stars:1
+otor	3	2	or	2	ot	or	herbal:2,biological:1
+loka	3	2	ka	3	lo	ka	herbal:1,biological:1,stars:1
+oykee	3	3	ee	3			herbal:3
+pchocth	3	1	th	3	pchoct	h	herbal:3
+ytsh	3	1	sh	3	yt	sh	herbal:2,text_only:1
+dpch	3	2	ch	2			herbal:2,stars:1
+sot	3	3	ot	2	s	ot	herbal:2,stars:1
+dchokch	3	1	ch	3	dchok	ch	herbal:3
+dchy	3	3	hy	2	dch	y	herbal:2,astronomical:1
+oksho	3	3	ho	2	oksh	o	herbal:3
+opchor	3	2	or	3	opch	or	herbal:3
+oro	3	1	ro	2	o	ro	herbal:1,text_only:1,stars:1
+toa	3	1	oa	3	t	oa	herbal:2,stars:1
+dyche	3	2	he	2			herbal:2,biological:1
+choldai	3	1	ai	3	chold	ai	herbal:2,pharmaceutical:1
+cholta	3	3	ta	3	chol	ta	stars:2,herbal:1
+qokoi	3	2	oi	4	qok	oi	herbal:2,pharmaceutical:1
+qopcha	3	3	ha	3	qopch	a	stars:2,herbal:1
+dok	3	3	ok	2	d	ok	herbal:2,biological:1
+tdai	3	2	ai	2	td	ai	herbal:1,text_only:1,pharmaceutical:1
+okcha	3	2	ha	3	okch	a	herbal:2,stars:1
+tcheoda	3	2	da	4	tcheo	da	herbal:2,stars:1
+otolche	3	2	he	3			herbal:2,pharmaceutical:1
+soa	3	1	oa	3	s	oa	stars:2,herbal:1
+fchol	3	2	ol	2	fch	ol	herbal:3
+old	3	2	ld	2	o	ld	pharmaceutical:2,herbal:1
+otchy	3	2	hy	2	otch	y	herbal:3
+yl	3	3	yl	2	y	l	herbal:1,biological:1,stars:1
+olor	3	3	or	2	ol	or	herbal:1,biological:1,stars:1
+odaii	3	3	ii	3	oda	ii	herbal:2,stars:1
+okeea	3	2	ea	3	oke	ea	stars:2,herbal:1
+toee	3	2	ee	3	to	ee	herbal:3
+otchod	3	3	od	3	otch	od	herbal:3
+shk	3	2	hk	2	s	hk	herbal:2,biological:1
+dchs	3	3	hs	3	dch	s	herbal:2,biological:1
+pchoda	3	2	da	3	pcho	da	herbal:2,stars:1
+olt	3	2	lt	2	o	lt	herbal:3
+cto	3	2	to	2	ct	o	herbal:3
+chct	3	3	ct	2	ch	ct	stars:2,herbal:1
+rcho	3	3	ho	2	rch	o	herbal:1,pharmaceutical:1,stars:1
+ykeeda	3	3	da	3	ykee	da	herbal:2,stars:1
+shs	3	3	hs	2	s	hs	herbal:2,stars:1
+saii	3	3	ii	4	sa	ii	herbal:2,pharmaceutical:1
+ykeo	3	2	eo	3	yk	eo	herbal:3
+aikh	3	3	kh	4	ai	kh	herbal:1,pharmaceutical:1,stars:1
+ckheo	3	1	eo	3	ckh	eo	herbal:3
+shoke	3	1	ke	2	sho	ke	stars:2,herbal:1
+dos	3	3	os	3	d	os	herbal:1,astronomical:1,pharmaceutical:1
+lodai	3	1	ai	3	loda	i	herbal:2,text_only:1
+aik	3	1	ik	3	a	ik	stars:2,herbal:1
+kaldai	3	2	ai	3			herbal:2,stars:1
+kech	3	1	ch	2	ke	ch	herbal:1,biological:1,stars:1
+kedai	3	3	ai	2	keda	i	herbal:3
+dyke	3	3	ke	2	dy	ke	herbal:2,pharmaceutical:1
+dain	3	3	in	2	da	in	biological:2,herbal:1
+qokcha	3	2	ha	3	qokch	a	herbal:3
+loda	3	3	da	3	lo	da	stars:2,herbal:1
+chctha	3	2	ha	3	chct	ha	herbal:2,stars:1
+dchol	3	3	ol	3	dch	ol	herbal:2,astronomical:1
+shy	3	3	hy	2	s	hy	herbal:2,biological:1
+shdal	3	3	al	3	shd	al	herbal:1,text_only:1,stars:1
+dchda	3	2	da	3	dch	da	herbal:1,text_only:1,stars:1
+ytodai	3	1	ai	4	ytoda	i	herbal:2,pharmaceutical:1
+sola	3	2	la	3	so	la	cosmological:2,herbal:1
+ycheok	3	1	ok	3	yche	ok	herbal:2,pharmaceutical:1
+shekch	3	1	ch	2	shek	ch	herbal:2,stars:1
+daiir	3	2	ir	2	dai	ir	stars:2,herbal:1
+oteea	3	2	ea	3	ote	ea	stars:2,herbal:1
+fol	3	3	ol	2	fo	l	herbal:3
+shek	3	3	ek	2	sh	ek	herbal:1,text_only:1,pharmaceutical:1
+shocph	3	3	ph	2			herbal:2,biological:1
+sheee	3	2	ee	2	she	ee	stars:2,herbal:1
+pshda	3	2	da	3	psh	da	herbal:1,text_only:1,stars:1
+arod	3	2	od	3	ar	od	stars:2,herbal:1
+psh	3	3	sh	2	p	sh	biological:2,herbal:1
+qoky	3	2	ky	2	qo	ky	biological:2,herbal:1
+lkeee	3	2	ee	3	lke	ee	stars:2,herbal:1
+daldai	3	1	ai	3	dalda	i	pharmaceutical:2,herbal:1
+dalshe	3	1	he	3	dalsh	e	text_only:2,herbal:1
+tsheda	3	2	da	3	tshe	da	herbal:1,cosmological:1,stars:1
+chdal	3	3	al	3	chd	al	stars:2,herbal:1
+ltche	3	3	he	3	ltch	e	herbal:1,text_only:1,pharmaceutical:1
+qoeka	3	3	ka	3	qoe	ka	herbal:2,stars:1
+ypa	3	1	pa	3	y	pa	herbal:1,astronomical:1,stars:1
+tchd	3	2	hd	3	tch	d	herbal:2,stars:1
+cheora	3	1	ra	3	cheo	ra	herbal:2,stars:1
+kod	3	3	od	3	k	od	herbal:2,stars:1
+cheokche	3	3	he	3			herbal:1,pharmaceutical:1,stars:1
+keodai	3	1	ai	3	keod	ai	herbal:3
+daira	3	1	ra	3	dai	ra	herbal:1,biological:1,stars:1
+oloee	3	3	ee	3	olo	ee	stars:2,herbal:1
+ykeeo	3	2	eo	3	yke	eo	herbal:2,stars:1
+qoeta	3	3	ta	3	qoe	ta	herbal:1,pharmaceutical:1,stars:1
+kolda	3	2	da	3	kol	da	pharmaceutical:2,herbal:1
+cpheoda	3	1	da	4	cpheo	da	herbal:2,pharmaceutical:1
+qotodai	3	2	ai	4			herbal:2,stars:1
+ckhee	3	3	ee	2	ckh	ee	herbal:2,pharmaceutical:1
+toshe	3	2	he	3	tosh	e	herbal:1,text_only:1,pharmaceutical:1
+qocthe	3	3	he	3	qocth	e	herbal:1,biological:1,stars:1
+qofa	3	2	fa	3	qo	fa	herbal:2,astronomical:1
+tcheda	3	2	da	3	tche	da	herbal:1,biological:1,stars:1
+tal	3	3	al	2	t	al	herbal:1,text_only:1,stars:1
+shocfh	3	2	fh	2			herbal:1,cosmological:1,stars:1
+ytal	3	3	al	3	yt	al	stars:2,cosmological:1
+oteod	3	3	od	4	ote	od	stars:2,herbal:1
+tcheo	3	2	eo	3	tch	eo	stars:1,astronomical:1,cosmological:1
+qotai	3	3	ai	3	qot	ai	stars:3
+oeke	3	2	ke	3	oe	ke	stars:3
+dyta	3	3	ta	2	dy	ta	biological:2,stars:1
+alol	3	3	ol	2	al	ol	stars:2,text_only:1
+oree	3	2	ee	2	or	ee	stars:1,astronomical:1,text_only:1
+qokalche	3	3	he	4	qokalch	e	stars:1,text_only:1,biological:1
+qofche	3	2	he	3	qofch	e	stars:2,biological:1
+dalo	3	1	lo	3	da	lo	herbal:1,biological:1,stars:1
+shckhe	3	3	he	3	shckh	e	text_only:1,herbal:1,pharmaceutical:1
+sheocth	3	1	th	3	sheoct	h	text_only:1,herbal:1,pharmaceutical:1
+okech	3	1	ch	3	oke	ch	stars:2,herbal:1
+teeodai	3	2	ai	4	teeoda	i	stars:2,astronomical:1
+qoekee	3	1	ee	3	qoek	ee	astronomical:1,herbal:1,pharmaceutical:1
+keeoda	3	2	da	3	keeo	da	stars:2,astronomical:1
+qockhe	3	2	he	3	qockh	e	pharmaceutical:2,astronomical:1
+qet	3	2	et	2	q	et	biological:2,cosmological:1
+oqoka	3	2	ka	3	oqo	ka	biological:2,stars:1
+qokech	3	1	ch	3	qoke	ch	stars:2,biological:1
+qolsh	3	2	sh	3	qol	sh	biological:2,stars:1
+pok	3	3	ok	2	p	ok	stars:2,biological:1
+lsheckh	3	2	kh	3			biological:3
+cheolche	3	2	he	3	cheolch	e	text_only:1,biological:1,stars:1
+oll	3	2	ll	2	o	ll	text_only:1,biological:1,stars:1
+shecph	3	1	ph	2			biological:2,stars:1
+chch	3	2	ch	2	ch	ch	biological:1,pharmaceutical:1,stars:1
+qodee	3	1	ee	3	qod	ee	stars:2,biological:1
+qotar	3	2	ar	3	qot	ar	biological:1,herbal:1,stars:1
+cheet	3	1	et	3	che	et	biological:2,stars:1
+olok	3	2	ok	2	ol	ok	biological:3
+qeed	3	2	ed	2	qe	ed	biological:2,stars:1
+ld	3	2	ld	2	l	d	biological:2,text_only:1
+sholka	3	3	ka	3	shol	ka	stars:2,biological:1
+sheekee	3	1	ee	3	sheek	ee	biological:1,text_only:1,stars:1
+oik	3	1	ik	3	o	ik	biological:2,stars:1
+lchea	3	1	ea	3	lch	ea	stars:2,biological:1
+olkshe	3	3	he	3	olksh	e	biological:2,text_only:1
+rol	3	3	ol	2	r	ol	stars:2,biological:1
+dshee	3	2	ee	3	dsh	ee	stars:2,biological:1
+qoshe	3	3	he	2	qos	he	stars:2,biological:1
+qoted	3	2	ed	3	qot	ed	stars:2,biological:1
+checph	3	2	ph	2			biological:1,text_only:1,stars:1
+qotedai	3	2	ai	3	qoted	ai	biological:1,herbal:1,stars:1
+sheekch	3	2	ch	3	sheek	ch	biological:1,herbal:1,stars:1
+qeke	3	3	ke	2	qe	ke	biological:1,text_only:1,herbal:1
+qokolche	3	2	he	4			biological:2,herbal:1
+opalka	3	3	ka	4	opal	ka	stars:2,biological:1
+daral	3	3	al	3	dar	al	biological:1,pharmaceutical:1,herbal:1
+qokesh	3	3	sh	3	qoke	sh	text_only:1,herbal:1,stars:1
+cheolkee	3	2	ee	3			stars:2,text_only:1
+pda	3	2	da	2	p	da	stars:2,text_only:1
+qopchee	3	2	ee	3	qopch	ee	text_only:1,cosmological:1,stars:1
+qokeeodai	3	1	ai	4	qokeeoda	i	stars:2,text_only:1
+teo	3	3	eo	2	t	eo	stars:2,cosmological:1
+otodai	3	1	ai	3	otod	ai	cosmological:1,text_only:1,stars:1
+chalka	3	2	ka	3	chal	ka	stars:2,cosmological:1
+otoda	3	2	da	3	oto	da	cosmological:1,herbal:1,stars:1
+lched	3	3	ed	3	lch	ed	stars:2,text_only:1
+arche	3	3	he	2			text_only:1,pharmaceutical:1,herbal:1
+opdai	3	1	ai	3			stars:2,text_only:1
+cthh	3	2	hh	2	ct	hh	herbal:2,pharmaceutical:1
+tockh	3	1	kh	3			herbal:2,stars:1
+dchee	3	3	ee	3	dch	ee	stars:2,herbal:1
+cheocph	3	2	ph	3			pharmaceutical:2,stars:1
+chey	3	3	ey	2	ch	ey	stars:2,pharmaceutical:1
+rodai	3	1	ai	3	roda	i	stars:2,herbal:1
+olcho	3	2	ho	2	olch	o	pharmaceutical:2,herbal:1
+dsheo	3	3	eo	3	dsh	eo	herbal:2,stars:1
+okara	3	2	ra	3	oka	ra	herbal:1,pharmaceutical:1,stars:1
+qkee	3	3	ee	2	qk	ee	pharmaceutical:3
+cheee	3	3	ee	2	che	ee	stars:2,pharmaceutical:1
+cheoke	3	2	ke	3	cheo	ke	stars:2,pharmaceutical:1
+lt	3	2	lt	2	l	t	stars:3
+airo	3	2	ro	3	ai	ro	stars:3
+ychedai	3	2	ai	3	ycheda	i	stars:3
+lcheo	3	2	eo	3	lch	eo	stars:3
+chotch	3	2	ch	3	chot	ch	stars:3
+aiir	3	3	ir	3	ai	ir	stars:3
+pai	3	2	ai	3	p	ai	stars:3
+qoeda	3	1	da	3	qoe	da	stars:3
+okair	3	3	ir	3	oka	ir	stars:3
+pora	3	2	ra	3	po	ra	stars:3
+pcheodai	3	3	ai	4	pcheod	ai	stars:3
+arshe	3	3	he	2			stars:3
+lchdai	3	2	ai	3	lchd	ai	stars:3
+pair	3	3	ir	3	pa	ir	stars:3
+lkeda	3	2	da	3	lke	da	stars:3
+qa	3	2	qa	2	q	a	stars:3
+keeda	3	2	da	2	kee	da	stars:3
+okeedai	3	2	ai	3	okeed	ai	stars:3
+oteedai	3	2	ai	3	oteeda	i	stars:3
+lkche	3	3	he	3	lkch	e	stars:3
+shosh	2	1	sh	2	sho	sh	text_only:1,herbal:1
+cphoda	2	1	da	3	cpho	da	text_only:1,herbal:1
+otair	2	2	ir	3	ota	ir	text_only:1,stars:1
+dydy	2	2	dy	2	dy	dy	text_only:1,herbal:1
+pyd	2	2	yd	3	p	yd	text_only:1,pharmaceutical:1
+chto	2	2	to	3	ch	to	herbal:2
+ytcha	2	2	ha	4	ytch	a	herbal:2
+foda	2	2	da	2	fo	da	herbal:1,stars:1
+daiil	2	2	il	3	dai	il	herbal:2
+koo	2	1	oo	3	k	oo	herbal:2
+loeee	2	1	ee	4	loee	e	herbal:1,stars:1
+daim	2	2	im	2	da	im	herbal:1,pharmaceutical:1
+qotcha	2	2	ha	4	qotch	a	herbal:2
+dam	2	2	am	2	d	am	herbal:2
+opor	2	2	or	3	op	or	herbal:2
+qokeeoda	2	2	da	4	qokeeo	da	herbal:1,stars:1
+qosa	2	1	sa	3	qo	sa	herbal:1,stars:1
+koa	2	2	oa	3	k	oa	herbal:2
+ykoa	2	1	oa	4	yk	oa	herbal:1,astronomical:1
+chpa	2	2	pa	3	ch	pa	herbal:1,stars:1
+pydai	2	1	ai	3	pyd	ai	herbal:2
+shyt	2	1	yt	3	sh	yt	herbal:2
+cphol	2	1	ol	2	cph	ol	herbal:2
+dlo	2	2	lo	3	d	lo	herbal:2
+i	2	2	i	1			herbal:1,stars:1
+qoykee	2	2	ee	3			herbal:1,stars:1
+yai	2	1	ai	3	y	ai	herbal:1,stars:1
+yodai	2	1	ai	3			herbal:2
+qoekch	2	2	ch	3	qoek	ch	herbal:2
+tchal	2	2	al	3	tch	al	herbal:2
+fchodai	2	1	ai	3			herbal:2
+shopch	2	2	ch	2			herbal:2
+loche	2	2	he	3			herbal:1,biological:1
+chkol	2	1	ol	3	chk	ol	herbal:2
+dykch	2	1	ch	2			herbal:2
+deee	2	2	ee	3	de	ee	herbal:1,pharmaceutical:1
+dchodai	2	1	ai	3			herbal:2
+tcht	2	2	ht	3	tch	t	herbal:2
+sholdai	2	1	ai	3			herbal:1,pharmaceutical:1
+teeoda	2	2	da	4	teeo	da	herbal:2
+schea	2	1	ea	3	sch	ea	herbal:2
+kes	2	2	es	2	k	es	herbal:1,biological:1
+ho	2	2	ho	2	h	o	herbal:2
+ysh	2	2	sh	2	y	sh	herbal:1,stars:1
+pchod	2	1	od	3	pch	od	herbal:2
+chtcho	2	2	ho	3			herbal:1,stars:1
+cthy	2	1	hy	2	ct	hy	herbal:2
+socth	2	2	th	3			herbal:2
+yky	2	2	ky	2	y	ky	herbal:2
+shcph	2	2	ph	2			herbal:1,text_only:1
+torsho	2	1	ho	3			herbal:1,stars:1
+doa	2	1	oa	3	d	oa	herbal:1,pharmaceutical:1
+qoty	2	2	ty	3	qo	ty	herbal:2
+sosh	2	1	sh	3	so	sh	herbal:2
+chodal	2	2	al	3	chod	al	herbal:1,stars:1
+yty	2	2	ty	3	y	ty	herbal:2
+yksh	2	1	sh	3	yk	sh	herbal:2
+ody	2	2	dy	1	o	dy	herbal:1,stars:1
+orsh	2	1	sh	2	or	sh	herbal:2
+syka	2	2	ka	3	sy	ka	herbal:1,stars:1
+qokoh	2	2	oh	4	qok	oh	herbal:1,stars:1
+chypch	2	2	ch	2			herbal:2
+opy	2	1	py	3	o	py	herbal:2
+choto	2	1	to	3	cho	to	herbal:2
+oyt	2	2	yt	3	o	yt	herbal:2
+osho	2	2	ho	2	os	ho	herbal:2
+chykal	2	2	al	3	chyka	l	herbal:1,stars:1
+ycha	2	2	ha	3	ych	a	herbal:2
+otchda	2	1	da	3	otch	da	herbal:2
+qokor	2	1	or	3	qok	or	herbal:1,pharmaceutical:1
+chpcheo	2	2	eo	4	chpch	eo	herbal:1,stars:1
+dot	2	2	ot	2	d	ot	herbal:1,biological:1
+dd	2	1	dd	2	d	d	herbal:1,pharmaceutical:1
+chokol	2	2	ol	3	chok	ol	herbal:2
+tolsh	2	1	sh	3	tol	sh	herbal:1,biological:1
+okeoa	2	2	oa	4	oke	oa	herbal:2
+cthodai	2	2	ai	3	cthod	ai	herbal:2
+tot	2	2	ot	2	t	ot	herbal:1,stars:1
+qofsh	2	2	sh	2	qof	sh	herbal:1,text_only:1
+ckhol	2	2	ol	2	ckh	ol	herbal:2
+chotsho	2	1	ho	3	chotsh	o	herbal:2
+doro	2	1	ro	3	do	ro	herbal:2
+choksh	2	2	sh	3	chok	sh	herbal:2
+kchor	2	2	or	2	kch	or	herbal:2
+daldal	2	2	al	4	dalda	l	herbal:1,pharmaceutical:1
+ofcho	2	2	ho	2	ofch	o	herbal:2
+ldal	2	2	al	3	ld	al	herbal:1,biological:1
+dalor	2	2	or	3	dal	or	herbal:2
+ycth	2	2	th	2			herbal:2
+oeeeo	2	1	eo	4	oee	eo	herbal:2
+tchoda	2	1	da	3	tcho	da	herbal:2
+opo	2	2	po	3	o	po	herbal:2
+opsho	2	2	ho	3	opsh	o	herbal:2
+tocho	2	2	ho	3			herbal:2
+okoe	2	2	oe	3	ok	oe	herbal:1,astronomical:1
+okodai	2	1	ai	3	okoda	i	herbal:1,pharmaceutical:1
+cheeoda	2	1	da	4	cheeo	da	herbal:2
+qotchea	2	1	ea	4	qotch	ea	herbal:2
+shcfh	2	2	fh	2			herbal:1,stars:1
+qotor	2	2	or	3	qot	or	herbal:2
+shotche	2	1	he	3	shotch	e	herbal:1,stars:1
+etche	2	2	he	3	etch	e	herbal:1,pharmaceutical:1
+shl	2	2	hl	2	s	hl	herbal:1,biological:1
+chees	2	2	es	3	che	es	herbal:1,stars:1
+chtsh	2	2	sh	3	cht	sh	herbal:2
+chsh	2	2	sh	2	ch	sh	herbal:2
+shotcho	2	2	ho	3	shotch	o	herbal:2
+chyka	2	2	ka	2	chy	ka	herbal:1,stars:1
+dkee	2	2	ee	2	dk	ee	herbal:1,biological:1
+chokcha	2	1	ha	3	chokch	a	herbal:1,stars:1
+soe	2	2	oe	3	s	oe	herbal:1,stars:1
+chotcho	2	2	ho	3	chotch	o	herbal:2
+keed	2	2	ed	2	ke	ed	herbal:1,stars:1
+yshedai	2	2	ai	3			herbal:1,stars:1
+qotolche	2	2	he	4	qotolch	e	herbal:1,stars:1
+yteche	2	2	he	3			herbal:2
+fcha	2	2	ha	2	fch	a	herbal:1,biological:1
+dshoda	2	2	da	3	dsho	da	herbal:1,stars:1
+dcheodai	2	2	ai	4	dcheod	ai	herbal:2
+kcheodai	2	1	ai	4	kcheoda	i	herbal:1,stars:1
+tshda	2	2	da	3	tsh	da	herbal:2
+shefch	2	1	ch	2			herbal:1,text_only:1
+yfo	2	2	fo	2	y	fo	herbal:2
+dasa	2	2	sa	3	da	sa	herbal:2
+tchdai	2	1	ai	3	tchd	ai	herbal:2
+cheche	2	1	he	2			herbal:1,stars:1
+ypchdai	2	2	ai	3	ypchda	i	herbal:2
+olchdai	2	1	ai	3	olchda	i	herbal:2
+tocph	2	2	ph	3			herbal:1,text_only:1
+ykcho	2	2	ho	3	ykch	o	herbal:2
+chocho	2	1	ho	2	choch	o	herbal:2
+ted	2	1	ed	2	t	ed	herbal:1,stars:1
+shekshe	2	1	he	3			herbal:2
+darshe	2	2	he	3	darsh	e	herbal:1,biological:1
+opcheka	2	2	ka	4	opche	ka	herbal:1,stars:1
+ykeol	2	2	ol	3	yke	ol	herbal:2
+sheolke	2	2	ke	3	sheol	ke	herbal:1,stars:1
+osh	2	2	sh	2	o	sh	herbal:1,stars:1
+olkedai	2	1	ai	3			herbal:1,text_only:1
+par	2	2	ar	2	p	ar	herbal:1,stars:1
+oeka	2	2	ka	3	oe	ka	herbal:1,astronomical:1
+eoda	2	2	da	3	eo	da	herbal:2
+ralo	2	2	lo	3	ra	lo	herbal:1,stars:1
+chef	2	2	ef	2	ch	ef	herbal:2
+chefa	2	1	fa	3	che	fa	herbal:1,cosmological:1
+alshe	2	1	he	2	als	he	herbal:2
+qokeod	2	2	od	4	qoke	od	herbal:1,pharmaceutical:1
+chotai	2	2	ai	3	chot	ai	herbal:1,stars:1
+shota	2	1	ta	2	sho	ta	herbal:1,text_only:1
+kalch	2	1	ch	3	kal	ch	herbal:2
+qockhh	2	2	hh	3	qockh	h	herbal:1,pharmaceutical:1
+kedy	2	1	dy	2	ke	dy	herbal:1,stars:1
+chckhh	2	1	hh	3	chckh	h	herbal:1,pharmaceutical:1
+chokora	2	2	ra	4	choko	ra	herbal:2
+pchd	2	1	hd	2	pch	d	herbal:1,stars:1
+ytshe	2	1	he	3	ytsh	e	herbal:2
+dalda	2	2	da	3	dal	da	herbal:1,pharmaceutical:1
+cheeta	2	2	ta	3	chee	ta	herbal:1,stars:1
+ama	2	2	ma	3	a	ma	herbal:1,stars:1
+sholo	2	2	lo	3	sho	lo	herbal:2
+tcha	2	2	ha	3	tch	a	herbal:2
+shaik	2	1	ik	4	sha	ik	herbal:1,stars:1
+opchal	2	2	al	3	opch	al	herbal:1,biological:1
+korar	2	2	ar	3	kor	ar	herbal:2
+otyta	2	1	ta	3	oty	ta	herbal:1,text_only:1
+sheeol	2	2	ol	3	shee	ol	herbal:1,text_only:1
+teol	2	2	ol	2	te	ol	herbal:2
+qotsheo	2	1	eo	4	qotsh	eo	herbal:1,stars:1
+tochs	2	2	hs	4			herbal:1,astronomical:1
+tolke	2	2	ke	3	tol	ke	herbal:1,biological:1
+tocth	2	2	th	3			herbal:1,biological:1
+oteol	2	2	ol	3	ote	ol	herbal:1,biological:1
+tolka	2	1	ka	3	tol	ka	herbal:1,biological:1
+cphee	2	2	ee	2	cph	ee	herbal:2
+chosh	2	1	sh	2	cho	sh	herbal:2
+cthod	2	2	od	3	cth	od	herbal:2
+okeod	2	2	od	4	oke	od	herbal:2
+otchoda	2	1	da	3	otcho	da	herbal:1,stars:1
+solkch	2	2	ch	3			herbal:1,biological:1
+ydcho	2	2	ho	3			herbal:1,astronomical:1
+cte	2	2	te	2	ct	e	herbal:2
+eeckh	2	1	kh	2			herbal:1,pharmaceutical:1
+kchol	2	2	ol	2	kch	ol	herbal:2
+qof	2	2	of	2	q	of	herbal:2
+qockho	2	2	ho	3	qockh	o	herbal:2
+es	2	2	es	2	e	s	herbal:2
+choch	2	2	ch	2	cho	ch	herbal:1,stars:1
+qokey	2	2	ey	3	qok	ey	herbal:2
+oltshe	2	2	he	3			herbal:1,biological:1
+ykche	2	2	he	3	ykch	e	herbal:1,stars:1
+ychocth	2	1	th	3			herbal:2
+okeodai	2	1	ai	4	okeod	ai	herbal:1,stars:1
+shofo	2	2	fo	2	sho	fo	herbal:1,text_only:1
+qkch	2	2	ch	2	qk	ch	herbal:2
+choe	2	2	oe	2	ch	oe	herbal:1,astronomical:1
+aro	2	2	ro	2	a	ro	herbal:1,stars:1
+ykai	2	2	ai	3	yk	ai	herbal:1,biological:1
+okas	2	2	as	3	ok	as	herbal:1,stars:1
+lchda	2	1	da	3	lch	da	herbal:1,stars:1
+oed	2	2	ed	2	o	ed	herbal:1,stars:1
+otoldai	2	2	ai	3			herbal:1,stars:1
+chyke	2	2	ke	2	chy	ke	herbal:1,stars:1
+cheeckh	2	2	kh	3			herbal:1,pharmaceutical:1
+dalcho	2	2	ho	3	dalch	o	stars:1,pharmaceutical:1
+yteodai	2	1	ai	4	yteoda	i	stars:1,herbal:1
+arar	2	2	ar	2	ar	ar	stars:2
+otalch	2	2	ch	3	otal	ch	stars:2
+airal	2	2	al	3	air	al	stars:2
+shara	2	1	ra	3	sha	ra	stars:2
+qotyshe	2	1	he	4			stars:2
+pyda	2	2	da	3	pyd	a	stars:2
+chalol	2	2	ol	3	chal	ol	stars:1,biological:1
+oqota	2	2	ta	3	oqo	ta	stars:2
+qokalo	2	2	lo	4	qoka	lo	stars:1,biological:1
+ykeesh	2	1	sh	3	ykee	sh	stars:1,text_only:1
+yqoka	2	2	ka	3			stars:1,biological:1
+talcho	2	2	ho	3			stars:1,herbal:1
+aldai	2	1	ai	2	ald	ai	stars:1,astronomical:1
+qokes	2	2	es	3	qok	es	herbal:1,biological:1
+okedal	2	2	al	3	oked	al	text_only:2
+oky	2	2	ky	2	o	ky	text_only:1,stars:1
+ytar	2	2	ar	3	yt	ar	text_only:2
+qoteeo	2	2	eo	4	qote	eo	text_only:2
+tolche	2	1	he	3	tolch	e	text_only:1,biological:1
+lpchee	2	2	ee	3	lpch	ee	text_only:1,stars:1
+qoteol	2	2	ol	3	qote	ol	text_only:1,pharmaceutical:1
+sheef	2	1	ef	2	she	ef	herbal:1,stars:1
+chekeo	2	2	eo	3	chek	eo	herbal:1,pharmaceutical:1
+kot	2	2	ot	2	k	ot	herbal:1,stars:1
+yteeo	2	2	eo	4	yte	eo	herbal:1,astronomical:1
+ydee	2	2	ee	3	yd	ee	herbal:1,pharmaceutical:1
+oete	2	2	te	3	oe	te	astronomical:1,stars:1
+g	2	2	g	1			astronomical:1,stars:1
+qs	2	2	qs	2	q	s	astronomical:1,biological:1
+oeeo	2	1	eo	3	oe	eo	astronomical:1,stars:1
+saka	2	2	ka	3	sa	ka	cosmological:1,biological:1
+okalda	2	2	da	3	okal	da	cosmological:1,pharmaceutical:1
+ofol	2	2	ol	2	of	ol	cosmological:1,biological:1
+tshee	2	1	ee	3	tsh	ee	astronomical:1,pharmaceutical:1
+kcheo	2	2	eo	3	kch	eo	astronomical:1,stars:1
+sheete	2	1	te	3	shee	te	astronomical:1,biological:1
+scheo	2	2	eo	3	sch	eo	astronomical:1,herbal:1
+cheota	2	2	ta	3	cheo	ta	cosmological:1,stars:1
+shete	2	2	te	2	she	te	cosmological:1,biological:1
+chche	2	2	he	2	chch	e	cosmological:1,stars:1
+ytai	2	2	ai	3	yt	ai	cosmological:1,text_only:1
+opara	2	2	ra	4	opa	ra	cosmological:1,stars:1
+sokee	2	1	ee	3	sok	ee	biological:2
+sain	2	1	in	2	sa	in	biological:2
+odche	2	2	he	3			biological:2
+okeshe	2	2	he	3	okes	he	biological:1,stars:1
+rai	2	2	ai	3	r	ai	text_only:1,stars:1
+otedy	2	2	dy	2	ote	dy	text_only:1,stars:1
+lklche	2	2	he	4			text_only:1,stars:1
+darche	2	2	he	3	darch	e	text_only:1,stars:1
+olchda	2	1	da	3	olch	da	text_only:1,pharmaceutical:1
+polar	2	1	ar	3	pol	ar	biological:1,stars:1
+qofchda	2	2	da	3	qofch	da	biological:1,stars:1
+salkee	2	2	ee	3			biological:1,stars:1
+cheolch	2	2	ch	3	cheol	ch	biological:1,stars:1
+oekee	2	2	ee	3	oek	ee	biological:1,herbal:1
+psheol	2	1	ol	3	pshe	ol	biological:2
+qolke	2	2	ke	3	qol	ke	biological:2
+alal	2	2	al	2	al	al	biological:1,stars:1
+lsa	2	2	sa	3	l	sa	biological:1,stars:1
+lshet	2	1	et	3	lsh	et	biological:2
+qepch	2	2	ch	2			biological:1,stars:1
+eke	2	2	ke	2	e	ke	biological:1,pharmaceutical:1
+keol	2	2	ol	2	ke	ol	biological:1,stars:1
+rolche	2	2	he	3			biological:2
+cheolka	2	2	ka	3	cheol	ka	biological:2
+tshed	2	2	ed	3	tsh	ed	biological:1,stars:1
+qoked	2	2	ed	3	qok	ed	biological:2
+dke	2	1	ke	2	d	ke	biological:2
+opchol	2	1	ol	3	opch	ol	biological:2
+chyte	2	2	te	2	chy	te	biological:1,stars:1
+qolte	2	2	te	3	qol	te	biological:2
+oroi	2	2	oi	3	or	oi	biological:1,stars:1
+otalsh	2	1	sh	3	otal	sh	biological:1,stars:1
+pd	2	2	pd	2	p	d	biological:1,pharmaceutical:1
+cheolta	2	2	ta	3	cheol	ta	biological:1,stars:1
+cheyka	2	2	ka	3	chey	ka	biological:1,stars:1
+qoklche	2	2	he	4			biological:1,stars:1
+otl	2	2	tl	2	o	tl	biological:1,stars:1
+oit	2	1	it	3	o	it	biological:1,stars:1
+polsho	2	2	ho	3	polsh	o	biological:1,stars:1
+olty	2	1	ty	3	ol	ty	biological:1,stars:1
+arolkee	2	2	ee	3			biological:1,stars:1
+polcho	2	2	ho	3	polch	o	biological:1,stars:1
+ocheda	2	2	da	3	oche	da	biological:1,stars:1
+olcth	2	2	th	2			biological:1,herbal:1
+ras	2	2	as	3	r	as	biological:1,stars:1
+lchee	2	2	ee	3	lch	ee	biological:1,stars:1
+otda	2	2	da	2	ot	da	biological:1,stars:1
+roi	2	2	oi	3	r	oi	biological:1,stars:1
+sheta	2	2	ta	2	she	ta	biological:1,text_only:1
+qcphh	2	1	hh	3	qcph	h	biological:1,stars:1
+dcheok	2	2	ok	3	dche	ok	biological:1,herbal:1
+schedai	2	2	ai	3			biological:1,text_only:1
+rolkee	2	2	ee	3			biological:1,stars:1
+cheea	2	1	ea	3	che	ea	biological:1,text_only:1
+sheeckh	2	1	kh	3			biological:1,stars:1
+opol	2	1	ol	3	op	ol	biological:1,text_only:1
+palch	2	2	ch	3	pal	ch	biological:1,stars:1
+skee	2	2	ee	2	ske	e	biological:1,cosmological:1
+qokeol	2	2	ol	3	qoke	ol	biological:1,pharmaceutical:1
+soee	2	2	ee	3	so	ee	text_only:1,herbal:1
+opchs	2	1	hs	3	opch	s	text_only:1,stars:1
+ykeee	2	2	ee	3	yke	ee	text_only:1,pharmaceutical:1
+otalo	2	2	lo	3	ota	lo	text_only:1,stars:1
+yteda	2	1	da	3	yte	da	cosmological:1,stars:1
+qos	2	2	os	2	q	os	cosmological:1,stars:1
+qotcheda	2	1	da	4	qotche	da	cosmological:1,stars:1
+teeo	2	2	eo	3	te	eo	cosmological:1,stars:1
+losa	2	2	sa	4	lo	sa	text_only:1,stars:1
+sheoka	2	1	ka	3	sheo	ka	text_only:1,stars:1
+amo	2	2	mo	3	a	mo	text_only:2
+ykalka	2	2	ka	4	ykal	ka	text_only:1,stars:1
+otchee	2	2	ee	3	otch	ee	text_only:1,stars:1
+sheopch	2	2	ch	3			text_only:1,stars:1
+keoda	2	2	da	3	keo	da	text_only:1,herbal:1
+orchcth	2	2	th	3			text_only:1,stars:1
+lkal	2	2	al	3	lk	al	text_only:1,herbal:1
+cthos	2	2	os	3	cth	os	herbal:2
+sholfch	2	2	ch	3			pharmaceutical:1,stars:1
+qoek	2	1	ek	3	qo	ek	pharmaceutical:2
+als	2	2	ls	2	a	ls	pharmaceutical:1,stars:1
+yfola	2	1	la	4	yfo	la	pharmaceutical:2
+ykeodai	2	2	ai	4	ykeoda	i	pharmaceutical:1,stars:1
+keeodai	2	1	ai	3	keeod	ai	pharmaceutical:1,stars:1
+cheam	2	2	am	3	che	am	pharmaceutical:1,stars:1
+qoait	2	1	it	4	qoa	it	pharmaceutical:2
+okchee	2	2	ee	3	okch	ee	pharmaceutical:1,stars:1
+loi	2	1	oi	3	l	oi	pharmaceutical:2
+orar	2	2	ar	2	or	ar	pharmaceutical:1,stars:1
+darai	2	2	ai	4	dar	ai	pharmaceutical:2
+olsheo	2	2	eo	3	olsh	eo	pharmaceutical:1,herbal:1
+qek	2	1	ek	2	q	ek	pharmaceutical:1,stars:1
+oleee	2	1	ee	3	olee	e	herbal:1,pharmaceutical:1
+qokeeok	2	2	ok	3	qokee	ok	herbal:1,stars:1
+okeeodai	2	2	ai	4	okeeoda	i	herbal:1,stars:1
+qkh	2	2	kh	3	q	kh	herbal:1,pharmaceutical:1
+okecho	2	2	ho	3	okech	o	herbal:1,stars:1
+sheoee	2	2	ee	3	sheo	ee	herbal:1,stars:1
+okcheo	2	2	eo	3	okch	eo	herbal:1,stars:1
+chaka	2	2	ka	3	cha	ka	herbal:1,stars:1
+qopched	2	2	ed	3	qopch	ed	herbal:1,stars:1
+ykar	2	2	ar	3	yk	ar	herbal:1,stars:1
+poda	2	1	da	3	po	da	herbal:1,stars:1
+okala	2	2	la	3	oka	la	herbal:1,stars:1
+kolshe	2	2	he	3	kolsh	e	pharmaceutical:2
+keshe	2	2	he	2	kes	he	pharmaceutical:1,stars:1
+okora	2	1	ra	3	oko	ra	pharmaceutical:2
+cholshe	2	2	he	3			pharmaceutical:2
+okola	2	1	la	3	oko	la	pharmaceutical:2
+sheocph	2	1	ph	3			pharmaceutical:1,stars:1
+qoolkee	2	2	ee	3			pharmaceutical:1,stars:1
+chosa	2	1	sa	3	cho	sa	pharmaceutical:1,stars:1
+cheop	2	2	op	3	che	op	pharmaceutical:1,stars:1
+pshodai	2	1	ai	3			pharmaceutical:1,stars:1
+aira	2	1	ra	3	ai	ra	pharmaceutical:1,stars:1
+kh	2	2	kh	2	k	h	pharmaceutical:1,stars:1
+pchea	2	2	ea	3	pch	ea	pharmaceutical:1,stars:1
+qokalshe	2	2	he	4			stars:2
+lkl	2	2	kl	3	l	kl	stars:2
+qoodai	2	2	ai	3			stars:2
+shch	2	2	ch	2	sh	ch	stars:2
+oteche	2	2	he	3	otech	e	stars:2
+lokee	2	1	ee	3	lok	ee	stars:2
+okeesh	2	1	sh	3	okee	sh	stars:2
+otea	2	1	ea	3	ot	ea	stars:2
+fched	2	2	ed	2	fch	ed	stars:2
+sheyka	2	2	ka	3	shey	ka	stars:2
+lkeodai	2	2	ai	4			stars:2
+qokchee	2	1	ee	3	qokch	ee	stars:2
+qokeshe	2	2	he	3	qokes	he	stars:2
+oiin	2	2	in	2	oi	in	stars:2
+oeedai	2	1	ai	3			stars:2
+dlch	2	1	ch	3	dl	ch	stars:2
+dcheeo	2	2	eo	4	dche	eo	stars:2
+otcheo	2	2	eo	3	otch	eo	stars:2
+chai	2	2	ai	3	ch	ai	stars:2
+ypchee	2	2	ee	3	ypch	ee	stars:2
+dya	2	2	ya	2	d	ya	stars:2
+chekai	2	2	ai	3	chek	ai	stars:2
+lai	2	1	ai	3	l	ai	stars:2
+fchee	2	2	ee	2	fch	ee	stars:2
+kshee	2	1	ee	3	ksh	ee	stars:2
+chckho	2	2	ho	3	chckh	o	stars:2
+qopdai	2	2	ai	3	qopda	i	stars:2
+oeo	2	2	eo	3	o	eo	stars:2
+ail	2	1	il	3	a	il	stars:2
+qokeeolche	2	2	he	4			stars:2
+qotok	2	2	ok	3	qot	ok	stars:2
+lkeeda	2	2	da	3	lkee	da	stars:2
+cheara	2	2	ra	3	chea	ra	stars:2
+tshodai	2	2	ai	3	tshod	ai	stars:2
+kaira	2	1	ra	3	kai	ra	stars:2
+aiii	2	2	ii	4	ai	ii	stars:2
+lpa	2	2	pa	3	l	pa	stars:2
+sheeoda	2	1	da	4	sheeo	da	stars:2
+lolka	2	2	ka	3	lol	ka	stars:2
+oar	2	2	ar	2	o	ar	stars:2
+aloda	2	2	da	3	alo	da	stars:2
+qoteo	2	2	eo	3	qot	eo	stars:2
+rar	2	1	ar	2	r	ar	stars:2
+kalka	2	1	ka	3	kal	ka	stars:2
+qetch	2	2	ch	3	qet	ch	stars:2
+chalkee	2	2	ee	3			stars:2
+dalke	2	1	ke	3	dal	ke	stars:2
+ald	2	2	ld	2	a	ld	stars:2
+lkedai	2	1	ai	3	lked	ai	stars:2
+chedyte	2	2	te	3	chedy	te	stars:2
+ycheeodai	2	2	ai	5			stars:2
+ykeedai	2	2	ai	3	ykeeda	i	stars:2
+chedka	2	2	ka	3	ched	ka	stars:2
+ltch	2	2	ch	3	lt	ch	stars:2
+opchda	2	2	da	3	opch	da	stars:2
+folche	2	2	he	3			stars:2
+akch	2	2	ch	2			stars:2
+lkeeo	2	2	eo	3	lke	eo	stars:2
+cheoa	2	1	oa	3	che	oa	stars:2
+sheeodai	2	2	ai	4	sheeoda	i	stars:2
+qokara	2	1	ra	4	qoka	ra	stars:2
+okcheda	2	1	da	3	okche	da	stars:2
+ofchedai	2	2	ai	3	ofched	ai	stars:2
+otchedai	2	2	ai	3	otched	ai	stars:2
+tchedai	2	2	ai	3	tched	ai	stars:2
+olkai	2	2	ai	3	olk	ai	stars:2
+qotchda	2	2	da	4	qotch	da	stars:2
+dchedai	2	2	ai	3	dcheda	i	stars:2
+rchee	2	2	ee	3	rch	ee	stars:2
+roda	2	1	da	3	ro	da	stars:2
+cthre	1	1	re	3	cth	re	text_only:1
+syai	1	1	ai	4	sy	ai	text_only:1
+cthoar	1	1	ar	3	ctho	ar	text_only:1
+rolot	1	1	ot	3	rol	ot	text_only:1
+cthi	1	1	hi	2	ct	hi	text_only:1
+ydaraish	1	1	sh	6			text_only:1
+oyda	1	1	da	3	oy	da	text_only:1
+cfhoa	1	1	oa	3	cfh	oa	text_only:1
+shodar	1	1	ar	3	shod	ar	text_only:1
+cphesa	1	1	sa	4	cphe	sa	text_only:1
+sckh	1	1	kh	2			text_only:1
+cphodaiil	1	1	il	5			text_only:1
+koea	1	1	ea	4	ko	ea	text_only:1
+daicto	1	1	to	3			text_only:1
+kodshe	1	1	he	4			text_only:1
+cpheal	1	1	al	3	cphe	al	text_only:1
+ckhyd	1	1	yd	3	ckh	yd	text_only:1
+shctha	1	1	ha	3	shcth	a	text_only:1
+dloct	1	1	ct	4	dlo	ct	text_only:1
+tshodees	1	1	es	5			text_only:1
+ydo	1	1	do	3	y	do	text_only:1
+ctholda	1	1	da	3	cthol	da	text_only:1
+koka	1	1	ka	3	ko	ka	text_only:1
+kd	1	1	kd	2	k	d	text_only:1
+kchs	1	1	hs	2	kch	s	herbal:1
+chydai	1	1	ai	2			herbal:1
+okoda	1	1	da	3	oko	da	herbal:1
+ckhockh	1	1	kh	3			herbal:1
+kotcho	1	1	ho	3			herbal:1
+soche	1	1	he	3			herbal:1
+poto	1	1	to	3	po	to	herbal:1
+otoa	1	1	oa	3	ot	oa	herbal:1
+lchi	1	1	hi	3	lch	i	herbal:1
+okolsho	1	1	ho	3			herbal:1
+kydain	1	1	in	3	kydai	n	herbal:1
+ypcha	1	1	ha	3	ypch	a	herbal:1
+ckhols	1	1	ls	3	ckho	ls	herbal:1
+dorchor	1	1	or	4	dorch	or	herbal:1
+otocho	1	1	ho	3			herbal:1
+dk	1	1	dk	2	d	k	herbal:1
+kydai	1	1	ai	2			herbal:1
+daiis	1	1	is	3	dai	is	herbal:1
+olsa	1	1	sa	3	ol	sa	herbal:1
+chokeo	1	1	eo	3	chok	eo	herbal:1
+chokoi	1	1	oi	4	chok	oi	herbal:1
+tsheo	1	1	eo	3	tsh	eo	herbal:1
+ychta	1	1	ta	3	ych	ta	herbal:1
+dag	1	1	ag	2	d	ag	herbal:1
+sheolda	1	1	da	3	sheol	da	herbal:1
+cholctho	1	1	ho	4			herbal:1
+okadai	1	1	ai	3			herbal:1
+schoda	1	1	da	3	scho	da	herbal:1
+tsheoaro	1	1	ro	5			herbal:1
+olchs	1	1	hs	3	olch	s	herbal:1
+eksh	1	1	sh	3			herbal:1
+solee	1	1	ee	3	sol	ee	herbal:1
+soeo	1	1	eo	4	so	eo	herbal:1
+pcheoldo	1	1	do	5	pcheol	do	herbal:1
+otolo	1	1	lo	3	oto	lo	herbal:1
+olyt	1	1	yt	3	ol	yt	herbal:1
+seee	1	1	ee	3	see	e	herbal:1
+cheeyka	1	1	ka	3			herbal:1
+ytchee	1	1	ee	4	ytch	ee	herbal:1
+cthodoal	1	1	al	5			herbal:1
+qoksho	1	1	ho	3	qoksh	o	herbal:1
+kodal	1	1	al	4	kod	al	herbal:1
+dytche	1	1	he	3	dytch	e	herbal:1
+shysho	1	1	ho	3			herbal:1
+pchoo	1	1	oo	3	pch	oo	herbal:1
+dold	1	1	ld	3	do	ld	herbal:1
+cphy	1	1	hy	2	cph	y	herbal:1
+qook	1	1	ok	2	qo	ok	herbal:1
+chko	1	1	ko	3	ch	ko	herbal:1
+dksh	1	1	sh	3	dk	sh	herbal:1
+shotsh	1	1	sh	3	shot	sh	herbal:1
+ytoi	1	1	oi	4	yt	oi	herbal:1
+ychopord	1	1	rd	5			herbal:1
+darcho	1	1	ho	3	darch	o	herbal:1
+dairod	1	1	od	4	dair	od	herbal:1
+chotol	1	1	ol	3	chot	ol	herbal:1
+foee	1	1	ee	2	fo	ee	herbal:1
+cheoeee	1	1	ee	4	cheoe	ee	herbal:1
+choit	1	1	it	3	cho	it	herbal:1
+skaiioda	1	1	da	6			herbal:1
+kaii	1	1	ii	3	ka	ii	herbal:1
+koar	1	1	ar	3	ko	ar	herbal:1
+chapch	1	1	ch	3			herbal:1
+oechockh	1	1	kh	4			herbal:1
+chekcho	1	1	ho	3	chekch	o	herbal:1
+rycho	1	1	ho	3			herbal:1
+doldo	1	1	do	4	dol	do	herbal:1
+chaie	1	1	ie	4	cha	ie	herbal:1
+ytchocth	1	1	th	4			herbal:1
+octha	1	1	ha	3	oct	ha	herbal:1
+charo	1	1	ro	3	cha	ro	herbal:1
+oeeee	1	1	ee	3	oee	ee	herbal:1
+kshol	1	1	ol	3	ksh	ol	herbal:1
+qotoee	1	1	ee	4	qoto	ee	herbal:1
+deeees	1	1	es	4	deee	es	herbal:1
+polysh	1	1	sh	4			herbal:1
+tshod	1	1	od	3	tsh	od	herbal:1
+chotee	1	1	ee	3	chot	ee	herbal:1
+okshodee	1	1	ee	4			herbal:1
+chorche	1	1	he	3			herbal:1
+cfhoda	1	1	da	3			herbal:1
+kcheal	1	1	al	3	kche	al	herbal:1
+koltol	1	1	ol	4			herbal:1
+kchoa	1	1	oa	3	kch	oa	herbal:1
+tchoe	1	1	oe	3	tch	oe	herbal:1
+shotok	1	1	ok	3	shot	ok	herbal:1
+okokchod	1	1	od	4			herbal:1
+chofy	1	1	fy	3	cho	fy	herbal:1
+ctodai	1	1	ai	3			herbal:1
+daiiiri	1	1	ri	4	daiii	ri	herbal:1
+kchekch	1	1	ch	3			herbal:1
+cthaiih	1	1	ih	5			herbal:1
+rchealcha	1	1	ha	5			herbal:1
+opchea	1	1	ea	4	opch	ea	herbal:1
+dola	1	1	la	3	do	la	herbal:1
+okcholk	1	1	lk	4	okcho	lk	herbal:1
+orch	1	1	ch	2	or	ch	herbal:1
+schar	1	1	ar	3	sch	ar	herbal:1
+oees	1	1	es	3	oe	es	herbal:1
+cpharo	1	1	ro	3	cpha	ro	herbal:1
+chchota	1	1	ta	3	chchot	a	herbal:1
+keok	1	1	ok	2	ke	ok	herbal:1
+sata	1	1	ta	3	sa	ta	herbal:1
+tydl	1	1	dl	4	ty	dl	herbal:1
+toeok	1	1	ok	4			herbal:1
+chctho	1	1	ho	3	chct	ho	herbal:1
+dayt	1	1	yt	3	da	yt	herbal:1
+choko	1	1	ko	3	cho	ko	herbal:1
+dshol	1	1	ol	3	dsh	ol	herbal:1
+cthoa	1	1	oa	3	cth	oa	herbal:1
+hodor	1	1	or	4			herbal:1
+shyda	1	1	da	3	shy	da	herbal:1
+kora	1	1	ra	3	ko	ra	herbal:1
+olshocth	1	1	th	3			herbal:1
+chocto	1	1	to	3	choct	o	herbal:1
+chodykch	1	1	ch	3			herbal:1
+focho	1	1	ho	2			herbal:1
+qopchypch	1	1	ch	4			herbal:1
+olcfhol	1	1	ol	3			herbal:1
+roky	1	1	ky	3	ro	ky	herbal:1
+kyt	1	1	yt	2	k	yt	herbal:1
+chshot	1	1	ot	3	chsh	ot	herbal:1
+otytcho	1	1	ho	4			herbal:1
+ety	1	1	ty	3	e	ty	herbal:1
+qocthol	1	1	ol	3	qocth	ol	herbal:1
+oykch	1	1	ch	3			herbal:1
+oqot	1	1	ot	3	oq	ot	herbal:1
+otchosho	1	1	ho	3			herbal:1
+qotchyt	1	1	yt	4	qotch	yt	herbal:1
+shoyt	1	1	yt	3	sho	yt	herbal:1
+poldcho	1	1	ho	4			herbal:1
+soy	1	1	oy	3	s	oy	herbal:1
+dypch	1	1	ch	2			herbal:1
+shorod	1	1	od	4	shor	od	herbal:1
+cfhol	1	1	ol	2	cfh	ol	herbal:1
+okoror	1	1	or	3			herbal:1
+octho	1	1	ho	3	oct	ho	herbal:1
+foldai	1	1	ai	3			herbal:1
+olcph	1	1	ph	2			herbal:1
+dairo	1	1	ro	3	dai	ro	herbal:1
+qokchor	1	1	or	3	qokch	or	herbal:1
+kokydai	1	1	ai	4			herbal:1
+tchto	1	1	to	4	tch	to	herbal:1
+ochkch	1	1	ch	3			herbal:1
+okchy	1	1	hy	2	okch	y	herbal:1
+ykeey	1	1	ey	3	yke	ey	herbal:1
+tchy	1	1	hy	2	tch	y	herbal:1
+pdycho	1	1	ho	3			herbal:1
+yfodai	1	1	ai	3			herbal:1
+otysh	1	1	sh	3	oty	sh	herbal:1
+chytsh	1	1	sh	3	chyt	sh	herbal:1
+shoksho	1	1	ho	3	shoksh	o	herbal:1
+dyot	1	1	ot	2	dy	ot	herbal:1
+choksho	1	1	ho	3	choks	ho	herbal:1
+cthold	1	1	ld	3	ctho	ld	herbal:1
+chtol	1	1	ol	3	cht	ol	herbal:1
+keocth	1	1	th	3			herbal:1
+dolchd	1	1	hd	4	dolch	d	herbal:1
+choros	1	1	os	4	chor	os	herbal:1
+yksho	1	1	ho	3	yksh	o	herbal:1
+dtcha	1	1	ha	4			herbal:1
+ychykch	1	1	ch	3			herbal:1
+oeesor	1	1	or	4	oees	or	herbal:1
+daino	1	1	no	3	dai	no	herbal:1
+ychealo	1	1	lo	4			herbal:1
+osha	1	1	ha	3	os	ha	herbal:1
+deeeo	1	1	eo	4	dee	eo	herbal:1
+shtsh	1	1	sh	3	sht	sh	herbal:1
+tchoky	1	1	ky	3	tcho	ky	herbal:1
+pchro	1	1	ro	3	pch	ro	herbal:1
+pchoct	1	1	ct	3	pcho	ct	herbal:1
+qokchocth	1	1	th	4			herbal:1
+okyta	1	1	ta	3	oky	ta	herbal:1
+oaor	1	1	or	3	oa	or	herbal:1
+ypo	1	1	po	3	y	po	herbal:1
+oldckh	1	1	kh	3			herbal:1
+qodcth	1	1	th	3			herbal:1
+opyd	1	1	yd	4	op	yd	herbal:1
+ypai	1	1	ai	4	yp	ai	herbal:1
+ychekch	1	1	ch	3			herbal:1
+cphal	1	1	al	2	cph	al	herbal:1
+choldsh	1	1	sh	4	chold	sh	herbal:1
+chypcha	1	1	ha	3	chypch	a	herbal:1
+m	1	1	m	1			herbal:1
+oek	1	1	ek	3	o	ek	herbal:1
+poii	1	1	ii	4	po	ii	herbal:1
+tchor	1	1	or	3	tch	or	herbal:1
+otcheolo	1	1	lo	4	otcheo	lo	herbal:1
+cholcho	1	1	ho	3			herbal:1
+pdrair	1	1	ir	5			herbal:1
+ytchar	1	1	ar	4	ytch	ar	herbal:1
+doldai	1	1	ai	3	dold	ai	herbal:1
+sotcha	1	1	ha	4	sotch	a	herbal:1
+ytd	1	1	td	3	y	td	herbal:1
+ychoee	1	1	ee	3	ycho	ee	herbal:1
+osche	1	1	he	3			herbal:1
+otyt	1	1	yt	3	ot	yt	herbal:1
+pocha	1	1	ha	4	poch	a	herbal:1
+okchodsh	1	1	sh	4			herbal:1
+yee	1	1	ee	2	y	ee	herbal:1
+kdcho	1	1	ho	3			herbal:1
+chokoa	1	1	oa	4	chok	oa	herbal:1
+schodai	1	1	ai	3	schod	ai	herbal:1
+fchodee	1	1	ee	4			herbal:1
+ochoa	1	1	oa	3	och	oa	herbal:1
+ocha	1	1	ha	3	och	a	herbal:1
+pofoche	1	1	he	4			herbal:1
+folcho	1	1	ho	3			herbal:1
+fshod	1	1	od	3	fsh	od	herbal:1
+cheoik	1	1	ik	4	cheo	ik	herbal:1
+itha	1	1	ha	4	it	ha	herbal:1
+choral	1	1	al	3	chor	al	herbal:1
+ph	1	1	ph	2	p	h	herbal:1
+eeockh	1	1	kh	3			herbal:1
+pchofy	1	1	fy	3	pcho	fy	herbal:1
+toloshe	1	1	he	4			herbal:1
+tolchor	1	1	or	4	tolch	or	herbal:1
+shoe	1	1	oe	2	sh	oe	herbal:1
+opshea	1	1	ea	4	opsh	ea	herbal:1
+tsha	1	1	ha	3	tsh	a	herbal:1
+toldsh	1	1	sh	4			herbal:1
+oeeeso	1	1	so	5	oeee	so	herbal:1
+keeee	1	1	ee	2	kee	ee	herbal:1
+kchocha	1	1	ha	4			herbal:1
+pcha	1	1	ha	2	pch	a	herbal:1
+chold	1	1	ld	3	cho	ld	herbal:1
+chdol	1	1	ol	3	chd	ol	herbal:1
+oraiin	1	1	in	3	orai	in	herbal:1
+odcha	1	1	ha	4			herbal:1
+pysaiin	1	1	in	5			herbal:1
+soka	1	1	ka	3	so	ka	herbal:1
+shotol	1	1	ol	3	shot	ol	herbal:1
+saiin	1	1	in	3	sai	in	herbal:1
+pydchdo	1	1	do	6			herbal:1
+opya	1	1	ya	4	op	ya	herbal:1
+lolcho	1	1	ho	3			herbal:1
+ykaii	1	1	ii	4	yka	ii	herbal:1
+otchal	1	1	al	3	otch	al	herbal:1
+daiida	1	1	da	3	daii	da	herbal:1
+podair	1	1	ir	4	poda	ir	herbal:1
+odaiii	1	1	ii	4	odai	ii	herbal:1
+okchal	1	1	al	3	okch	al	herbal:1
+qotchol	1	1	ol	4	qotch	ol	herbal:1
+oaldar	1	1	ar	4	oalda	r	herbal:1
+shksh	1	1	sh	3	shk	sh	herbal:1
+oloi	1	1	oi	3	ol	oi	herbal:1
+aiio	1	1	io	4	ai	io	herbal:1
+eeeol	1	1	ol	3	eee	ol	herbal:1
+okaiikh	1	1	kh	6			herbal:1
+chckhal	1	1	al	3	chckh	al	herbal:1
+qodaiik	1	1	ik	4	qodai	ik	herbal:1
+cheoiee	1	1	ee	4			herbal:1
+ockhoee	1	1	ee	4			herbal:1
+otacph	1	1	ph	3			herbal:1
+ocphora	1	1	ra	4			herbal:1
+ydal	1	1	al	3	yd	al	herbal:1
+octhy	1	1	hy	3	oct	hy	herbal:1
+odchee	1	1	ee	4	odche	e	herbal:1
+oesearie	1	1	ie	7			herbal:1
+koch	1	1	ch	3	ko	ch	herbal:1
+qodo	1	1	do	3	qo	do	herbal:1
+otoloda	1	1	da	4	otolo	da	herbal:1
+och	1	1	ch	2	o	ch	herbal:1
+ochol	1	1	ol	3	och	ol	herbal:1
+cheesee	1	1	ee	4	chees	ee	herbal:1
+otos	1	1	os	3	ot	os	herbal:1
+poeea	1	1	ea	4	poee	a	herbal:1
+daiit	1	1	it	3	dai	it	herbal:1
+qocho	1	1	ho	2	qoch	o	herbal:1
+deeai	1	1	ai	4	dee	ai	herbal:1
+orcha	1	1	ha	3	orch	a	herbal:1
+psheok	1	1	ok	3	pshe	ok	herbal:1
+ofsho	1	1	ho	2	ofsh	o	herbal:1
+cheph	1	1	ph	3	che	ph	herbal:1
+adee	1	1	ee	3	ad	ee	herbal:1
+ykecth	1	1	th	3			herbal:1
+ypchsed	1	1	ed	4			herbal:1
+chedyfch	1	1	ch	3			herbal:1
+tcheosh	1	1	sh	4	tcheo	sh	herbal:1
+qodar	1	1	ar	3	qod	ar	herbal:1
+pcheet	1	1	et	3	pche	et	herbal:1
+sarai	1	1	ai	4	sar	ai	herbal:1
+ete	1	1	te	2	e	te	herbal:1
+aly	1	1	ly	2	a	ly	herbal:1
+yckhe	1	1	he	3	yckh	e	herbal:1
+cheoe	1	1	oe	3	che	oe	herbal:1
+pesh	1	1	sh	3			herbal:1
+tody	1	1	dy	2	to	dy	herbal:1
+ks	1	1	ks	2	k	s	herbal:1
+chfora	1	1	ra	4			herbal:1
+shoky	1	1	ky	2	sho	ky	herbal:1
+choloha	1	1	ha	5			herbal:1
+poch	1	1	ch	3	po	ch	herbal:1
+kchrr	1	1	rr	3	kch	rr	herbal:1
+sotch	1	1	ch	3	sot	ch	herbal:1
+shoykch	1	1	ch	3			herbal:1
+chschs	1	1	hs	4			herbal:1
+okchoksh	1	1	sh	4	okchok	sh	herbal:1
+chako	1	1	ko	4	cha	ko	herbal:1
+otchol	1	1	ol	3	otch	ol	herbal:1
+oschotsh	1	1	sh	5			herbal:1
+dea	1	1	ea	3	d	ea	herbal:1
+qooi	1	1	oi	3	qo	oi	herbal:1
+pshoi	1	1	oi	3	psh	oi	herbal:1
+ykchol	1	1	ol	3	ykch	ol	herbal:1
+posa	1	1	sa	4	po	sa	herbal:1
+cheecth	1	1	th	3			herbal:1
+chchot	1	1	ot	3	chch	ot	herbal:1
+oct	1	1	ct	2	o	ct	herbal:1
+shoshe	1	1	he	2	shosh	e	herbal:1
+qekeocho	1	1	ho	4			herbal:1
+okeees	1	1	es	4	okee	es	herbal:1
+shorche	1	1	he	3	shorch	e	herbal:1
+keeod	1	1	od	3	kee	od	herbal:1
+cheoldai	1	1	ai	3			herbal:1
+dchor	1	1	or	3	dch	or	herbal:1
+chsee	1	1	ee	3	chs	ee	herbal:1
+qoch	1	1	ch	2	qo	ch	herbal:1
+keea	1	1	ea	2	ke	ea	herbal:1
+chkchea	1	1	ea	4	chkch	ea	herbal:1
+chkea	1	1	ea	3	chk	ea	herbal:1
+ychdai	1	1	ai	3			herbal:1
+chtche	1	1	he	3			herbal:1
+chtoit	1	1	it	5	chto	it	herbal:1
+chakch	1	1	ch	3			herbal:1
+oysh	1	1	sh	3	oy	sh	herbal:1
+cphoa	1	1	oa	3	cph	oa	herbal:1
+cheolso	1	1	so	4	cheol	so	herbal:1
+kchy	1	1	hy	2	kch	y	herbal:1
+chepake	1	1	ke	4			herbal:1
+tshoke	1	1	ke	3	tsho	ke	herbal:1
+chepo	1	1	po	3	che	po	herbal:1
+shedshe	1	1	he	3			herbal:1
+aiicth	1	1	th	4			herbal:1
+dkchr	1	1	hr	3	dkch	r	herbal:1
+checfh	1	1	fh	2			herbal:1
+olkeeda	1	1	da	3	olkee	da	herbal:1
+ychekee	1	1	ee	3			herbal:1
+okechoke	1	1	ke	4	okecho	ke	herbal:1
+chetche	1	1	he	3	chetch	e	herbal:1
+shyke	1	1	ke	3	shy	ke	herbal:1
+chodda	1	1	da	3	chod	da	herbal:1
+tcheyche	1	1	he	4			herbal:1
+dytcho	1	1	ho	3	dytch	o	herbal:1
+dchot	1	1	ot	3	dch	ot	herbal:1
+daiioa	1	1	oa	4	daii	oa	herbal:1
+dchcth	1	1	th	3			herbal:1
+ske	1	1	ke	2	s	ke	herbal:1
+yfol	1	1	ol	3	yfo	l	herbal:1
+qofoikh	1	1	kh	5			herbal:1
+otarda	1	1	da	3	otar	da	herbal:1
+chechdai	1	1	ai	3			herbal:1
+dod	1	1	od	3	d	od	herbal:1
+chdysh	1	1	sh	3			herbal:1
+pcheoepch	1	1	ch	5			herbal:1
+olchckh	1	1	kh	3			herbal:1
+chefalchh	1	1	hh	5			herbal:1
+cthda	1	1	da	2	cth	da	herbal:1
+cheolchcth	1	1	th	4			herbal:1
+shdy	1	1	dy	2	sh	dy	herbal:1
+chdalch	1	1	ch	4	chdal	ch	herbal:1
+spa	1	1	pa	3	s	pa	herbal:1
+loee	1	1	ee	3	lo	ee	herbal:1
+qolda	1	1	da	3	qol	da	herbal:1
+lshai	1	1	ai	4	lsh	ai	herbal:1
+scha	1	1	ha	3	sch	a	herbal:1
+shorcha	1	1	ha	4	shorch	a	herbal:1
+shohea	1	1	ea	4			herbal:1
+chetcha	1	1	ha	4	chetch	a	herbal:1
+parcho	1	1	ho	3	parch	o	herbal:1
+roa	1	1	oa	3	r	oa	herbal:1
+qotcheea	1	1	ea	5	qotche	ea	herbal:1
+schoke	1	1	ke	3	scho	ke	herbal:1
+qool	1	1	ol	2	qo	ol	herbal:1
+dols	1	1	ls	3	do	ls	herbal:1
+qoypch	1	1	ch	3			herbal:1
+chytaro	1	1	ro	4			herbal:1
+ytoror	1	1	or	4			herbal:1
+ytoda	1	1	da	4	yto	da	herbal:1
+qoforo	1	1	ro	4	qofo	ro	herbal:1
+dchyt	1	1	yt	3	dch	yt	herbal:1
+cphch	1	1	ch	2	cph	ch	herbal:1
+kcholqo	1	1	qo	3	kchol	qo	herbal:1
+ykchot	1	1	ot	3	ykch	ot	herbal:1
+ytory	1	1	ry	4	yto	ry	herbal:1
+pchot	1	1	ot	2	pch	ot	herbal:1
+cfholda	1	1	da	3	cfhol	da	herbal:1
+qotom	1	1	om	4	qot	om	herbal:1
+loldai	1	1	ai	3			herbal:1
+kchocho	1	1	ho	3			herbal:1
+chopdai	1	1	ai	3			herbal:1
+orchocho	1	1	ho	3			herbal:1
+dytor	1	1	or	3	dyt	or	herbal:1
+sotoi	1	1	oi	4	sot	oi	herbal:1
+cphorod	1	1	od	4			herbal:1
+sokcho	1	1	ho	3			herbal:1
+ykeeol	1	1	ol	3	ykee	ol	herbal:1
+oyte	1	1	te	3	oy	te	herbal:1
+oshcth	1	1	th	3			herbal:1
+chody	1	1	dy	2	cho	dy	herbal:1
+chokok	1	1	ok	3	chok	ok	herbal:1
+chsho	1	1	ho	2	chs	ho	herbal:1
+cphhof	1	1	of	3			herbal:1
+cheepa	1	1	pa	4	chee	pa	herbal:1
+dyckh	1	1	kh	2			herbal:1
+shckhd	1	1	hd	3	shckh	d	herbal:1
+daiso	1	1	so	3	dai	so	herbal:1
+qokalda	1	1	da	4	qokal	da	herbal:1
+tolchdai	1	1	ai	4			herbal:1
+ad	1	1	ad	2	a	d	herbal:1
+ofcheef	1	1	ef	3	ofche	ef	herbal:1
+sheykai	1	1	ai	4	sheyka	i	herbal:1
+ytedyk	1	1	yk	4	yted	yk	herbal:1
+qoyka	1	1	ka	3	qoy	ka	herbal:1
+ckhcfh	1	1	fh	2			herbal:1
+aldy	1	1	dy	2	al	dy	herbal:1
+ordai	1	1	ai	2			herbal:1
+chkalyke	1	1	ke	4			herbal:1
+tchka	1	1	ka	3	tch	ka	herbal:1
+ycheekee	1	1	ee	4			herbal:1
+toche	1	1	he	3			herbal:1
+kedal	1	1	al	3	keda	l	herbal:1
+seekee	1	1	ee	3	seeke	e	herbal:1
+shkakee	1	1	ee	3			herbal:1
+ychdykch	1	1	ch	4			herbal:1
+chkeeo	1	1	eo	3	chke	eo	herbal:1
+ypchedp	1	1	dp	4	ypche	dp	herbal:1
+shep	1	1	ep	2	sh	ep	herbal:1
+parch	1	1	ch	3	par	ch	herbal:1
+ssho	1	1	ho	2	ssh	o	herbal:1
+dchdal	1	1	al	4	dchd	al	herbal:1
+qofcheep	1	1	ep	4	qofche	ep	herbal:1
+cfhekch	1	1	ch	3			herbal:1
+chepchef	1	1	ef	3	chepch	ef	herbal:1
+shdch	1	1	ch	3	shd	ch	herbal:1
+cholala	1	1	la	4	chola	la	herbal:1
+tadai	1	1	ai	2			herbal:1
+otsha	1	1	ha	3	otsh	a	herbal:1
+tosh	1	1	sh	3	to	sh	herbal:1
+ih	1	1	ih	2	i	h	herbal:1
+ksha	1	1	ha	3	ks	ha	herbal:1
+kchoda	1	1	da	3	kcho	da	herbal:1
+chkchor	1	1	or	3	chkch	or	herbal:1
+dodai	1	1	ai	3	dod	ai	herbal:1
+otchot	1	1	ot	3	otch	ot	herbal:1
+kolschee	1	1	ee	5			herbal:1
+okeoke	1	1	ke	4	okeo	ke	herbal:1
+cheotch	1	1	ch	3	cheot	ch	herbal:1
+keeey	1	1	ey	2	kee	ey	herbal:1
+chekeessh	1	1	sh	4			herbal:1
+poshe	1	1	he	3			herbal:1
+eol	1	1	ol	2	e	ol	herbal:1
+tea	1	1	ea	2	t	ea	herbal:1
+ctsee	1	1	ee	3			herbal:1
+tarodai	1	1	ai	4			herbal:1
+ofchta	1	1	ta	3	ofch	ta	herbal:1
+cheolkeepch	1	1	ch	4			herbal:1
+pshes	1	1	es	3	psh	es	herbal:1
+qosheckh	1	1	kh	3			herbal:1
+qeok	1	1	ok	2	qe	ok	herbal:1
+shocho	1	1	ho	2			herbal:1
+pdsair	1	1	ir	5			herbal:1
+dalteosh	1	1	sh	5			herbal:1
+opold	1	1	ld	4	opo	ld	herbal:1
+chesk	1	1	sk	3	che	sk	herbal:1
+tolkch	1	1	ch	3	tolk	ch	herbal:1
+shetcheodch	1	1	ch	6			herbal:1
+tarcho	1	1	ho	3			herbal:1
+dykeedai	1	1	ai	3			herbal:1
+oteoro	1	1	ro	4	oteo	ro	herbal:1
+taro	1	1	ro	3	ta	ro	herbal:1
+oloa	1	1	oa	3	ol	oa	herbal:1
+tshodp	1	1	dp	4	tsho	dp	herbal:1
+oraip	1	1	ip	4	ora	ip	herbal:1
+koee	1	1	ee	3	ko	ee	herbal:1
+ypsho	1	1	ho	3			herbal:1
+otoloa	1	1	oa	4	otol	oa	herbal:1
+dyeee	1	1	ee	3			herbal:1
+qykch	1	1	ch	3			herbal:1
+ekok	1	1	ok	3			herbal:1
+kshot	1	1	ot	3	ksh	ot	herbal:1
+ototayka	1	1	ka	5			herbal:1
+cheekch	1	1	ch	3			herbal:1
+oq	1	1	oq	2	o	q	herbal:1
+roir	1	1	ir	3	ro	ir	herbal:1
+qotsho	1	1	ho	3	qotsh	o	herbal:1
+yolk	1	1	lk	3	yo	lk	herbal:1
+yokalo	1	1	lo	4			herbal:1
+opcho	1	1	ho	3	opch	o	herbal:1
+cthee	1	1	ee	2	cth	ee	herbal:1
+pykyda	1	1	da	4			herbal:1
+tchol	1	1	ol	3	tch	ol	herbal:1
+thh	1	1	hh	3	t	hh	herbal:1
+otyda	1	1	da	3	oty	da	herbal:1
+lalda	1	1	da	3			herbal:1
+fsholo	1	1	lo	3			herbal:1
+opcha	1	1	ha	3	opch	a	herbal:1
+pcho	1	1	ho	2	pch	o	herbal:1
+tshol	1	1	ol	3	tsh	ol	herbal:1
+ytchor	1	1	or	4	ytch	or	herbal:1
+pcheocph	1	1	ph	4			herbal:1
+dalocth	1	1	th	4			herbal:1
+odo	1	1	do	3	o	do	herbal:1
+dyfch	1	1	ch	2			herbal:1
+darda	1	1	da	3	dar	da	herbal:1
+adol	1	1	ol	3	ad	ol	herbal:1
+opdarsh	1	1	sh	5			herbal:1
+otchealka	1	1	ka	4			herbal:1
+sholksh	1	1	sh	4	sholk	sh	herbal:1
+oepch	1	1	ch	3			herbal:1
+okalsh	1	1	sh	3	okal	sh	herbal:1
+shckhef	1	1	ef	3	shckh	ef	herbal:1
+aiirch	1	1	ch	4	aiir	ch	herbal:1
+okeedchs	1	1	hs	5			herbal:1
+cheteda	1	1	da	3	chete	da	herbal:1
+aicky	1	1	ky	3			herbal:1
+chocpheo	1	1	eo	4	chocph	eo	herbal:1
+sches	1	1	es	3	sch	es	herbal:1
+kchors	1	1	rs	3	kcho	rs	herbal:1
+docho	1	1	ho	3			herbal:1
+dcth	1	1	th	2			herbal:1
+kees	1	1	es	2	ke	es	herbal:1
+chdlet	1	1	et	5			herbal:1
+ctche	1	1	he	2			herbal:1
+pshdai	1	1	ai	3	pshda	i	herbal:1
+sheoke	1	1	ke	3	sheo	ke	herbal:1
+kechodshe	1	1	he	4			herbal:1
+teot	1	1	ot	2	te	ot	herbal:1
+opchet	1	1	et	4	opch	et	herbal:1
+ctheet	1	1	et	3	cthe	et	herbal:1
+lolke	1	1	ke	3	lol	ke	herbal:1
+ykeeoda	1	1	da	4	ykeeo	da	herbal:1
+otchdai	1	1	ai	3	otchda	i	herbal:1
+pcheod	1	1	od	4	pche	od	herbal:1
+chedyt	1	1	yt	3	ched	yt	herbal:1
+yot	1	1	ot	2	y	ot	herbal:1
+choolkee	1	1	ee	3			herbal:1
+fcheoda	1	1	da	4			herbal:1
+ytcheda	1	1	da	4	ytche	da	herbal:1
+cheedl	1	1	dl	3	chee	dl	herbal:1
+pycho	1	1	ho	3			herbal:1
+shorpch	1	1	ch	3			herbal:1
+chotsh	1	1	sh	3	chot	sh	herbal:1
+doda	1	1	da	3	do	da	herbal:1
+qols	1	1	ls	3	qo	ls	herbal:1
+choro	1	1	ro	3	cho	ro	herbal:1
+shoqo	1	1	qo	2	sho	qo	herbal:1
+chosor	1	1	or	3	chos	or	herbal:1
+keolche	1	1	he	3			herbal:1
+cphokcho	1	1	ho	3			herbal:1
+ochokee	1	1	ee	3			herbal:1
+fchocho	1	1	ho	3			herbal:1
+opcheoda	1	1	da	5			herbal:1
+chokchodai	1	1	ai	4			herbal:1
+okchok	1	1	ok	3	okch	ok	herbal:1
+tchotche	1	1	he	4			herbal:1
+chokeeod	1	1	od	4	chokee	od	herbal:1
+kshar	1	1	ar	3	ksh	ar	herbal:1
+qokea	1	1	ea	3	qok	ea	herbal:1
+dais	1	1	is	2	da	is	herbal:1
+rchsees	1	1	es	5			herbal:1
+chkal	1	1	al	3	chk	al	herbal:1
+chokeeok	1	1	ok	3	chokee	ok	herbal:1
+ykchoke	1	1	ke	4	ykcho	ke	herbal:1
+qopeeed	1	1	ed	4			herbal:1
+orsheckh	1	1	kh	3			herbal:1
+todal	1	1	al	4	tod	al	herbal:1
+taip	1	1	ip	3	ta	ip	herbal:1
+orolka	1	1	ka	3	orol	ka	herbal:1
+alosa	1	1	sa	4	alo	sa	herbal:1
+shotch	1	1	ch	3	shot	ch	herbal:1
+farda	1	1	da	2			herbal:1
+okedy	1	1	dy	2	oke	dy	herbal:1
+ytsheo	1	1	eo	4	ytsh	eo	herbal:1
+shesh	1	1	sh	2	she	sh	herbal:1
+eche	1	1	he	2			herbal:1
+aroo	1	1	oo	3	ar	oo	herbal:1
+tshold	1	1	ld	4	tsho	ld	herbal:1
+ckheoda	1	1	da	4	ckheo	da	herbal:1
+ykchodai	1	1	ai	4			herbal:1
+ykal	1	1	al	3	yk	al	herbal:1
+qchoda	1	1	da	3	qcho	da	herbal:1
+ophe	1	1	he	4	op	he	herbal:1
+yoee	1	1	ee	3	yo	ee	herbal:1
+ykie	1	1	ie	4	yk	ie	herbal:1
+daiiit	1	1	it	4	daii	it	herbal:1
+kaiiida	1	1	da	5			herbal:1
+posho	1	1	ho	3			herbal:1
+qokoda	1	1	da	4	qoko	da	herbal:1
+dsche	1	1	he	3			herbal:1
+shoko	1	1	ko	3	sho	ko	herbal:1
+otyk	1	1	yk	3	ot	yk	herbal:1
+olcheet	1	1	et	4	olche	et	herbal:1
+ochockh	1	1	kh	3			herbal:1
+tdokchcfh	1	1	fh	5			herbal:1
+ycphk	1	1	hk	3			herbal:1
+oteee	1	1	ee	3	ote	ee	herbal:1
+tchotshe	1	1	he	4			herbal:1
+ychctho	1	1	ho	4			herbal:1
+ytchda	1	1	da	4	ytch	da	herbal:1
+otchor	1	1	or	3	otch	or	herbal:1
+cphai	1	1	ai	3	cph	ai	herbal:1
+chtee	1	1	ee	3	cht	ee	herbal:1
+koda	1	1	da	3	ko	da	herbal:1
+ytchodai	1	1	ai	4			herbal:1
+cphod	1	1	od	3	cph	od	herbal:1
+ykeoda	1	1	da	4	ykeo	da	herbal:1
+oqo	1	1	qo	2	o	qo	herbal:1
+toy	1	1	oy	3	t	oy	herbal:1
+ctheee	1	1	ee	3	cthe	ee	herbal:1
+qodckh	1	1	kh	3			herbal:1
+eph	1	1	ph	3	e	ph	herbal:1
+sheek	1	1	ek	3	she	ek	herbal:1
+dockh	1	1	kh	3			herbal:1
+ochoi	1	1	oi	3	och	oi	herbal:1
+chkoda	1	1	da	4	chko	da	herbal:1
+yckhodai	1	1	ai	4			herbal:1
+qockhoda	1	1	da	4	qockho	da	herbal:1
+sockh	1	1	kh	3			herbal:1
+ekch	1	1	ch	2			herbal:1
+ctheot	1	1	ot	3	cthe	ot	herbal:1
+etch	1	1	ch	3	et	ch	herbal:1
+cthail	1	1	il	4	ctha	il	herbal:1
+ykolda	1	1	da	4	ykol	da	herbal:1
+chodol	1	1	ol	3	chod	ol	herbal:1
+ohepa	1	1	pa	5			herbal:1
+chdola	1	1	la	4	chdol	a	herbal:1
+pchtch	1	1	ch	3			herbal:1
+olkarda	1	1	da	4			herbal:1
+dchyke	1	1	ke	3	dchy	ke	herbal:1
+darch	1	1	ch	3	dar	ch	herbal:1
+loh	1	1	oh	3	l	oh	herbal:1
+otald	1	1	ld	3	ota	ld	herbal:1
+chel	1	1	el	2	ch	el	herbal:1
+kcheedch	1	1	ch	4			herbal:1
+dody	1	1	dy	2	do	dy	herbal:1
+ykeesa	1	1	sa	4	ykee	sa	herbal:1
+keey	1	1	ey	2	ke	ey	herbal:1
+tala	1	1	la	3	ta	la	herbal:1
+ychocph	1	1	ph	3			herbal:1
+choks	1	1	ks	3	cho	ks	herbal:1
+qokok	1	1	ok	3	qok	ok	herbal:1
+chokche	1	1	he	3	chokch	e	herbal:1
+kchar	1	1	ar	2	kch	ar	herbal:1
+sotoda	1	1	da	4			herbal:1
+kchea	1	1	ea	3	kch	ea	herbal:1
+shodshe	1	1	he	3			herbal:1
+kchok	1	1	ok	2	kch	ok	herbal:1
+kcheeyta	1	1	ta	3			herbal:1
+poeeockh	1	1	kh	5			herbal:1
+cheook	1	1	ok	3	cheo	ok	herbal:1
+docth	1	1	th	3			herbal:1
+ofora	1	1	ra	3	ofor	a	herbal:1
+okald	1	1	ld	3	oka	ld	herbal:1
+ckhhh	1	1	hh	3	ckh	hh	herbal:1
+adai	1	1	ai	2	ad	ai	herbal:1
+dcheckh	1	1	kh	3			herbal:1
+qoetche	1	1	he	4			herbal:1
+tcfh	1	1	fh	2			herbal:1
+cpheda	1	1	da	3	cphe	da	herbal:1
+shofch	1	1	ch	2			stars:1
+otoral	1	1	al	3	otor	al	stars:1
+olchoka	1	1	ka	3	olcho	ka	stars:1
+ykecho	1	1	ho	3			stars:1
+dalalda	1	1	da	4			stars:1
+shalo	1	1	lo	3	sha	lo	stars:1
+torche	1	1	he	3			stars:1
+sholte	1	1	te	3	shol	te	stars:1
+toleesh	1	1	sh	4			stars:1
+oleea	1	1	ea	3	olee	a	stars:1
+shola	1	1	la	3	sho	la	stars:1
+qokala	1	1	la	4	qoka	la	stars:1
+chair	1	1	ir	3	cha	ir	stars:1
+qocta	1	1	ta	3			stars:1
+okaly	1	1	ly	3	oka	ly	stars:1
+ytchal	1	1	al	4	ytch	al	stars:1
+qopai	1	1	ai	4	qop	ai	stars:1
+cholal	1	1	al	3	chol	al	stars:1
+typch	1	1	ch	3			stars:1
+ytash	1	1	sh	3	yta	sh	stars:1
+dshal	1	1	al	3	dsh	al	stars:1
+ysholsh	1	1	sh	4			stars:1
+cholral	1	1	al	4			stars:1
+ochal	1	1	al	3	och	al	stars:1
+ysheockh	1	1	kh	4			stars:1
+olees	1	1	es	3	olee	s	stars:1
+arodai	1	1	ai	3	arod	ai	stars:1
+cholk	1	1	lk	3	cho	lk	stars:1
+qoai	1	1	ai	3	qo	ai	stars:1
+olsee	1	1	ee	3	ols	ee	stars:1
+alee	1	1	ee	2	al	ee	stars:1
+cheoeka	1	1	ka	4	cheoe	ka	stars:1
+otaka	1	1	ka	3	ota	ka	stars:1
+oteeoal	1	1	al	4	oteeo	al	stars:1
+ofadai	1	1	ai	3			stars:1
+opsheola	1	1	la	5			stars:1
+chalta	1	1	ta	3	chal	ta	stars:1
+sheeet	1	1	et	3	shee	et	stars:1
+yshealka	1	1	ka	4	ysheal	ka	stars:1
+odalal	1	1	al	4	odal	al	stars:1
+odal	1	1	al	3	od	al	stars:1
+om	1	1	om	2	o	m	stars:1
+odshcho	1	1	ho	4			stars:1
+eka	1	1	ka	2	e	ka	stars:1
+otarcho	1	1	ho	3			stars:1
+chtal	1	1	al	3	cht	al	stars:1
+schocth	1	1	th	3			stars:1
+dalol	1	1	ol	3	dal	ol	stars:1
+ysshe	1	1	he	3			stars:1
+shokal	1	1	al	3	shok	al	stars:1
+ytaipo	1	1	po	5	ytai	po	stars:1
+dto	1	1	to	3	d	to	stars:1
+shar	1	1	ar	2	sh	ar	stars:1
+sheoctha	1	1	ha	4	sheoct	ha	stars:1
+shoeka	1	1	ka	3	shoe	ka	stars:1
+opolke	1	1	ke	4	opol	ke	stars:1
+olchocfh	1	1	fh	3			stars:1
+olfcha	1	1	ha	3	olfch	a	stars:1
+ytolka	1	1	ka	4	ytol	ka	stars:1
+dtsho	1	1	ho	3			stars:1
+yrolee	1	1	ee	4			stars:1
+tshal	1	1	al	3	tsh	al	stars:1
+chofal	1	1	al	3	chof	al	stars:1
+opaldai	1	1	ai	4			stars:1
+qokaiino	1	1	no	4	qokaii	no	stars:1
+qotalo	1	1	lo	4	qota	lo	stars:1
+tola	1	1	la	3	to	la	stars:1
+poal	1	1	al	3	po	al	stars:1
+aropa	1	1	pa	4	aro	pa	stars:1
+talda	1	1	da	3	tal	da	stars:1
+chht	1	1	ht	3	ch	ht	stars:1
+chkalar	1	1	ar	4	chkal	ar	stars:1
+shekeal	1	1	al	3	sheke	al	stars:1
+pchsh	1	1	sh	2	pch	sh	stars:1
+sheolte	1	1	te	3	sheol	te	stars:1
+shopalche	1	1	he	4			stars:1
+alaiino	1	1	no	4			stars:1
+ycheockh	1	1	kh	4			stars:1
+leeckh	1	1	kh	3			stars:1
+sheoik	1	1	ik	4	sheo	ik	stars:1
+oetalch	1	1	ch	5			stars:1
+aiph	1	1	ph	4	ai	ph	stars:1
+dalych	1	1	ch	3			stars:1
+sy	1	1	sy	2	s	y	stars:1
+sarol	1	1	ol	3	sar	ol	stars:1
+fchecfh	1	1	fh	3			herbal:1
+dchep	1	1	ep	3	dch	ep	herbal:1
+ckhhcph	1	1	ph	3			herbal:1
+ypche	1	1	he	3	ypch	e	text_only:1
+cholpch	1	1	ch	3			text_only:1
+chcphe	1	1	he	3	chcph	e	text_only:1
+kodar	1	1	ar	4	kod	ar	text_only:1
+choekee	1	1	ee	3			text_only:1
+rota	1	1	ta	3	ro	ta	text_only:1
+dairykoda	1	1	da	6			text_only:1
+dsholdai	1	1	ai	4			text_only:1
+dalalshe	1	1	he	4			text_only:1
+shokai	1	1	ai	3	shok	ai	text_only:1
+sholfordai	1	1	ai	5			text_only:1
+fchedy	1	1	dy	2	fche	dy	text_only:1
+ofara	1	1	ra	3	ofa	ra	text_only:1
+dalcheee	1	1	ee	4	dalche	ee	text_only:1
+fchda	1	1	da	2	fch	da	text_only:1
+dolarsh	1	1	sh	4			text_only:1
+todee	1	1	ee	4	tod	ee	text_only:1
+shekeef	1	1	ef	3	sheke	ef	text_only:1
+kecho	1	1	ho	2	kech	o	text_only:1
+ysheeo	1	1	eo	4	yshe	eo	text_only:1
+oteoche	1	1	he	4			text_only:1
+ltsho	1	1	ho	3			text_only:1
+ychoop	1	1	op	4	ycho	op	herbal:1
+daldea	1	1	ea	5			herbal:1
+shokesh	1	1	sh	3	shoke	sh	herbal:1
+shedefa	1	1	fa	4			herbal:1
+sheopa	1	1	pa	4	sheo	pa	herbal:1
+dchekee	1	1	ee	3			herbal:1
+chpada	1	1	da	4	chpa	da	herbal:1
+fchd	1	1	hd	2	fch	d	herbal:1
+cheosees	1	1	es	5			herbal:1
+shekeo	1	1	eo	3	shek	eo	herbal:1
+ykof	1	1	of	3	yk	of	herbal:1
+ykedai	1	1	ai	3	yked	ai	herbal:1
+epair	1	1	ir	4	epa	ir	astronomical:1
+epa	1	1	pa	3	e	pa	astronomical:1
+ii	1	1	ii	2	i	i	astronomical:1
+okeso	1	1	so	4	oke	so	astronomical:1
+opodcho	1	1	ho	5			astronomical:1
+odae	1	1	ae	3	od	ae	astronomical:1
+sorai	1	1	ai	4	sor	ai	astronomical:1
+sals	1	1	ls	3	sa	ls	astronomical:1
+doka	1	1	ka	3	do	ka	astronomical:1
+otoldo	1	1	do	4	otol	do	astronomical:1
+octhol	1	1	ol	3	octh	ol	astronomical:1
+ytoeopch	1	1	ch	6			astronomical:1
+ofy	1	1	fy	2	o	fy	astronomical:1
+yekee	1	1	ee	3			astronomical:1
+dadai	1	1	ai	2	dada	i	astronomical:1
+qko	1	1	ko	3	q	ko	astronomical:1
+ydol	1	1	ol	3	yd	ol	astronomical:1
+ytalcho	1	1	ho	4			astronomical:1
+qeykee	1	1	ee	3			astronomical:1
+qokoa	1	1	oa	4	qok	oa	astronomical:1
+taeda	1	1	da	3			cosmological:1
+ykarala	1	1	la	5			cosmological:1
+olalad	1	1	ad	4	olal	ad	cosmological:1
+chocthee	1	1	ee	3	chocth	ee	astronomical:1
+cheokorche	1	1	he	4			astronomical:1
+eckhe	1	1	he	3			astronomical:1
+chkchykol	1	1	ol	5			astronomical:1
+oeecth	1	1	th	3			astronomical:1
+doke	1	1	ke	3	do	ke	astronomical:1
+otcheol	1	1	ol	3	otche	ol	astronomical:1
+rcheoda	1	1	da	4			astronomical:1
+qokchda	1	1	da	3	qokch	da	astronomical:1
+qoeeckh	1	1	kh	3			astronomical:1
+shte	1	1	te	2	sh	te	astronomical:1
+ycheet	1	1	et	4	yche	et	astronomical:1
+seeke	1	1	ke	3	see	ke	astronomical:1
+oallchd	1	1	hd	5			astronomical:1
+kcheol	1	1	ol	3	kche	ol	cosmological:1
+chetshe	1	1	he	3			cosmological:1
+qoot	1	1	ot	2	qo	ot	cosmological:1
+see	1	1	ee	2	s	ee	cosmological:1
+cheeetcho	1	1	ho	4			cosmological:1
+olekee	1	1	ee	3			cosmological:1
+ctheepo	1	1	po	4	cthee	po	cosmological:1
+tcheeo	1	1	eo	4	tche	eo	cosmological:1
+qokeeysh	1	1	sh	4	qokeey	sh	cosmological:1
+choete	1	1	te	3	choe	te	cosmological:1
+ycheora	1	1	ra	4	ycheo	ra	cosmological:1
+ckhh	1	1	hh	2	ckh	h	cosmological:1
+shsh	1	1	sh	2	sh	sh	cosmological:1
+ddl	1	1	dl	3	d	dl	cosmological:1
+aloee	1	1	ee	3	alo	ee	cosmological:1
+cholckh	1	1	kh	3			cosmological:1
+dolsho	1	1	ho	3	dols	ho	cosmological:1
+chotal	1	1	al	3	chot	al	cosmological:1
+kchedykar	1	1	ar	4			biological:1
+qolchh	1	1	hh	4	qolch	h	biological:1
+chedyka	1	1	ka	3	chedy	ka	biological:1
+dackh	1	1	kh	2			biological:1
+lkam	1	1	am	3	lk	am	biological:1
+pcheykee	1	1	ee	3			biological:1
+qokar	1	1	ar	3	qok	ar	biological:1
+dsheckh	1	1	kh	3			biological:1
+ssheckh	1	1	kh	3			biological:1
+keish	1	1	sh	3			biological:1
+qolkeeol	1	1	ol	4	qolkee	ol	biological:1
+lshedar	1	1	ar	4			biological:1
+qckhs	1	1	hs	3	qckh	s	biological:1
+chedyqoka	1	1	ka	4			biological:1
+qolkar	1	1	ar	4	qolka	r	biological:1
+pdalsho	1	1	ho	4	pdalsh	o	biological:1
+lolche	1	1	he	3			biological:1
+okeedyqo	1	1	qo	4			biological:1
+dardar	1	1	ar	4	darda	r	biological:1
+ycht	1	1	ht	3	ych	t	biological:1
+dalyr	1	1	yr	3	dal	yr	biological:1
+olsht	1	1	ht	3	ols	ht	biological:1
+shoksh	1	1	sh	3	shok	sh	biological:1
+qoqokee	1	1	ee	3			biological:1
+dlshe	1	1	he	3			biological:1
+olshee	1	1	ee	3	olsh	ee	biological:1
+kolke	1	1	ke	3	kol	ke	biological:1
+oksheyqolkee	1	1	ee	6			biological:1
+oly	1	1	ly	2	o	ly	biological:1
+potchok	1	1	ok	4			text_only:1
+opsh	1	1	sh	3	op	sh	text_only:1
+qotddy	1	1	dy	4			text_only:1
+chkor	1	1	or	3	chk	or	text_only:1
+qotedshe	1	1	he	4			text_only:1
+qcthee	1	1	ee	3	qcth	ee	text_only:1
+chorshe	1	1	he	3			text_only:1
+chckhee	1	1	ee	3	chckh	ee	text_only:1
+qokalor	1	1	or	4	qokal	or	text_only:1
+qokchs	1	1	hs	3	qokch	s	text_only:1
+qolo	1	1	lo	3	qo	lo	text_only:1
+llai	1	1	ai	4	ll	ai	text_only:1
+lshcth	1	1	th	3			text_only:1
+qoolka	1	1	ka	3	qool	ka	text_only:1
+shlche	1	1	he	3			text_only:1
+alsh	1	1	sh	2	al	sh	text_only:1
+polalch	1	1	ch	4			text_only:1
+chpshe	1	1	he	3			text_only:1
+qokchdy	1	1	dy	3	qokch	dy	text_only:1
+poleedara	1	1	ra	6			text_only:1
+kolp	1	1	lp	3	ko	lp	text_only:1
+lkod	1	1	od	4	lk	od	biological:1
+korol	1	1	ol	3	kor	ol	biological:1
+qoy	1	1	oy	2	q	oy	biological:1
+teyte	1	1	te	3			biological:1
+qolkch	1	1	ch	3			biological:1
+cphd	1	1	hd	2	cph	d	biological:1
+lsheeta	1	1	ta	4	lshee	ta	biological:1
+qoeekee	1	1	ee	3			biological:1
+polshda	1	1	da	4	polsh	da	biological:1
+opsheda	1	1	da	4	opshe	da	biological:1
+tsheokee	1	1	ee	4			biological:1
+oshepol	1	1	ol	4			biological:1
+chedche	1	1	he	3			biological:1
+salkch	1	1	ch	3			biological:1
+opalshe	1	1	he	4			biological:1
+chlai	1	1	ai	4	chl	ai	biological:1
+schee	1	1	ee	3	sch	ee	biological:1
+lshee	1	1	ee	3	lsh	ee	biological:1
+shekai	1	1	ai	3	shek	ai	biological:1
+poldarai	1	1	ai	6			biological:1
+dylche	1	1	he	3			biological:1
+tolch	1	1	ch	3	tol	ch	biological:1
+solte	1	1	te	3	sol	te	biological:1
+sokche	1	1	he	3			biological:1
+olaiin	1	1	in	3	olai	in	biological:1
+lfche	1	1	he	3	lfch	e	biological:1
+qetei	1	1	ei	3	qet	ei	biological:1
+oii	1	1	ii	3	o	ii	biological:1
+dolch	1	1	ch	3	dol	ch	biological:1
+teeol	1	1	ol	3	tee	ol	biological:1
+qyka	1	1	ka	3			biological:1
+chlchpshe	1	1	he	5			biological:1
+saiis	1	1	is	5	sai	is	biological:1
+qete	1	1	te	2	qe	te	biological:1
+roh	1	1	oh	3	r	oh	biological:1
+qodyke	1	1	ke	3			biological:1
+yr	1	1	yr	2	y	r	biological:1
+qolchsh	1	1	sh	4	qolch	sh	biological:1
+dsheed	1	1	ed	3	dshe	ed	biological:1
+darcheed	1	1	ed	4	darche	ed	biological:1
+das	1	1	as	2	d	as	biological:1
+qora	1	1	ra	3	qo	ra	biological:1
+daror	1	1	or	3	dar	or	biological:1
+dora	1	1	ra	3	do	ra	biological:1
+sheeke	1	1	ke	3	shee	ke	biological:1
+tchad	1	1	ad	4	tch	ad	biological:1
+lfo	1	1	fo	2	l	fo	biological:1
+sarolshe	1	1	he	4			biological:1
+tolda	1	1	da	3	tol	da	biological:1
+soikh	1	1	kh	5	soi	kh	biological:1
+ldche	1	1	he	3			biological:1
+alor	1	1	or	2	al	or	biological:1
+tchdolt	1	1	lt	5			biological:1
+qokych	1	1	ch	3	qoky	ch	biological:1
+an	1	1	an	2	a	n	biological:1
+ololda	1	1	da	3	olol	da	biological:1
+chcht	1	1	ht	3	chch	t	biological:1
+lchedyke	1	1	ke	4			biological:1
+kotal	1	1	al	3	kot	al	biological:1
+spch	1	1	ch	2			biological:1
+eesolche	1	1	he	4			biological:1
+olkedyka	1	1	ka	4			biological:1
+rorar	1	1	ar	3	ror	ar	biological:1
+dchok	1	1	ok	3	dch	ok	biological:1
+qolkesh	1	1	sh	4	qolke	sh	biological:1
+lshckh	1	1	kh	3			biological:1
+shedal	1	1	al	3	shed	al	biological:1
+olkeshe	1	1	he	3	olkesh	e	biological:1
+otarpch	1	1	ch	3			biological:1
+ysheal	1	1	al	3	yshe	al	biological:1
+otechy	1	1	hy	3	otech	y	biological:1
+pshor	1	1	or	3	psh	or	biological:1
+scth	1	1	th	2			biological:1
+sharpch	1	1	ch	3			biological:1
+okao	1	1	ao	3	ok	ao	biological:1
+dalkeeeyr	1	1	yr	5			biological:1
+efche	1	1	he	2			biological:1
+dorchedche	1	1	he	5			biological:1
+dykee	1	1	ee	2	dyke	e	biological:1
+polshe	1	1	he	3	polsh	e	biological:1
+ork	1	1	rk	2	o	rk	biological:1
+shecphh	1	1	hh	3	shecph	h	biological:1
+otchota	1	1	ta	3	otcho	ta	biological:1
+poldshe	1	1	he	4			biological:1
+olkor	1	1	or	3	olk	or	biological:1
+yted	1	1	ed	3	yt	ed	biological:1
+qorche	1	1	he	3	qorch	e	biological:1
+ycheckh	1	1	kh	3			biological:1
+tedy	1	1	dy	2	te	dy	biological:1
+otyl	1	1	yl	3	ot	yl	biological:1
+dalar	1	1	ar	3	dal	ar	biological:1
+oiiin	1	1	in	3	oii	in	biological:1
+sheyte	1	1	te	3	shey	te	biological:1
+rolta	1	1	ta	3	rol	ta	biological:1
+oltshs	1	1	hs	4			biological:1
+sheepshe	1	1	he	4			biological:1
+otchs	1	1	hs	3	otch	s	biological:1
+yefa	1	1	fa	3			biological:1
+polka	1	1	ka	3	pol	ka	biological:1
+olko	1	1	ko	3	ol	ko	biological:1
+dyksh	1	1	sh	3			biological:1
+qokechckh	1	1	kh	4			biological:1
+salta	1	1	ta	3	sal	ta	biological:1
+schcth	1	1	th	3			biological:1
+qokalke	1	1	ke	4	qokal	ke	biological:1
+eees	1	1	es	3	ee	es	biological:1
+pcheolka	1	1	ka	4	pcheol	ka	biological:1
+olkolshe	1	1	he	4			biological:1
+koro	1	1	ro	3	ko	ro	biological:1
+ltal	1	1	al	3	lt	al	biological:1
+alshee	1	1	ee	3	alsh	ee	biological:1
+torolshs	1	1	hs	5			biological:1
+cheeyta	1	1	ta	3			biological:1
+qokolka	1	1	ka	4	qokol	ka	biological:1
+lolo	1	1	lo	3	lo	lo	biological:1
+efalo	1	1	lo	3			biological:1
+ti	1	1	ti	2	t	i	biological:1
+okl	1	1	kl	2	o	kl	biological:1
+okain	1	1	in	2	oka	in	biological:1
+talk	1	1	lk	3	ta	lk	biological:1
+dolfch	1	1	ch	3			biological:1
+qotolfch	1	1	ch	4			biological:1
+shecty	1	1	ty	3			biological:1
+stolpch	1	1	ch	4			biological:1
+taldai	1	1	ai	3	talda	i	biological:1
+qotain	1	1	in	3	qota	in	biological:1
+rorche	1	1	he	3			biological:1
+qopal	1	1	al	3	qop	al	biological:1
+qotlolka	1	1	ka	5			biological:1
+qokop	1	1	op	4	qok	op	biological:1
+olpoik	1	1	ik	5			biological:1
+ysheeyqor	1	1	or	5			biological:1
+poltesho	1	1	ho	4			biological:1
+kolsh	1	1	sh	3	kol	sh	biological:1
+cheyqyta	1	1	ta	5			biological:1
+tchcth	1	1	th	3			biological:1
+ylch	1	1	ch	3	yl	ch	biological:1
+ololche	1	1	he	3			biological:1
+polke	1	1	ke	3	pol	ke	biological:1
+ofsh	1	1	sh	2	of	sh	biological:1
+ese	1	1	se	3	e	se	biological:1
+qotees	1	1	es	4	qote	es	biological:1
+chetyr	1	1	yr	4	chet	yr	biological:1
+orais	1	1	is	4	ora	is	biological:1
+qotalda	1	1	da	4	qotal	da	biological:1
+qcthdy	1	1	dy	3	qcth	dy	biological:1
+olksh	1	1	sh	3	olk	sh	biological:1
+orai	1	1	ai	3	or	ai	biological:1
+ofalshe	1	1	he	3			biological:1
+ashyte	1	1	te	4			biological:1
+dsholy	1	1	ly	3	dsho	ly	biological:1
+lked	1	1	ed	3	lk	ed	biological:1
+ykeshe	1	1	he	3	ykesh	e	biological:1
+ykedaip	1	1	ip	4	ykeda	ip	biological:1
+lchpch	1	1	ch	3			biological:1
+salshcth	1	1	th	4			biological:1
+ltar	1	1	ar	3	lt	ar	biological:1
+rsh	1	1	sh	2	r	sh	biological:1
+sshkch	1	1	ch	3			biological:1
+salchtedyta	1	1	ta	6			biological:1
+shche	1	1	he	2	shch	e	biological:1
+checholta	1	1	ta	4			biological:1
+sota	1	1	ta	3	so	ta	biological:1
+ssholshecth	1	1	th	5			biological:1
+dairche	1	1	he	3			biological:1
+kolch	1	1	ch	3	kol	ch	biological:1
+qodche	1	1	he	3			biological:1
+okarche	1	1	he	3			biological:1
+solar	1	1	ar	3	sol	ar	biological:1
+ract	1	1	ct	3	ra	ct	biological:1
+ralche	1	1	he	3	ralch	e	biological:1
+posalsh	1	1	sh	5			biological:1
+salshe	1	1	he	3	sals	he	biological:1
+qoes	1	1	es	3	qo	es	biological:1
+ikh	1	1	kh	3	i	kh	biological:1
+darot	1	1	ot	3	dar	ot	biological:1
+qotalche	1	1	he	4			biological:1
+qoteytyqo	1	1	qo	6			biological:1
+rsheed	1	1	ed	3	rshe	ed	biological:1
+oinol	1	1	ol	3			biological:1
+qolkshe	1	1	he	4			biological:1
+tchdar	1	1	ar	4	tchd	ar	biological:1
+sheytch	1	1	ch	4			biological:1
+olches	1	1	es	3	olch	es	biological:1
+ainda	1	1	da	2	ain	da	biological:1
+olshals	1	1	ls	4			biological:1
+lora	1	1	ra	3	lo	ra	biological:1
+qfo	1	1	fo	2	q	fo	biological:1
+sheecth	1	1	th	3			biological:1
+dalte	1	1	te	3	dal	te	biological:1
+rcheal	1	1	al	3	rche	al	biological:1
+dalchckh	1	1	kh	4			biological:1
+olkeey	1	1	ey	3	olke	ey	biological:1
+qeee	1	1	ee	2	qe	ee	biological:1
+shecthed	1	1	ed	3	shecth	ed	biological:1
+shedke	1	1	ke	3	shed	ke	biological:1
+qopsh	1	1	sh	3	qop	sh	biological:1
+alte	1	1	te	2	al	te	biological:1
+lchcph	1	1	ph	3			biological:1
+chldai	1	1	ai	3			biological:1
+chealr	1	1	lr	3	chea	lr	biological:1
+schet	1	1	et	3	sch	et	biological:1
+pdalsh	1	1	sh	4			biological:1
+cheeet	1	1	et	3	chee	et	biological:1
+olsal	1	1	al	3	ols	al	biological:1
+qokyld	1	1	ld	4	qoky	ld	biological:1
+teche	1	1	he	2			biological:1
+dairy	1	1	ry	3	dai	ry	biological:1
+solchka	1	1	ka	4	solch	ka	biological:1
+rta	1	1	ta	2	r	ta	biological:1
+polda	1	1	da	3	pol	da	biological:1
+otalshe	1	1	he	3	otals	he	biological:1
+llda	1	1	da	3	ll	da	biological:1
+qolch	1	1	ch	3	qol	ch	biological:1
+sheolka	1	1	ka	3	sheol	ka	biological:1
+olshea	1	1	ea	3	olsh	ea	biological:1
+oyche	1	1	he	3			biological:1
+schckh	1	1	kh	3			biological:1
+olar	1	1	ar	2	ol	ar	biological:1
+shedyte	1	1	te	3			biological:1
+teyqoke	1	1	ke	4			biological:1
+psholpchcfh	1	1	fh	5			biological:1
+qotchs	1	1	hs	4	qotch	s	biological:1
+orol	1	1	ol	2	or	ol	biological:1
+qsolkee	1	1	ee	4			biological:1
+olchcth	1	1	th	3			biological:1
+ykchda	1	1	da	3	ykch	da	biological:1
+dsheyte	1	1	te	4			biological:1
+ary	1	1	ry	2	a	ry	biological:1
+yteolche	1	1	he	4			biological:1
+cfhdar	1	1	ar	3			biological:1
+teeda	1	1	da	3	tee	da	biological:1
+dolke	1	1	ke	3	dol	ke	biological:1
+pcholshe	1	1	he	3			biological:1
+yteed	1	1	ed	3	yte	ed	biological:1
+lkeol	1	1	ol	3	lke	ol	biological:1
+dolte	1	1	te	3	dol	te	biological:1
+ydair	1	1	ir	3	yda	ir	biological:1
+ychckh	1	1	kh	3			biological:1
+pdshe	1	1	he	3			text_only:1
+dchefo	1	1	fo	3	dche	fo	text_only:1
+ykdai	1	1	ai	3			text_only:1
+odeedai	1	1	ai	4			text_only:1
+doltsh	1	1	sh	4			text_only:1
+tda	1	1	da	2	t	da	text_only:1
+rora	1	1	ra	3	ro	ra	text_only:1
+shefshor	1	1	or	3			text_only:1
+opaka	1	1	ka	4	opa	ka	text_only:1
+oeesear	1	1	ar	5			text_only:1
+rsheoda	1	1	da	4			text_only:1
+aiinsha	1	1	ha	4			text_only:1
+chcta	1	1	ta	3	chct	a	text_only:1
+shofsh	1	1	sh	2			text_only:1
+shshda	1	1	da	3	shsh	da	text_only:1
+shetsh	1	1	sh	3	shet	sh	text_only:1
+odeee	1	1	ee	4	ode	ee	text_only:1
+kched	1	1	ed	2	kch	ed	text_only:1
+dorch	1	1	ch	3	dor	ch	text_only:1
+okede	1	1	de	3	oke	de	text_only:1
+ypchda	1	1	da	3	ypch	da	text_only:1
+kesh	1	1	sh	2	ke	sh	text_only:1
+eeodai	1	1	ai	3			text_only:1
+rarai	1	1	ai	4	rar	ai	text_only:1
+ockhda	1	1	da	3	ockh	da	cosmological:1
+rosee	1	1	ee	4	ros	ee	cosmological:1
+oloqor	1	1	or	4			cosmological:1
+soii	1	1	ii	4	so	ii	cosmological:1
+ypshe	1	1	he	3			cosmological:1
+ckhed	1	1	ed	2	ckh	ed	cosmological:1
+qolcheda	1	1	da	4	qolche	da	cosmological:1
+ossh	1	1	sh	3	os	sh	cosmological:1
+olchet	1	1	et	3	olch	et	cosmological:1
+tolfch	1	1	ch	3			cosmological:1
+daiinl	1	1	nl	3	daii	nl	cosmological:1
+ytap	1	1	ap	3	yt	ap	cosmological:1
+ache	1	1	he	2			cosmological:1
+qotaii	1	1	ii	4	qota	ii	cosmological:1
+chedo	1	1	do	3	che	do	cosmological:1
+oteeoda	1	1	da	4	oteeo	da	cosmological:1
+sheksho	1	1	ho	3			cosmological:1
+dalksh	1	1	sh	4			cosmological:1
+lshodai	1	1	ai	3			cosmological:1
+ralkch	1	1	ch	3			cosmological:1
+toeeed	1	1	ed	4	toee	ed	cosmological:1
+ytcheoda	1	1	da	5	ytcheo	da	cosmological:1
+oqoke	1	1	ke	3	oqo	ke	cosmological:1
+ycheolta	1	1	ta	4			cosmological:1
+oteeodai	1	1	ai	4	oteeod	ai	text_only:1
+ypches	1	1	es	4	ypch	es	text_only:1
+arai	1	1	ai	3	ar	ai	text_only:1
+fchcfh	1	1	fh	2			text_only:1
+tarchee	1	1	ee	4			text_only:1
+poraiii	1	1	ii	6			text_only:1
+qopches	1	1	es	4	qopch	es	text_only:1
+acth	1	1	th	2			text_only:1
+dcheyta	1	1	ta	4			text_only:1
+dalkalyta	1	1	ta	5			text_only:1
+poldai	1	1	ai	3	polda	i	text_only:1
+tera	1	1	ra	3	te	ra	text_only:1
+ycheeytydai	1	1	ai	6			text_only:1
+ytaiii	1	1	ii	5	ytai	ii	text_only:1
+teodka	1	1	ka	4	teod	ka	text_only:1
+aloshe	1	1	he	3			text_only:1
+lkes	1	1	es	3	lk	es	text_only:1
+pocho	1	1	ho	3	poch	o	text_only:1
+ocfh	1	1	fh	2			text_only:1
+olpsh	1	1	sh	3			text_only:1
+pchyka	1	1	ka	3			text_only:1
+ytda	1	1	da	3	yt	da	text_only:1
+olkeeear	1	1	ar	4	olkeee	ar	text_only:1
+ykesh	1	1	sh	3	yke	sh	text_only:1
+otolot	1	1	ot	3	otol	ot	text_only:1
+oreee	1	1	ee	3	oree	e	text_only:1
+pcheypchda	1	1	da	4			text_only:1
+otedal	1	1	al	3	oted	al	text_only:1
+orair	1	1	ir	3	ora	ir	text_only:1
+qotchdai	1	1	ai	4	qotchda	i	text_only:1
+lra	1	1	ra	3	l	ra	text_only:1
+karchee	1	1	ee	4			text_only:1
+olkesh	1	1	sh	3	olke	sh	text_only:1
+solda	1	1	da	3	sol	da	text_only:1
+lchd	1	1	hd	3	lch	d	text_only:1
+ykeeal	1	1	al	3	ykee	al	text_only:1
+ykairol	1	1	ol	4			text_only:1
+cpholka	1	1	ka	3	cphol	ka	text_only:1
+cholfch	1	1	ch	3			text_only:1
+aroi	1	1	oi	3	ar	oi	text_only:1
+qckhe	1	1	he	3	qckh	e	text_only:1
+qotarda	1	1	da	4	qotar	da	text_only:1
+pchecfh	1	1	fh	3			text_only:1
+pdaiii	1	1	ii	4	pdai	ii	text_only:1
+otyteeodai	1	1	ai	6			text_only:1
+tairo	1	1	ro	3	tai	ro	text_only:1
+taik	1	1	ik	3	ta	ik	text_only:1
+arara	1	1	ra	3	ara	ra	text_only:1
+cholkeo	1	1	eo	4	cholk	eo	text_only:1
+olteedyda	1	1	da	4			text_only:1
+alshd	1	1	hd	3	als	hd	text_only:1
+ramsh	1	1	sh	4			text_only:1
+dytsh	1	1	sh	3	dyt	sh	text_only:1
+paro	1	1	ro	3	pa	ro	text_only:1
+qopydai	1	1	ai	4			text_only:1
+qopar	1	1	ar	3	qop	ar	text_only:1
+okeeeykee	1	1	ee	4			text_only:1
+okeockh	1	1	kh	4			text_only:1
+chorol	1	1	ol	3	chor	ol	text_only:1
+otolksh	1	1	sh	4			text_only:1
+aioda	1	1	da	4			text_only:1
+poalshs	1	1	hs	5			herbal:1
+dcheeckho	1	1	ho	5			herbal:1
+yteoda	1	1	da	4	yteo	da	herbal:1
+cphecth	1	1	th	3			herbal:1
+syt	1	1	yt	3	s	yt	herbal:1
+ckheok	1	1	ok	3	ckhe	ok	herbal:1
+ckheckh	1	1	kh	3			herbal:1
+psheodsh	1	1	sh	5			herbal:1
+salda	1	1	da	3	sal	da	herbal:1
+ysheee	1	1	ee	3	yshe	ee	herbal:1
+qoeeeet	1	1	et	4	qoeee	et	herbal:1
+tod	1	1	od	3	t	od	herbal:1
+oeeepch	1	1	ch	4			herbal:1
+qocths	1	1	hs	3	qocth	s	herbal:1
+dcheecth	1	1	th	4			herbal:1
+salckh	1	1	kh	3			herbal:1
+eo	1	1	eo	2	e	o	herbal:1
+solchiy	1	1	iy	5	solch	iy	herbal:1
+qotechoe	1	1	oe	4			herbal:1
+techo	1	1	ho	2			herbal:1
+qosche	1	1	he	3			herbal:1
+cpheckh	1	1	kh	3			herbal:1
+chepche	1	1	he	3	chepch	e	herbal:1
+lsee	1	1	ee	3			herbal:1
+ytcheo	1	1	eo	4	ytch	eo	herbal:1
+ain	1	1	in	1	a	in	herbal:1
+atol	1	1	ol	3	at	ol	herbal:1
+arol	1	1	ol	2	ar	ol	herbal:1
+daraiin	1	1	in	4	darai	in	herbal:1
+dorsheo	1	1	eo	4			pharmaceutical:1
+dolee	1	1	ee	3	dol	ee	pharmaceutical:1
+yoke	1	1	ke	3	yo	ke	pharmaceutical:1
+koaiph	1	1	ph	6			pharmaceutical:1
+orcho	1	1	ho	2	orch	o	pharmaceutical:1
+pcheol	1	1	ol	3	pche	ol	pharmaceutical:1
+salsal	1	1	al	4	sals	al	pharmaceutical:1
+chosal	1	1	al	3	chos	al	pharmaceutical:1
+sheold	1	1	ld	3	sheo	ld	pharmaceutical:1
+chorchols	1	1	ls	5	chorcho	ls	pharmaceutical:1
+poee	1	1	ee	3	po	ee	pharmaceutical:1
+roshckh	1	1	kh	4			pharmaceutical:1
+sorsh	1	1	sh	3	sor	sh	pharmaceutical:1
+saldai	1	1	ai	3	salda	i	pharmaceutical:1
+okearche	1	1	he	4			pharmaceutical:1
+koshol	1	1	ol	4			pharmaceutical:1
+opyke	1	1	ke	4	opy	ke	pharmaceutical:1
+sote	1	1	te	3	so	te	pharmaceutical:1
+sqokeodai	1	1	ai	5			pharmaceutical:1
+dairodai	1	1	ai	4	dairod	ai	pharmaceutical:1
+doik	1	1	ik	4	do	ik	pharmaceutical:1
+qopchol	1	1	ol	3	qopch	ol	pharmaceutical:1
+qoea	1	1	ea	3	qo	ea	pharmaceutical:1
+darol	1	1	ol	3	dar	ol	pharmaceutical:1
+qea	1	1	ea	2	q	ea	pharmaceutical:1
+dainal	1	1	al	3	dain	al	pharmaceutical:1
+shoet	1	1	et	3	sho	et	pharmaceutical:1
+ssh	1	1	sh	2	s	sh	pharmaceutical:1
+qoaii	1	1	ii	4	qoa	ii	pharmaceutical:1
+cpheeed	1	1	ed	3	cphee	ed	pharmaceutical:1
+dolchsyckhe	1	1	he	7			pharmaceutical:1
+tchod	1	1	od	3	tch	od	pharmaceutical:1
+poracho	1	1	ho	4			pharmaceutical:1
+otolpch	1	1	ch	3			pharmaceutical:1
+lkeop	1	1	op	4	lke	op	pharmaceutical:1
+oeckh	1	1	kh	3			pharmaceutical:1
+qokeoef	1	1	ef	4	qokeo	ef	pharmaceutical:1
+yokee	1	1	ee	3	yok	ee	pharmaceutical:1
+qokeey	1	1	ey	3	qoke	ey	pharmaceutical:1
+doigo	1	1	go	5	doi	go	pharmaceutical:1
+sorche	1	1	he	3			pharmaceutical:1
+ychear	1	1	ar	3	yche	ar	pharmaceutical:1
+keeoke	1	1	ke	3	keeo	ke	pharmaceutical:1
+opols	1	1	ls	4	opo	ls	pharmaceutical:1
+chearor	1	1	or	3	chear	or	pharmaceutical:1
+otarok	1	1	ok	3	otar	ok	pharmaceutical:1
+tochh	1	1	hh	4			pharmaceutical:1
+osheoka	1	1	ka	4			pharmaceutical:1
+okoa	1	1	oa	3	ok	oa	pharmaceutical:1
+cheyt	1	1	yt	3	che	yt	pharmaceutical:1
+sholckh	1	1	kh	3			pharmaceutical:1
+olkaycth	1	1	th	4			pharmaceutical:1
+kos	1	1	os	3	k	os	pharmaceutical:1
+chtodai	1	1	ai	4			pharmaceutical:1
+qopda	1	1	da	3	qop	da	pharmaceutical:1
+ykodai	1	1	ai	4	ykoda	i	pharmaceutical:1
+oair	1	1	ir	3	oa	ir	pharmaceutical:1
+eai	1	1	ai	3	e	ai	pharmaceutical:1
+opodai	1	1	ai	4			pharmaceutical:1
+sas	1	1	as	3	s	as	pharmaceutical:1
+choeee	1	1	ee	3	choe	ee	pharmaceutical:1
+psheoepo	1	1	po	6			pharmaceutical:1
+daike	1	1	ke	2	dai	ke	pharmaceutical:1
+polee	1	1	ee	3	pol	ee	herbal:1
+ykorsh	1	1	sh	4	ykor	sh	herbal:1
+lpycho	1	1	ho	4			herbal:1
+okache	1	1	he	3			herbal:1
+shoryda	1	1	da	4			herbal:1
+okeoschs	1	1	hs	6			herbal:1
+dolsh	1	1	sh	3	dol	sh	herbal:1
+chof	1	1	of	2	ch	of	herbal:1
+ykoda	1	1	da	4	yko	da	herbal:1
+toealch	1	1	ch	5			herbal:1
+shak	1	1	ak	3	sh	ak	herbal:1
+dsheeo	1	1	eo	4	dshe	eo	herbal:1
+oy	1	1	oy	2	o	y	herbal:1
+cfheo	1	1	eo	3	cfh	eo	herbal:1
+shcthe	1	1	he	3	shcth	e	herbal:1
+ksheoda	1	1	da	4			herbal:1
+qocheot	1	1	ot	3	qoche	ot	herbal:1
+qoteche	1	1	he	3			herbal:1
+deeocth	1	1	th	4			herbal:1
+qocfh	1	1	fh	2			herbal:1
+opolra	1	1	ra	5	opol	ra	herbal:1
+ofcheda	1	1	da	3	ofche	da	herbal:1
+podche	1	1	he	4			herbal:1
+ikheeo	1	1	eo	5			herbal:1
+dshche	1	1	he	3			herbal:1
+sheey	1	1	ey	2	she	ey	herbal:1
+sheoct	1	1	ct	3	sheo	ct	herbal:1
+teea	1	1	ea	3	te	ea	herbal:1
+qke	1	1	ke	2	q	ke	herbal:1
+kodsho	1	1	ho	4			herbal:1
+otolsheeo	1	1	eo	5			herbal:1
+octhoda	1	1	da	4	octho	da	herbal:1
+opalepa	1	1	pa	6			herbal:1
+oepchkshe	1	1	he	5			herbal:1
+ofchosh	1	1	sh	3	ofcho	sh	herbal:1
+cthosho	1	1	ho	3	cthos	ho	herbal:1
+schod	1	1	od	3	sch	od	herbal:1
+qokchoda	1	1	da	4	qokcho	da	herbal:1
+ytchd	1	1	hd	4	ytch	d	herbal:1
+sheodo	1	1	do	4	sheo	do	herbal:1
+cholchecth	1	1	th	4			herbal:1
+ychockh	1	1	kh	3			herbal:1
+oso	1	1	so	3	o	so	herbal:1
+ocheodai	1	1	ai	4			herbal:1
+posshe	1	1	he	4			herbal:1
+qoshocph	1	1	ph	3			herbal:1
+chodaiin	1	1	in	3	chodai	in	herbal:1
+qochocth	1	1	th	3			herbal:1
+sheyoka	1	1	ka	4			herbal:1
+cheeoldai	1	1	ai	4			herbal:1
+odeeeod	1	1	od	6	odeee	od	herbal:1
+chykai	1	1	ai	3	chyka	i	herbal:1
+dytch	1	1	ch	3	dyt	ch	herbal:1
+opchackh	1	1	kh	4			herbal:1
+sda	1	1	da	2	s	da	herbal:1
+tam	1	1	am	2	t	am	herbal:1
+chorcho	1	1	ho	3			herbal:1
+tarar	1	1	ar	3	tar	ar	herbal:1
+kshd	1	1	hd	3	ks	hd	herbal:1
+teodai	1	1	ai	3	teod	ai	herbal:1
+chetch	1	1	ch	3	chet	ch	herbal:1
+ep	1	1	ep	2	e	p	herbal:1
+dalfch	1	1	ch	3			herbal:1
+chckhyfch	1	1	ch	4			herbal:1
+okedyte	1	1	te	3	okedy	te	herbal:1
+tedyka	1	1	ka	3	tedy	ka	herbal:1
+holte	1	1	te	3			herbal:1
+hoepa	1	1	pa	5			herbal:1
+oeksh	1	1	sh	4	oek	sh	herbal:1
+qofchdai	1	1	ai	3	qofchda	i	herbal:1
+shoy	1	1	oy	2	sh	oy	herbal:1
+alfsh	1	1	sh	2			herbal:1
+chcthyke	1	1	ke	4			herbal:1
+dolka	1	1	ka	3	dol	ka	herbal:1
+skch	1	1	ch	2			herbal:1
+psheda	1	1	da	3	pshe	da	herbal:1
+shotshe	1	1	he	3	shotsh	e	herbal:1
+dolkch	1	1	ch	3			herbal:1
+chdyt	1	1	yt	3	chd	yt	herbal:1
+kaip	1	1	ip	3	ka	ip	herbal:1
+archyta	1	1	ta	3			herbal:1
+sheko	1	1	ko	3	she	ko	herbal:1
+sheky	1	1	ky	2	she	ky	herbal:1
+chdyka	1	1	ka	3			herbal:1
+ytas	1	1	as	3	yt	as	herbal:1
+olsheeos	1	1	os	5	olshee	os	herbal:1
+cthhoda	1	1	da	4			herbal:1
+ckhocth	1	1	th	3			herbal:1
+sechee	1	1	ee	4			herbal:1
+shokocfh	1	1	fh	4			herbal:1
+choct	1	1	ct	2	cho	ct	herbal:1
+psheesshee	1	1	ee	6			herbal:1
+qoepshe	1	1	he	4			herbal:1
+ocphee	1	1	ee	3	ocph	ee	herbal:1
+ys	1	1	ys	2	y	s	herbal:1
+dteodo	1	1	do	5			herbal:1
+dcheoteo	1	1	eo	5	dcheot	eo	herbal:1
+cpheo	1	1	eo	3	cph	eo	herbal:1
+chcthor	1	1	or	3	chcth	or	herbal:1
+teocth	1	1	th	3			herbal:1
+cteeod	1	1	od	4			herbal:1
+eeeyke	1	1	ke	3			herbal:1
+choraryct	1	1	ct	5			herbal:1
+sos	1	1	os	3	s	os	herbal:1
+soys	1	1	ys	4	so	ys	herbal:1
+sarosh	1	1	sh	4			pharmaceutical:1
+sholk	1	1	lk	3	sho	lk	pharmaceutical:1
+ckhor	1	1	or	2	ckh	or	pharmaceutical:1
+oteoef	1	1	ef	4	oteo	ef	pharmaceutical:1
+qotocth	1	1	th	4			pharmaceutical:1
+qkor	1	1	or	3	qk	or	pharmaceutical:1
+cheeok	1	1	ok	3	chee	ok	pharmaceutical:1
+oeks	1	1	ks	4	oe	ks	pharmaceutical:1
+alchee	1	1	ee	3	alch	ee	pharmaceutical:1
+ools	1	1	ls	3	oo	ls	pharmaceutical:1
+okes	1	1	es	3	ok	es	pharmaceutical:1
+ysha	1	1	ha	3	ys	ha	pharmaceutical:1
+shcty	1	1	ty	3			pharmaceutical:1
+agairo	1	1	ro	5			pharmaceutical:1
+qkol	1	1	ol	3	qk	ol	pharmaceutical:1
+qkhol	1	1	ol	4	qkh	ol	pharmaceutical:1
+oloira	1	1	ra	4	oloi	ra	pharmaceutical:1
+eosa	1	1	sa	4	eo	sa	pharmaceutical:1
+otora	1	1	ra	3	oto	ra	pharmaceutical:1
+sheod	1	1	od	3	she	od	pharmaceutical:1
+qokeecho	1	1	ho	3			pharmaceutical:1
+okeoda	1	1	da	4	okeo	da	pharmaceutical:1
+dolda	1	1	da	3	dol	da	pharmaceutical:1
+oqoee	1	1	ee	3	oqo	ee	pharmaceutical:1
+qokolol	1	1	ol	4	qokol	ol	pharmaceutical:1
+aiida	1	1	da	4	aii	da	pharmaceutical:1
+aiidaii	1	1	ii	5	aiida	ii	pharmaceutical:1
+oralol	1	1	ol	3	oral	ol	pharmaceutical:1
+olkeeol	1	1	ol	3	olkee	ol	pharmaceutical:1
+qocpheeckh	1	1	kh	4			pharmaceutical:1
+choo	1	1	oo	2	ch	oo	pharmaceutical:1
+ykeeodai	1	1	ai	4	ykeeod	ai	pharmaceutical:1
+rorarydai	1	1	ai	5			pharmaceutical:1
+deeomcho	1	1	ho	5			pharmaceutical:1
+folsho	1	1	ho	3			pharmaceutical:1
+ases	1	1	es	4	as	es	pharmaceutical:1
+alcfh	1	1	fh	2			pharmaceutical:1
+chkh	1	1	kh	3	ch	kh	pharmaceutical:1
+ykeea	1	1	ea	3	yke	ea	pharmaceutical:1
+saiicho	1	1	ho	5			pharmaceutical:1
+ode	1	1	de	3	o	de	pharmaceutical:1
+qokom	1	1	om	4	qok	om	pharmaceutical:1
+eeosee	1	1	ee	4			pharmaceutical:1
+sholkche	1	1	he	4			pharmaceutical:1
+solcth	1	1	th	3			pharmaceutical:1
+tachs	1	1	hs	3			pharmaceutical:1
+cheokeo	1	1	eo	4	cheok	eo	pharmaceutical:1
+chockhh	1	1	hh	3	chockh	h	pharmaceutical:1
+shokees	1	1	es	3	shoke	es	pharmaceutical:1
+saraloal	1	1	al	5			pharmaceutical:1
+araro	1	1	ro	3	ara	ro	pharmaceutical:1
+qp	1	1	qp	2	q	p	pharmaceutical:1
+cpheocth	1	1	th	4			pharmaceutical:1
+okalcho	1	1	ho	3	okalch	o	pharmaceutical:1
+he	1	1	he	2	h	e	pharmaceutical:1
+yteeol	1	1	ol	4	ytee	ol	pharmaceutical:1
+qotoi	1	1	oi	4	qot	oi	pharmaceutical:1
+date	1	1	te	2	da	te	pharmaceutical:1
+keeodche	1	1	he	4			pharmaceutical:1
+ypchol	1	1	ol	3	ypch	ol	pharmaceutical:1
+yph	1	1	ph	3	y	ph	pharmaceutical:1
+odar	1	1	ar	3	od	ar	pharmaceutical:1
+qykee	1	1	ee	3			pharmaceutical:1
+aiiol	1	1	ol	4	aii	ol	pharmaceutical:1
+tolcho	1	1	ho	3	tolch	o	pharmaceutical:1
+orolodai	1	1	ai	4			pharmaceutical:1
+qykeo	1	1	eo	4			pharmaceutical:1
+cheeod	1	1	od	4	chee	od	pharmaceutical:1
+eocth	1	1	th	3			pharmaceutical:1
+kse	1	1	se	3	k	se	pharmaceutical:1
+qekeol	1	1	ol	3	qeke	ol	pharmaceutical:1
+shoytola	1	1	la	5			pharmaceutical:1
+daiindai	1	1	ai	3			pharmaceutical:1
+dao	1	1	ao	2	d	ao	pharmaceutical:1
+eteeo	1	1	eo	4	ete	eo	pharmaceutical:1
+ctheol	1	1	ol	3	cthe	ol	pharmaceutical:1
+qokcheolol	1	1	ol	5			pharmaceutical:1
+oraroeke	1	1	ke	5			pharmaceutical:1
+qoor	1	1	or	2	qo	or	pharmaceutical:1
+chofo	1	1	fo	2	cho	fo	pharmaceutical:1
+orsheol	1	1	ol	3	orshe	ol	pharmaceutical:1
+lshodykeoda	1	1	da	6			pharmaceutical:1
+doleodai	1	1	ai	5			pharmaceutical:1
+tees	1	1	es	3	te	es	pharmaceutical:1
+sheofolckh	1	1	kh	4			pharmaceutical:1
+oeea	1	1	ea	3	oe	ea	pharmaceutical:1
+ykeeyka	1	1	ka	4	ykeey	ka	pharmaceutical:1
+chorda	1	1	da	3	chor	da	pharmaceutical:1
+doeoe	1	1	oe	5			pharmaceutical:1
+lsai	1	1	ai	4	lsa	i	pharmaceutical:1
+chefo	1	1	fo	2	che	fo	pharmaceutical:1
+ors	1	1	rs	2	o	rs	pharmaceutical:1
+opolko	1	1	ko	5	opol	ko	pharmaceutical:1
+qooche	1	1	he	3			pharmaceutical:1
+skeeky	1	1	ky	3	skee	ky	pharmaceutical:1
+kockha	1	1	ha	4			pharmaceutical:1
+soeee	1	1	ee	4	soe	ee	pharmaceutical:1
+soefchocph	1	1	ph	5			pharmaceutical:1
+ykeockh	1	1	kh	4			pharmaceutical:1
+des	1	1	es	3	d	es	pharmaceutical:1
+qyo	1	1	yo	3	q	yo	pharmaceutical:1
+poa	1	1	oa	3	p	oa	pharmaceutical:1
+shockhs	1	1	hs	3	shockh	s	pharmaceutical:1
+kocho	1	1	ho	3	koch	o	pharmaceutical:1
+shekche	1	1	he	3	shekch	e	pharmaceutical:1
+foidai	1	1	ai	3			pharmaceutical:1
+oroikh	1	1	kh	5	oroi	kh	pharmaceutical:1
+qoete	1	1	te	3	qoe	te	pharmaceutical:1
+podee	1	1	ee	4	pod	ee	pharmaceutical:1
+ocheo	1	1	eo	3	och	eo	pharmaceutical:1
+chyoke	1	1	ke	3			pharmaceutical:1
+eoik	1	1	ik	4	eo	ik	pharmaceutical:1
+oiee	1	1	ee	3	oi	ee	pharmaceutical:1
+odi	1	1	di	3	o	di	pharmaceutical:1
+eeo	1	1	eo	2	e	eo	pharmaceutical:1
+ykor	1	1	or	3	yk	or	pharmaceutical:1
+keeeo	1	1	eo	3	kee	eo	pharmaceutical:1
+sorshe	1	1	he	3	sorsh	e	pharmaceutical:1
+okeorol	1	1	ol	4	okeor	ol	pharmaceutical:1
+yota	1	1	ta	3	yo	ta	pharmaceutical:1
+ytechypch	1	1	ch	4			stars:1
+yshda	1	1	da	3	ysh	da	stars:1
+chcphh	1	1	hh	3	chcph	h	stars:1
+dalok	1	1	ok	3	dal	ok	stars:1
+pesho	1	1	ho	3	pesh	o	stars:1
+yshdai	1	1	ai	3	yshda	i	stars:1
+eeok	1	1	ok	2	ee	ok	stars:1
+chedaral	1	1	al	4			stars:1
+pochar	1	1	ar	4	poch	ar	stars:1
+rka	1	1	ka	2	r	ka	stars:1
+qokeal	1	1	al	3	qoke	al	stars:1
+qois	1	1	is	3	qo	is	stars:1
+adche	1	1	he	3			stars:1
+ofee	1	1	ee	2	of	ee	stars:1
+olkech	1	1	ch	3	olke	ch	stars:1
+okeedara	1	1	ra	5	okeeda	ra	stars:1
+teolsh	1	1	sh	3	teol	sh	stars:1
+lolshe	1	1	he	3			stars:1
+daikhy	1	1	hy	3			stars:1
+kas	1	1	as	2	k	as	stars:1
+eeka	1	1	ka	2	ee	ka	stars:1
+oteeylshe	1	1	he	4			stars:1
+otey	1	1	ey	2	ot	ey	stars:1
+olcheed	1	1	ed	3	olche	ed	stars:1
+deshe	1	1	he	3	des	he	stars:1
+pcholkch	1	1	ch	3			stars:1
+oteeyksh	1	1	sh	4			stars:1
+cheedala	1	1	la	4	cheeda	la	stars:1
+qokeodai	1	1	ai	4	qokeod	ai	stars:1
+shody	1	1	dy	2	sho	dy	stars:1
+cheolsh	1	1	sh	3	cheol	sh	stars:1
+olora	1	1	ra	3	olo	ra	stars:1
+qotola	1	1	la	4	qoto	la	stars:1
+opcheal	1	1	al	4	opche	al	stars:1
+leees	1	1	es	4			stars:1
+cheosa	1	1	sa	4	cheo	sa	stars:1
+otals	1	1	ls	3	ota	ls	stars:1
+qotei	1	1	ei	3	qot	ei	stars:1
+cheko	1	1	ko	3	che	ko	stars:1
+shorch	1	1	ch	3	shor	ch	stars:1
+qokeesh	1	1	sh	3	qokee	sh	stars:1
+olkeesh	1	1	sh	3	olkee	sh	stars:1
+opala	1	1	la	4	opa	la	stars:1
+oqa	1	1	qa	3	o	qa	stars:1
+laror	1	1	or	3			stars:1
+chealain	1	1	in	3			stars:1
+shaikh	1	1	kh	5	shai	kh	stars:1
+qotalshe	1	1	he	4	qotalsh	e	stars:1
+lp	1	1	lp	2	l	p	stars:1
+otary	1	1	ry	3	ota	ry	stars:1
+otealshe	1	1	he	4			stars:1
+olain	1	1	in	2	ola	in	stars:1
+shdpch	1	1	ch	3			stars:1
+qcph	1	1	ph	2			stars:1
+chetyda	1	1	da	4			stars:1
+keeolshe	1	1	he	3			stars:1
+lchar	1	1	ar	3	lch	ar	stars:1
+it	1	1	it	2	i	t	stars:1
+chsal	1	1	al	3	chs	al	stars:1
+qokeor	1	1	or	3	qoke	or	stars:1
+oteeoche	1	1	he	4			stars:1
+teedara	1	1	ra	4	teeda	ra	stars:1
+chr	1	1	hr	2	ch	r	stars:1
+chedaip	1	1	ip	3	cheda	ip	stars:1
+dchodee	1	1	ee	4			stars:1
+ycheeo	1	1	eo	4	yche	eo	stars:1
+cholfo	1	1	fo	3	chol	fo	stars:1
+otod	1	1	od	3	ot	od	stars:1
+tshd	1	1	hd	3	tsh	d	stars:1
+qoteod	1	1	od	4	qote	od	stars:1
+olkeeche	1	1	he	3	olkeech	e	stars:1
+otolkeech	1	1	ch	4			stars:1
+ocheoith	1	1	th	6			stars:1
+ykeeod	1	1	od	4	ykee	od	stars:1
+qoepch	1	1	ch	3			stars:1
+ykeeshe	1	1	he	3	ykeesh	e	stars:1
+dcheeoke	1	1	ke	5	dcheeo	ke	stars:1
+otalkshe	1	1	he	4			stars:1
+cheeeka	1	1	ka	3	cheee	ka	stars:1
+chll	1	1	ll	3	ch	ll	stars:1
+olkeeoda	1	1	da	4	olkeeo	da	stars:1
+qopara	1	1	ra	4	qopa	ra	stars:1
+ysheodai	1	1	ai	4			stars:1
+okolche	1	1	he	3			stars:1
+cholcha	1	1	ha	4			stars:1
+otechsh	1	1	sh	4	otech	sh	stars:1
+alkch	1	1	ch	2			stars:1
+ofaiin	1	1	in	3			stars:1
+olkeeo	1	1	eo	3	olke	eo	stars:1
+oqockh	1	1	kh	3			stars:1
+tsheod	1	1	od	4	tshe	od	stars:1
+pchdo	1	1	do	3	pch	do	stars:1
+qokam	1	1	am	3	qok	am	stars:1
+oeeodai	1	1	ai	4			stars:1
+solch	1	1	ch	3	sol	ch	stars:1
+apch	1	1	ch	2	ap	ch	stars:1
+cheodal	1	1	al	4	cheod	al	stars:1
+tchodl	1	1	dl	4	tcho	dl	stars:1
+ykched	1	1	ed	3	ykch	ed	stars:1
+qoeech	1	1	ch	3	qoee	ch	stars:1
+cheita	1	1	ta	3			stars:1
+ytoh	1	1	oh	4	yt	oh	stars:1
+lcheolshe	1	1	he	4			stars:1
+daind	1	1	nd	3	dai	nd	stars:1
+tolkshe	1	1	he	4			stars:1
+dada	1	1	da	2	da	da	stars:1
+otkch	1	1	ch	2			stars:1
+cholkch	1	1	ch	3	cholk	ch	stars:1
+chpche	1	1	he	3	chpch	e	stars:1
+cholkshe	1	1	he	4			stars:1
+qcho	1	1	ho	2	qch	o	stars:1
+pchor	1	1	or	2	pch	or	stars:1
+ada	1	1	da	2	a	da	stars:1
+aiiir	1	1	ir	4	aii	ir	stars:1
+psheoda	1	1	da	4			stars:1
+topa	1	1	pa	4	to	pa	stars:1
+qokcheodai	1	1	ai	5			stars:1
+posair	1	1	ir	5	posa	ir	stars:1
+shoefche	1	1	he	3			stars:1
+aroda	1	1	da	3	aro	da	stars:1
+oteedche	1	1	he	4			stars:1
+sarais	1	1	is	5	sara	is	stars:1
+qode	1	1	de	3	qo	de	stars:1
+eeeodai	1	1	ai	4			stars:1
+aiiroeke	1	1	ke	6			stars:1
+shedee	1	1	ee	3	shed	ee	stars:1
+olpshe	1	1	he	3	olpsh	e	stars:1
+oes	1	1	es	3	o	es	stars:1
+oeeol	1	1	ol	3	oee	ol	stars:1
+okeey	1	1	ey	2	oke	ey	stars:1
+tchedar	1	1	ar	4	tched	ar	stars:1
+keso	1	1	so	3	ke	so	stars:1
+dll	1	1	ll	3	d	ll	stars:1
+oteeeo	1	1	eo	4	otee	eo	stars:1
+okeedd	1	1	dd	4	okee	dd	stars:1
+dseche	1	1	he	4			stars:1
+okeeyte	1	1	te	3	okeey	te	stars:1
+olkchokee	1	1	ee	4			stars:1
+ylka	1	1	ka	3	yl	ka	stars:1
+aeeod	1	1	od	4			stars:1
+chpaiike	1	1	ke	6			stars:1
+cheodke	1	1	ke	4	cheod	ke	stars:1
+decth	1	1	th	3			stars:1
+daiiil	1	1	il	4	daii	il	stars:1
+airol	1	1	ol	3	air	ol	stars:1
+yqopch	1	1	ch	3			stars:1
+pchs	1	1	hs	2	pch	s	stars:1
+oleeda	1	1	da	3	olee	da	stars:1
+aiil	1	1	il	4	ai	il	stars:1
+cheolkar	1	1	ar	4	cheolka	r	stars:1
+cphees	1	1	es	3	cphe	es	stars:1
+fchok	1	1	ok	2	fch	ok	stars:1
+teeolte	1	1	te	4	teeol	te	stars:1
+orolpch	1	1	ch	3			stars:1
+ofor	1	1	or	2	of	or	stars:1
+otoi	1	1	oi	3	ot	oi	stars:1
+polair	1	1	ir	4	pola	ir	stars:1
+ypched	1	1	ed	3	ypch	ed	stars:1
+orchs	1	1	hs	3	orch	s	stars:1
+okail	1	1	il	4	oka	il	stars:1
+sairo	1	1	ro	4	sai	ro	stars:1
+daiii	1	1	ii	3	dai	ii	stars:1
+olpches	1	1	es	4	olpch	es	stars:1
+opchedd	1	1	dd	4	opche	dd	stars:1
+roee	1	1	ee	3	ro	ee	stars:1
+ckhdd	1	1	dd	3	ckh	dd	stars:1
+yked	1	1	ed	3	yk	ed	stars:1
+lkchda	1	1	da	3	lkch	da	stars:1
+kalche	1	1	he	3	kalch	e	stars:1
+opaii	1	1	ii	5	opa	ii	stars:1
+di	1	1	di	2	d	i	stars:1
+oltch	1	1	ch	3	olt	ch	stars:1
+qopchs	1	1	hs	3	qopch	s	stars:1
+karai	1	1	ai	4	kar	ai	stars:1
+kairod	1	1	od	4	kair	od	stars:1
+lpai	1	1	ai	4	lp	ai	stars:1
+eeyke	1	1	ke	2			stars:1
+aiika	1	1	ka	4	aii	ka	stars:1
+tcholka	1	1	ka	4	tchol	ka	stars:1
+parada	1	1	da	4	para	da	stars:1
+fchedypa	1	1	pa	4	fchedy	pa	stars:1
+kchdal	1	1	al	3	kchda	l	stars:1
+lfchee	1	1	ee	3	lfch	ee	stars:1
+ofoi	1	1	oi	3	of	oi	stars:1
+oeeeod	1	1	od	5	oeee	od	stars:1
+sheeodee	1	1	ee	5			stars:1
+ees	1	1	es	2	e	es	stars:1
+orkch	1	1	ch	2	ork	ch	stars:1
+otaiil	1	1	il	5	otai	il	stars:1
+td	1	1	td	2	t	d	stars:1
+oalda	1	1	da	3			stars:1
+okokee	1	1	ee	3			stars:1
+opaira	1	1	ra	5	opai	ra	stars:1
+ychtai	1	1	ai	4	ycht	ai	stars:1
+aiphh	1	1	hh	5	aip	hh	stars:1
+qoeede	1	1	de	4	qoee	de	stars:1
+ap	1	1	ap	2	a	p	stars:1
+rairap	1	1	ap	5			stars:1
+lkldai	1	1	ai	4			stars:1
+kaish	1	1	sh	3	kai	sh	stars:1
+shoef	1	1	ef	2	sho	ef	stars:1
+lchoro	1	1	ro	4	lcho	ro	stars:1
+orkchs	1	1	hs	3	orkch	s	stars:1
+porar	1	1	ar	3	por	ar	stars:1
+okchdai	1	1	ai	3	okchda	i	stars:1
+pshoa	1	1	oa	3	psh	oa	stars:1
+lkeeshe	1	1	he	3	lkeesh	e	stars:1
+daiinop	1	1	op	4	daiin	op	stars:1
+podaro	1	1	ro	5	poda	ro	stars:1
+yocho	1	1	ho	3			stars:1
+aiinchoda	1	1	da	4			stars:1
+qotchora	1	1	ra	5	qotcho	ra	stars:1
+olkeee	1	1	ee	3	olke	ee	stars:1
+podshe	1	1	he	4			stars:1
+lkecho	1	1	ho	3	lkech	o	stars:1
+chkchedara	1	1	ra	5			stars:1
+tcheok	1	1	ok	3	tche	ok	stars:1
+cheeorfo	1	1	fo	4			stars:1
+raralch	1	1	ch	4			stars:1
+ykala	1	1	la	4	yka	la	stars:1
+olteee	1	1	ee	3	olte	ee	stars:1
+qotedar	1	1	ar	4	qoted	ar	stars:1
+tcheor	1	1	or	3	tche	or	stars:1
+lpche	1	1	he	3	lpch	e	stars:1
+opora	1	1	ra	4	opo	ra	stars:1
+psheodal	1	1	al	5	psheoda	l	stars:1
+alsheo	1	1	eo	3	alsh	eo	stars:1
+chlch	1	1	ch	3	chl	ch	stars:1
+otaiika	1	1	ka	5			stars:1
+chdalka	1	1	ka	4	chdal	ka	stars:1
+sotchdai	1	1	ai	4			stars:1
+fshed	1	1	ed	2	fsh	ed	stars:1
+loo	1	1	oo	3	l	oo	stars:1
+opaiir	1	1	ir	5	opai	ir	stars:1
+keor	1	1	or	2	ke	or	stars:1
+ycheot	1	1	ot	3	yche	ot	stars:1
+shypch	1	1	ch	3			stars:1
+talsh	1	1	sh	3	tal	sh	stars:1
+karar	1	1	ar	3	kar	ar	stars:1
+orainka	1	1	ka	3			stars:1
+tchdy	1	1	dy	3	tch	dy	stars:1
+olkeealkch	1	1	ch	4			stars:1
+kcheoaka	1	1	ka	5			stars:1
+pshodalo	1	1	lo	5			stars:1
+darsh	1	1	sh	3	dar	sh	stars:1
+choef	1	1	ef	2	cho	ef	stars:1
+okchar	1	1	ar	3	okch	ar	stars:1
+shdykairyla	1	1	la	7			stars:1
+kshdai	1	1	ai	3	kshd	ai	stars:1
+okoche	1	1	he	3			stars:1
+sheeyk	1	1	yk	3	shee	yk	stars:1
+olcha	1	1	ha	3	olch	a	stars:1
+polo	1	1	lo	3	po	lo	stars:1
+ypodai	1	1	ai	4			stars:1
+pyoal	1	1	al	4			stars:1
+kcheoda	1	1	da	4	kcheo	da	stars:1
+shcpho	1	1	ho	3	shcph	o	stars:1
+qotchkee	1	1	ee	4			stars:1
+podk	1	1	dk	4	po	dk	stars:1
+kalo	1	1	lo	3	ka	lo	stars:1
+keeyr	1	1	yr	3	kee	yr	stars:1
+dcheoa	1	1	oa	4	dche	oa	stars:1
+pchdl	1	1	dl	3	pch	dl	stars:1
+okeesoda	1	1	da	5			stars:1
+deeolte	1	1	te	4			stars:1
+otok	1	1	ok	2	ot	ok	stars:1
+cheotche	1	1	he	3	cheotch	e	stars:1
+okirol	1	1	ol	3			stars:1
+chdykch	1	1	ch	3			stars:1
+lorai	1	1	ai	4	lor	ai	stars:1
+polchl	1	1	hl	4	polch	l	stars:1
+pshedai	1	1	ai	3	psheda	i	stars:1
+tolshor	1	1	or	4	tolsh	or	stars:1
+qeeo	1	1	eo	3	qe	eo	stars:1
+otaiina	1	1	na	4			stars:1
+poalos	1	1	os	5	poal	os	stars:1
+aip	1	1	ip	3	a	ip	stars:1
+opolka	1	1	ka	4	opol	ka	stars:1
+ypaiin	1	1	in	4	ypai	in	stars:1
+oki	1	1	ki	2	o	ki	stars:1
+aiinpcho	1	1	ho	4			stars:1
+aiiro	1	1	ro	4	aii	ro	stars:1
+qoki	1	1	ki	3	qo	ki	stars:1
+oti	1	1	ti	2	o	ti	stars:1
+olkeeolkee	1	1	ee	4			stars:1
+aiiikhee	1	1	ee	7			stars:1
+shalka	1	1	ka	3	shal	ka	stars:1
+kair	1	1	ir	2	ka	ir	stars:1
+yol	1	1	ol	2	y	ol	stars:1
+alcho	1	1	ho	2	alch	o	stars:1
+rkee	1	1	ee	2			stars:1
+ychklka	1	1	ka	5			stars:1
+poar	1	1	ar	3	po	ar	stars:1
+otlchdai	1	1	ai	4			stars:1
+kcheka	1	1	ka	3	kche	ka	stars:1
+ycheodai	1	1	ai	4			stars:1
+pod	1	1	od	3	p	od	stars:1
+qokoki	1	1	ki	4	qoko	ki	stars:1
+raitht	1	1	ht	6			stars:1
+kais	1	1	is	3	ka	is	stars:1
+otalkch	1	1	ch	3			stars:1
+dckh	1	1	kh	2			stars:1
+olki	1	1	ki	3	ol	ki	stars:1
+polcheolka	1	1	ka	5			stars:1
+at	1	1	at	2	a	t	stars:1
+qopchcfh	1	1	fh	3			stars:1
+ockhe	1	1	he	3	ockh	e	stars:1
+dlka	1	1	ka	3	dl	ka	stars:1
+tarair	1	1	ir	4	tara	ir	stars:1
+para	1	1	ra	3	pa	ra	stars:1
+tolk	1	1	lk	3	to	lk	stars:1
+aiiral	1	1	al	4	aiir	al	stars:1
+qokla	1	1	la	4	qok	la	stars:1
+pal	1	1	al	2	p	al	stars:1
+pcholka	1	1	ka	3	pchol	ka	stars:1
+akaii	1	1	ii	4	aka	ii	stars:1
+raikch	1	1	ch	4			stars:1
+kaolka	1	1	ka	3			stars:1
+kolka	1	1	ka	3	kol	ka	stars:1
+tolkee	1	1	ee	3	tolk	ee	stars:1
+soko	1	1	ko	3	so	ko	stars:1
+chear	1	1	ar	2	che	ar	stars:1
+qokaii	1	1	ii	4	qoka	ii	stars:1
+kaiis	1	1	is	4	kai	is	stars:1
+lkchal	1	1	al	3	lkch	al	stars:1
+cheokal	1	1	al	3	cheok	al	stars:1
+keeed	1	1	ed	2	kee	ed	stars:1
+okeeolkch	1	1	ch	4			stars:1
+qokeeylka	1	1	ka	5			stars:1
+okeot	1	1	ot	3	oke	ot	stars:1
+ycheosa	1	1	sa	5	ycheo	sa	stars:1
+teodee	1	1	ee	4	teod	ee	stars:1
+qopchet	1	1	et	4	qopch	et	stars:1
+okeeol	1	1	ol	3	okee	ol	stars:1
+okchdpch	1	1	ch	4			stars:1
+chokeda	1	1	da	3	choke	da	stars:1
+tchoke	1	1	ke	3	tcho	ke	stars:1
+pchof	1	1	of	2	pch	of	stars:1
+shokeeda	1	1	da	3	shokee	da	stars:1
+okeyt	1	1	yt	3	oke	yt	stars:1
+teod	1	1	od	3	te	od	stars:1
+chla	1	1	la	3	ch	la	stars:1
+iir	1	1	ir	2	i	ir	stars:1
+sait	1	1	it	4	sa	it	stars:1
+fcheoka	1	1	ka	4			stars:1
+lkealshe	1	1	he	4			stars:1
+dkeda	1	1	da	3	dke	da	stars:1
+fola	1	1	la	3	fo	la	stars:1
+lkea	1	1	ea	3	lk	ea	stars:1
+orcheor	1	1	or	3	orche	or	stars:1
+okeolke	1	1	ke	4	okeol	ke	stars:1
+qoii	1	1	ii	3	qo	ii	stars:1
+ykeda	1	1	da	3	yke	da	stars:1
+pychor	1	1	or	4	pycho	r	stars:1
+cheykee	1	1	ee	3	cheyke	e	stars:1
+keod	1	1	od	3	ke	od	stars:1
+oolal	1	1	al	3			stars:1
+ssheed	1	1	ed	3	sshe	ed	stars:1
+chedalke	1	1	ke	4			stars:1
+oeeed	1	1	ed	3	oee	ed	stars:1
+loet	1	1	et	4	lo	et	stars:1
+lkedee	1	1	ee	4	lked	ee	stars:1
+okaldai	1	1	ai	3	okald	ai	stars:1
+leedai	1	1	ai	3			stars:1
+shckha	1	1	ha	3	shckh	a	stars:1
+kait	1	1	it	3	ka	it	stars:1
+chectha	1	1	ha	3	checth	a	stars:1
+otesh	1	1	sh	3	ote	sh	stars:1
+ake	1	1	ke	2	a	ke	stars:1
+ykeealke	1	1	ke	4	ykeeal	ke	stars:1
+opshol	1	1	ol	4	opsh	ol	stars:1
+ofaramot	1	1	ot	5			stars:1
+cheyke	1	1	ke	3	chey	ke	stars:1
+polkeeda	1	1	da	4	polkee	da	stars:1
+loteda	1	1	da	4			stars:1
+llo	1	1	lo	3	l	lo	stars:1
+cheeega	1	1	ga	4	cheee	ga	stars:1
+dla	1	1	la	3	d	la	stars:1
+ldy	1	1	dy	2	l	dy	stars:1
+olcheee	1	1	ee	3	olche	ee	stars:1
+polshedai	1	1	ai	4			stars:1
+otaly	1	1	ly	3	ota	ly	stars:1
+lsheed	1	1	ed	3	lshe	ed	stars:1
+rcheete	1	1	te	4	rchee	te	stars:1
+okeeara	1	1	ra	4	okeea	ra	stars:1
+cheekee	1	1	ee	3	cheeke	e	stars:1
+ssheodai	1	1	ai	4			stars:1
+llche	1	1	he	3	llch	e	stars:1
+kcholchda	1	1	da	4			stars:1
+chetalsh	1	1	sh	4			stars:1
+sheeksh	1	1	sh	4	sheek	sh	stars:1
+ree	1	1	ee	2	r	ee	stars:1
+otched	1	1	ed	3	otch	ed	stars:1
+oteola	1	1	la	4	oteo	la	stars:1
+dcheda	1	1	da	3	dche	da	stars:1
+ykeeeo	1	1	eo	4	ykee	eo	stars:1
+dchedshe	1	1	he	4			stars:1
+lcheoeka	1	1	ka	5			stars:1
+cheoty	1	1	ty	3	cheo	ty	stars:1
+keesho	1	1	ho	2	kees	ho	stars:1
+qoteeda	1	1	da	4	qotee	da	stars:1
+chedyteed	1	1	ed	4	chedyte	ed	stars:1
+qoir	1	1	ir	2	qo	ir	stars:1
+sheotche	1	1	he	3			stars:1
+shkeyqokea	1	1	ea	6			stars:1
+dsheeot	1	1	ot	4	dshee	ot	stars:1
+lchech	1	1	ch	3	lche	ch	stars:1
+akeo	1	1	eo	3	ake	o	stars:1
+lkedlke	1	1	ke	5			stars:1
+pyke	1	1	ke	3			stars:1
+cheef	1	1	ef	2	che	ef	stars:1
+opched	1	1	ed	3	opch	ed	stars:1
+qokeok	1	1	ok	3	qoke	ok	stars:1
+oteeolkee	1	1	ee	4			stars:1
+lain	1	1	in	2	la	in	stars:1
+chedyteok	1	1	ok	4	chedyte	ok	stars:1
+lkeedai	1	1	ai	3	lkeed	ai	stars:1
+teolkedai	1	1	ai	4			stars:1
+ltee	1	1	ee	3	lt	ee	stars:1
+okeeshe	1	1	he	3	okeesh	e	stars:1
+qee	1	1	ee	2	q	ee	stars:1
+poeok	1	1	ok	4			stars:1
+chepcha	1	1	ha	3	chepch	a	stars:1
+alolshe	1	1	he	3			stars:1
+chcthydai	1	1	ai	4			stars:1
+opcheodai	1	1	ai	5	opcheoda	i	stars:1
+chokedai	1	1	ai	3	chokeda	i	stars:1
+alkeedy	1	1	dy	3	alkee	dy	stars:1
+qokeeche	1	1	he	3			stars:1
+shedaita	1	1	ta	3	shedai	ta	stars:1
+ksharta	1	1	ta	4	kshar	ta	stars:1
+alcheda	1	1	da	3	alche	da	stars:1
+shyka	1	1	ka	3	shy	ka	stars:1
+alpchda	1	1	da	3	alpch	da	stars:1
+qorch	1	1	ch	3	qor	ch	stars:1
+polk	1	1	lk	3	po	lk	stars:1
+cheopa	1	1	pa	4	cheo	pa	stars:1
+okeok	1	1	ok	3	oke	ok	stars:1
+sheei	1	1	ei	3	she	ei	stars:1
+lsheka	1	1	ka	3	lshe	ka	stars:1
+lkarsh	1	1	sh	4			stars:1
+lchs	1	1	hs	3	lch	s	stars:1
+polla	1	1	la	4	pol	la	stars:1
+qotainal	1	1	al	4	qotain	al	stars:1
+cheyta	1	1	ta	3	chey	ta	stars:1
+psal	1	1	al	3			stars:1
+soir	1	1	ir	3	so	ir	stars:1
+oteeyora	1	1	ra	4			stars:1
+oteedyra	1	1	ra	5			stars:1
+eth	1	1	th	3	e	th	stars:1
+choty	1	1	ty	3	cho	ty	stars:1
+soar	1	1	ar	3	so	ar	stars:1
+opam	1	1	am	4	op	am	stars:1
+amch	1	1	ch	3	am	ch	stars:1
+qoin	1	1	in	2	qo	in	stars:1
+dairi	1	1	ri	3	dai	ri	stars:1
+otyche	1	1	he	3			stars:1
+okeedyke	1	1	ke	4			stars:1
+pcholkee	1	1	ee	3			stars:1
+okchoi	1	1	oi	3	okch	oi	stars:1
+kolfch	1	1	ch	3			stars:1
+sheokee	1	1	ee	3	sheok	ee	stars:1
+karain	1	1	in	3	karai	n	stars:1
+yteok	1	1	ok	3	yte	ok	stars:1
+ogo	1	1	go	3	o	go	stars:1
+yshes	1	1	es	3	ysh	es	stars:1
+araryteo	1	1	eo	5			stars:1
+qokoekee	1	1	ee	5			stars:1
+koeeche	1	1	he	4			stars:1
+oteeedyqokee	1	1	ee	5			stars:1
+cheeol	1	1	ol	3	chee	ol	stars:1
+cheaik	1	1	ik	4	chea	ik	stars:1
+pcheok	1	1	ok	3	pche	ok	stars:1
+olkeedai	1	1	ai	3	olkeeda	i	stars:1
+qocha	1	1	ha	3	qoch	a	stars:1
+dcheot	1	1	ot	3	dche	ot	stars:1
+aiiin	1	1	in	3	aii	in	stars:1
+pchora	1	1	ra	3	pcho	ra	stars:1
+sais	1	1	is	4	sa	is	stars:1
+eeedee	1	1	ee	3			stars:1
+qoteosa	1	1	sa	5	qoteo	sa	stars:1
+qoeeka	1	1	ka	3	qoee	ka	stars:1
+okeed	1	1	ed	3	oke	ed	stars:1
+teodar	1	1	ar	4	teod	ar	stars:1
+keedai	1	1	ai	2	keed	ai	stars:1
+ooee	1	1	ee	3	oo	ee	stars:1
+epalch	1	1	ch	4			stars:1
+alpch	1	1	ch	2			stars:1
+kamda	1	1	da	3			stars:1
+qopcheda	1	1	da	4	qopche	da	stars:1
+okeor	1	1	or	3	oke	or	stars:1
+ykolair	1	1	ir	5			stars:1
+oteeos	1	1	os	4	otee	os	stars:1
+kcheeo	1	1	eo	3	kche	eo	stars:1
+ycheeckh	1	1	kh	4			stars:1
+pchoso	1	1	so	4	pcho	so	stars:1
+cheoarkee	1	1	ee	4			stars:1
+rchs	1	1	hs	3	rch	s	stars:1
+lara	1	1	ra	3	la	ra	stars:1
+qoksheo	1	1	eo	4	qoksh	eo	stars:1
+yh	1	1	yh	2	y	h	stars:1
+rla	1	1	la	3	r	la	stars:1
+kshora	1	1	ra	4	ksho	ra	stars:1
+cphoit	1	1	it	4	cpho	it	stars:1
+ckhy	1	1	hy	2	ckh	y	stars:1
+shai	1	1	ai	3	sh	ai	stars:1
+ykeoesh	1	1	sh	5			stars:1
+chfch	1	1	ch	2			stars:1
+kchdai	1	1	ai	2	kchda	i	stars:1
+chpchsh	1	1	sh	3	chpch	sh	stars:1
+chesh	1	1	sh	2	che	sh	stars:1
+loa	1	1	oa	3	l	oa	stars:1
+lcholka	1	1	ka	4			stars:1
+sheeoa	1	1	oa	4	shee	oa	stars:1
+qch	1	1	ch	2	q	ch	stars:1
+palshs	1	1	hs	4			stars:1
+lshdai	1	1	ai	3			stars:1
+otshsa	1	1	sa	4	otsh	sa	stars:1
+pcheockh	1	1	kh	4			stars:1
+qofshee	1	1	ee	3	qofsh	ee	stars:1
+qopo	1	1	po	3	qo	po	stars:1
+cthara	1	1	ra	3	ctha	ra	stars:1
+lkeeche	1	1	he	3			stars:1
+tchodairo	1	1	ro	5	tchodai	ro	stars:1
+chtai	1	1	ai	3	cht	ai	stars:1
+cheokeea	1	1	ea	4	cheoke	ea	stars:1
+araiin	1	1	in	3	arai	in	stars:1
+keeche	1	1	he	2			stars:1
+arorsh	1	1	sh	3			stars:1
+sheolkch	1	1	ch	3			stars:1
+ralch	1	1	ch	3	ral	ch	stars:1
+loar	1	1	ar	3	lo	ar	stars:1
+foloraro	1	1	ro	5			stars:1
+qokeed	1	1	ed	3	qoke	ed	stars:1
+chso	1	1	so	3	ch	so	stars:1
+okeeoda	1	1	da	4	okeeo	da	stars:1
+fchocthe	1	1	he	4	fchocth	e	stars:1
+arosh	1	1	sh	3	aro	sh	stars:1
+tcheol	1	1	ol	3	tche	ol	stars:1
+cheodadai	1	1	ai	4			stars:1
+fchesh	1	1	sh	3	fche	sh	stars:1
+lchealai	1	1	ai	5			stars:1
+okesho	1	1	ho	3	okes	ho	stars:1
+otcheeda	1	1	da	4	otchee	da	stars:1
+cthorora	1	1	ra	4			stars:1
+pychda	1	1	da	4			stars:1
+tcheepch	1	1	ch	4			stars:1
+lkesh	1	1	sh	3	lke	sh	stars:1
+fchocth	1	1	th	3			stars:1
+qckha	1	1	ha	3	qckh	a	stars:1
+aith	1	1	th	4	ai	th	stars:1
+tokar	1	1	ar	3	tok	ar	stars:1
+oph	1	1	ph	3	o	ph	stars:1
+okalch	1	1	ch	3	okal	ch	stars:1
+polsair	1	1	ir	5			stars:1
+ofar	1	1	ar	2	of	ar	stars:1
+ltea	1	1	ea	3	lt	ea	stars:1
+otorshe	1	1	he	3			stars:1
+aloi	1	1	oi	3	al	oi	stars:1
+otake	1	1	ke	3	ota	ke	stars:1
+aiino	1	1	no	3	aii	no	stars:1
+oteeod	1	1	od	4	otee	od	stars:1
+deeda	1	1	da	3	dee	da	stars:1
+lkeeeda	1	1	da	4	lkeee	da	stars:1
+dchd	1	1	hd	3	dch	d	stars:1
+eed	1	1	ed	2	e	ed	stars:1
+dkch	1	1	ch	2	dk	ch	stars:1
+okchedai	1	1	ai	3	okcheda	i	stars:1
+chdairo	1	1	ro	4	chdai	ro	stars:1
+oarorol	1	1	ol	4			stars:1
+chdodai	1	1	ai	4			stars:1
+qoed	1	1	ed	2	qo	ed	stars:1
+chedalo	1	1	lo	4	cheda	lo	stars:1
+tolpch	1	1	ch	3			stars:1
+opail	1	1	il	5	opa	il	stars:1
+ykchesh	1	1	sh	4	ykche	sh	stars:1
+solpch	1	1	ch	3			stars:1
+opdair	1	1	ir	4	opdai	r	stars:1
+opdaild	1	1	ld	5	opdai	ld	stars:1
+qokolkch	1	1	ch	4			stars:1
+cheodee	1	1	ee	4	cheod	ee	stars:1
+daildai	1	1	ai	3			stars:1
+rodee	1	1	ee	4			stars:1
+oaii	1	1	ii	4	oa	ii	stars:1
+qokodai	1	1	ai	4	qokoda	i	stars:1
+ksa	1	1	sa	3	k	sa	stars:1
+pchedair	1	1	ir	4	pcheda	ir	stars:1
+oeai	1	1	ai	4	oe	ai	stars:1
+keedee	1	1	ee	3	keed	ee	stars:1
+tcheodai	1	1	ai	4	tcheod	ai	stars:1
+otalka	1	1	ka	3	otal	ka	stars:1
+cheoltchedai	1	1	ai	5			stars:1
+oqotai	1	1	ai	4	oqot	ai	stars:1
+qoeeos	1	1	os	4	qoee	os	stars:1
+poeda	1	1	da	4			stars:1
+dsheda	1	1	da	3	dshe	da	stars:1
+tedche	1	1	he	3			stars:1
+qepoep	1	1	ep	5			stars:1
+ytedshe	1	1	he	4			stars:1
+pchedch	1	1	ch	3	pched	ch	stars:1
+olchedai	1	1	ai	3			stars:1
+tsheoda	1	1	da	4	tsheo	da	stars:1
+ofched	1	1	ed	3	ofch	ed	stars:1
+ochedai	1	1	ai	3	ocheda	i	stars:1
+dorkch	1	1	ch	3			stars:1
+choypshe	1	1	he	4			stars:1
+shsodai	1	1	ai	4			stars:1
+tshedai	1	1	ai	3	tshed	ai	stars:1
+otcheodai	1	1	ai	4			stars:1
+ykedckh	1	1	kh	4			stars:1
+qopcheo	1	1	eo	4	qopch	eo	stars:1
+otoy	1	1	oy	3	ot	oy	stars:1
+chopcheo	1	1	eo	4	chopch	eo	stars:1
+tainar	1	1	ar	3			stars:1
+ocphe	1	1	he	3	ocph	e	stars:1
+qopaira	1	1	ra	5	qopai	ra	stars:1
+lkeal	1	1	al	3	lke	al	stars:1
+oida	1	1	da	3	oi	da	stars:1
+eeche	1	1	he	2			stars:1
+kecheoke	1	1	ke	4			stars:1
+oo	1	1	oo	2	o	o	stars:1
+qochedai	1	1	ai	3			stars:1
+oeche	1	1	he	3			stars:1
+qockheo	1	1	eo	4	qockh	eo	stars:1
+olkeech	1	1	ch	3	olkee	ch	stars:1
+orcheda	1	1	da	3	orche	da	stars:1
+dardy	1	1	dy	3	dar	dy	stars:1
+okeeeosa	1	1	sa	6			stars:1
+qototee	1	1	ee	4			stars:1
+airorl	1	1	rl	4	airo	rl	stars:1
+cpholror	1	1	or	4			stars:1
+qotolch	1	1	ch	4	qotol	ch	stars:1
+dolkee	1	1	ee	3	dolke	e	stars:1
+oteeedche	1	1	he	4			stars:1
+ykeche	1	1	he	3			stars:1
+darailche	1	1	he	6			stars:1
+otla	1	1	la	3	ot	la	stars:1
+ksheoar	1	1	ar	4			stars:1
+kchedshe	1	1	he	3			stars:1
+llsa	1	1	sa	4	ll	sa	stars:1
+arorochee	1	1	ee	5			stars:1
+qopchedy	1	1	dy	3	qopche	dy	stars:1
+dsheoda	1	1	da	4	dsheo	da	stars:1
+qokecheo	1	1	eo	4	qokech	eo	stars:1
+qokair	1	1	ir	3	qoka	ir	stars:1
+posheo	1	1	eo	4	poshe	o	stars:1
+oran	1	1	an	3	or	an	stars:1
+sorol	1	1	ol	3	sor	ol	stars:1
+chksh	1	1	sh	3	chk	sh	stars:1
+paiin	1	1	in	3	pai	in	stars:1
+opchdai	1	1	ai	3	opchda	i	stars:1
+tcheod	1	1	od	4	tche	od	stars:1
+qorsh	1	1	sh	3	qor	sh	stars:1
+alok	1	1	ok	2	al	ok	stars:1
+opola	1	1	la	4	opo	la	stars:1
+qotdai	1	1	ai	3			stars:1
+ykeeocho	1	1	ho	4			stars:1
+ykcheodai	1	1	ai	5			stars:1
+qokchdai	1	1	ai	3	qokchda	i	stars:1
+tchoro	1	1	ro	4	tcho	ro	stars:1
+shorai	1	1	ai	4	shor	ai	stars:1
+qta	1	1	ta	2	q	ta	stars:1
+pchdar	1	1	ar	3	pchd	ar	stars:1
+qockhee	1	1	ee	3	qockh	ee	stars:1
+lkech	1	1	ch	3	lke	ch	stars:1
+rokee	1	1	ee	3			stars:1
+racth	1	1	th	3	ract	h	stars:1
+lpchdai	1	1	ai	3			stars:1
+sheolkee	1	1	ee	3	sheolke	e	stars:1
+lkeesh	1	1	sh	3	lkee	sh	stars:1
+ros	1	1	os	3	r	os	stars:1
+qoteeot	1	1	ot	4	qotee	ot	stars:1
+qokeeeo	1	1	eo	4	qokee	eo	stars:1
+kcheta	1	1	ta	3	kche	ta	stars:1
+lral	1	1	al	3	lr	al	stars:1
+ycheeda	1	1	da	4	ychee	da	stars:1
+rcheda	1	1	da	3	rche	da	stars:1
+iirch	1	1	ch	3	iir	ch	stars:1
+opchep	1	1	ep	4	opch	ep	stars:1
+rolshe	1	1	he	3			stars:1
+lchckh	1	1	kh	3			stars:1
+lcha	1	1	ha	3	lch	a	stars:1
+lkeed	1	1	ed	3	lke	ed	stars:1
+chkaidarar	1	1	ar	6			stars:1
+otairo	1	1	ro	4	otai	ro	stars:1
+llch	1	1	ch	3	ll	ch	stars:1
+lr	1	1	lr	2	l	r	stars:1
+dcheod	1	1	od	4	dche	od	stars:1
+choip	1	1	ip	3	cho	ip	stars:1
+qopchy	1	1	hy	3	qopch	y	stars:1
+ysheoka	1	1	ka	4	ysheo	ka	stars:1
+otot	1	1	ot	2	ot	ot	stars:1
+cholaii	1	1	ii	5	chola	ii	stars:1
+kchdp	1	1	dp	3	kch	dp	stars:1
+llor	1	1	or	3	ll	or	stars:1
+ykana	1	1	na	4	yka	na	stars:1
+pada	1	1	da	3	pa	da	stars:1
+pcholch	1	1	ch	3	pchol	ch	stars:1
+roty	1	1	ty	3	ro	ty	stars:1
+okeeylka	1	1	ka	4			stars:1
+chcpha	1	1	ha	3	chcph	a	stars:1
+okeolsh	1	1	sh	4	okeol	sh	stars:1
+cheyche	1	1	he	3			stars:1
+pchoeta	1	1	ta	4			stars:1
+pcharal	1	1	al	3			stars:1
+porche	1	1	he	3			stars:1
+dta	1	1	ta	2	d	ta	stars:1
+shecho	1	1	ho	2			stars:1
+lshalsh	1	1	sh	4			stars:1
+qotalsh	1	1	sh	4	qotal	sh	stars:1
+olla	1	1	la	3	ol	la	stars:1
+pchallar	1	1	ar	4			stars:1
+alolfch	1	1	ch	3			stars:1
+rpch	1	1	ch	2			stars:1
+cher	1	1	er	2	ch	er	stars:1
+okeyshcph	1	1	ph	4			stars:1
+ook	1	1	ok	2	o	ok	stars:1
+dainche	1	1	he	3			stars:1
+sys	1	1	ys	3	s	ys	stars:1
+okeola	1	1	la	4	okeo	la	stars:1
