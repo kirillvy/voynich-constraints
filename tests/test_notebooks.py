@@ -22,6 +22,7 @@ JARS_ROOTS = ROOT / "notebooks" / "02b_jars_roots.ipynb"
 ROOTS = ROOT / "notebooks" / "03_roots.ipynb"
 GENERATOR = ROOT / "notebooks" / "04_generator.ipynb"
 ENCODER = ROOT / "notebooks" / "05_encoder.ipynb"
+F57V = ROOT / "notebooks" / "06_f57v.ipynb"
 
 
 def run_notebook(notebook, out):
@@ -616,6 +617,9 @@ class TestRootsNotebook(unittest.TestCase):
 
     def test_encoder_notebook_runs(self):
         self._run(ENCODER)
+
+    def test_f57v_notebook_runs(self):
+        self._run(F57V)
 
 
 if __name__ == "__main__":
