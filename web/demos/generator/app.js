@@ -6,7 +6,10 @@ const glyph = w => GLYPH.reduce((s,[a,b])=>s.split(a).join(b), w);
 let T=null, ROWS={}, PICKCACHE=new WeakMap(), LAST=[];
 function buildRows(){ for(const [src,dst] of [[T.inner,'inner'],[T.bound,'bound']]){ const rows={}; for(const k in src){ const i=k.indexOf('|'); (rows[k.slice(0,i)] ||= {})[k.slice(i+1)]=src[k]; } ROWS[dst]=rows; } }
 fetch('../tables.json').then(r=>r.json()).then(d=>{T=d; buildRows(); const q=new URLSearchParams(location.search); if(q.get('mode')) document.getElementById('mode').value=q.get('mode');
-  for(const k of ['count','leak','chains','q','seed']) if(q.get(k)) document.getElementById(k).value=q.get(k); syncMode(); run();});
+  for(const k of ['count','leak','chains','q','seed']) if(q.get(k)) document.getElementById(k).value=q.get(k); syncMode();
+  const pr=new URLSearchParams(location.search).get('preset');
+  if(pr){ const el=document.getElementById('p'+pr); if(el){ el.click(); return; } }
+  run();});
 function mulberry(seed){let a=seed>>>0;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
 function pick(counter, rng){
   let c=PICKCACHE.get(counter);
@@ -86,7 +89,8 @@ function metrics(toks){
     _null=nulls.reduce((a,b)=>a+b,0)/nulls.length; boundary-=_null; window._dbg={raw:_raw,null:_null}; }
   return {types, hapax:100*hap/types, length:flat.length/n, h2, succ:2**cond, top10:bigramTop, within, boundary};
 }
-function run(){
+function run(preset){
+  if(preset){ const st=document.getElementById('status'); if(st) st.textContent='пресет: '+preset; }
   if(!T) return;
   try{
   const words=sample(); LAST=words;
@@ -103,24 +107,24 @@ function run(){
     rows.appendChild(tr);
   }
   document.getElementById('verdict').textContent=L().verdict(hits, words.length, m.types);
-  document.getElementById('status').textContent=L().status(document.getElementById('seed').value, words.length);
+  document.getElementById('status').textContent=L().status(document.getElementById('seed').value, words.length) + (preset? ' · пресет: '+preset: '');
   }catch(e){ document.getElementById('verdict').textContent='ошибка: '+e.message; }
 }
 document.getElementById('run').onclick=()=>run();
-document.getElementById('p5').onclick=e=>{e.preventDefault();document.getElementById('leak').value=0.4;document.getElementById('chains').value=0.7;run();};
-document.getElementById('p6').onclick=e=>{e.preventDefault();document.getElementById('leak').value=0.9;document.getElementById('chains').value=0.5;run();};
+document.getElementById('p5').onclick=e=>{e.preventDefault();document.getElementById('mode').value='chain';document.getElementById('leak').value=0.4;document.getElementById('chains').value=0.7;syncMode();run('нуль-модель');};
+document.getElementById('p6').onclick=e=>{e.preventDefault();document.getElementById('mode').value='chain';document.getElementById('leak').value=0.9;document.getElementById('chains').value=0.5;syncMode();run('угол');};
 document.getElementById('p7').onclick=e=>{e.preventDefault();
   document.getElementById('mode').value='morph'; document.getElementById('count').value=5000;
   document.getElementById('leak').value=0.15; document.getElementById('q').value=0.09;
-  document.getElementById('seed').value=117; run();};
+  document.getElementById('seed').value=117; syncMode(); run('7/7');};
 document.getElementById('p8').onclick=e=>{e.preventDefault();
   document.getElementById('mode').value='morph'; document.getElementById('count').value=30000;
   document.getElementById('leak').value=0.15; document.getElementById('q').value=0.09;
-  document.getElementById('seed').value=117; run();};
+  document.getElementById('seed').value=117; syncMode(); run('30 000');};
 document.getElementById('p9').onclick=e=>{e.preventDefault();
   document.getElementById('mode').value='chain'; document.getElementById('count').value=5000;
   document.getElementById('leak').value=0.2; document.getElementById('chains').value=0.5;
-  document.getElementById('seed').value=173; syncMode(); run();};
+  document.getElementById('seed').value=173; syncMode(); run('7/7 chains');};
 function syncMode(){ const morph=document.getElementById('mode').value==='morph';
   document.getElementById('q').disabled=!morph; document.getElementById('chains').disabled=morph;
   document.getElementById('q').parentElement.style.opacity=morph?1:0.45;
