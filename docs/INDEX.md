@@ -127,5 +127,6 @@ Rules:
 | can the mechanism be reproduced from a foreign text (blind test) | [`../results/device/blind_morpheme.md`](../results/device/blind_morpheme.md) — the morpheme code is rejected |
 | does the front hold after recalculation on glyphs | [`../results/numbers/rebase/glyph_rebase.md`](../results/numbers/rebase/glyph_rebase.md) — it holds |
 | external anchor: label ↔ drawing | no coordinate data, annotation needed |
+| `f57v` rings: centre, radii, radial relation | [`../results/device/f57v_annotation.md`](../results/device/f57v_annotation.md) — rings concentric (3×4 px), no radial letter correspondence |
 | content (what is named) | not read |
 | [What to collect to decipher](roadmap-decipherment.md) | roots, cribs, key bench, protocol |

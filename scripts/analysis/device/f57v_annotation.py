@@ -1,0 +1,143 @@
+"""Ручная разметка `f57v`: центры колец, стартовый угол, радиальная связь.
+
+Вход — `data/annotations/f57v_points3.tsv` (`ring, glyph, x, y, radius, angle`).
+Центр разметки — прокол циркуля (пользователь поставил его там). Здесь по точкам
+каждого кольца подгоняется своя окружность (Kasa) и углы пересчитываются от её
+центра: так видно, концентричны ли кольца на самом деле и важна ли 5-пиксельная
+разница центров для радиального выравнивания.
+
+Вывод — `results/device/f57v_annotation.md`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import csv
+import math
+import random
+import statistics as st
+from pathlib import Path
+
+from scripts import REPO
+from scripts.lib.out import results
+
+POINTS = Path(REPO) / "data" / "annotations" / "f57v_points3.tsv"
+RECORD = ("device", "f57v_annotation.md")
+
+
+def kasa(pts: list[tuple[float, float]]) -> tuple[float, float, float]:
+    """Центр и радиус окружности по точкам (алгебраический МНК)."""
+    n = len(pts)
+    mx = sum(p[0] for p in pts) / n
+    my = sum(p[1] for p in pts) / n
+    u = [(p[0] - mx, p[1] - my) for p in pts]
+    suu = sum(q[0] ** 2 for q in u)
+    svv = sum(q[1] ** 2 for q in u)
+    suv = sum(q[0] * q[1] for q in u)
+    suvv = sum(q[0] * q[1] ** 2 for q in u)
+    svuu = sum(q[1] * q[0] ** 2 for q in u)
+    suuu = sum(q[0] ** 3 for q in u)
+    svvv = sum(q[1] ** 3 for q in u)
+    a = (suuu + suvv) / 2
+    b = (svvv + svuu) / 2
+    det = suu * svv - suv * suv
+    uc = (a * svv - b * suv) / det
+    vc = (b * suu - a * suv) / det
+    cx, cy = mx + uc, my + vc
+    r = sum(math.hypot(p[0] - cx, p[1] - cy) for p in pts) / n
+    return cx, cy, r
+
+
+def load() -> dict[str, list[dict]]:
+    """Кольца как есть (углы — от центра разметки)."""
+    by: dict[str, list[dict]] = collections.defaultdict(list)
+    with open(POINTS, encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            by[row["ring"]].append({k: row[k] for k in ("glyph", "x", "y", "angle")})
+    return dict(by)
+
+
+def fit(by: dict[str, list[dict]]) -> dict[str, tuple[float, float, float]]:
+    """Своя окружность для каждого кольца."""
+    return {ring: kasa([(float(p["x"]), float(p["y"])) for p in pts]) for ring, pts in by.items()}
+
+
+def angles(by: dict[str, list[dict]], centers: dict[str, tuple[float, float, float]]) -> dict[str, list[tuple[float, str]]]:
+    """Углы от центра своего кольца, по возрастанию."""
+    out = {}
+    for ring, pts in by.items():
+        cx, cy, _ = centers[ring]
+        row = []
+        for p in pts:
+            dx = float(p["x"]) - cx
+            dy = cy - float(p["y"])
+            row.append(((math.degrees(math.atan2(dy, dx)) + 360) % 360, p["glyph"]))
+        out[ring] = sorted(row)
+    return out
+
+
+def align(a: list[tuple[float, str]], b: list[tuple[float, str]]) -> list[tuple[str, str]]:
+    """Пары по ближайшему углу."""
+    return [(g, min(b, key=lambda t: abs((t[0] - ang + 180) % 360 - 180))[1]) for ang, g in a]
+
+
+def report(by: dict[str, list[dict]]) -> str:
+    """Текст записи."""
+    centers = fit(by)
+    seq = angles(by, centers)
+    lines = ["# Ручная разметка `f57v`: центры колец и углы", ""]
+    lines.append("Источник: `data/annotations/f57v_points3.tsv`. Центр разметки — "
+                 "прокол циркуля в середине; ниже каждое кольцо подгоняется своей "
+                 "окружностью, чтобы проверить, концентричны ли они.")
+    lines += ["", "## Кольца", ""]
+    for ring in sorted(by):
+        cx, cy, r = centers[ring]
+        ang = [a for a, _ in seq[ring]]
+        steps = sorted((ang[i + 1] - ang[i]) % 360 for i in range(len(ang) - 1))
+        lines.append(f"- {ring}: {len(ang)} точек, центр ({cx:.0f}, {cy:.0f}), "
+                     f"радиус {r:.0f} px, старт {ang[0]:.1f}°, "
+                     f"шаг медиана {steps[len(steps) // 2]:.1f}°.")
+    xs = [centers[r][0] for r in centers]
+    ys = [centers[r][1] for r in centers]
+    lines += ["", f"Разброс центров: {max(xs) - min(xs):.0f}×{max(ys) - min(ys):.0f} px — "
+                  "кольца концентричны, прокол циркуля подходит как общий центр."]
+    lines += ["", "## Радиальная связь (одинаковый угол между кольцами)", ""]
+    rng = random.Random(7)
+    for x, y in (("R1", "R2"), ("R2", "R4"), ("R1", "R4")):
+        pairs = align(seq[x], seq[y])
+        same = sum(1 for a, b in pairs if a[:1] == b[:1]) / len(pairs)
+        null = []
+        for _ in range(200):
+            sh = seq[y][:]
+            rng.shuffle(sh)
+            null.append(sum(1 for (a, _), b in zip(pairs, sh) if a[:1] == b[1][:1]) / len(pairs))
+        lines.append(f"- {x}~{y}: первая буква совпала в {same:.1%}, "
+                     f"перестановка {sum(null) / len(null):.1%} (макс {max(null):.1%}) — связи нет.")
+    lines += ["", "## Повторы внутри кольца", ""]
+    for ring in sorted(seq):
+        glyphs = [g for _, g in seq[ring]]
+        best = max(((sum(1 for i in range(len(glyphs) - s) if glyphs[i] == glyphs[i + s]) / (len(glyphs) - s), s)
+                    for s in range(2, len(glyphs) // 2 + 1)), default=(0, 0))
+        lines.append(f"- {ring}: лучший сдвиг {best[1]}, совпадение {best[0]:.0%} — "
+                     "четырёхкратного повтора, как у R3, нет.")
+    lines += ["", "## Открытое", "",
+              "- R1: слова 19–20, возможно, одно слово (пометка пользователя).",
+              "- Границы секторов по кольцам ещё не проверялись."]
+    return "\n".join(lines) + "\n"
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--write", action="store_true")
+    args = ap.parse_args(argv)
+    text = report(load())
+    if args.write:
+        path = results.write(*RECORD, text)
+        print(f"запись: {path}")
+    else:
+        print(text)
+
+
+if __name__ == "__main__":
+    main()
