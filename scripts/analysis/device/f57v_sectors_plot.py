@@ -284,8 +284,8 @@ def text_overlay() -> str:
             x, y = float(row["x"]), float(row["y"])
             a = math.degrees(math.atan2(cy - y, x - cx))
             parts.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="34" fill="#1d4ed8" '
-                         f'font-family="VoynichEVA" text-anchor="middle" '
-                         f'transform="rotate({a + 90:.1f} {x:.0f} {y:.0f})">{row["glyph"]}</text>')
+                         f'font-family="VoynichEVA" text-anchor="middle" dominant-baseline="central" '
+                         f'transform="rotate({90 - a:.1f} {x:.0f} {y:.0f})">{row["glyph"]}</text>')
     # R3 — слоты reader'а
     slots = Path(REPO) / "data" / "external" / "f57v_addressed_tokens.tsv"
     if slots.exists():
@@ -295,8 +295,8 @@ def text_overlay() -> str:
                 a = math.degrees(math.atan2(cy - y, x - cx))
                 g = row["raw"].split(".")[0][:6]
                 parts.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="30" fill="#b45309" '
-                             f'font-family="VoynichEVA" text-anchor="middle" '
-                             f'transform="rotate({a + 90:.1f} {x:.0f} {y:.0f})">{g}</text>')
+                             f'font-family="VoynichEVA" text-anchor="middle" dominant-baseline="central" '
+                             f'transform="rotate({90 - a:.1f} {x:.0f} {y:.0f})">{g}</text>')
     parts.append("</svg>")
     return "".join(parts)
 
