@@ -265,6 +265,42 @@ def overlay() -> str:
     return "".join(parts)
 
 
+
+
+def text_overlay() -> str:
+    """Транскрипция поверх скана шрифтом Войнича — сравнить с рукописью."""
+    import csv
+
+    cx, cy = 1151.0, 955.0
+    if CENTER.exists():
+        row = next(csv.DictReader(open(CENTER, encoding="utf-8"), delimiter="\t"))
+        cx, cy = float(row["x"]), float(row["y"])
+    img = "file://" + str((Path(REPO) / "data" / "external" / "f57v" / "source.jpg").resolve())
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2489">',
+             f'<image href="{img}" width="2000" height="2489"/>']
+    # глифы R1/R2/R4 — координаты кликов
+    with open(POINTS, encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            x, y = float(row["x"]), float(row["y"])
+            a = math.degrees(math.atan2(cy - y, x - cx))
+            parts.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="34" fill="#1d4ed8" '
+                         f'font-family="VoynichEVA" text-anchor="middle" '
+                         f'transform="rotate({a + 90:.1f} {x:.0f} {y:.0f})">{row["glyph"]}</text>')
+    # R3 — слоты reader'а
+    slots = Path(REPO) / "data" / "external" / "f57v_addressed_tokens.tsv"
+    if slots.exists():
+        with open(slots, encoding="utf-8") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                x, y = float(row["cx"]), float(row["cy"])
+                a = math.degrees(math.atan2(cy - y, x - cx))
+                g = row["raw"].split(".")[0][:6]
+                parts.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="30" fill="#b45309" '
+                             f'font-family="VoynichEVA" text-anchor="middle" '
+                             f'transform="rotate({a + 90:.1f} {x:.0f} {y:.0f})">{g}</text>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
 def main(argv: list[str] | None = None) -> None:
     """Собрать обе схемы."""
     ap = argparse.ArgumentParser(description=__doc__)
@@ -275,6 +311,7 @@ def main(argv: list[str] | None = None) -> None:
     POLAR.write_text(polar(by, sl), encoding="utf-8")
     print(f"схемы: {OUT.name}, {POLAR.name}")
     (OUT.parent / "f57v_sectors_overlay.svg").write_text(overlay(), encoding="utf-8")
+    (OUT.parent / "f57v_overlay_text.svg").write_text(text_overlay(), encoding="utf-8")
 
 
 if __name__ == "__main__":
