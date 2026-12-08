@@ -16,7 +16,7 @@ def tokens(raw: str) -> list[str]:
     text = TAG.sub(" ", raw or "")
     text = UNCERTAIN.sub(lambda m: m.group(1), text)
     text = LIGATURE.sub(lambda m: LIGATURE.sub("", m.group(1)), text)
-    return [w.lower() for w in re.split(r"[.,;\s/]+", text.replace("?", " ")) if w]
+    return [w.lower() for w in re.split(r"[^a-z]+", text.replace("?", "")) if w]
 
 
 def counts(raw: str) -> dict[str, int]:
