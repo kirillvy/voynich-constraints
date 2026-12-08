@@ -99,8 +99,8 @@ def report(by: dict[str, list[dict]]) -> str:
                  "прокол циркуля в середине; ниже каждое кольцо подгоняется своей "
                  "окружностью, чтобы проверить, концентричны ли они.")
     lines += ["", "## Кольца", "",
-              "Центр колеса (разметка пользователя): 1151,955; через него R3 "
-              "сходится с reader'ом (616 px при разбросе 6 px по 68 слотам)."]
+              ("Центр колеса (разметка пользователя): 1151,955; через него R3 "
+              "сходится с reader'ом (616 px при разбросе 6 px по 68 слотам).")]
     for ring in sorted(by):
         cx, cy, r = centers[ring]
         ang = [a for a, _ in seq[ring]]
@@ -148,8 +148,18 @@ def report(by: dict[str, list[dict]]) -> str:
                 lines.append(f"- R3: линия старта {a:.1f}°, первый из 68 слотов (reader) 142.5° "
                              f"(разница {abs((a - 142.5 + 180) % 360 - 180):.1f}°).")
         lines.append("")
-        lines.append("Все четыре старта лежат в одном секторе между спицами 124,3° и 213,7°: "
-                     "надписи всех колец начинаются в одной четверти.")
+        sb = sorted(spokes)
+        zone = None
+        for i in range(len(sb)):
+            lo, hi = sb[i], sb[(i + 1) % len(sb)]
+            if lo > hi:
+                lo, hi = hi, lo
+            if all(lo <= a <= hi for a in starts):
+                zone = (lo, hi)
+                break
+        if zone:
+            lines.append(f"Все четыре старта лежат в одной четверти — между спицами "
+                         f"{zone[0]:.1f}° и {zone[1]:.1f}°.")
     lines += ["", "## R3: четыре варианта одной строки", ""]
     slots_path = Path(REPO) / "data" / "external" / "f57v_addressed_tokens.tsv"
     if slots_path.exists():
