@@ -17,6 +17,7 @@ import json
 import pathlib
 
 from scripts import REPO
+from scripts.lib.core import canon
 from scripts.lib.out import corpus
 from scripts.lib.text import syllables as S
 from scripts.mechanisms.generators import syllable_table as ST
@@ -38,7 +39,10 @@ def main(argv=None) -> int:
         stem = "".join(p[:-1])
         by_unit[p[0]][stem] += 1
         end_by_key[stem[-2:]][p[-1]] += 1
+    keys = ("hapax", "length", "h2", "succ", "top10", "within", "boundary")
     data = {
+        "canon": {k: canon.GLYPH[k] for k in keys},
+        "band": {k: list(canon.CORE_BAND[k]) for k in keys},
         "units": units,
         "inner": {f"{a}|{b}": n for (a, b), n in tb.inner.items()},
         "bound": {f"{a}|{b}": n for (a, b), n in tb.bound.items()},

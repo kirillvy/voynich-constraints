@@ -1,11 +1,11 @@
 
-const CANON = {hapax:68.02, length:4.456, h2:2.503, succ:9.699, top10:34.23, within:1.503, boundary:0.174};
-const BAND = {hapax:[67.4,72.4], length:[4.11,4.75], h2:[2.26,2.65], succ:[8.28,10.28], top10:[32.0,39.9], within:[1.4,1.72], boundary:[0.117,0.241]};
+let CANON = {hapax:68.02, length:4.456, h2:2.503, succ:9.699, top10:34.23, within:1.503, boundary:0.174};
+let BAND = {hapax:[67.4,72.4], length:[4.11,4.75], h2:[2.26,2.65], succ:[8.28,10.28], top10:[32.0,39.9], within:[1.4,1.72], boundary:[0.117,0.241]};
 const GLYPH = [["cth","C"],["ckh","K"],["cfh","F"],["cph","P"],["ch","H"],["sh","S"]];
 const glyph = w => GLYPH.reduce((s,[a,b])=>s.split(a).join(b), w);
 let T=null, ROWS={}, PICKCACHE=new WeakMap(), LAST=[];
 function buildRows(){ for(const [src,dst] of [[T.inner,'inner'],[T.bound,'bound']]){ const rows={}; for(const k in src){ const i=k.indexOf('|'); (rows[k.slice(0,i)] ||= {})[k.slice(i+1)]=src[k]; } ROWS[dst]=rows; } }
-fetch('../tables.json').then(r=>r.json()).then(d=>{T=d; buildRows(); const q=new URLSearchParams(location.search); if(q.get('mode')) document.getElementById('mode').value=q.get('mode');
+fetch('../tables.json').then(r=>r.json()).then(d=>{T=d; if(d.canon) CANON=Object.assign(CANON,d.canon); if(d.band) BAND=d.band; buildRows(); const q=new URLSearchParams(location.search); if(q.get('mode')) document.getElementById('mode').value=q.get('mode');
   for(const k of ['count','leak','chains','q','seed']) if(q.get(k)) document.getElementById(k).value=q.get(k); syncMode();
   const pr=new URLSearchParams(location.search).get('preset');
   if(pr){ const el=document.getElementById('p'+pr); if(el){ el.click(); return; } }
