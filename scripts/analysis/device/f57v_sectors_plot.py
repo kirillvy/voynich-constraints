@@ -24,6 +24,7 @@ OUT = Path(REPO) / "results" / "figures" / "f57v_sectors_plot.svg"
 POLAR = Path(REPO) / "results" / "figures" / "f57v_sectors_polar.svg"
 SECT = Path(REPO) / "data" / "annotations" / "f57v_sectors.tsv"  # старты колец
 SPOKES = Path(REPO) / "data" / "annotations" / "f57v_radii.tsv"  # спицы (радиусы)
+CENTER = Path(REPO) / "data" / "annotations" / "f57v_center.tsv"  # центр колеса
 BOUNDS = (213.5, 314.2, 44.7, 128.1)  # запасные: из слотов R3
 W, X0, X1, BAND, TOP = 1500, 60, 1440, 170, 40
 FONT = "'Voynich EVA','VoynichEVA','Voynich Unicode',serif"
@@ -207,8 +208,13 @@ def overlay() -> str:
         cx0, cy0 = mx + aa, my + bb
         centers.append((cx0, cy0))
         rad[ring] = sum(math.dist((cx0, cy0), q) for q in pts) / n
-    cx = sum(c[0] for c in centers) / len(centers)
-    cy = sum(c[1] for c in centers) / len(centers)
+    cx, cy = 1151.0, 955.0
+    if CENTER.exists():
+        with open(CENTER, encoding="utf-8") as fh:
+            row = next(csv.DictReader(fh, delimiter="\t"))
+            cx, cy = float(row["x"]), float(row["y"])
+    for ring, pts in by.items():
+        rad[ring] = sum(math.dist((cx, cy), q) for q in pts) / len(pts)
     rad["R3"] = 616.0
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2489">',
              '<image href="../../data/external/f57v/source.jpg" width="2000" height="2489"/>']
