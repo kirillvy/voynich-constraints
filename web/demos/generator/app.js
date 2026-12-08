@@ -137,7 +137,9 @@ const I18N = {
   ru: {
     title: "Генератор на слогах: слово из таблиц",
     sub: "тот же механизм, что в репозитории; числа и канон считаются в браузере",
-    mechh: "Механизм", mech: "механизм", mchain: "слоговые цепочки", mmorph: "морфология: стем+окончание",
+    howh: "Как работает генератор",
+    how: "<p>Из инвентаря 70 слогов строятся таблицы: <b>начало слова</b> — по последним двум буквам предыдущего слова, <b>переходы</b> — между слогами внутри слова, <b>окончания</b> — по хвосту стема, и <b>длины</b> слов. Генерация — сэмплирование: первый слог из матрицы стыка (или заново, с вероятностью «с нуля»), середина по матрице переходов, конец из таблицы окончаний.</p><p>Режимы: <b>слоговые цепочки</b> — слово целиком из таблиц; <b>морфология</b> — стем + окончание. Правило хвостов добавляет редкие концовки, общие с рукописью. Числа считаются той же линейкой, что в репозитории (metrics.py), поэтому «5 из 7» — попадание в коридор, а не оценка похожести.</p><p>Честная версия — 6 из 7 на 30 000 слов; 7/7 получается на 5 000 слов подбором объёма и ручек: это демонстрация подгонки, а не языковая модель.</p>",
+    tomap: "Карта словаря", mechh: "Механизм", mech: "механизм", mchain: "слоговые цепочки", mmorph: "морфология: стем+окончание",
     words: "слов", leak: "доля «с нуля» (start вместо стыка)", chains: "доля цепочек (остальное — настоящие слова)",
     seed: "seed", q: "правило хвостов q", run: "Сгенерировать", again: "Другой seed", dl: "Скачать текст",
     presets: "пресеты:", sample: "Сэмпл", nums: "Числа", measure: "мера", got: "получено", canon: "канон", delta: "Δ", corridor: "коридор",
@@ -149,7 +151,9 @@ const I18N = {
   en: {
     title: "Syllable generator: a word from tables",
     sub: "the same mechanism as in the repository; numbers and canon are computed in the browser",
-    mechh: "Mechanism", mech: "mechanism", mchain: "syllable chains", mmorph: "morphology: stem+ending",
+    howh: "How the generator works",
+    how: "<p>Seven tables are built from the 70-syllable inventory: <b>word onset</b> from the last two letters of the previous word, <b>transitions</b> between syllables inside a word, <b>endings</b> from the stem tail, and <b>lengths</b>. Generation is sampling: the first syllable from the junction table (or from scratch), the middle from the transition table, the end from the ending table.</p><p>Modes: <b>syllable chains</b> (whole words from tables), <b>morphology</b> (stem + ending). The tail rule adds rare endings shared with the manuscript. Numbers use the same ruler as the repository (metrics.py), so \"5 of 7\" means the corridor, not similarity.</p><p>The honest version is 6 of 7 at 30,000 words; 7/7 appears at 5,000 words by choosing volume and knobs — a demonstration of overfitting, not a language model.</p>",
+    tomap: "Vocabulary map", mechh: "Mechanism", mech: "mechanism", mchain: "syllable chains", mmorph: "morphology: stem+ending",
     words: "words", leak: "share 'from scratch' (start instead of junction)", chains: "share of chains (the rest are real words)",
     seed: "seed", q: "tail rule q", run: "Generate", again: "Another seed", dl: "Download text",
     presets: "presets:", sample: "Sample", nums: "Numbers", measure: "measure", got: "got", canon: "canon", delta: "Δ", corridor: "corridor",
@@ -166,6 +170,10 @@ function applyLang(){
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const v = L()[el.dataset.i18n];
     if (typeof v === 'string') el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const v = L()[el.dataset.i18nHtml];
+    if (typeof v === 'string') el.innerHTML = v;
   });
   document.getElementById('lang').textContent = LANG === 'ru' ? 'EN' : 'RU';
   document.getElementById('lang').onclick = () => {
