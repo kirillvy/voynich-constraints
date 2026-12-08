@@ -146,7 +146,9 @@ def svg(units: list[str], m: np.ndarray, rows: np.ndarray, cols: np.ndarray,
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{size + pad_l + 220}" height="{size + pad_t + 20}" font-family="sans-serif">',
              '<rect width="100%" height="100%" fill="#fff"/>',
              f'<text x="{pad_l}" y="24" font-size="15" font-weight="700">Переходы слогов: строки — слог, столбцы — следующий слог</text>',
-             f'<text x="{pad_l}" y="42" font-size="10" fill="#555">столбцы — по частоте; строки — по главному хвосту; цвет — доля в строке</text>']
+             f'<text x="{pad_l}" y="42" font-size="10" fill="#555">столбцы — по частоте; строки — по главному хвосту; цвет — доля в строке</text>',
+             f'<rect x="{pad_l}" y="52" width="14" height="10" fill="#eeeeee"/><text x="{pad_l + 20}" y="61" font-size="10" fill="#555">0 — переход невозможен</text>',
+             f'<rect x="{pad_l + 200}" y="52" width="14" height="10" fill="#c9c9e0"/><text x="{pad_l + 220}" y="61" font-size="10" fill="#555">1 — переход встретился один раз</text>']
     for j, col in enumerate(cols):
         x = pad_l + j * cell
         parts.append(f'<text x="{x + 3}" y="{pad_t - 4}" font-size="12" transform="rotate(-70 {x + 3},{pad_t - 4})">{units[col]}</text>')
@@ -155,9 +157,14 @@ def svg(units: list[str], m: np.ndarray, rows: np.ndarray, cols: np.ndarray,
         parts.append(f'<text x="{pad_l - 10}" y="{y + 13}" font-size="12" text-anchor="end">{units[row]}</text>')
         parts.append(f'<rect x="{pad_l - 14}" y="{y}" width="6" height="{cell}" fill="{color(labels[row] / max(1, labels.max()) * 0.9 + 0.1)}"/>')
         for j, col in enumerate(cols):
-            v = p[row, col]
-            if v > 0:
-                parts.append(f'<rect x="{pad_l + j * cell}" y="{y}" width="{cell}" height="{cell}" fill="{color(v)}"/>')
+            cnt = m[row, col]
+            if cnt == 0:
+                fill = "#eeeeee"
+            elif cnt == 1:
+                fill = "#c9c9e0"
+            else:
+                fill = color(p[row, col])
+            parts.append(f'<rect x="{pad_l + j * cell}" y="{y}" width="{cell}" height="{cell}" fill="{fill}"/>')
 
     parts.append("</svg>")
     path.write_text("\n".join(parts), encoding="utf-8")
