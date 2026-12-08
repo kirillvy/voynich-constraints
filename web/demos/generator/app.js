@@ -180,6 +180,9 @@ function applyLang(){
     if (typeof v === 'string') el.innerHTML = v;
   });
   document.getElementById('lang').textContent = LANG === 'ru' ? 'EN' : 'RU';
+  const lng = document.getElementById('lang');
+  const tmap = document.getElementById('tomap');
+  if (tmap) tmap.href = LANG === 'ru' ? '../../?lang=ru' : '../../';
   document.getElementById('lang').onclick = () => {
     LANG = LANG === 'ru' ? 'en' : 'ru';
     const u = new URL(location); u.searchParams.set('lang', LANG); history.replaceState(null,'',u);
