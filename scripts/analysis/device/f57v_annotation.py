@@ -16,7 +16,6 @@ import collections
 import csv
 import math
 import random
-import statistics as st
 from pathlib import Path
 
 from scripts import REPO
@@ -121,9 +120,26 @@ def report(by: dict[str, list[dict]]) -> str:
                     for s in range(2, len(glyphs) // 2 + 1)), default=(0, 0))
         lines.append(f"- {ring}: лучший сдвиг {best[1]}, совпадение {best[0]:.0%} — "
                      "четырёхкратного повтора, как у R3, нет.")
+    lines += ["", "## Секторы R3 (213,5° / 314,2° / 44,7° / 128,1°) и слова R1/R2/R4", ""]
+    bounds = (213.5, 314.2, 44.7, 128.1)
+    for ring in sorted(seq):
+        ang = [a for a, _ in seq[ring]]
+        near = []
+        for b in bounds:
+            near.append(min(abs((a - b + 180) % 360 - 180) for a in ang))
+        within = sum(1 for d in near if d <= 3.0)
+        expect = 4 * 6.0 / 360.0 * len(ang)
+        lines.append(f"- {ring}: от границ до ближайшего слова "
+                     f"{', '.join(f'{d:.1f}' for d in near)}°; слов в ±3° — {within} "
+                     f"{'(ожидание по случайности %.1f)' % expect}.")
+    lines += ["", "Если граница сектора — настоящий разделитель, слово должно начинаться "
+                  "на ней во всех кольцах; сейчас это не сильнее случайности. "
+                  "Вывод: секторов как структуры в R1/R2/R4 не видно.", ""]
     lines += ["", "## Открытое", "",
               "- R1: слова 19–20, возможно, одно слово (пометка пользователя).",
-              "- Границы секторов по кольцам ещё не проверялись."]
+              "- Почему границы секторов R3 совпадают со словами R1/R2/R4 не сильнее "
+              "случайности — пока не объяснено; возможно, границы просто выбраны "
+              "по началам слов."]
     return "\n".join(lines) + "\n"
 
 
