@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" font-family="Georgia,serif">
 <rect width="1240" height="920" fill="#fff"/>
-<path d="M 620 460 L 434 323 A 231 231 0 0 1 484 647 Z" fill="#f4f4f4" stroke="none"/>
-<path d="M 620 460 L 806 596 A 231 231 0 0 1 757 274 Z" fill="#f4f4f4" stroke="none"/>
-<line x1="620" y1="460" x2="757" y2="274" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="620" y1="460" x2="434" y2="323" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<path d="M 620 460 L 433 324 A 231 231 0 0 1 484 647 Z" fill="#f4f4f4" stroke="none"/>
+<path d="M 620 460 L 807 596 A 231 231 0 0 1 756 273 Z" fill="#f4f4f4" stroke="none"/>
+<line x1="620" y1="460" x2="756" y2="273" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="620" y1="460" x2="433" y2="324" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
 <line x1="620" y1="460" x2="484" y2="647" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="620" y1="460" x2="806" y2="596" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="620" y1="460" x2="807" y2="596" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
 <line x1="440" y1="540" x2="430" y2="544" stroke="#1b7f3b" stroke-width="2.4"/>
 <line x1="401" y1="591" x2="392" y2="597" stroke="#1b7f3b" stroke-width="2.4"/>
 <line x1="344" y1="646" x2="335" y2="653" stroke="#1b7f3b" stroke-width="2.4"/>
@@ -394,8 +394,8 @@
 <text x="1034" y="523" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-261 1034 523)">s</text>
 <line x1="1018" y1="479" x2="1029" y2="479" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="1038" y="480" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-267 1038 480)">yty</text>
-<text x="761" y="269" font-size="12" fill="#c0392b">54°</text>
-<text x="429" y="319" font-size="12" fill="#c0392b">144°</text>
+<text x="760" y="268" font-size="12" fill="#c0392b">54°</text>
+<text x="428" y="320" font-size="12" fill="#c0392b">144°</text>
 <text x="480" y="652" font-size="12" fill="#c0392b">234°</text>
 <text x="812" y="600" font-size="12" fill="#c0392b">324°</text>
 </svg>
