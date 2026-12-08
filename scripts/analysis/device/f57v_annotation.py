@@ -148,6 +148,21 @@ def report(by: dict[str, list[dict]]) -> str:
         lines.append("")
         lines.append("Все четыре старта лежат в одном секторе между спицами 124,3° и 213,7°: "
                      "надписи всех колец начинаются в одной четверти.")
+    lines += ["", "## R3: четыре варианта одной строки", ""]
+    slots_path = Path(REPO) / "data" / "external" / "f57v_addressed_tokens.tsv"
+    if slots_path.exists():
+        cyc: dict[int, dict[int, str]] = collections.defaultdict(dict)
+        with open(slots_path, encoding="utf-8") as fh:
+            for row in csv.DictReader(fh, delimiter="\t"):
+                cyc[int(row["cycle"])][int(row["slot"])] = row["raw"]
+        names = sorted(cyc)
+        diff = [sl for sl in sorted({sl for c in cyc.values() for sl in c})
+                if len({cyc[c].get(sl) for c in names}) > 1]
+        lines.append(f"- 17 слотов × 4 цикла; различаются только слоты {diff}: "
+                     + "; ".join(f"{sl}: " + ", ".join(cyc[c].get(sl, "?") for c in names)
+                                for sl in diff) + ".")
+        lines.append("- Это таблица из четырёх почти одинаковых строк: две позиции "
+                     "меняются (d/j и f/p), остальные совпадают.")
     lines += ["", "## Открытое", "",
               "- R1: слова 19–20, возможно, одно слово (пометка пользователя).",
               ("- Спицы делят круг на четверти, но текст каждого кольца начинается "
