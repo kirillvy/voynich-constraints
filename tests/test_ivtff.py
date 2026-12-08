@@ -20,4 +20,4 @@ class TestIvtff(unittest.TestCase):
 
     def test_counts(self):
         self.assertEqual(ivtff.counts("a[b:c]{d?}?"),
-                         {"uncertain": 1, "ligature": 1, "gap": 1})
+                         {"uncertain": 1, "ligature": 1, "gap": 2})

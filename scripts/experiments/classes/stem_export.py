@@ -52,7 +52,7 @@ def main() -> int:
         top = ",".join(f"{k}:{v}" for k, v in sections[st].most_common(3))
         syl = len(parts(st, units) or [])
         rows.append(f"{st}\t{n}\t{len(ends[st])}\t{st[-2:]}\t{syl}\t{b}\t{t}\t{top}")
-    path = pathlib.Path(REPO) / "results/device/allomorph/stems.tsv"
+    path = pathlib.Path(REPO).joinpath("results", "device", "allomorph", "stems.tsv")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")
     print(f"стемов {len(stems)} → {path.relative_to(REPO)}")

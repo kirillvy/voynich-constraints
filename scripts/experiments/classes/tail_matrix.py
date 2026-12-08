@@ -231,7 +231,7 @@ def main(argv=None) -> int:
 матрица алломорфов описывает окончания, а не порождает новые слова.
 """
     results.write(results.DEVICE, "tail_matrix.md", record)
-    print("запись:", "results/device/tail_matrix.md")
+    print("запись:", results.path(results.DEVICE, "tail_matrix.md"))
     return 0
 
 

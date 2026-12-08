@@ -21,7 +21,7 @@ import pathlib
 from scripts.lib.out import corpus
 from scripts.lib.text import syllables as S
 
-OUT = pathlib.Path("results/device/allomorph")
+OUT = pathlib.Path("results").joinpath("device", "allomorph")
 
 
 def decompose(w, units):

@@ -48,7 +48,7 @@ def main() -> int:
         ends = ",".join(f"{k}:{v}" for k, v in end[b].most_common(5))
         ex = ",".join(f"{k}×{v}" for k, v in cnt.most_common(5))
         rows.append(f"{b}\t{tok}\t{len(cnt)}\t{pres}\t{ends}\t{ex}")
-    path = pathlib.Path(REPO) / "results/device/allomorph/bodies.tsv"
+    path = pathlib.Path(REPO).joinpath("results", "device", "allomorph", "bodies.tsv")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(rows) + "\n", encoding="utf-8")
     print(f"тел {len(body)} → {path.relative_to(REPO)}")

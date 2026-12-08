@@ -11,12 +11,13 @@ import pathlib
 
 import numpy as np
 
+DEV = pathlib.Path("results").joinpath("device", "allomorph")
 TABLES = {
-    "one": ("results/device/allomorph/class_x_tail_wide.tsv", "однобуквенные хвосты"),
-    "two": ("results/device/allomorph/class_x_tail2_wide.tsv", "двухбуквенные хвосты"),
-    "all": ("results/device/allomorph/class_x_tail_all_wide.tsv", "хвосты 1–2 буквы"),
+    "one": (DEV / "class_x_tail_wide.tsv", "однобуквенные хвосты"),
+    "two": (DEV / "class_x_tail2_wide.tsv", "двухбуквенные хвосты"),
+    "all": (DEV / "class_x_tail_all_wide.tsv", "хвосты 1–2 буквы"),
 }
-OUT = pathlib.Path("results/figures")
+OUT = pathlib.Path("results").joinpath("figures")
 PALETTE = ["#f7f7fa", "#e6e6f0", "#cfcfe3", "#b3b3d4", "#9292c2", "#6f6fae", "#4b4b97", "#2a2a7d", "#0b0b5e"]
 
 
