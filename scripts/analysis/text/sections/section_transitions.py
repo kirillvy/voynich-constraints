@@ -21,7 +21,7 @@ from scripts.lib.core import metrics as C
 from scripts.lib.core.target import to_glyphs
 from scripts.lib.out import corpus, device
 from scripts.lib.out import results as R
-from scripts.lib.text.regexes import PUNCT, TAGS
+from scripts.lib.text import ivtff
 
 SEEDS = (1, 2)
 BEST = {"c": 200, "eps": 0.10, "share": 0.35}
@@ -36,8 +36,7 @@ def lines_by_section():
             d = json.loads(line)
             if d.get("line_type") != "paragraph":
                 continue
-            raw = TAGS.sub(" ", d.get("text_clean") or "")
-            toks = [to_glyphs(w.strip().lower()) for w in re.split(PUNCT, raw)]
+            toks = [to_glyphs(w) for w in ivtff.tokens(d.get("text_raw") or "")]
             toks = [w for w in toks if w and re.fullmatch(r"[a-z]+", w)]
             if toks:
                 out[d.get("section") or "?"].append(toks)

@@ -20,6 +20,7 @@ import re
 
 from scripts.lib.out import corpora, corpus
 from scripts.lib.out import results as R
+from scripts.lib.text import ivtff
 from scripts.lib.text.regexes import BRACKETS, NOT_LETTER_DOT, TAGS
 
 
@@ -41,7 +42,7 @@ def manuscript_paragraphs(section: str = "herbal") -> list[list[str]]:
         lt = r.get("locus_type", "")
         if not lt or lt[0] not in "@+":
             continue
-        line = clean(r.get("text_clean") or "")
+        line = " ".join(ivtff.tokens(r.get("text_raw") or ""))
         if len(line) < 2:
             continue
         paras[(r["page_id"], lt[1:])].append(line)
