@@ -7,15 +7,15 @@
 import re
 
 TAG = re.compile(r"<[^>]*>")
-UNCERTAIN = re.compile(r"\[([a-z]+):([a-z]+)\]")
+UNCERTAIN = re.compile(r"\[([a-z]*):([a-z]+)\]")
 LIGATURE = re.compile(r"\{([^}]*)\}")
 
 
 def tokens(raw: str) -> list[str]:
     """Слова строки `text_raw` с учётом IVTFF-разметки."""
     text = TAG.sub(" ", raw or "")
-    text = UNCERTAIN.sub(lambda m: m.group(1), text)
-    text = LIGATURE.sub(lambda m: LIGATURE.sub("", m.group(1)), text)
+    text = UNCERTAIN.sub(lambda m: m.group(1) or m.group(2), text)
+    text = LIGATURE.sub(lambda m: re.sub(r"[^a-z]", "", m.group(1)), text)
     return [w.lower() for w in re.split(r"[^a-z]+", text.replace("?", "")) if w]
 
 

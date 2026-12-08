@@ -14,7 +14,7 @@ from scripts.lib.out import corpus
 import collections
 import json
 
-from scripts.lib.text.regexes import SPACES, TAGS  # именованные регулярки
+from scripts.lib.text import ivtff
 
 PHARMA = ["f88r", "f88v", "f89r1", "f89r2", "f89v1", "f89v2",
           "f99r", "f99v", "f100r", "f100v", "f101r", "f101v",
@@ -26,7 +26,7 @@ def main():
     for line in open(corpus.path(corpus.EVA_LINES), encoding="utf-8"):
         r = json.loads(line)
         if r["page_id"] in PHARMA:
-            t = TAGS.sub(" ", r.get("text_clean") or "").strip()
+            t = "/".join(ivtff.tokens(r.get("text_raw") or ""))
             recs[r["page_id"]].append((r["line_index"], r["line_type"], t))
 
     out = ["page\trow\torder\tline_id\tlabel\tkind\tconf"]
@@ -50,7 +50,7 @@ def main():
         for gi, g in enumerate(groups, 1):
             for oi, (idx, txt) in enumerate(g):
                 kind = "jar" if oi == 0 else "object"
-                clean = SPACES.sub("", txt).replace(".", "/").replace(",", "/")
+                clean = txt
                 out.append(f"{page}\t{gi}\t{oi+1}\t{page}:{idx}\t{clean}\t{kind}\t{conf}")
     open(corpus.path(corpus.LABELS), "w", encoding="utf-8").write("\n".join(out) + "\n")
 
