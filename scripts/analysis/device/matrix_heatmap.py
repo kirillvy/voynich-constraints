@@ -112,8 +112,9 @@ def corner_order(m: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, int
     """
     n = len(m)
     cols = np.argsort(-m.sum(axis=0))
-    # строка поднимается наверх, если её переходы идут в самые горячие столбцы
-    rows = np.argsort(-m[:, cols[:10]].sum(axis=1))
+    # строки группируются по главному хвосту, внутри — по массе
+    hot = np.array([int(cols.tolist().index(i)) for i in np.argmax(m[:, cols], axis=1)])
+    rows = np.lexsort((-m.sum(axis=1), hot))
     labels = np.array([0] * n)
     return rows, cols, labels, 1
 
@@ -139,7 +140,7 @@ def svg(units: list[str], m: np.ndarray, rows: np.ndarray, cols: np.ndarray,
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{size + pad_l + 220}" height="{size + pad_t + 20}" font-family="sans-serif">',
              '<rect width="100%" height="100%" fill="#fff"/>',
              f'<text x="{pad_l}" y="24" font-size="15" font-weight="700">Переходы слогов: строки — слог, столбцы — следующий слог</text>',
-             f'<text x="{pad_l}" y="42" font-size="10" fill="#555">столбцы — по частоте; строки — по массе в горячих столбцах; цвет — доля в строке</text>']
+             f'<text x="{pad_l}" y="42" font-size="10" fill="#555">столбцы — по частоте; строки — по главному хвосту; цвет — доля в строке</text>']
     for j, col in enumerate(cols):
         x = pad_l + j * cell
         parts.append(f'<text x="{x + 3}" y="{pad_t - 4}" font-size="12" transform="rotate(-70 {x + 3},{pad_t - 4})">{units[col]}</text>')
