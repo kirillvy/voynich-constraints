@@ -1,181 +1,181 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" font-family="Georgia,serif">
 <rect width="1240" height="920" fill="#fff"/>
-<path d="M 620 460 L 433 324 A 231 231 0 0 1 484 647 Z" fill="#f4f4f4" stroke="none"/>
-<path d="M 620 460 L 807 596 A 231 231 0 0 1 756 273 Z" fill="#f4f4f4" stroke="none"/>
-<line x1="620" y1="460" x2="756" y2="273" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="620" y1="460" x2="433" y2="324" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="620" y1="460" x2="484" y2="647" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="620" y1="460" x2="807" y2="596" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="440" y1="540" x2="430" y2="544" stroke="#1b7f3b" stroke-width="2.4"/>
-<line x1="401" y1="591" x2="392" y2="597" stroke="#1b7f3b" stroke-width="2.4"/>
-<line x1="344" y1="646" x2="335" y2="653" stroke="#1b7f3b" stroke-width="2.4"/>
-<line x1="300" y1="698" x2="291" y2="705" stroke="#1b7f3b" stroke-width="2.4"/>
+<path d="M 620 460 L 484 273 A 231 231 0 0 1 433 596 Z" fill="#f4f4f4" stroke="none"/>
+<path d="M 620 460 L 756 647 A 231 231 0 0 1 807 324 Z" fill="#f4f4f4" stroke="none"/>
+<line x1="620" y1="460" x2="807" y2="324" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="620" y1="460" x2="484" y2="273" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="620" y1="460" x2="433" y2="596" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="620" y1="460" x2="756" y2="647" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="440" y1="380" x2="430" y2="376" stroke="#1b7f3b" stroke-width="2.4"/>
+<line x1="397" y1="326" x2="388" y2="321" stroke="#1b7f3b" stroke-width="2.4"/>
+<line x1="347" y1="276" x2="338" y2="270" stroke="#1b7f3b" stroke-width="2.4"/>
+<line x1="297" y1="219" x2="288" y2="212" stroke="#1b7f3b" stroke-width="2.4"/>
 <circle cx="620" cy="460" r="202" fill="none" stroke="#bbb"/>
 <text x="412" y="464" font-size="11" fill="#666" text-anchor="end">R1</text>
-<circle cx="620" cy="460" r="261" fill="none" stroke="#bbb"/>
-<text x="353" y="464" font-size="11" fill="#666" text-anchor="end">R2</text>
-<circle cx="620" cy="460" r="339" fill="none" stroke="#bbb"/>
-<text x="275" y="464" font-size="11" fill="#666" text-anchor="end">R3</text>
-<circle cx="620" cy="460" r="404" fill="none" stroke="#bbb"/>
-<text x="210" y="464" font-size="11" fill="#666" text-anchor="end">R4</text>
-<line x1="953" y1="435" x2="962" y2="434" stroke="#8a4b00"/>
-<text x="970" y="434" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(86 970 434)">f</text>
-<line x1="950" y1="409" x2="959" y2="407" stroke="#8a4b00"/>
-<text x="967" y="406" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(81 967 406)">m</text>
-<line x1="946" y1="384" x2="954" y2="382" stroke="#8a4b00"/>
-<text x="962" y="380" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(77 962 380)">k</text>
-<line x1="937" y1="355" x2="946" y2="352" stroke="#8a4b00"/>
-<text x="953" y="350" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(72 953 350)">x</text>
-<line x1="926" y1="325" x2="934" y2="322" stroke="#8a4b00"/>
-<text x="941" y="318" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(66 941 318)">v</text>
-<line x1="914" y1="301" x2="922" y2="297" stroke="#8a4b00"/>
-<text x="929" y="293" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(62 929 293)">r</text>
-<line x1="901" y1="278" x2="908" y2="274" stroke="#8a4b00"/>
-<text x="915" y="269" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(57 915 269)">d</text>
-<line x1="884" y1="255" x2="891" y2="249" stroke="#8a4b00"/>
-<text x="897" y="244" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(52 897 244)">l</text>
-<line x1="864" y1="232" x2="871" y2="226" stroke="#8a4b00"/>
-<text x="876" y="220" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(47 876 220)">o</text>
-<line x1="841" y1="209" x2="847" y2="203" stroke="#8a4b00"/>
-<text x="852" y="197" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(41 852 197)">@172;</text>
-<line x1="815" y1="188" x2="820" y2="181" stroke="#8a4b00"/>
-<text x="825" y="175" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(36 825 175)">I</text>
-<line x1="785" y1="169" x2="790" y2="162" stroke="#8a4b00"/>
-<text x="793" y="155" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(30 793 155)">y</text>
-<line x1="750" y1="152" x2="754" y2="144" stroke="#8a4b00"/>
-<text x="757" y="137" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(23 757 137)">@171;</text>
-<line x1="715" y1="139" x2="717" y2="131" stroke="#8a4b00"/>
-<text x="720" y="124" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(16 720 124)">@170;</text>
-<line x1="680" y1="131" x2="681" y2="122" stroke="#8a4b00"/>
-<text x="683" y="115" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(10 683 115)">r</text>
-<line x1="643" y1="126" x2="643" y2="118" stroke="#8a4b00"/>
-<text x="644" y="110" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(4 644 110)">t</text>
-<line x1="594" y1="127" x2="594" y2="118" stroke="#8a4b00"/>
-<text x="593" y="110" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-4 593 110)">@169;</text>
-<line x1="560" y1="131" x2="558" y2="122" stroke="#8a4b00"/>
-<text x="557" y="115" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-10 557 115)">f</text>
-<line x1="532" y1="137" x2="529" y2="129" stroke="#8a4b00"/>
-<text x="527" y="122" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-15 527 122)">m</text>
-<line x1="506" y1="146" x2="503" y2="137" stroke="#8a4b00"/>
-<text x="500" y="130" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-20 500 130)">k</text>
-<line x1="478" y1="157" x2="474" y2="149" stroke="#8a4b00"/>
-<text x="471" y="142" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-25 471 142)">x</text>
-<line x1="450" y1="172" x2="445" y2="165" stroke="#8a4b00"/>
-<text x="441" y="158" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-31 441 158)">v</text>
-<line x1="423" y1="190" x2="418" y2="183" stroke="#8a4b00"/>
-<text x="413" y="176" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-36 413 176)">r</text>
-<line x1="398" y1="210" x2="392" y2="204" stroke="#8a4b00"/>
-<text x="387" y="198" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-42 387 198)">[d:j]</text>
-<line x1="375" y1="232" x2="369" y2="226" stroke="#8a4b00"/>
-<text x="363" y="221" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-47 363 221)">l</text>
-<line x1="355" y1="256" x2="348" y2="251" stroke="#8a4b00"/>
-<text x="342" y="246" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-52 342 246)">o</text>
-<line x1="329" y1="296" x2="321" y2="292" stroke="#8a4b00"/>
-<text x="314" y="288" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-61 314 288)">@172;</text>
-<line x1="314" y1="326" x2="306" y2="323" stroke="#8a4b00"/>
-<text x="298" y="320" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-66 298 320)">c</text>
-<line x1="304" y1="352" x2="295" y2="349" stroke="#8a4b00"/>
-<text x="288" y="346" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-71 288 346)">y</text>
-<line x1="296" y1="379" x2="287" y2="377" stroke="#8a4b00"/>
-<text x="280" y="375" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-76 280 375)">@171;</text>
-<line x1="289" y1="412" x2="280" y2="410" stroke="#8a4b00"/>
-<text x="273" y="409" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-82 273 409)">@170;</text>
-<line x1="286" y1="447" x2="277" y2="446" stroke="#8a4b00"/>
-<text x="269" y="446" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-88 269 446)">r</text>
-<line x1="287" y1="485" x2="278" y2="486" stroke="#8a4b00"/>
-<text x="270" y="486" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-94 270 486)">t</text>
-<line x1="291" y1="522" x2="283" y2="523" stroke="#8a4b00"/>
-<text x="275" y="525" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-101 275 525)">@169;</text>
-<line x1="299" y1="554" x2="291" y2="557" stroke="#8a4b00"/>
-<text x="283" y="559" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-106 283 559)">p</text>
-<line x1="309" y1="582" x2="300" y2="585" stroke="#8a4b00"/>
-<text x="293" y="588" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-111 293 588)">m</text>
-<line x1="319" y1="606" x2="311" y2="610" stroke="#8a4b00"/>
-<text x="304" y="613" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-116 304 613)">k</text>
-<line x1="331" y1="629" x2="324" y2="633" stroke="#8a4b00"/>
-<text x="317" y="637" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-120 317 637)">x</text>
-<line x1="345" y1="650" x2="337" y2="655" stroke="#8a4b00"/>
-<text x="331" y="659" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-125 331 659)">v</text>
-<line x1="360" y1="670" x2="353" y2="676" stroke="#8a4b00"/>
-<text x="347" y="681" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-129 347 681)">r</text>
-<line x1="376" y1="689" x2="370" y2="695" stroke="#8a4b00"/>
-<text x="364" y="700" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-133 364 700)">d</text>
-<line x1="391" y1="703" x2="385" y2="710" stroke="#8a4b00"/>
-<text x="379" y="715" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-137 379 715)">l</text>
-<line x1="404" y1="715" x2="398" y2="722" stroke="#8a4b00"/>
-<text x="394" y="728" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-140 394 728)">o</text>
-<line x1="424" y1="731" x2="419" y2="738" stroke="#8a4b00"/>
-<text x="414" y="744" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-144 414 744)">@172;</text>
-<line x1="450" y1="748" x2="445" y2="755" stroke="#8a4b00"/>
-<text x="441" y="762" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-149 441 762)">c</text>
-<line x1="476" y1="762" x2="472" y2="770" stroke="#8a4b00"/>
-<text x="468" y="776" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-154 468 776)">y</text>
-<line x1="502" y1="773" x2="499" y2="781" stroke="#8a4b00"/>
-<text x="496" y="788" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-159 496 788)">@171;</text>
-<line x1="528" y1="782" x2="526" y2="790" stroke="#8a4b00"/>
-<text x="524" y="797" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-164 524 797)">@170;</text>
-<line x1="556" y1="788" x2="554" y2="797" stroke="#8a4b00"/>
-<text x="552" y="804" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-169 552 804)">r</text>
-<line x1="583" y1="792" x2="582" y2="801" stroke="#8a4b00"/>
-<text x="581" y="809" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-174 581 809)">t</text>
-<line x1="613" y1="794" x2="613" y2="803" stroke="#8a4b00"/>
-<text x="613" y="811" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-179 613 811)">@169;</text>
-<line x1="645" y1="793" x2="646" y2="802" stroke="#8a4b00"/>
-<text x="646" y="810" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-184 646 810)">p</text>
-<line x1="673" y1="790" x2="675" y2="799" stroke="#8a4b00"/>
-<text x="676" y="806" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-189 676 806)">m</text>
-<line x1="701" y1="784" x2="703" y2="793" stroke="#8a4b00"/>
-<text x="705" y="800" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-194 705 800)">k</text>
-<line x1="730" y1="776" x2="733" y2="784" stroke="#8a4b00"/>
-<text x="735" y="791" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-199 735 791)">x</text>
-<line x1="757" y1="765" x2="761" y2="773" stroke="#8a4b00"/>
-<text x="764" y="780" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-204 764 780)">v</text>
-<line x1="780" y1="754" x2="784" y2="762" stroke="#8a4b00"/>
-<text x="787" y="768" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-208 787 768)">r</text>
-<line x1="802" y1="740" x2="807" y2="748" stroke="#8a4b00"/>
-<text x="811" y="754" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-213 811 754)">d</text>
-<line x1="825" y1="724" x2="830" y2="731" stroke="#8a4b00"/>
-<text x="835" y="737" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-218 835 737)">l</text>
-<line x1="847" y1="705" x2="853" y2="712" stroke="#8a4b00"/>
-<text x="858" y="717" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-223 858 717)">o</text>
-<line x1="868" y1="684" x2="875" y2="690" stroke="#8a4b00"/>
-<text x="880" y="695" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-228 880 695)">@172;</text>
-<line x1="887" y1="661" x2="894" y2="667" stroke="#8a4b00"/>
-<text x="900" y="671" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-233 900 671)">c</text>
-<line x1="905" y1="636" x2="912" y2="640" stroke="#8a4b00"/>
-<text x="919" y="644" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-238 919 644)">y</text>
-<line x1="924" y1="600" x2="932" y2="604" stroke="#8a4b00"/>
-<text x="939" y="607" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-245 939 607)">@171;</text>
-<line x1="939" y1="559" x2="948" y2="561" stroke="#8a4b00"/>
-<text x="955" y="564" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-253 955 564)">@170;</text>
-<line x1="948" y1="527" x2="956" y2="529" stroke="#8a4b00"/>
-<text x="964" y="531" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-258 964 531)">r</text>
-<line x1="952" y1="498" x2="961" y2="499" stroke="#8a4b00"/>
-<text x="969" y="500" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-264 969 500)">t</text>
-<line x1="954" y1="466" x2="963" y2="467" stroke="#8a4b00"/>
-<text x="971" y="467" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-269 971 467)">@169;</text>
-<line x1="814" y1="432" x2="825" y2="430" stroke="#1f77b4" stroke-width="1.2"/>
+<circle cx="620" cy="460" r="265" fill="none" stroke="#bbb"/>
+<text x="349" y="464" font-size="11" fill="#666" text-anchor="end">R2</text>
+<circle cx="620" cy="460" r="335" fill="none" stroke="#bbb"/>
+<text x="279" y="464" font-size="11" fill="#666" text-anchor="end">R3</text>
+<circle cx="620" cy="460" r="409" fill="none" stroke="#bbb"/>
+<text x="205" y="464" font-size="11" fill="#666" text-anchor="end">R4</text>
+<line x1="949" y1="435" x2="958" y2="435" stroke="#8a4b00"/>
+<text x="966" y="434" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(86 966 434)">f</text>
+<line x1="946" y1="409" x2="955" y2="408" stroke="#8a4b00"/>
+<text x="963" y="407" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(81 963 407)">m</text>
+<line x1="942" y1="385" x2="950" y2="383" stroke="#8a4b00"/>
+<text x="958" y="381" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(77 958 381)">k</text>
+<line x1="933" y1="356" x2="942" y2="354" stroke="#8a4b00"/>
+<text x="949" y="351" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(72 949 351)">x</text>
+<line x1="922" y1="327" x2="930" y2="323" stroke="#8a4b00"/>
+<text x="937" y="320" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(66 937 320)">v</text>
+<line x1="910" y1="303" x2="918" y2="299" stroke="#8a4b00"/>
+<text x="925" y="295" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(62 925 295)">r</text>
+<line x1="897" y1="281" x2="905" y2="276" stroke="#8a4b00"/>
+<text x="911" y="272" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(57 911 272)">d</text>
+<line x1="881" y1="257" x2="887" y2="252" stroke="#8a4b00"/>
+<text x="894" y="247" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(52 894 247)">l</text>
+<line x1="861" y1="234" x2="867" y2="228" stroke="#8a4b00"/>
+<text x="873" y="223" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(47 873 223)">o</text>
+<line x1="838" y1="212" x2="844" y2="206" stroke="#8a4b00"/>
+<text x="849" y="200" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(41 849 200)">@172;</text>
+<line x1="813" y1="192" x2="818" y2="185" stroke="#8a4b00"/>
+<text x="822" y="178" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(36 822 178)">I</text>
+<line x1="783" y1="173" x2="787" y2="165" stroke="#8a4b00"/>
+<text x="791" y="159" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(30 791 159)">y</text>
+<line x1="748" y1="156" x2="752" y2="148" stroke="#8a4b00"/>
+<text x="755" y="141" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(23 755 141)">@171;</text>
+<line x1="714" y1="143" x2="716" y2="135" stroke="#8a4b00"/>
+<text x="718" y="128" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(16 718 128)">@170;</text>
+<line x1="679" y1="135" x2="681" y2="126" stroke="#8a4b00"/>
+<text x="682" y="119" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(10 682 119)">r</text>
+<line x1="642" y1="131" x2="643" y2="122" stroke="#8a4b00"/>
+<text x="644" y="114" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(4 644 114)">t</text>
+<line x1="595" y1="131" x2="594" y2="122" stroke="#8a4b00"/>
+<text x="593" y="114" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-4 593 114)">@169;</text>
+<line x1="560" y1="135" x2="559" y2="127" stroke="#8a4b00"/>
+<text x="557" y="119" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-10 557 119)">f</text>
+<line x1="533" y1="142" x2="531" y2="133" stroke="#8a4b00"/>
+<text x="529" y="126" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-15 529 126)">m</text>
+<line x1="507" y1="150" x2="504" y2="141" stroke="#8a4b00"/>
+<text x="501" y="134" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-20 501 134)">k</text>
+<line x1="480" y1="161" x2="476" y2="153" stroke="#8a4b00"/>
+<text x="473" y="146" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-25 473 146)">x</text>
+<line x1="452" y1="176" x2="447" y2="168" stroke="#8a4b00"/>
+<text x="444" y="162" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-31 444 162)">v</text>
+<line x1="425" y1="193" x2="420" y2="186" stroke="#8a4b00"/>
+<text x="416" y="180" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-36 416 180)">r</text>
+<line x1="400" y1="213" x2="395" y2="207" stroke="#8a4b00"/>
+<text x="389" y="201" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-42 389 201)">[d:j]</text>
+<line x1="378" y1="235" x2="372" y2="229" stroke="#8a4b00"/>
+<text x="366" y="224" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-47 366 224)">l</text>
+<line x1="358" y1="259" x2="351" y2="254" stroke="#8a4b00"/>
+<text x="345" y="249" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-52 345 249)">o</text>
+<line x1="332" y1="298" x2="325" y2="294" stroke="#8a4b00"/>
+<text x="318" y="290" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-61 318 290)">@172;</text>
+<line x1="317" y1="328" x2="309" y2="324" stroke="#8a4b00"/>
+<text x="302" y="321" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-66 302 321)">c</text>
+<line x1="308" y1="353" x2="299" y2="350" stroke="#8a4b00"/>
+<text x="292" y="348" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-71 292 348)">y</text>
+<line x1="300" y1="380" x2="291" y2="378" stroke="#8a4b00"/>
+<text x="284" y="376" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-76 284 376)">@171;</text>
+<line x1="293" y1="412" x2="285" y2="411" stroke="#8a4b00"/>
+<text x="277" y="410" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-82 277 410)">@170;</text>
+<line x1="290" y1="447" x2="281" y2="446" stroke="#8a4b00"/>
+<text x="274" y="446" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-88 274 446)">r</text>
+<line x1="291" y1="485" x2="282" y2="485" stroke="#8a4b00"/>
+<text x="274" y="486" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-94 274 486)">t</text>
+<line x1="295" y1="521" x2="287" y2="522" stroke="#8a4b00"/>
+<text x="279" y="524" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-101 279 524)">@169;</text>
+<line x1="303" y1="553" x2="295" y2="556" stroke="#8a4b00"/>
+<text x="287" y="558" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-106 287 558)">p</text>
+<line x1="313" y1="580" x2="304" y2="584" stroke="#8a4b00"/>
+<text x="297" y="586" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-111 297 586)">m</text>
+<line x1="323" y1="604" x2="315" y2="608" stroke="#8a4b00"/>
+<text x="308" y="611" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-116 308 611)">k</text>
+<line x1="335" y1="627" x2="327" y2="631" stroke="#8a4b00"/>
+<text x="321" y="635" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-120 321 635)">x</text>
+<line x1="348" y1="647" x2="341" y2="652" stroke="#8a4b00"/>
+<text x="335" y="657" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-125 335 657)">v</text>
+<line x1="363" y1="668" x2="357" y2="673" stroke="#8a4b00"/>
+<text x="351" y="678" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-129 351 678)">r</text>
+<line x1="379" y1="686" x2="373" y2="692" stroke="#8a4b00"/>
+<text x="367" y="697" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-133 367 697)">d</text>
+<line x1="394" y1="700" x2="388" y2="707" stroke="#8a4b00"/>
+<text x="382" y="712" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-137 382 712)">l</text>
+<line x1="407" y1="712" x2="401" y2="719" stroke="#8a4b00"/>
+<text x="396" y="725" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-140 396 725)">o</text>
+<line x1="426" y1="727" x2="421" y2="735" stroke="#8a4b00"/>
+<text x="417" y="741" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-144 417 741)">@172;</text>
+<line x1="452" y1="744" x2="447" y2="752" stroke="#8a4b00"/>
+<text x="444" y="758" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-149 444 758)">c</text>
+<line x1="477" y1="758" x2="474" y2="766" stroke="#8a4b00"/>
+<text x="470" y="773" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-154 470 773)">y</text>
+<line x1="503" y1="769" x2="500" y2="777" stroke="#8a4b00"/>
+<text x="497" y="784" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-159 497 784)">@171;</text>
+<line x1="530" y1="778" x2="527" y2="786" stroke="#8a4b00"/>
+<text x="525" y="793" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-164 525 793)">@170;</text>
+<line x1="556" y1="784" x2="555" y2="793" stroke="#8a4b00"/>
+<text x="553" y="800" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-169 553 800)">r</text>
+<line x1="583" y1="788" x2="582" y2="797" stroke="#8a4b00"/>
+<text x="581" y="805" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-174 581 805)">t</text>
+<line x1="613" y1="790" x2="613" y2="799" stroke="#8a4b00"/>
+<text x="613" y="807" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-179 613 807)">@169;</text>
+<line x1="645" y1="789" x2="645" y2="798" stroke="#8a4b00"/>
+<text x="646" y="806" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-184 646 806)">p</text>
+<line x1="673" y1="786" x2="674" y2="795" stroke="#8a4b00"/>
+<text x="675" y="802" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-189 675 802)">m</text>
+<line x1="700" y1="780" x2="702" y2="789" stroke="#8a4b00"/>
+<text x="704" y="796" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-194 704 796)">k</text>
+<line x1="729" y1="772" x2="731" y2="780" stroke="#8a4b00"/>
+<text x="734" y="787" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-199 734 787)">x</text>
+<line x1="755" y1="761" x2="759" y2="769" stroke="#8a4b00"/>
+<text x="762" y="776" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-204 762 776)">v</text>
+<line x1="778" y1="750" x2="782" y2="758" stroke="#8a4b00"/>
+<text x="785" y="765" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-208 785 765)">r</text>
+<line x1="800" y1="737" x2="805" y2="744" stroke="#8a4b00"/>
+<text x="809" y="751" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-213 809 751)">d</text>
+<line x1="822" y1="721" x2="828" y2="728" stroke="#8a4b00"/>
+<text x="832" y="734" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-218 832 734)">l</text>
+<line x1="844" y1="702" x2="850" y2="709" stroke="#8a4b00"/>
+<text x="856" y="714" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-223 856 714)">o</text>
+<line x1="865" y1="681" x2="872" y2="687" stroke="#8a4b00"/>
+<text x="877" y="692" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-228 877 692)">@172;</text>
+<line x1="884" y1="659" x2="891" y2="664" stroke="#8a4b00"/>
+<text x="897" y="669" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-233 897 669)">c</text>
+<line x1="901" y1="633" x2="908" y2="638" stroke="#8a4b00"/>
+<text x="915" y="642" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-238 915 642)">y</text>
+<line x1="920" y1="598" x2="928" y2="602" stroke="#8a4b00"/>
+<text x="935" y="605" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-245 935 605)">@171;</text>
+<line x1="935" y1="558" x2="944" y2="560" stroke="#8a4b00"/>
+<text x="951" y="563" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-253 951 563)">@170;</text>
+<line x1="943" y1="526" x2="952" y2="528" stroke="#8a4b00"/>
+<text x="960" y="530" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-258 960 530)">r</text>
+<line x1="948" y1="497" x2="957" y2="498" stroke="#8a4b00"/>
+<text x="964" y="499" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-264 964 499)">t</text>
+<line x1="950" y1="466" x2="959" y2="467" stroke="#8a4b00"/>
+<text x="967" y="467" font-size="9" fill="#5a3500" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-269 967 467)">@169;</text>
+<line x1="815" y1="432" x2="825" y2="430" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="834" y="429" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(82 834 429)">@171</text>
 <line x1="806" y1="396" x2="816" y2="392" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="824" y="390" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(71 824 390)">r</text>
+<text x="825" y="390" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(71 825 390)">r</text>
 <line x1="795" y1="371" x2="805" y2="366" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="813" y="362" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(63 813 362)">l</text>
-<line x1="782" y1="350" x2="791" y2="343" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="799" y="339" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(56 799 339)">x</text>
+<line x1="783" y1="350" x2="792" y2="343" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="799" y="338" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(56 799 338)">x</text>
 <line x1="761" y1="323" x2="769" y2="315" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="775" y="309" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(46 775 309)">k</text>
 <line x1="744" y1="308" x2="751" y2="299" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="757" y="292" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(39 757 292)">l</text>
-<line x1="723" y1="293" x2="728" y2="283" stroke="#1f77b4" stroke-width="1.2"/>
+<line x1="723" y1="292" x2="728" y2="283" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="733" y="276" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(32 733 276)">y</text>
 <line x1="698" y1="280" x2="703" y2="270" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="706" y="262" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(24 706 262)">s</text>
-<line x1="674" y1="271" x2="678" y2="261" stroke="#1f77b4" stroke-width="1.2"/>
+<line x1="675" y1="271" x2="678" y2="261" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="680" y="252" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(16 680 252)">f</text>
 <line x1="650" y1="266" x2="651" y2="255" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="653" y="246" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(9 653 246)">c</text>
-<line x1="620" y1="264" x2="620" y2="253" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="620" y="244" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-0 620 244)">@170</text>
+<line x1="620" y1="263" x2="620" y2="252" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="620" y="244" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(0 620 244)">@170</text>
 <line x1="596" y1="265" x2="595" y2="254" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="594" y="245" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-7 594 245)">d</text>
 <line x1="556" y1="274" x2="552" y2="264" stroke="#1f77b4" stroke-width="1.2"/>
@@ -184,218 +184,218 @@
 <text x="510" y="274" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-30 510 274)">m</text>
 <line x1="494" y1="309" x2="487" y2="301" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="481" y="294" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-40 481 294)">r</text>
-<line x1="477" y1="326" x2="469" y2="318" stroke="#1f77b4" stroke-width="1.2"/>
+<line x1="476" y1="326" x2="468" y2="318" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="462" y="312" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-47 462 312)">l</text>
 <line x1="459" y1="348" x2="450" y2="342" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="443" y="337" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-55 443 337)">v</text>
+<text x="442" y="337" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-55 442 337)">v</text>
 <line x1="447" y1="367" x2="437" y2="362" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="430" y="358" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-62 430 358)">o</text>
+<text x="429" y="357" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-62 429 357)">o</text>
 <line x1="430" y1="411" x2="419" y2="408" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="411" y="406" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-76 411 406)">l</text>
-<line x1="427" y1="426" x2="416" y2="424" stroke="#1f77b4" stroke-width="1.2"/>
+<line x1="426" y1="426" x2="416" y2="424" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="407" y="422" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-80 407 422)">s</text>
 <line x1="424" y1="451" x2="413" y2="451" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="404" y="451" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-88 404 451)">x</text>
 <line x1="429" y1="507" x2="419" y2="510" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="410" y="512" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-104 410 512)">oteeody</text>
 <line x1="457" y1="570" x2="448" y2="576" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="441" y="581" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-124 441 581)">sheky</text>
-<line x1="507" y1="620" x2="500" y2="629" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="440" y="581" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-124 440 581)">sheky</text>
+<line x1="507" y1="621" x2="500" y2="630" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="495" y="637" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-145 495 637)">otodal</text>
-<line x1="593" y1="654" x2="591" y2="665" stroke="#1f77b4" stroke-width="1.2"/>
+<line x1="593" y1="655" x2="591" y2="666" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="590" y="674" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-172 590 674)">teodar</text>
-<line x1="661" y1="652" x2="663" y2="663" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="665" y="671" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-192 665 671)">dar</text>
+<line x1="661" y1="652" x2="664" y2="663" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="665" y="672" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-192 665 672)">dar</text>
 <line x1="701" y1="639" x2="706" y2="649" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="709" y="657" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-204 709 657)">y</text>
-<line x1="723" y1="627" x2="729" y2="636" stroke="#1f77b4" stroke-width="1.2"/>
+<line x1="723" y1="627" x2="729" y2="637" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="734" y="644" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-212 734 644)">d</text>
-<line x1="749" y1="608" x2="756" y2="617" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="762" y="623" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-221 762 623)">s</text>
-<line x1="768" y1="589" x2="776" y2="596" stroke="#1f77b4" stroke-width="1.2"/>
+<line x1="749" y1="609" x2="756" y2="617" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="762" y="624" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-221 762 624)">s</text>
+<line x1="768" y1="589" x2="777" y2="596" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="783" y="602" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-229 783 602)">l</text>
 <line x1="784" y1="568" x2="794" y2="574" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="801" y="578" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-237 801 578)">t</text>
-<line x1="798" y1="544" x2="807" y2="549" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="815" y="552" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-245 815 552)">a</text>
-<line x1="806" y1="522" x2="817" y2="525" stroke="#1f77b4" stroke-width="1.2"/>
+<line x1="798" y1="544" x2="808" y2="549" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="816" y="552" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-245 816 552)">a</text>
+<line x1="807" y1="522" x2="817" y2="526" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="825" y="528" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-252 825 528)">r</text>
-<line x1="812" y1="499" x2="823" y2="501" stroke="#1f77b4" stroke-width="1.2"/>
+<line x1="813" y1="499" x2="823" y2="501" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="832" y="503" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-259 832 503)">o</text>
-<line x1="816" y1="464" x2="827" y2="464" stroke="#1f77b4" stroke-width="1.2"/>
+<line x1="817" y1="464" x2="828" y2="464" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="836" y="465" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-269 836 465)">ar</text>
-<line x1="874" y1="434" x2="885" y2="433" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="894" y="432" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(84 894 432)">aros</text>
-<line x1="861" y1="375" x2="871" y2="371" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="879" y="368" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(70 879 368)">yf</text>
-<line x1="835" y1="323" x2="845" y2="317" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="852" y="312" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(58 852 312)">dkedar</text>
-<line x1="783" y1="263" x2="790" y2="255" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="795" y="248" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(40 795 248)">lkeeol</text>
-<line x1="737" y1="233" x2="742" y2="223" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="746" y="216" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(27 746 216)">o</text>
-<line x1="722" y1="226" x2="727" y2="216" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="730" y="208" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(24 730 208)">l</text>
-<line x1="677" y1="211" x2="679" y2="201" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="681" y="192" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(13 681 192)">okeeod</text>
-<line x1="628" y1="205" x2="628" y2="194" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="628" y="185" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(2 628 185)">d</text>
-<line x1="601" y1="205" x2="601" y2="195" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="600" y="186" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-4 600 186)">o</text>
-<line x1="563" y1="211" x2="561" y2="201" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="559" y="192" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-13 559 192)">shes</text>
-<line x1="512" y1="229" x2="507" y2="219" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="503" y="211" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-25 503 211)">ofchey</text>
-<line x1="455" y1="266" x2="447" y2="257" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="442" y="251" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-40 442 251)">otey</text>
-<line x1="418" y1="304" x2="409" y2="298" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="402" y="292" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-52 402 292)">daiin</text>
-<line x1="385" y1="361" x2="375" y2="357" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="366" y="353" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-67 366 353)">v</text>
-<line x1="371" y1="405" x2="360" y2="402" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="352" y="400" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-78 352 400)">daro</text>
-<line x1="365" y1="456" x2="354" y2="456" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="345" y="456" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-89 345 456)">otal</text>
-<line x1="370" y1="510" x2="359" y2="513" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="350" y="514" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-101 350 514)">aiin</text>
-<line x1="384" y1="557" x2="374" y2="561" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="366" y="565" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-112 366 565)">daiin</text>
-<line x1="412" y1="608" x2="403" y2="614" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="396" y="619" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-125 396 619)">@172</text>
-<line x1="432" y1="632" x2="423" y2="639" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="417" y="645" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-132 417 645)">dal</text>
-<line x1="479" y1="673" x2="473" y2="682" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="468" y="689" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-146 468 689)">kedar</text>
-<line x1="526" y1="697" x2="522" y2="708" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="519" y="716" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-158 519 716)">ch'</text>
-<line x1="575" y1="711" x2="573" y2="722" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="571" y="731" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-170 571 731)">tchor</text>
-<line x1="629" y1="715" x2="629" y2="726" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="630" y="735" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-182 630 735)">vo</text>
-<line x1="695" y1="704" x2="698" y2="714" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="701" y="723" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-197 701 723)">deeodal</text>
-<line x1="745" y1="683" x2="750" y2="692" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="755" y="700" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-209 755 700)">x</text>
-<line x1="790" y1="650" x2="798" y2="658" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="804" y="665" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-222 804 665)">eeety</text>
-<line x1="823" y1="615" x2="831" y2="622" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="838" y="627" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-233 838 627)">k</text>
-<line x1="857" y1="556" x2="867" y2="560" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="875" y="563" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-248 875 563)">chedaiin</text>
-<line x1="872" y1="502" x2="883" y2="504" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="891" y="505" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-260 891 505)">y</text>
-<line x1="875" y1="478" x2="886" y2="479" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="894" y="480" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-266 894 480)">s</text>
-<line x1="1016" y1="410" x2="1027" y2="409" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="1035" y="408" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(83 1035 408)">ddal</text>
-<line x1="1001" y1="342" x2="1011" y2="339" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="1020" y="336" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(73 1020 336)">sar</text>
-<line x1="981" y1="290" x2="991" y2="286" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="999" y="282" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(65 999 282)">ofol</text>
-<line x1="955" y1="244" x2="964" y2="238" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="972" y="233" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(57 972 233)">sh</text>
-<line x1="919" y1="196" x2="927" y2="189" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="934" y="183" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(49 934 183)">rkedam</text>
-<line x1="883" y1="160" x2="890" y2="152" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="896" y="145" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(41 896 145)">o</text>
-<line x1="868" y1="148" x2="875" y2="139" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="881" y="132" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(38 881 132)">f</text>
-<line x1="834" y1="123" x2="840" y2="114" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="844" y="107" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(32 844 107)">defo</text>
-<line x1="783" y1="96" x2="787" y2="86" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="791" y="78" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(24 791 78)">okey</text>
-<line x1="739" y1="79" x2="743" y2="69" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="745" y="61" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(17 745 61)">sos</text>
-<line x1="706" y1="71" x2="708" y2="60" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="710" y="51" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(12 710 51)">g</text>
-<line x1="684" y1="66" x2="686" y2="56" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="687" y="47" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(9 687 47)">l</text>
-<line x1="642" y1="62" x2="643" y2="51" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="643" y="42" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(3 643 42)">soefchees</text>
-<line x1="578" y1="63" x2="577" y2="52" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="576" y="44" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-6 576 44)">d</text>
-<line x1="560" y1="66" x2="559" y2="55" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="557" y="46" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-9 557 46)">o</text>
-<line x1="521" y1="74" x2="518" y2="63" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="516" y="55" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-14 516 55)">okees</text>
-<line x1="476" y1="88" x2="472" y2="78" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="469" y="70" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-21 469 70)">ar</text>
-<line x1="440" y1="104" x2="435" y2="95" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="431" y="87" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-27 431 87)">vs</text>
-<line x1="394" y1="131" x2="388" y2="122" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="383" y="115" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-34 383 115)">soeos</text>
-<line x1="362" y1="156" x2="354" y2="148" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="349" y="141" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-40 349 141)">y</text>
-<line x1="331" y1="186" x2="323" y2="178" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="316" y="172" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-46 316 172)">sal</text>
-<line x1="306" y1="215" x2="297" y2="208" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="290" y="202" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-52 290 202)">v</text>
-<line x1="282" y1="249" x2="273" y2="243" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="265" y="238" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-58 265 238)">aiin</text>
-<line x1="264" y1="280" x2="254" y2="275" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="246" y="271" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-63 246 271)">s</text>
-<line x1="247" y1="320" x2="236" y2="317" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="228" y="313" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-70 228 313)">sher</text>
-<line x1="233" y1="364" x2="222" y2="361" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="214" y="359" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-76 214 359)">k</text>
-<line x1="229" y1="384" x2="218" y2="382" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="209" y="380" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-79 209 380)">o</text>
-<line x1="223" y1="424" x2="212" y2="423" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="203" y="422" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-85 203 422)">das</text>
-<line x1="221" y1="454" x2="210" y2="454" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="201" y="454" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-89 201 454)">dy</text>
-<line x1="224" y1="504" x2="213" y2="506" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="204" y="507" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-96 204 507)">shkeal</text>
-<line x1="236" y1="567" x2="225" y2="570" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="217" y="573" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-106 217 573)">l</text>
-<line x1="242" y1="587" x2="231" y2="590" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="223" y="593" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-108 223 593)">o</text>
-<line x1="249" y1="606" x2="239" y2="610" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="231" y="613" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-112 231 613)">d</text>
-<line x1="266" y1="644" x2="257" y2="649" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="249" y="653" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-118 249 653)">okal</text>
-<line x1="291" y1="685" x2="282" y2="691" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="275" y="696" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-124 275 696)">okal</text>
-<line x1="330" y1="734" x2="322" y2="742" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="316" y="748" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-133 316 748)">qokar</text>
-<line x1="388" y1="785" x2="382" y2="794" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="377" y="801" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-144 377 801)">daram</text>
-<line x1="441" y1="817" x2="437" y2="826" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="433" y="834" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-153 433 834)">okeey</text>
-<line x1="486" y1="836" x2="483" y2="846" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="480" y="854" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-160 480 854)">r</text>
-<line x1="503" y1="841" x2="500" y2="852" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="498" y="860" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-163 498 860)">v</text>
-<line x1="564" y1="855" x2="562" y2="866" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="561" y="874" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-172 561 874)">karody</text>
-<line x1="623" y1="859" x2="624" y2="870" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="624" y="879" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-180 624 879)">dal</text>
-<line x1="677" y1="855" x2="678" y2="866" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="680" y="874" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-188 680 874)">opaiin</text>
-<line x1="729" y1="844" x2="732" y2="854" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="734" y="863" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-196 734 863)">r</text>
-<line x1="754" y1="836" x2="757" y2="846" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="760" y="854" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-200 760 854)">a</text>
-<line x1="795" y1="818" x2="800" y2="828" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="804" y="836" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-206 804 836)">pchchy</text>
-<line x1="837" y1="794" x2="843" y2="804" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="848" y="811" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-213 848 811)">oty</text>
-<line x1="882" y1="761" x2="889" y2="769" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="895" y="776" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-221 895 776)">dkals</text>
-<line x1="933" y1="707" x2="942" y2="714" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="948" y="719" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-232 948 719)">dshdy</text>
-<line x1="970" y1="651" x2="980" y2="656" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="987" y="660" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-241 987 660)">otey</text>
-<line x1="997" y1="591" x2="1007" y2="595" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="1015" y="598" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-251 1015 598)">daiir</text>
-<line x1="1009" y1="547" x2="1020" y2="549" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="1028" y="551" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-257 1028 551)">y</text>
-<line x1="1014" y1="520" x2="1025" y2="522" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="1034" y="523" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-261 1034 523)">s</text>
-<line x1="1018" y1="479" x2="1029" y2="479" stroke="#1f77b4" stroke-width="1.2"/>
-<text x="1038" y="480" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-267 1038 480)">yty</text>
-<text x="760" y="268" font-size="12" fill="#c0392b">54°</text>
-<text x="428" y="320" font-size="12" fill="#c0392b">144°</text>
-<text x="480" y="652" font-size="12" fill="#c0392b">234°</text>
-<text x="812" y="600" font-size="12" fill="#c0392b">324°</text>
+<line x1="878" y1="434" x2="889" y2="433" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="898" y="432" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(84 898 432)">aros</text>
+<line x1="865" y1="373" x2="875" y2="370" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="883" y="367" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(70 883 367)">yf</text>
+<line x1="839" y1="321" x2="848" y2="315" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="856" y="310" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(58 856 310)">dkedar</text>
+<line x1="785" y1="260" x2="793" y2="251" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="798" y="245" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(40 798 245)">lkeeol</text>
+<line x1="739" y1="229" x2="744" y2="220" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="748" y="212" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(27 748 212)">o</text>
+<line x1="724" y1="222" x2="728" y2="212" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="732" y="204" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(24 732 204)">l</text>
+<line x1="678" y1="207" x2="680" y2="196" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="682" y="188" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(13 682 188)">okeeod</text>
+<line x1="628" y1="200" x2="628" y2="189" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="628" y="181" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(2 628 181)">d</text>
+<line x1="601" y1="201" x2="600" y2="190" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="600" y="181" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-4 600 181)">o</text>
+<line x1="562" y1="207" x2="560" y2="196" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="558" y="188" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-13 558 188)">shes</text>
+<line x1="510" y1="225" x2="505" y2="215" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="501" y="207" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-25 501 207)">ofchey</text>
+<line x1="452" y1="262" x2="445" y2="254" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="439" y="247" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-40 439 247)">otey</text>
+<line x1="414" y1="302" x2="406" y2="295" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="399" y="290" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-52 399 290)">daiin</text>
+<line x1="381" y1="359" x2="371" y2="355" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="362" y="352" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-67 362 352)">v</text>
+<line x1="367" y1="404" x2="356" y2="401" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="347" y="400" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-78 347 400)">daro</text>
+<line x1="360" y1="456" x2="349" y2="456" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="341" y="456" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-89 341 456)">otal</text>
+<line x1="365" y1="511" x2="355" y2="513" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="346" y="515" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-101 346 515)">aiin</text>
+<line x1="380" y1="559" x2="370" y2="563" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="362" y="566" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-112 362 566)">daiin</text>
+<line x1="408" y1="610" x2="399" y2="617" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="392" y="622" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-125 392 622)">@172</text>
+<line x1="428" y1="635" x2="420" y2="642" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="414" y="648" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-132 414 648)">dal</text>
+<line x1="476" y1="676" x2="470" y2="685" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="465" y="693" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-146 465 693)">kedar</text>
+<line x1="524" y1="701" x2="520" y2="712" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="517" y="720" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-158 517 720)">ch'</text>
+<line x1="574" y1="716" x2="572" y2="726" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="571" y="735" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-170 571 735)">tchor</text>
+<line x1="629" y1="719" x2="629" y2="730" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="630" y="739" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-182 630 739)">vo</text>
+<line x1="696" y1="708" x2="700" y2="719" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="702" y="727" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-197 702 727)">deeodal</text>
+<line x1="747" y1="686" x2="752" y2="696" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="757" y="704" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-209 757 704)">x</text>
+<line x1="793" y1="653" x2="801" y2="661" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="807" y="668" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-222 807 668)">eeety</text>
+<line x1="826" y1="618" x2="835" y2="624" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="842" y="630" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-233 842 630)">k</text>
+<line x1="861" y1="557" x2="871" y2="561" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="879" y="565" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-248 879 565)">chedaiin</text>
+<line x1="876" y1="503" x2="887" y2="505" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="896" y="506" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-260 896 506)">y</text>
+<line x1="879" y1="479" x2="890" y2="479" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="899" y="480" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-266 899 480)">s</text>
+<line x1="1020" y1="409" x2="1031" y2="408" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="1040" y="407" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(83 1040 407)">ddal</text>
+<line x1="1005" y1="341" x2="1016" y2="337" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="1024" y="335" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(73 1024 335)">sar</text>
+<line x1="985" y1="288" x2="995" y2="284" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="1003" y="280" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(65 1003 280)">ofol</text>
+<line x1="959" y1="241" x2="968" y2="235" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="976" y="231" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(57 976 231)">sh</text>
+<line x1="923" y1="193" x2="931" y2="186" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="937" y="180" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(49 937 180)">rkedam</text>
+<line x1="886" y1="156" x2="893" y2="148" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="899" y="142" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(41 899 142)">o</text>
+<line x1="871" y1="144" x2="878" y2="136" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="883" y="129" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(38 883 129)">f</text>
+<line x1="836" y1="119" x2="842" y2="110" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="847" y="103" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(32 847 103)">defo</text>
+<line x1="785" y1="92" x2="789" y2="82" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="793" y="74" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(24 793 74)">okey</text>
+<line x1="741" y1="75" x2="744" y2="65" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="747" y="56" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(17 747 56)">sos</text>
+<line x1="707" y1="66" x2="709" y2="55" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="711" y="47" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(12 711 47)">g</text>
+<line x1="685" y1="62" x2="686" y2="51" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="688" y="42" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(9 688 42)">l</text>
+<line x1="643" y1="57" x2="643" y2="46" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="644" y="37" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(3 644 37)">soefchees</text>
+<line x1="578" y1="59" x2="577" y2="48" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="576" y="39" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-6 576 39)">d</text>
+<line x1="560" y1="61" x2="558" y2="50" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="557" y="42" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-9 557 42)">o</text>
+<line x1="520" y1="69" x2="517" y2="59" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="515" y="50" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-14 515 50)">okees</text>
+<line x1="475" y1="84" x2="471" y2="73" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="468" y="65" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-21 468 65)">ar</text>
+<line x1="437" y1="100" x2="432" y2="90" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="429" y="83" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-27 429 83)">vs</text>
+<line x1="391" y1="128" x2="385" y2="118" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="380" y="111" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-34 380 111)">soeos</text>
+<line x1="359" y1="153" x2="351" y2="144" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="346" y="138" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-40 346 138)">y</text>
+<line x1="327" y1="182" x2="319" y2="175" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="313" y="169" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-46 313 169)">sal</text>
+<line x1="302" y1="212" x2="293" y2="205" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="286" y="199" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-52 286 199)">v</text>
+<line x1="278" y1="246" x2="269" y2="240" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="261" y="236" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-58 261 236)">aiin</text>
+<line x1="260" y1="278" x2="250" y2="273" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="242" y="269" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-63 242 269)">s</text>
+<line x1="242" y1="319" x2="232" y2="315" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="224" y="312" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-70 224 312)">sher</text>
+<line x1="229" y1="362" x2="218" y2="360" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="209" y="358" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-76 209 358)">k</text>
+<line x1="224" y1="383" x2="213" y2="381" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="205" y="379" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-79 205 379)">o</text>
+<line x1="218" y1="423" x2="207" y2="422" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="198" y="422" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-85 198 422)">das</text>
+<line x1="217" y1="454" x2="206" y2="454" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="197" y="454" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-89 197 454)">dy</text>
+<line x1="219" y1="505" x2="208" y2="506" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="199" y="507" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-96 199 507)">shkeal</text>
+<line x1="231" y1="568" x2="221" y2="571" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="212" y="574" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-106 212 574)">l</text>
+<line x1="237" y1="588" x2="227" y2="592" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="219" y="594" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-108 219 594)">o</text>
+<line x1="245" y1="608" x2="234" y2="612" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="226" y="615" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-112 226 615)">d</text>
+<line x1="262" y1="646" x2="252" y2="651" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="245" y="655" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-118 245 655)">okal</text>
+<line x1="287" y1="688" x2="278" y2="694" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="271" y="699" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-124 271 699)">okal</text>
+<line x1="327" y1="737" x2="319" y2="745" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="312" y="751" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-133 312 751)">qokar</text>
+<line x1="386" y1="788" x2="379" y2="797" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="374" y="805" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-144 374 805)">daram</text>
+<line x1="439" y1="821" x2="434" y2="831" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="430" y="838" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-153 430 838)">okeey</text>
+<line x1="485" y1="840" x2="481" y2="850" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="478" y="859" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-160 478 859)">r</text>
+<line x1="502" y1="846" x2="499" y2="856" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="496" y="865" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-163 496 865)">v</text>
+<line x1="563" y1="859" x2="562" y2="870" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="560" y="879" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-172 560 879)">karody</text>
+<line x1="624" y1="863" x2="624" y2="874" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="624" y="883" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-180 624 883)">dal</text>
+<line x1="678" y1="859" x2="679" y2="870" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="680" y="879" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-188 680 879)">opaiin</text>
+<line x1="730" y1="848" x2="733" y2="859" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="735" y="867" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-196 735 867)">r</text>
+<line x1="755" y1="840" x2="759" y2="850" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="762" y="859" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-200 762 859)">a</text>
+<line x1="797" y1="822" x2="802" y2="832" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="806" y="840" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-206 806 840)">pchchy</text>
+<line x1="840" y1="798" x2="846" y2="808" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="851" y="815" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-213 851 815)">oty</text>
+<line x1="885" y1="764" x2="892" y2="773" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="898" y="779" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-221 898 779)">dkals</text>
+<line x1="937" y1="710" x2="945" y2="717" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="952" y="722" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-232 952 722)">dshdy</text>
+<line x1="974" y1="653" x2="984" y2="658" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="992" y="663" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-241 992 663)">otey</text>
+<line x1="1001" y1="593" x2="1011" y2="596" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="1020" y="599" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-251 1020 599)">daiir</text>
+<line x1="1014" y1="548" x2="1024" y2="550" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="1033" y="552" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-257 1033 552)">y</text>
+<line x1="1019" y1="521" x2="1030" y2="523" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="1038" y="524" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-261 1038 524)">s</text>
+<line x1="1023" y1="479" x2="1034" y2="480" stroke="#1f77b4" stroke-width="1.2"/>
+<text x="1043" y="480" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-267 1043 480)">yty</text>
+<text x="812" y="320" font-size="12" fill="#c0392b">36°</text>
+<text x="480" y="268" font-size="12" fill="#c0392b">126°</text>
+<text x="428" y="600" font-size="12" fill="#c0392b">216°</text>
+<text x="760" y="652" font-size="12" fill="#c0392b">306°</text>
 </svg>

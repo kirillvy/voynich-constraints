@@ -41,7 +41,7 @@ def _angles(path: Path) -> list[float]:
     """Углы из TSV в порядке файла."""
     if not path.exists():
         return []
-    return [_screen(float(r["angle"])) for r in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t")
+    return [float(r["angle"]) for r in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t")
             if r.get("angle")]
 
 
@@ -54,6 +54,13 @@ def bands() -> dict[str, tuple[float, float]]:
         for row in csv.DictReader(fh, delimiter="\t"):
             out.setdefault(row["ring"], {})[row["side"]] = float(row["radius"])
     return {r: (v.get("низ", 0.0), v.get("верх", 0.0)) for r, v in out.items()}
+
+
+def radii() -> dict[str, float]:
+    """Середины полос; если разметки нет — старые значения."""
+    bd = bands()
+    base = {"R1": 367.0, "R2": 474.0, "R3": 616.0, "R4": 735.0}
+    return {r: (sum(bd[r]) / 2 if r in bd else base[r]) for r in base}
 
 
 def bounds() -> tuple[float, ...]:
@@ -145,7 +152,7 @@ def draw(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float, 
 def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float, str]]) -> str:
     """Полярная схема: концентрические кольца, секторы, штрихи слов."""
     cx, cy, k = 620, 460, 0.55
-    rad = {"R1": 367, "R2": 474, "R3": 616, "R4": 735}
+    rad = radii()
     el = [('<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" '
           'font-family="Georgia,serif">'),
           '<rect width="1240" height="920" fill="#fff"/>']
@@ -185,7 +192,7 @@ def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float,
         q = pt(rad["R3"] + 22, a)
         el.append(f'<text x="{q[0]:.0f}" y="{q[1]:.0f}" font-size="9" fill="#5a3500" '
                   f'font-family="{FONT}" text-anchor="middle" '
-                  f'transform="rotate({-(a - 90):.0f} {q[0]:.0f} {q[1]:.0f})">{g}</text>')
+                  f'transform="rotate({90 - a:.0f} {q[0]:.0f} {q[1]:.0f})">{g}</text>')
     for ring in ("R1", "R2", "R4"):
         for a, g in by[ring]:
             p1, p2 = pt(rad[ring] - 10, a), pt(rad[ring] + 10, a)
@@ -194,7 +201,7 @@ def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float,
             q = pt(rad[ring] + 26, a)
             el.append(f'<text x="{q[0]:.0f}" y="{q[1]:.0f}" font-size="10" fill="#1f3b6b" '
                       f'font-family="{FONT}" text-anchor="middle" '
-                      f'transform="rotate({-(a - 90):.0f} {q[0]:.0f} {q[1]:.0f})">{g}</text>')
+                      f'transform="rotate({90 - a:.0f} {q[0]:.0f} {q[1]:.0f})">{g}</text>')
     for b in sb:
         el.append(f'<text x="{pt(432, b)[0]:.0f}" y="{pt(432, b)[1]:.0f}" font-size="12" '
                   f'fill="#c0392b">{b:.0f}°</text>')
