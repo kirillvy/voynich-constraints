@@ -56,7 +56,7 @@ TEXTS = {
 
 
 def main():
-    lang = sys.argv[1] if len(sys.argv) > 1 else "ru"
+    lang = sys.argv[1] if len(sys.argv) > 1 else "en"
     lang = "en" if lang == "en" else "ru"
     T = TEXTS[lang]
     freq = collections.Counter()

@@ -2,8 +2,8 @@
 
 *Russian version: [README.ru.md](README.ru.md).*
 
-Interactive vocabulary map: **https://kirillvy.github.io/voynich-constraints/?lang=en** —
-9,236 unique words, private words, bridges and clouds (Russian: [ru](https://kirillvy.github.io/voynich-constraints/?lang=ru)).
+Interactive vocabulary map: **https://kirillvy.github.io/voynich-constraints/** —
+9,236 unique words, private words, bridges and clouds (Russian: [Русская версия](https://kirillvy.github.io/voynich-constraints/?lang=ru)).
 
 A repository with a statistical analysis of the Voynich Manuscript text (Beinecke MS 408)
 and an attempt to find out what its eight numbers can and cannot say.
