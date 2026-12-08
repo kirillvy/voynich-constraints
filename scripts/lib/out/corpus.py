@@ -111,14 +111,13 @@ def manuscript_records():
     import json as _json
     import re as _re
 
-    from scripts.lib.text.regexes import PUNCT, TAGS
+    from scripts.lib.text import ivtff
 
     out = []
     with open(path(EVA_LINES), encoding="utf-8") as f:
         for line in f:
             r = _json.loads(line)
-            t = TAGS.sub(" ", r.get("text_clean") or "")
-            toks = [x.strip().lower() for x in PUNCT.split(t)]
+            toks = ivtff.tokens(r.get("text_raw") or "")
             out.append({
                 "line_id": r.get("line_id"),
                 "page_id": r.get("page_id"),
