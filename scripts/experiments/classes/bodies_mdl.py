@@ -107,9 +107,9 @@ def main() -> int:
 
 Рукопись при K={K_MATCH} даёт {matched[0][1][3]:.2f} стемов на тело и
 {matched[0][1][4]:.2f} форм на стем. Проза занимает диапазон
-{min(r for _, _t, _s, _b, r, _f in matched[1:]):.2f}–{max(r for _, _t, _s, _b, r, _f in matched[1:]):.2f}
+{min(_r for _l, (_t, _s, _b, _r, _f) in matched[1:]):.2f}–{max(_r for _l, (_t, _s, _b, _r, _f) in matched[1:]):.2f}
 по стемам на тело и
-{min(f for _, _t, _s, _b, _r, f in matched[1:]):.2f}–{max(f for _, _t, _s, _b, _r, f in matched[1:]):.2f}
+{min(_f for _l, (_t, _s, _b, _r, _f) in matched[1:]):.2f}–{max(_f for _l, (_t, _s, _b, _r, _f) in matched[1:]):.2f}
 по формам на стем. То есть рукопись выше всего диапазона прозы примерно
 на 38% по переиспользованию тел и на 70% по формам на стем.
 """
