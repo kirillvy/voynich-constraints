@@ -14,10 +14,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import math
 import pathlib
 
 import numpy as np
-import math
 
 from scripts import REPO
 from scripts.lib.out import device
@@ -170,7 +170,7 @@ def main(argv: list[str] | None = None) -> None:
     if not args.no_eow:
         units = units + ["·"]             # · = конец слова
         m = np.hstack([m, eow[:, None]])
-    rows, cols, labels, k = corner_order(m)
+    rows, cols, labels, _k = corner_order(m)
     nnz = float((m > 0).mean())
     tot = m.sum()
     top3 = float(np.sort(m.sum(axis=0))[-3:].sum() / tot)
