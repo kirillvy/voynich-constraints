@@ -78,8 +78,11 @@ def main(argv=None) -> int:
         f"{b}\t{v}\t{t}\t{n}\n" for b, v, t, n in pairs2))
 
     by_class = collections.Counter()
+    by_class2 = collections.Counter()
     for base, stem, tail, n in pairs:
         by_class[(base[-2:], tail)] += n
+    for base, stem, tail, n in pairs2:
+        by_class2[(base[-2:], tail)] += n
     (out / "class_x_tail.tsv").write_text("класс\tхвост\tслов\n" + "".join(
         f"{c}\t{t}\t{n}\n" for (c, t), n in sorted(by_class.items(), key=lambda x: -x[1])))
 
@@ -94,6 +97,39 @@ def main(argv=None) -> int:
         vals = [str(by_class[(c, t)]) if by_class[(c, t)] else "" for t in order]
         rows.append([c] + vals + [str(by_class_all[c])])
     (out / "class_x_tail_wide.tsv").write_text("\n".join("\t".join(r) for r in rows) + "\n")
+
+    # 2) матрица только для двухбуквенных хвостов
+    order2 = [t for t, _c in tails2.most_common(20)]
+    bc2 = collections.Counter()
+    for base, stem, tail, n in pairs2:
+        bc2[base[-2:]] += n
+    top2 = [c for c, _n in bc2.most_common(40)]
+    rows2 = [["класс"] + order2 + ["всего"]]
+    for c in top2:
+        rows2.append([c] + [str(by_class2.get((c, t), "")) for t in order2] + [str(bc2[c])])
+    (out / "class_x_tail2_wide.tsv").write_text("\n".join("\t".join(r) for r in rows2) + "\n")
+
+    # 3) общая матрица: хвост 1-2 буквы относительно одного стема
+    combined = collections.Counter()
+    for stem, n in stems.items():
+        for cut in (2, 1):
+            base = stem[:-cut]
+            if base and base in stems:
+                combined[(base[-2:], stem[len(base):])] += n
+                break
+    tot_tail = collections.Counter()
+    for (_c, t), n in combined.items():
+        tot_tail[t] += n
+    order_all = [t for t, _n in tot_tail.most_common(30)]
+    by_class_all2 = collections.Counter()
+    for (c, t), n in combined.items():
+        by_class_all2[c] += n
+    top_all = [c for c, _n in by_class_all2.most_common(40)]
+    rows_all = [["класс"] + order_all + ["всего"]]
+    for c in top_all:
+        rows_all.append([c] + [str(combined.get((c, t), "")) if combined.get((c, t)) else ""
+                               for t in order_all] + [str(by_class_all2[c])])
+    (out / "class_x_tail_all_wide.tsv").write_text("\n".join("\t".join(r) for r in rows_all) + "\n")
 
     class_end = collections.Counter()
     for stem, ends in endings.items():
