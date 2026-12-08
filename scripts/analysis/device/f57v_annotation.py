@@ -115,15 +115,17 @@ def report(by: dict[str, list[dict]]) -> str:
     centers = fit(by)
     centre = _centre()
     if centre:
-        centers = {r: (centre[0], centre[1], v[2]) for r, v in centers.items()}
+        centers = {r: (centre[0], centre[1],
+                     sum(math.dist(centre, (float(q["x"]), float(q["y"]))) for q in pts) / len(pts))
+               for r, pts in by.items()}
     seq = angles(by, centers)
     lines = ["# Ручная разметка `f57v`: центры колец и углы", ""]
     lines.append("Источник: `data/annotations/f57v_points3.tsv`. Центр разметки — "
                  "прокол циркуля в середине; ниже каждое кольцо подгоняется своей "
                  "окружностью, чтобы проверить, концентричны ли они.")
     lines += ["", "## Кольца", "",
-              ("Центр колеса (разметка пользователя): 1151,955; через него R3 "
-              "сходится с reader'ом (616 px при разбросе 6 px по 68 слотам).")]
+              "Центр колеса (разметка пользователя): 1142,964 — геометрический центр окружностей; точка в середине колеса — отдельный знак, не центр. "
+              "Центры 68 слотов R3 от него дают 615,1 px."]
     for ring in sorted(by):
         cx, cy, r = centers[ring]
         ang = [a for a, _ in seq[ring]]
