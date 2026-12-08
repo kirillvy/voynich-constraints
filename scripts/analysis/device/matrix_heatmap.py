@@ -103,19 +103,25 @@ def hot_order(m: np.ndarray) -> tuple[np.ndarray, np.ndarray, int]:
     return order, labels, int(labels.max()) + 1
 
 
-def corner_order(m: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
-    """Самые горячие переходы — в левом верхнем углу.
+def corner_order(m: np.ndarray, eow: int | None = None) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+    """Строки — блоками по главному переходу; столбец конца слова — последним.
 
-    Столбцы — по суммарной частоте, строки — по суммарной частоте. Самые
-    частые слоги оказываются у левого и верхнего края, а их пересечения —
-    самые горячие ячейки — в углу.
+    Строки группируются по самому частому не-концевому переходу (внутри
+    группы — по массе), столбцы — по суммарной частоте. Концевой столбец
+    не участвует в группировке, иначе почти все строки попали бы в одну группу.
     """
-    n = len(m)
-    cols = np.argsort(-m.sum(axis=0))
-    # строки группируются по главному хвосту, внутри — по массе
-    hot = np.array([int(cols.tolist().index(i)) for i in np.argmax(m[:, cols], axis=1)])
+    sums = m.sum(axis=0)
+    if eow is not None:
+        others = [i for i in np.argsort(-sums) if i != eow]
+        cols = np.array(others + [eow])
+        main = np.argmax(m[:, others], axis=1)
+        rank = {j: r for r, j in enumerate(others)}
+        hot = np.array([rank[int(j)] for j in main])
+    else:
+        cols = np.argsort(-sums)
+        hot = np.array([int(cols.tolist().index(i)) for i in np.argmax(m[:, cols], axis=1)])
     rows = np.lexsort((-m.sum(axis=1), hot))
-    labels = np.array([0] * n)
+    labels = np.zeros(len(m), dtype=int)
     return rows, cols, labels, 1
 
 
@@ -170,7 +176,8 @@ def main(argv: list[str] | None = None) -> None:
     if not args.no_eow:
         units = units + ["·"]             # · = конец слова
         m = np.hstack([m, eow[:, None]])
-    rows, cols, labels, _k = corner_order(m)
+    eow_idx = None if args.no_eow else len(units) - 1
+    rows, cols, labels, _k = corner_order(m, eow_idx)
     nnz = float((m > 0).mean())
     tot = m.sum()
     top3 = float(np.sort(m.sum(axis=0))[-3:].sum() / tot)
