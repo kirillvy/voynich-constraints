@@ -25,6 +25,7 @@ POLAR = Path(REPO) / "results" / "figures" / "f57v_sectors_polar.svg"
 SECT = Path(REPO) / "data" / "annotations" / "f57v_sectors.tsv"  # старты колец
 SPOKES = Path(REPO) / "data" / "annotations" / "f57v_radii.tsv"  # спицы (радиусы)
 CENTER = Path(REPO) / "data" / "annotations" / "f57v_center.tsv"  # центр колеса
+BANDS = Path(REPO) / "data" / "annotations" / "f57v_bands.tsv"    # низ/верх полос
 BOUNDS = (213.5, 314.2, 44.7, 128.1)  # запасные: из слотов R3
 W, X0, X1, BAND, TOP = 1500, 60, 1440, 170, 40
 FONT = "'Voynich EVA','VoynichEVA','Voynich Unicode',serif"
@@ -41,6 +42,17 @@ def _angles(path: Path) -> list[float]:
         return []
     return [_screen(float(r["angle"])) for r in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t")
             if r.get("angle")]
+
+
+def bands() -> dict[str, tuple[float, float]]:
+    """Низ и верх каждой полосы (радиусы от центра)."""
+    if not BANDS.exists():
+        return {}
+    out: dict[str, dict[str, float]] = {}
+    with open(BANDS, encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            out.setdefault(row["ring"], {})[row["side"]] = float(row["radius"])
+    return {r: (v.get("низ", 0.0), v.get("верх", 0.0)) for r, v in out.items()}
 
 
 def bounds() -> tuple[float, ...]:
@@ -196,6 +208,7 @@ def overlay() -> str:
     with open(POINTS, encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
             by.setdefault(row["ring"], []).append((float(row["x"]), float(row["y"])))
+    bd = bands()
     rad: dict[str, float] = {}
     centers: list[tuple[float, float]] = []
     for ring, pts in by.items():
@@ -224,7 +237,15 @@ def overlay() -> str:
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2489">',
              '<image href="../../data/external/f57v/source.jpg" width="2000" height="2489"/>']
     for ring in ("R4", "R3", "R2", "R1"):
-        r = rad[ring]
+        if ring in bd:
+            lo, hi = bd[ring]
+            r = (lo + hi) / 2
+            for rr, st in ((lo, "#94a3b8"), (hi, "#94a3b8")):
+                parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{rr:.0f}" fill="none" '
+                             'stroke="#94a3b8" stroke-width="1" opacity=".6" stroke-dasharray="6 6"/>')
+            rad[ring] = r
+        else:
+            r = rad[ring]
         parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r:.0f}" fill="none" '
                      'stroke="#1d4ed8" stroke-width="2" opacity=".55"/>')
         parts.append(f'<text x="{cx:.0f}" y="{cy - r - 6:.0f}" font-size="18" fill="#1d4ed8" '

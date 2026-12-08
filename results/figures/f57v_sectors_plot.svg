@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="770" font-family="Georgia,serif">
 <rect width="1500" height="770" fill="#fff"/>
-<rect x="615" y="26" width="332" height="704" fill="#f6f6f6"/>
-<rect x="1292" y="26" width="361" height="704" fill="#f6f6f6"/>
-<line x1="273" y1="26" x2="273" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
-<text x="276" y="20" font-size="12" fill="#c0392b">56°</text>
-<line x1="615" y1="26" x2="615" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
-<text x="618" y="20" font-size="12" fill="#c0392b">145°</text>
-<line x1="947" y1="26" x2="947" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
-<text x="950" y="20" font-size="12" fill="#c0392b">231°</text>
-<line x1="1292" y1="26" x2="1292" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
-<text x="1295" y="20" font-size="12" fill="#c0392b">321°</text>
-<line x1="832" y1="84" x2="832" y2="136" stroke="#1b7f3b" stroke-width="2"/>
-<text x="835" y="80" font-size="10" fill="#1b7f3b">старт 202°</text>
-<line x1="861" y1="254" x2="861" y2="306" stroke="#1b7f3b" stroke-width="2"/>
-<text x="864" y="250" font-size="10" fill="#1b7f3b">старт 209°</text>
-<line x1="873" y1="424" x2="873" y2="476" stroke="#1b7f3b" stroke-width="2"/>
-<text x="876" y="420" font-size="10" fill="#1b7f3b">старт 212°</text>
-<line x1="886" y1="594" x2="886" y2="646" stroke="#1b7f3b" stroke-width="2"/>
-<text x="889" y="590" font-size="10" fill="#1b7f3b">старт 216°</text>
+<rect x="611" y="26" width="346" height="704" fill="#f6f6f6"/>
+<rect x="1301" y="26" width="345" height="704" fill="#f6f6f6"/>
+<line x1="266" y1="26" x2="266" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
+<text x="269" y="20" font-size="12" fill="#c0392b">54°</text>
+<line x1="611" y1="26" x2="611" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
+<text x="614" y="20" font-size="12" fill="#c0392b">144°</text>
+<line x1="957" y1="26" x2="957" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
+<text x="960" y="20" font-size="12" fill="#c0392b">234°</text>
+<line x1="1301" y1="26" x2="1301" y2="730" stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>
+<text x="1304" y="20" font-size="12" fill="#c0392b">324°</text>
+<line x1="842" y1="84" x2="842" y2="136" stroke="#1b7f3b" stroke-width="2"/>
+<text x="845" y="80" font-size="10" fill="#1b7f3b">старт 204°</text>
+<line x1="869" y1="254" x2="869" y2="306" stroke="#1b7f3b" stroke-width="2"/>
+<text x="872" y="250" font-size="10" fill="#1b7f3b">старт 211°</text>
+<line x1="880" y1="424" x2="880" y2="476" stroke="#1b7f3b" stroke-width="2"/>
+<text x="883" y="420" font-size="10" fill="#1b7f3b">старт 214°</text>
+<line x1="891" y1="594" x2="891" y2="646" stroke="#1b7f3b" stroke-width="2"/>
+<text x="894" y="590" font-size="10" fill="#1b7f3b">старт 217°</text>
 <line x1="60" y1="110" x2="1440" y2="110" stroke="#ccc"/>
 <text x="60" y="70" font-size="15" fill="#222">R1 — внутреннее</text>
 <text x="60" y="58" font-size="9" fill="#aaa">0</text>

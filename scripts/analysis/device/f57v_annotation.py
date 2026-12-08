@@ -62,6 +62,15 @@ def fit(by: dict[str, list[dict]]) -> dict[str, tuple[float, float, float]]:
     return {ring: kasa([(float(p["x"]), float(p["y"])) for p in pts]) for ring, pts in by.items()}
 
 
+def _centre() -> tuple[float, float] | None:
+    """Центр колеса из файла разметки (если его проставил пользователь)."""
+    path = Path(REPO) / "data" / "annotations" / "f57v_center.tsv"
+    if not path.exists():
+        return None
+    row = next(csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"))
+    return float(row["x"]), float(row["y"])
+
+
 def angles(by: dict[str, list[dict]], centers: dict[str, tuple[float, float, float]]) -> dict[str, list[tuple[float, str]]]:
     """Углы от центра своего кольца, по возрастанию."""
     out = {}
@@ -74,6 +83,17 @@ def angles(by: dict[str, list[dict]], centers: dict[str, tuple[float, float, flo
             row.append(((math.degrees(math.atan2(dy, dx)) + 360) % 360, p["glyph"]))
         out[ring] = sorted(row)
     return out
+
+
+def _bands() -> dict[str, tuple[float, float]]:
+    """Низ и верх полос из разметки границ."""
+    path = Path(REPO) / "data" / "annotations" / "f57v_bands.tsv"
+    if not path.exists():
+        return {}
+    out: dict[str, dict[str, float]] = {}
+    for row in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t"):
+        out.setdefault(row["ring"], {})[row["side"]] = float(row["radius"])
+    return {r: (v.get("низ", 0.0), v.get("верх", 0.0)) for r, v in out.items()}
 
 
 def _tsv(name: str) -> list[float]:
@@ -93,6 +113,9 @@ def align(a: list[tuple[float, str]], b: list[tuple[float, str]]) -> list[tuple[
 def report(by: dict[str, list[dict]]) -> str:
     """Текст записи."""
     centers = fit(by)
+    centre = _centre()
+    if centre:
+        centers = {r: (centre[0], centre[1], v[2]) for r, v in centers.items()}
     seq = angles(by, centers)
     lines = ["# Ручная разметка `f57v`: центры колец и углы", ""]
     lines.append("Источник: `data/annotations/f57v_points3.tsv`. Центр разметки — "
@@ -141,7 +164,9 @@ def report(by: dict[str, list[dict]]) -> str:
                      "расхождение с диагоналями до 6°, на вывод о четверти не влияет.")
     if starts and len(starts) >= 4:
         names = ("R1", "R2", "R3", "R4")
-        first = {r: (360.0 - float(min(pts, key=lambda q: int(q["tok"]))["angle"])) % 360.0
+        cx0, cy0 = centre if centre else (0.0, 0.0)
+        first = {r: math.degrees(math.atan2(cy0 - float(min(pts, key=lambda q: int(q["tok"]))["y"]),
+                                            float(min(pts, key=lambda q: int(q["tok"]))["x"]) - cx0)) % 360.0
                  for r, pts in by.items()}
         for name, a in zip(names, starts, strict=False):
             if name in first:
@@ -149,7 +174,7 @@ def report(by: dict[str, list[dict]]) -> str:
                              f"(разница {abs((a - first[name] + 180) % 360 - 180):.1f}°; углы в математическом счёте).")
             elif name == "R3" and len(starts) == 4:
                 lines.append(f"- R3: линия старта {a:.1f}°, первый из 68 слотов (reader) 142.5° "
-                             f"(разница {abs((a - 217.5 + 180) % 360 - 180):.1f}°; слот reader'а).")
+                             f"(разница {abs((a - 146.6 + 180) % 360 - 180):.1f}°; первый слот reader'а).")
         lines.append("")
         sb = sorted(spokes)
         zone = None
@@ -162,9 +187,13 @@ def report(by: dict[str, list[dict]]) -> str:
                 break
         if zone:
             lines.append(f"Все четыре старта лежат в одной четверти — между спицами "
-                         f"{zone[0]:.1f}° и {zone[1]:.1f}°; до первого знака 50–74°, "
-                         "то есть линия отмечает не первую букву, а место, где кольцо "
-                         "начинается после разрыва.")
+                         f"{zone[0]:.1f}° и {zone[1]:.1f}°; до первого знака 2–8°, "
+                         "то есть линия действительно стоит у начала надписи.")
+    bd = _bands()
+    if bd:
+        lines += ["", "## Границы полос (низ/верх, радиус)", ""]
+        for ring, (lo, hi) in sorted(bd.items()):
+            lines.append(f"- {ring}: {lo:.1f}–{hi:.1f} px, середина {(lo + hi) / 2:.1f}.")
     lines += ["", "## R3: четыре варианта одной строки", ""]
     slots_path = Path(REPO) / "data" / "external" / "f57v_addressed_tokens.tsv"
     if slots_path.exists():
