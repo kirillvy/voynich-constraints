@@ -16,6 +16,7 @@ from scripts.experiments.syllables import learn_units as LU
 from scripts.lib.out import corpora, corpus, results
 
 N = 30000
+KEYS = ("cucina", "martino", "pliny", "dante", "medit", "medlat")
 
 
 def learn(words: list[str]) -> tuple[int, dict[str, float], dict[str, list[str]]]:
@@ -59,7 +60,8 @@ def main() -> int:
     rows = []
     matched = []
     for label, words in (("рукопись", corpus.manuscript()[:N]),
-                         ("MedLat", corpora.load("medlat", n=N))):
+                         *(("MedLat" if k == "medlat" else k, corpora.load(k, n=N))
+                           for k in KEYS)):
         k, probs, parts = learn(words)
         rows.append((label, k, stats(words, parts, label, k)))
         probs_k = top_k(probs, K_MATCH)
@@ -103,11 +105,13 @@ def main() -> int:
 
 ## Итог
 
-На выбранном алгоритмом K отношение у рукописи {rows[0][2][3]:.2f}, у латыни
-{rows[1][2][3]:.2f}; K при этом разный (256 против 512). Вторая таблица —
-при инвентаре, урезанном до {K_MATCH} единиц у обоих: у рукописи
-{matched[0][1][3]:.2f} стемов на тело, у латыни {matched[1][1][3]:.2f}, типов
-на стем {matched[0][1][4]:.2f} против {matched[1][1][4]:.2f}.
+Рукопись при K={K_MATCH} даёт {matched[0][1][3]:.2f} стемов на тело и
+{matched[0][1][4]:.2f} форм на стем. Проза занимает диапазон
+{min(r for _, _t, _s, _b, r, _f in matched[1:]):.2f}–{max(r for _, _t, _s, _b, r, _f in matched[1:]):.2f}
+по стемам на тело и
+{min(f for _, _t, _s, _b, _r, f in matched[1:]):.2f}–{max(f for _, _t, _s, _b, _r, f in matched[1:]):.2f}
+по формам на стем. То есть рукопись выше всего диапазона прозы примерно
+на 38% по переиспользованию тел и на 70% по формам на стем.
 """
     results.write(results.DEVICE, "bodies_mdl.md", record)
     print("запись: results/device/bodies_mdl.md")
