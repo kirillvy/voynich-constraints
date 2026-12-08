@@ -1,7 +1,7 @@
 """Heatmaps таблицы «класс стема × хвост» — все три версии.
 
 Строит три рисунка: хвосты в одну букву, в две и общий (1–2). Строки
-и столбцы отсортированы по массе.
+сгруппированы по главному хвосту (внутри — по массе), столбцы — по частоте.
 Справа — масса строки в лог-шкале: видно, насколько быстро падают классы.
 
 Запуск: ./run -m scripts.analysis.device.allomorph_heatmap --write
@@ -45,7 +45,8 @@ def draw(classes, tails, m, title, path):
     classes = [classes[i] for i in keep]
     m = m[keep]
     cols = np.argsort(-m.sum(axis=0))
-    rows = np.argsort(-m.sum(axis=1))
+    hot = np.array([int(cols.tolist().index(i)) for i in np.argmax(m[:, cols], axis=1)])
+    rows = np.lexsort((-m.sum(axis=1), hot))
     m, classes = m[rows][:, cols], [classes[i] for i in rows]
     tails = [tails[i] for i in cols]
     share = m / np.maximum(m.sum(axis=1, keepdims=True), 1)
@@ -57,7 +58,7 @@ def draw(classes, tails, m, title, path):
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         (f'<text x="24" y="28" font-family="Helvetica" font-size="19" font-weight="bold">{title}</text>'),
         ('<text x="24" y="48" font-family="Helvetica" font-size="12" fill="#666">'
-         "цвет — доля хвоста в строке (лог); строки и столбцы — по массе, справа — масса строки (лог)</text>"),
+         "цвет — доля хвоста в строке (лог); строки — по главному хвосту; справа — масса строки (лог)</text>"),
     ]
     for j, t in enumerate(tails):
         out.append(f'<text x="{left + j * cw + cw / 2}" y="{top - 12}" font-size="10" '
