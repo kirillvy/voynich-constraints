@@ -25,4 +25,4 @@
 ```
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.experiments.classes.compare --write` · *HEAD:* `32a439ee8d119e2cbbc728d9fc20d875f63bc3de` · *Дата:* `2026-12-07T23:29:03+03:00`
+*Команда:* `./run -m scripts.experiments.classes.compare --write` · *HEAD:* `edc748b6929e38cd9e959f5b900bfd3e259bf884` · *Дата:* `2026-12-07T23:33:37+03:00`
