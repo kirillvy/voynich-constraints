@@ -51,7 +51,7 @@ def draw(classes, tails, m, title, path):
     tails = [tails[i] for i in cols]
     share = m / np.maximum(m.sum(axis=1, keepdims=True), 1)
 
-    cw, ch, left, top, pad = 44, 26, 96, 96, 150
+    cw, ch, left, top, pad = 26, 26, 96, 104, 150
     w, h = left + cw * len(tails) + pad + 40, top + ch * len(classes) + 50
     out = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
@@ -59,6 +59,10 @@ def draw(classes, tails, m, title, path):
         (f'<text x="24" y="28" font-family="Helvetica" font-size="19" font-weight="bold">{title}</text>'),
         ('<text x="24" y="48" font-family="Helvetica" font-size="12" fill="#666">'
          "цвет — доля хвоста в строке (лог); строки — по главному хвосту; справа — масса строки (лог)</text>"),
+        (f'<rect x="{left}" y="60" width="14" height="12" fill="#eeeeee"/>'
+         f'<text x="{left + 20}" y="70" font-size="10" fill="#555">0</text>'
+         f'<rect x="{left + 70}" y="60" width="14" height="12" fill="#c9c9e0"/>'
+         f'<text x="{left + 90}" y="70" font-size="10" fill="#555">1 — встретился один раз</text>'),
     ]
     for j, t in enumerate(tails):
         out.append(f'<text x="{left + j * cw + cw / 2}" y="{top - 12}" font-size="10" '
@@ -73,11 +77,10 @@ def draw(classes, tails, m, title, path):
         out.append(f'<text x="{left + cw * len(tails) + 122}" y="{y}" font-size="9" fill="#666">{int(mass)}</text>')
     for i in range(len(classes)):
         for j in range(len(tails)):
-            v = share[i][j]
-            if v <= 0:
-                continue
+            cnt = m[i][j]
+            fill = "#eeeeee" if cnt == 0 else "#c9c9e0" if cnt == 1 else color(share[i][j])
             out.append(f'<rect x="{left + j * cw}" y="{top + i * ch}" width="{cw - 2}" height="{ch - 2}" '
-                       f'fill="{color(v)}"><title>{classes[i]} → {tails[j]}: {int(m[i][j])}</title></rect>')
+                       f'fill="{fill}"><title>{classes[i]} → {tails[j]}: {int(cnt)}</title></rect>')
     out.append("</svg>")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(out))

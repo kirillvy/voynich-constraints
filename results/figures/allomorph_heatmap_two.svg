@@ -1,542 +1,877 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1166" height="1108" viewBox="0 0 1166 1108">
+<svg xmlns="http://www.w3.org/2000/svg" width="806" height="1116" viewBox="0 0 806 1116">
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="24" y="28" font-family="Helvetica" font-size="19" font-weight="bold">Алломорфы: класс стема × хвост — двухбуквенные хвосты</text>
 <text x="24" y="48" font-family="Helvetica" font-size="12" fill="#666">цвет — доля хвоста в строке (лог); строки — по главному хвосту; справа — масса строки (лог)</text>
-<text x="118.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 118.0 84)">ee</text>
-<text x="162.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 162.0 84)">ka</text>
-<text x="206.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 206.0 84)">ai</text>
-<text x="250.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 250.0 84)">ch</text>
-<text x="294.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 294.0 84)">ke</text>
-<text x="338.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 338.0 84)">ta</text>
-<text x="382.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 382.0 84)">da</text>
-<text x="426.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 426.0 84)">te</text>
-<text x="470.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 470.0 84)">ot</text>
-<text x="514.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 514.0 84)">ol</text>
-<text x="558.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 558.0 84)">eo</text>
-<text x="602.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 602.0 84)">ok</text>
-<text x="646.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 646.0 84)">al</text>
-<text x="690.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 690.0 84)">sh</text>
-<text x="734.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 734.0 84)">ar</text>
-<text x="778.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 778.0 84)">ed</text>
-<text x="822.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 822.0 84)">or</text>
-<text x="866.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 866.0 84)">ra</text>
-<text x="910.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 910.0 84)">ea</text>
-<text x="954.0" y="84" font-size="10" text-anchor="end" transform="rotate(-60 954.0 84)">od</text>
-<text x="88" y="114.72" font-size="11" text-anchor="end">qo</text>
-<rect x="992" y="100" width="100.0" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="114.72" font-size="9" fill="#666">2148</text>
-<text x="88" y="140.72" font-size="11" text-anchor="end">o</text>
-<rect x="992" y="126" width="95.1" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="140.72" font-size="9" fill="#666">829</text>
-<text x="88" y="166.72" font-size="11" text-anchor="end">y</text>
-<rect x="992" y="152" width="85.7" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="166.72" font-size="9" fill="#666">428</text>
-<text x="88" y="192.72" font-size="11" text-anchor="end">ol</text>
-<rect x="992" y="178" width="84.0" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="192.72" font-size="9" fill="#666">378</text>
-<text x="88" y="218.72" font-size="11" text-anchor="end">l</text>
-<rect x="992" y="204" width="79.8" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="218.72" font-size="9" fill="#666">281</text>
-<text x="88" y="244.72" font-size="11" text-anchor="end">ho</text>
-<rect x="992" y="230" width="75.3" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="244.72" font-size="9" fill="#666">204</text>
-<text x="88" y="270.72" font-size="11" text-anchor="end">al</text>
-<rect x="992" y="256" width="68.3" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="270.72" font-size="9" fill="#666">124</text>
-<text x="88" y="296.72" font-size="11" text-anchor="end">he</text>
-<rect x="992" y="282" width="85.4" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="296.72" font-size="9" fill="#666">418</text>
-<text x="88" y="322.72" font-size="11" text-anchor="end">ke</text>
-<rect x="992" y="308" width="70.1" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="322.72" font-size="9" fill="#666">141</text>
-<text x="88" y="348.72" font-size="11" text-anchor="end">ee</text>
-<rect x="992" y="334" width="68.5" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="348.72" font-size="9" fill="#666">126</text>
-<text x="88" y="374.72" font-size="11" text-anchor="end">eo</text>
-<rect x="992" y="360" width="63.6" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="374.72" font-size="9" fill="#666">89</text>
-<text x="88" y="400.72" font-size="11" text-anchor="end">te</text>
-<rect x="992" y="386" width="63.5" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="400.72" font-size="9" fill="#666">88</text>
-<text x="88" y="426.72" font-size="11" text-anchor="end">d</text>
-<rect x="992" y="412" width="100.0" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="426.72" font-size="9" fill="#666">1346</text>
-<text x="88" y="452.72" font-size="11" text-anchor="end">od</text>
-<rect x="992" y="438" width="82.7" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="452.72" font-size="9" fill="#666">346</text>
-<text x="88" y="478.72" font-size="11" text-anchor="end">ed</text>
-<rect x="992" y="464" width="68.8" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="478.72" font-size="9" fill="#666">129</text>
-<text x="88" y="504.72" font-size="11" text-anchor="end">hd</text>
-<rect x="992" y="490" width="57.4" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="504.72" font-size="9" fill="#666">57</text>
-<text x="88" y="530.72" font-size="11" text-anchor="end">op</text>
-<rect x="992" y="516" width="78.3" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="530.72" font-size="9" fill="#666">252</text>
-<text x="88" y="556.72" font-size="11" text-anchor="end">p</text>
-<rect x="992" y="542" width="68.5" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="556.72" font-size="9" fill="#666">126</text>
-<text x="88" y="582.72" font-size="11" text-anchor="end">t</text>
-<rect x="992" y="568" width="63.6" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="582.72" font-size="9" fill="#666">89</text>
-<text x="88" y="608.72" font-size="11" text-anchor="end">yt</text>
-<rect x="992" y="594" width="55.0" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="608.72" font-size="9" fill="#666">48</text>
-<text x="88" y="634.72" font-size="11" text-anchor="end">ok</text>
-<rect x="992" y="620" width="100.0" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="634.72" font-size="9" fill="#666">1480</text>
-<text x="88" y="660.72" font-size="11" text-anchor="end">ch</text>
-<rect x="992" y="646" width="94.0" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="660.72" font-size="9" fill="#666">770</text>
-<text x="88" y="686.72" font-size="11" text-anchor="end">k</text>
-<rect x="992" y="672" width="85.4" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="686.72" font-size="9" fill="#666">417</text>
-<text x="88" y="712.72" font-size="11" text-anchor="end">ot</text>
-<rect x="992" y="698" width="84.0" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="712.72" font-size="9" fill="#666">378</text>
-<text x="88" y="738.72" font-size="11" text-anchor="end">lk</text>
-<rect x="992" y="724" width="80.7" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="738.72" font-size="9" fill="#666">299</text>
-<text x="88" y="764.72" font-size="11" text-anchor="end">sh</text>
-<rect x="992" y="750" width="78.0" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="764.72" font-size="9" fill="#666">248</text>
-<text x="88" y="790.72" font-size="11" text-anchor="end">yk</text>
-<rect x="992" y="776" width="75.4" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="790.72" font-size="9" fill="#666">206</text>
-<text x="88" y="816.72" font-size="11" text-anchor="end">ek</text>
-<rect x="992" y="802" width="56.4" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="816.72" font-size="9" fill="#666">53</text>
-<text x="88" y="842.72" font-size="11" text-anchor="end">hk</text>
-<rect x="992" y="828" width="53.8" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="842.72" font-size="9" fill="#666">44</text>
-<text x="88" y="868.72" font-size="11" text-anchor="end">oe</text>
-<rect x="992" y="854" width="53.5" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="868.72" font-size="9" fill="#666">43</text>
-<text x="88" y="894.72" font-size="11" text-anchor="end">a</text>
-<rect x="992" y="880" width="49.0" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="894.72" font-size="9" fill="#666">31</text>
-<text x="88" y="920.72" font-size="11" text-anchor="end">da</text>
-<rect x="992" y="906" width="37.3" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="920.72" font-size="9" fill="#666">13</text>
-<text x="88" y="946.72" font-size="11" text-anchor="end">ai</text>
-<rect x="992" y="932" width="36.3" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="946.72" font-size="9" fill="#666">12</text>
-<text x="88" y="972.72" font-size="11" text-anchor="end">q</text>
-<rect x="992" y="958" width="86.3" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="972.72" font-size="9" fill="#666">447</text>
-<text x="88" y="998.72" font-size="11" text-anchor="end">s</text>
-<rect x="992" y="984" width="61.8" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="998.72" font-size="9" fill="#666">78</text>
-<text x="88" y="1024.72" font-size="11" text-anchor="end">or</text>
-<rect x="992" y="1010" width="50.7" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="1024.72" font-size="9" fill="#666">35</text>
-<text x="88" y="1050.72" font-size="11" text-anchor="end">ls</text>
-<rect x="992" y="1036" width="19.6" height="18" fill="#6f6fae" opacity="0.65"/>
-<text x="1098" y="1050.72" font-size="9" fill="#666">3</text>
-<rect x="96" y="96" width="42" height="24" fill="#e6e6f0"><title>qo → ee: 47</title></rect>
-<rect x="140" y="96" width="42" height="24" fill="#4b4b97"><title>qo → ka: 973</title></rect>
-<rect x="184" y="96" width="42" height="24" fill="#f7f7fa"><title>qo → ai: 1</title></rect>
-<rect x="228" y="96" width="42" height="24" fill="#f7f7fa"><title>qo → ch: 1</title></rect>
-<rect x="272" y="96" width="42" height="24" fill="#9292c2"><title>qo → ke: 533</title></rect>
-<rect x="316" y="96" width="42" height="24" fill="#b3b3d4"><title>qo → ta: 288</title></rect>
-<rect x="360" y="96" width="42" height="24" fill="#f7f7fa"><title>qo → da: 22</title></rect>
-<rect x="404" y="96" width="42" height="24" fill="#b3b3d4"><title>qo → te: 276</title></rect>
-<rect x="448" y="96" width="42" height="24" fill="#f7f7fa"><title>qo → ot: 1</title></rect>
-<rect x="492" y="96" width="42" height="24" fill="#f7f7fa"><title>qo → ol: 1</title></rect>
-<rect x="580" y="96" width="42" height="24" fill="#f7f7fa"><title>qo → ok: 1</title></rect>
-<rect x="756" y="96" width="42" height="24" fill="#f7f7fa"><title>qo → ed: 1</title></rect>
-<rect x="800" y="96" width="42" height="24" fill="#f7f7fa"><title>qo → or: 1</title></rect>
-<rect x="844" y="96" width="42" height="24" fill="#f7f7fa"><title>qo → ra: 1</title></rect>
-<rect x="888" y="96" width="42" height="24" fill="#f7f7fa"><title>qo → ea: 1</title></rect>
-<rect x="96" y="122" width="42" height="24" fill="#e6e6f0"><title>o → ee: 34</title></rect>
-<rect x="140" y="122" width="42" height="24" fill="#6f6fae"><title>o → ka: 264</title></rect>
-<rect x="184" y="122" width="42" height="24" fill="#f7f7fa"><title>o → ai: 4</title></rect>
-<rect x="228" y="122" width="42" height="24" fill="#f7f7fa"><title>o → ch: 1</title></rect>
-<rect x="272" y="122" width="42" height="24" fill="#b3b3d4"><title>o → ke: 129</title></rect>
-<rect x="316" y="122" width="42" height="24" fill="#9292c2"><title>o → ta: 216</title></rect>
-<rect x="360" y="122" width="42" height="24" fill="#e6e6f0"><title>o → da: 47</title></rect>
-<rect x="404" y="122" width="42" height="24" fill="#cfcfe3"><title>o → te: 82</title></rect>
-<rect x="536" y="122" width="42" height="24" fill="#f7f7fa"><title>o → eo: 2</title></rect>
-<rect x="580" y="122" width="42" height="24" fill="#f7f7fa"><title>o → ok: 1</title></rect>
-<rect x="668" y="122" width="42" height="24" fill="#f7f7fa"><title>o → sh: 2</title></rect>
-<rect x="712" y="122" width="42" height="24" fill="#f7f7fa"><title>o → ar: 2</title></rect>
-<rect x="756" y="122" width="42" height="24" fill="#f7f7fa"><title>o → ed: 2</title></rect>
-<rect x="844" y="122" width="42" height="24" fill="#e6e6f0"><title>o → ra: 43</title></rect>
-<rect x="96" y="148" width="42" height="24" fill="#f7f7fa"><title>y → ee: 1</title></rect>
-<rect x="140" y="148" width="42" height="24" fill="#9292c2"><title>y → ka: 120</title></rect>
-<rect x="184" y="148" width="42" height="24" fill="#f7f7fa"><title>y → ai: 2</title></rect>
-<rect x="228" y="148" width="42" height="24" fill="#f7f7fa"><title>y → ch: 6</title></rect>
-<rect x="272" y="148" width="42" height="24" fill="#b3b3d4"><title>y → ke: 60</title></rect>
-<rect x="316" y="148" width="42" height="24" fill="#9292c2"><title>y → ta: 108</title></rect>
-<rect x="360" y="148" width="42" height="24" fill="#e6e6f0"><title>y → da: 11</title></rect>
-<rect x="404" y="148" width="42" height="24" fill="#9292c2"><title>y → te: 112</title></rect>
-<rect x="448" y="148" width="42" height="24" fill="#f7f7fa"><title>y → ot: 1</title></rect>
-<rect x="492" y="148" width="42" height="24" fill="#f7f7fa"><title>y → ol: 1</title></rect>
-<rect x="580" y="148" width="42" height="24" fill="#f7f7fa"><title>y → ok: 4</title></rect>
-<rect x="668" y="148" width="42" height="24" fill="#f7f7fa"><title>y → sh: 2</title></rect>
-<rect x="96" y="174" width="42" height="24" fill="#e6e6f0"><title>ol → ee: 14</title></rect>
-<rect x="140" y="174" width="42" height="24" fill="#6f6fae"><title>ol → ka: 155</title></rect>
-<rect x="184" y="174" width="42" height="24" fill="#f7f7fa"><title>ol → ai: 4</title></rect>
-<rect x="228" y="174" width="42" height="24" fill="#cfcfe3"><title>ol → ch: 26</title></rect>
-<rect x="272" y="174" width="42" height="24" fill="#b3b3d4"><title>ol → ke: 67</title></rect>
-<rect x="316" y="174" width="42" height="24" fill="#e6e6f0"><title>ol → ta: 13</title></rect>
-<rect x="360" y="174" width="42" height="24" fill="#cfcfe3"><title>ol → da: 28</title></rect>
-<rect x="404" y="174" width="42" height="24" fill="#e6e6f0"><title>ol → te: 19</title></rect>
-<rect x="448" y="174" width="42" height="24" fill="#f7f7fa"><title>ol → ot: 2</title></rect>
-<rect x="492" y="174" width="42" height="24" fill="#e6e6f0"><title>ol → ol: 9</title></rect>
-<rect x="580" y="174" width="42" height="24" fill="#f7f7fa"><title>ol → ok: 3</title></rect>
-<rect x="624" y="174" width="42" height="24" fill="#e6e6f0"><title>ol → al: 8</title></rect>
-<rect x="668" y="174" width="42" height="24" fill="#e6e6f0"><title>ol → sh: 22</title></rect>
-<rect x="712" y="174" width="42" height="24" fill="#f7f7fa"><title>ol → ar: 4</title></rect>
-<rect x="800" y="174" width="42" height="24" fill="#f7f7fa"><title>ol → or: 3</title></rect>
-<rect x="844" y="174" width="42" height="24" fill="#f7f7fa"><title>ol → ra: 1</title></rect>
-<rect x="140" y="200" width="42" height="24" fill="#4b4b97"><title>l → ka: 128</title></rect>
-<rect x="184" y="200" width="42" height="24" fill="#f7f7fa"><title>l → ai: 2</title></rect>
-<rect x="228" y="200" width="42" height="24" fill="#b3b3d4"><title>l → ch: 35</title></rect>
-<rect x="272" y="200" width="42" height="24" fill="#b3b3d4"><title>l → ke: 51</title></rect>
-<rect x="316" y="200" width="42" height="24" fill="#e6e6f0"><title>l → ta: 8</title></rect>
-<rect x="360" y="200" width="42" height="24" fill="#e6e6f0"><title>l → da: 7</title></rect>
-<rect x="404" y="200" width="42" height="24" fill="#e6e6f0"><title>l → te: 13</title></rect>
-<rect x="448" y="200" width="42" height="24" fill="#e6e6f0"><title>l → ot: 7</title></rect>
-<rect x="492" y="200" width="42" height="24" fill="#e6e6f0"><title>l → ol: 11</title></rect>
-<rect x="580" y="200" width="42" height="24" fill="#e6e6f0"><title>l → ok: 5</title></rect>
-<rect x="668" y="200" width="42" height="24" fill="#e6e6f0"><title>l → sh: 9</title></rect>
-<rect x="800" y="200" width="42" height="24" fill="#f7f7fa"><title>l → or: 4</title></rect>
-<rect x="844" y="200" width="42" height="24" fill="#f7f7fa"><title>l → ra: 1</title></rect>
-<rect x="96" y="226" width="42" height="24" fill="#e6e6f0"><title>ho → ee: 4</title></rect>
-<rect x="140" y="226" width="42" height="24" fill="#9292c2"><title>ho → ka: 56</title></rect>
-<rect x="228" y="226" width="42" height="24" fill="#f7f7fa"><title>ho → ch: 2</title></rect>
-<rect x="272" y="226" width="42" height="24" fill="#b3b3d4"><title>ho → ke: 30</title></rect>
-<rect x="316" y="226" width="42" height="24" fill="#b3b3d4"><title>ho → ta: 34</title></rect>
-<rect x="360" y="226" width="42" height="24" fill="#9292c2"><title>ho → da: 49</title></rect>
-<rect x="404" y="226" width="42" height="24" fill="#cfcfe3"><title>ho → te: 17</title></rect>
-<rect x="668" y="226" width="42" height="24" fill="#e6e6f0"><title>ho → sh: 5</title></rect>
-<rect x="712" y="226" width="42" height="24" fill="#f7f7fa"><title>ho → ar: 1</title></rect>
-<rect x="844" y="226" width="42" height="24" fill="#e6e6f0"><title>ho → ra: 6</title></rect>
-<rect x="96" y="252" width="42" height="24" fill="#f7f7fa"><title>al → ee: 1</title></rect>
-<rect x="140" y="252" width="42" height="24" fill="#6f6fae"><title>al → ka: 40</title></rect>
-<rect x="228" y="252" width="42" height="24" fill="#9292c2"><title>al → ch: 26</title></rect>
-<rect x="272" y="252" width="42" height="24" fill="#cfcfe3"><title>al → ke: 8</title></rect>
-<rect x="316" y="252" width="42" height="24" fill="#f7f7fa"><title>al → ta: 2</title></rect>
-<rect x="360" y="252" width="42" height="24" fill="#b3b3d4"><title>al → da: 15</title></rect>
-<rect x="404" y="252" width="42" height="24" fill="#f7f7fa"><title>al → te: 2</title></rect>
-<rect x="492" y="252" width="42" height="24" fill="#e6e6f0"><title>al → ol: 7</title></rect>
-<rect x="580" y="252" width="42" height="24" fill="#f7f7fa"><title>al → ok: 2</title></rect>
-<rect x="624" y="252" width="42" height="24" fill="#e6e6f0"><title>al → al: 3</title></rect>
-<rect x="668" y="252" width="42" height="24" fill="#cfcfe3"><title>al → sh: 12</title></rect>
-<rect x="712" y="252" width="42" height="24" fill="#f7f7fa"><title>al → ar: 2</title></rect>
-<rect x="800" y="252" width="42" height="24" fill="#e6e6f0"><title>al → or: 4</title></rect>
-<rect x="96" y="278" width="42" height="24" fill="#e6e6f0"><title>he → ee: 10</title></rect>
-<rect x="140" y="278" width="42" height="24" fill="#b3b3d4"><title>he → ka: 55</title></rect>
-<rect x="228" y="278" width="42" height="24" fill="#f7f7fa"><title>he → ch: 1</title></rect>
-<rect x="272" y="278" width="42" height="24" fill="#e6e6f0"><title>he → ke: 19</title></rect>
-<rect x="316" y="278" width="42" height="24" fill="#e6e6f0"><title>he → ta: 19</title></rect>
-<rect x="360" y="278" width="42" height="24" fill="#6f6fae"><title>he → da: 127</title></rect>
-<rect x="404" y="278" width="42" height="24" fill="#e6e6f0"><title>he → te: 11</title></rect>
-<rect x="448" y="278" width="42" height="24" fill="#e6e6f0"><title>he → ot: 21</title></rect>
-<rect x="492" y="278" width="42" height="24" fill="#cfcfe3"><title>he → ol: 31</title></rect>
-<rect x="536" y="278" width="42" height="24" fill="#e6e6f0"><title>he → eo: 21</title></rect>
-<rect x="580" y="278" width="42" height="24" fill="#cfcfe3"><title>he → ok: 47</title></rect>
-<rect x="624" y="278" width="42" height="24" fill="#e6e6f0"><title>he → al: 14</title></rect>
-<rect x="668" y="278" width="42" height="24" fill="#f7f7fa"><title>he → sh: 4</title></rect>
-<rect x="712" y="278" width="42" height="24" fill="#f7f7fa"><title>he → ar: 2</title></rect>
-<rect x="756" y="278" width="42" height="24" fill="#e6e6f0"><title>he → ed: 17</title></rect>
-<rect x="800" y="278" width="42" height="24" fill="#f7f7fa"><title>he → or: 6</title></rect>
-<rect x="888" y="278" width="42" height="24" fill="#f7f7fa"><title>he → ea: 3</title></rect>
-<rect x="932" y="278" width="42" height="24" fill="#e6e6f0"><title>he → od: 10</title></rect>
-<rect x="96" y="304" width="42" height="24" fill="#b3b3d4"><title>ke → ee: 19</title></rect>
-<rect x="228" y="304" width="42" height="24" fill="#cfcfe3"><title>ke → ch: 11</title></rect>
-<rect x="360" y="304" width="42" height="24" fill="#9292c2"><title>ke → da: 29</title></rect>
-<rect x="448" y="304" width="42" height="24" fill="#f7f7fa"><title>ke → ot: 1</title></rect>
-<rect x="492" y="304" width="42" height="24" fill="#cfcfe3"><title>ke → ol: 13</title></rect>
-<rect x="536" y="304" width="42" height="24" fill="#b3b3d4"><title>ke → eo: 26</title></rect>
-<rect x="580" y="304" width="42" height="24" fill="#e6e6f0"><title>ke → ok: 3</title></rect>
-<rect x="624" y="304" width="42" height="24" fill="#e6e6f0"><title>ke → al: 3</title></rect>
-<rect x="668" y="304" width="42" height="24" fill="#cfcfe3"><title>ke → sh: 13</title></rect>
-<rect x="756" y="304" width="42" height="24" fill="#e6e6f0"><title>ke → ed: 5</title></rect>
-<rect x="800" y="304" width="42" height="24" fill="#e6e6f0"><title>ke → or: 3</title></rect>
-<rect x="888" y="304" width="42" height="24" fill="#cfcfe3"><title>ke → ea: 10</title></rect>
-<rect x="932" y="304" width="42" height="24" fill="#e6e6f0"><title>ke → od: 5</title></rect>
-<rect x="96" y="330" width="42" height="24" fill="#f7f7fa"><title>ee → ee: 2</title></rect>
-<rect x="140" y="330" width="42" height="24" fill="#cfcfe3"><title>ee → ka: 13</title></rect>
-<rect x="184" y="330" width="42" height="24" fill="#f7f7fa"><title>ee → ai: 1</title></rect>
-<rect x="228" y="330" width="42" height="24" fill="#f7f7fa"><title>ee → ch: 2</title></rect>
-<rect x="272" y="330" width="42" height="24" fill="#cfcfe3"><title>ee → ke: 9</title></rect>
-<rect x="316" y="330" width="42" height="24" fill="#e6e6f0"><title>ee → ta: 3</title></rect>
-<rect x="360" y="330" width="42" height="24" fill="#6f6fae"><title>ee → da: 44</title></rect>
-<rect x="404" y="330" width="42" height="24" fill="#e6e6f0"><title>ee → te: 7</title></rect>
-<rect x="448" y="330" width="42" height="24" fill="#f7f7fa"><title>ee → ot: 2</title></rect>
-<rect x="492" y="330" width="42" height="24" fill="#cfcfe3"><title>ee → ol: 11</title></rect>
-<rect x="536" y="330" width="42" height="24" fill="#e6e6f0"><title>ee → eo: 7</title></rect>
-<rect x="580" y="330" width="42" height="24" fill="#e6e6f0"><title>ee → ok: 5</title></rect>
-<rect x="624" y="330" width="42" height="24" fill="#f7f7fa"><title>ee → al: 1</title></rect>
-<rect x="668" y="330" width="42" height="24" fill="#e6e6f0"><title>ee → sh: 7</title></rect>
-<rect x="712" y="330" width="42" height="24" fill="#f7f7fa"><title>ee → ar: 1</title></rect>
-<rect x="756" y="330" width="42" height="24" fill="#e6e6f0"><title>ee → ed: 4</title></rect>
-<rect x="932" y="330" width="42" height="24" fill="#e6e6f0"><title>ee → od: 7</title></rect>
-<rect x="96" y="356" width="42" height="24" fill="#e6e6f0"><title>eo → ee: 2</title></rect>
-<rect x="140" y="356" width="42" height="24" fill="#cfcfe3"><title>eo → ka: 8</title></rect>
-<rect x="272" y="356" width="42" height="24" fill="#cfcfe3"><title>eo → ke: 7</title></rect>
-<rect x="316" y="356" width="42" height="24" fill="#e6e6f0"><title>eo → ta: 2</title></rect>
-<rect x="360" y="356" width="42" height="24" fill="#2a2a7d"><title>eo → da: 63</title></rect>
-<rect x="580" y="356" width="42" height="24" fill="#f7f7fa"><title>eo → ok: 1</title></rect>
-<rect x="624" y="356" width="42" height="24" fill="#f7f7fa"><title>eo → al: 1</title></rect>
-<rect x="668" y="356" width="42" height="24" fill="#f7f7fa"><title>eo → sh: 1</title></rect>
-<rect x="844" y="356" width="42" height="24" fill="#e6e6f0"><title>eo → ra: 4</title></rect>
-<rect x="96" y="382" width="42" height="24" fill="#9292c2"><title>te → ee: 18</title></rect>
-<rect x="228" y="382" width="42" height="24" fill="#e6e6f0"><title>te → ch: 5</title></rect>
-<rect x="360" y="382" width="42" height="24" fill="#9292c2"><title>te → da: 20</title></rect>
-<rect x="448" y="382" width="42" height="24" fill="#f7f7fa"><title>te → ot: 1</title></rect>
-<rect x="492" y="382" width="42" height="24" fill="#cfcfe3"><title>te → ol: 6</title></rect>
-<rect x="536" y="382" width="42" height="24" fill="#b3b3d4"><title>te → eo: 13</title></rect>
-<rect x="580" y="382" width="42" height="24" fill="#e6e6f0"><title>te → ok: 2</title></rect>
-<rect x="668" y="382" width="42" height="24" fill="#f7f7fa"><title>te → sh: 1</title></rect>
-<rect x="756" y="382" width="42" height="24" fill="#b3b3d4"><title>te → ed: 12</title></rect>
-<rect x="844" y="382" width="42" height="24" fill="#f7f7fa"><title>te → ra: 1</title></rect>
-<rect x="888" y="382" width="42" height="24" fill="#e6e6f0"><title>te → ea: 4</title></rect>
-<rect x="932" y="382" width="42" height="24" fill="#e6e6f0"><title>te → od: 5</title></rect>
-<rect x="96" y="408" width="42" height="24" fill="#f7f7fa"><title>d → ee: 10</title></rect>
-<rect x="140" y="408" width="42" height="24" fill="#f7f7fa"><title>d → ka: 4</title></rect>
-<rect x="184" y="408" width="42" height="24" fill="#0b0b5e"><title>d → ai: 1175</title></rect>
-<rect x="228" y="408" width="42" height="24" fill="#f7f7fa"><title>d → ch: 17</title></rect>
-<rect x="272" y="408" width="42" height="24" fill="#f7f7fa"><title>d → ke: 2</title></rect>
-<rect x="316" y="408" width="42" height="24" fill="#f7f7fa"><title>d → ta: 1</title></rect>
-<rect x="448" y="408" width="42" height="24" fill="#f7f7fa"><title>d → ot: 2</title></rect>
-<rect x="492" y="408" width="42" height="24" fill="#f7f7fa"><title>d → ol: 14</title></rect>
-<rect x="580" y="408" width="42" height="24" fill="#f7f7fa"><title>d → ok: 3</title></rect>
-<rect x="624" y="408" width="42" height="24" fill="#e6e6f0"><title>d → al: 61</title></rect>
-<rect x="668" y="408" width="42" height="24" fill="#f7f7fa"><title>d → sh: 12</title></rect>
-<rect x="712" y="408" width="42" height="24" fill="#e6e6f0"><title>d → ar: 34</title></rect>
-<rect x="800" y="408" width="42" height="24" fill="#f7f7fa"><title>d → or: 9</title></rect>
-<rect x="888" y="408" width="42" height="24" fill="#f7f7fa"><title>d → ea: 1</title></rect>
-<rect x="932" y="408" width="42" height="24" fill="#f7f7fa"><title>d → od: 1</title></rect>
-<rect x="96" y="434" width="42" height="24" fill="#e6e6f0"><title>od → ee: 11</title></rect>
-<rect x="140" y="434" width="42" height="24" fill="#f7f7fa"><title>od → ka: 1</title></rect>
-<rect x="184" y="434" width="42" height="24" fill="#0b0b5e"><title>od → ai: 320</title></rect>
-<rect x="272" y="434" width="42" height="24" fill="#f7f7fa"><title>od → ke: 1</title></rect>
-<rect x="360" y="434" width="42" height="24" fill="#f7f7fa"><title>od → da: 1</title></rect>
-<rect x="492" y="434" width="42" height="24" fill="#f7f7fa"><title>od → ol: 1</title></rect>
-<rect x="624" y="434" width="42" height="24" fill="#e6e6f0"><title>od → al: 6</title></rect>
-<rect x="712" y="434" width="42" height="24" fill="#f7f7fa"><title>od → ar: 5</title></rect>
-<rect x="96" y="460" width="42" height="24" fill="#e6e6f0"><title>ed → ee: 3</title></rect>
-<rect x="140" y="460" width="42" height="24" fill="#f7f7fa"><title>ed → ka: 2</title></rect>
-<rect x="184" y="460" width="42" height="24" fill="#0b0b5e"><title>ed → ai: 116</title></rect>
-<rect x="228" y="460" width="42" height="24" fill="#f7f7fa"><title>ed → ch: 1</title></rect>
-<rect x="272" y="460" width="42" height="24" fill="#f7f7fa"><title>ed → ke: 1</title></rect>
-<rect x="624" y="460" width="42" height="24" fill="#e6e6f0"><title>ed → al: 4</title></rect>
-<rect x="712" y="460" width="42" height="24" fill="#f7f7fa"><title>ed → ar: 2</title></rect>
-<rect x="184" y="486" width="42" height="24" fill="#2a2a7d"><title>hd → ai: 46</title></rect>
-<rect x="228" y="486" width="42" height="24" fill="#e6e6f0"><title>hd → ch: 1</title></rect>
-<rect x="492" y="486" width="42" height="24" fill="#e6e6f0"><title>hd → ol: 1</title></rect>
-<rect x="624" y="486" width="42" height="24" fill="#b3b3d4"><title>hd → al: 7</title></rect>
-<rect x="712" y="486" width="42" height="24" fill="#e6e6f0"><title>hd → ar: 2</title></rect>
-<rect x="184" y="512" width="42" height="24" fill="#e6e6f0"><title>op → ai: 5</title></rect>
-<rect x="228" y="512" width="42" height="24" fill="#0b0b5e"><title>op → ch: 229</title></rect>
-<rect x="360" y="512" width="42" height="24" fill="#f7f7fa"><title>op → da: 1</title></rect>
-<rect x="492" y="512" width="42" height="24" fill="#f7f7fa"><title>op → ol: 2</title></rect>
-<rect x="624" y="512" width="42" height="24" fill="#e6e6f0"><title>op → al: 6</title></rect>
-<rect x="668" y="512" width="42" height="24" fill="#f7f7fa"><title>op → sh: 2</title></rect>
-<rect x="712" y="512" width="42" height="24" fill="#e6e6f0"><title>op → ar: 5</title></rect>
-<rect x="800" y="512" width="42" height="24" fill="#f7f7fa"><title>op → or: 2</title></rect>
-<rect x="184" y="538" width="42" height="24" fill="#e6e6f0"><title>p → ai: 3</title></rect>
-<rect x="228" y="538" width="42" height="24" fill="#2a2a7d"><title>p → ch: 94</title></rect>
-<rect x="360" y="538" width="42" height="24" fill="#e6e6f0"><title>p → da: 3</title></rect>
-<rect x="492" y="538" width="42" height="24" fill="#cfcfe3"><title>p → ol: 11</title></rect>
-<rect x="580" y="538" width="42" height="24" fill="#e6e6f0"><title>p → ok: 3</title></rect>
-<rect x="624" y="538" width="42" height="24" fill="#f7f7fa"><title>p → al: 1</title></rect>
-<rect x="668" y="538" width="42" height="24" fill="#e6e6f0"><title>p → sh: 3</title></rect>
-<rect x="712" y="538" width="42" height="24" fill="#f7f7fa"><title>p → ar: 2</title></rect>
-<rect x="800" y="538" width="42" height="24" fill="#e6e6f0"><title>p → or: 5</title></rect>
-<rect x="932" y="538" width="42" height="24" fill="#f7f7fa"><title>p → od: 1</title></rect>
-<rect x="96" y="564" width="42" height="24" fill="#b3b3d4"><title>t → ee: 13</title></rect>
-<rect x="184" y="564" width="42" height="24" fill="#cfcfe3"><title>t → ai: 6</title></rect>
-<rect x="228" y="564" width="42" height="24" fill="#9292c2"><title>t → ch: 21</title></rect>
-<rect x="360" y="564" width="42" height="24" fill="#f7f7fa"><title>t → da: 1</title></rect>
-<rect x="448" y="564" width="42" height="24" fill="#e6e6f0"><title>t → ot: 2</title></rect>
-<rect x="492" y="564" width="42" height="24" fill="#cfcfe3"><title>t → ol: 8</title></rect>
-<rect x="536" y="564" width="42" height="24" fill="#e6e6f0"><title>t → eo: 3</title></rect>
-<rect x="580" y="564" width="42" height="24" fill="#cfcfe3"><title>t → ok: 7</title></rect>
-<rect x="624" y="564" width="42" height="24" fill="#e6e6f0"><title>t → al: 3</title></rect>
-<rect x="668" y="564" width="42" height="24" fill="#cfcfe3"><title>t → sh: 9</title></rect>
-<rect x="712" y="564" width="42" height="24" fill="#cfcfe3"><title>t → ar: 7</title></rect>
-<rect x="756" y="564" width="42" height="24" fill="#e6e6f0"><title>t → ed: 2</title></rect>
-<rect x="800" y="564" width="42" height="24" fill="#e6e6f0"><title>t → or: 5</title></rect>
-<rect x="888" y="564" width="42" height="24" fill="#f7f7fa"><title>t → ea: 1</title></rect>
-<rect x="932" y="564" width="42" height="24" fill="#f7f7fa"><title>t → od: 1</title></rect>
-<rect x="96" y="590" width="42" height="24" fill="#9292c2"><title>yt → ee: 12</title></rect>
-<rect x="184" y="590" width="42" height="24" fill="#e6e6f0"><title>yt → ai: 2</title></rect>
-<rect x="228" y="590" width="42" height="24" fill="#9292c2"><title>yt → ch: 13</title></rect>
-<rect x="360" y="590" width="42" height="24" fill="#e6e6f0"><title>yt → da: 1</title></rect>
-<rect x="492" y="590" width="42" height="24" fill="#cfcfe3"><title>yt → ol: 4</title></rect>
-<rect x="536" y="590" width="42" height="24" fill="#cfcfe3"><title>yt → eo: 4</title></rect>
-<rect x="624" y="590" width="42" height="24" fill="#cfcfe3"><title>yt → al: 3</title></rect>
-<rect x="668" y="590" width="42" height="24" fill="#cfcfe3"><title>yt → sh: 5</title></rect>
-<rect x="712" y="590" width="42" height="24" fill="#e6e6f0"><title>yt → ar: 2</title></rect>
-<rect x="756" y="590" width="42" height="24" fill="#e6e6f0"><title>yt → ed: 1</title></rect>
-<rect x="800" y="590" width="42" height="24" fill="#e6e6f0"><title>yt → or: 1</title></rect>
-<rect x="96" y="616" width="42" height="24" fill="#2a2a7d"><title>ok → ee: 964</title></rect>
-<rect x="184" y="616" width="42" height="24" fill="#e6e6f0"><title>ok → ai: 26</title></rect>
-<rect x="228" y="616" width="42" height="24" fill="#9292c2"><title>ok → ch: 306</title></rect>
-<rect x="492" y="616" width="42" height="24" fill="#f7f7fa"><title>ok → ol: 21</title></rect>
-<rect x="536" y="616" width="42" height="24" fill="#e6e6f0"><title>ok → eo: 33</title></rect>
-<rect x="580" y="616" width="42" height="24" fill="#f7f7fa"><title>ok → ok: 2</title></rect>
-<rect x="624" y="616" width="42" height="24" fill="#e6e6f0"><title>ok → al: 54</title></rect>
-<rect x="668" y="616" width="42" height="24" fill="#e6e6f0"><title>ok → sh: 32</title></rect>
-<rect x="712" y="616" width="42" height="24" fill="#f7f7fa"><title>ok → ar: 14</title></rect>
-<rect x="756" y="616" width="42" height="24" fill="#f7f7fa"><title>ok → ed: 19</title></rect>
-<rect x="800" y="616" width="42" height="24" fill="#f7f7fa"><title>ok → or: 2</title></rect>
-<rect x="888" y="616" width="42" height="24" fill="#f7f7fa"><title>ok → ea: 7</title></rect>
-<rect x="96" y="642" width="42" height="24" fill="#9292c2"><title>ch → ee: 158</title></rect>
-<rect x="140" y="642" width="42" height="24" fill="#cfcfe3"><title>ch → ka: 58</title></rect>
-<rect x="184" y="642" width="42" height="24" fill="#f7f7fa"><title>ch → ai: 2</title></rect>
-<rect x="228" y="642" width="42" height="24" fill="#f7f7fa"><title>ch → ch: 3</title></rect>
-<rect x="272" y="642" width="42" height="24" fill="#e6e6f0"><title>ch → ke: 14</title></rect>
-<rect x="316" y="642" width="42" height="24" fill="#e6e6f0"><title>ch → ta: 19</title></rect>
-<rect x="360" y="642" width="42" height="24" fill="#cfcfe3"><title>ch → da: 86</title></rect>
-<rect x="404" y="642" width="42" height="24" fill="#f7f7fa"><title>ch → te: 7</title></rect>
-<rect x="448" y="642" width="42" height="24" fill="#cfcfe3"><title>ch → ot: 70</title></rect>
-<rect x="492" y="642" width="42" height="24" fill="#cfcfe3"><title>ch → ol: 57</title></rect>
-<rect x="536" y="642" width="42" height="24" fill="#b3b3d4"><title>ch → eo: 99</title></rect>
-<rect x="580" y="642" width="42" height="24" fill="#e6e6f0"><title>ch → ok: 16</title></rect>
-<rect x="624" y="642" width="42" height="24" fill="#e6e6f0"><title>ch → al: 22</title></rect>
-<rect x="668" y="642" width="42" height="24" fill="#f7f7fa"><title>ch → sh: 6</title></rect>
-<rect x="712" y="642" width="42" height="24" fill="#e6e6f0"><title>ch → ar: 14</title></rect>
-<rect x="756" y="642" width="42" height="24" fill="#cfcfe3"><title>ch → ed: 52</title></rect>
-<rect x="800" y="642" width="42" height="24" fill="#e6e6f0"><title>ch → or: 41</title></rect>
-<rect x="888" y="642" width="42" height="24" fill="#e6e6f0"><title>ch → ea: 27</title></rect>
-<rect x="932" y="642" width="42" height="24" fill="#e6e6f0"><title>ch → od: 19</title></rect>
-<rect x="96" y="668" width="42" height="24" fill="#4b4b97"><title>k → ee: 186</title></rect>
-<rect x="184" y="668" width="42" height="24" fill="#f7f7fa"><title>k → ai: 7</title></rect>
-<rect x="228" y="668" width="42" height="24" fill="#6f6fae"><title>k → ch: 165</title></rect>
-<rect x="448" y="668" width="42" height="24" fill="#f7f7fa"><title>k → ot: 2</title></rect>
-<rect x="492" y="668" width="42" height="24" fill="#e6e6f0"><title>k → ol: 10</title></rect>
-<rect x="536" y="668" width="42" height="24" fill="#f7f7fa"><title>k → eo: 4</title></rect>
-<rect x="624" y="668" width="42" height="24" fill="#f7f7fa"><title>k → al: 6</title></rect>
-<rect x="668" y="668" width="42" height="24" fill="#e6e6f0"><title>k → sh: 15</title></rect>
-<rect x="712" y="668" width="42" height="24" fill="#e6e6f0"><title>k → ar: 10</title></rect>
-<rect x="800" y="668" width="42" height="24" fill="#f7f7fa"><title>k → or: 6</title></rect>
-<rect x="888" y="668" width="42" height="24" fill="#f7f7fa"><title>k → ea: 3</title></rect>
-<rect x="932" y="668" width="42" height="24" fill="#f7f7fa"><title>k → od: 3</title></rect>
-<rect x="96" y="694" width="42" height="24" fill="#6f6fae"><title>ot → ee: 154</title></rect>
-<rect x="184" y="694" width="42" height="24" fill="#e6e6f0"><title>ot → ai: 14</title></rect>
-<rect x="228" y="694" width="42" height="24" fill="#b3b3d4"><title>ot → ch: 71</title></rect>
-<rect x="360" y="694" width="42" height="24" fill="#f7f7fa"><title>ot → da: 2</title></rect>
-<rect x="448" y="694" width="42" height="24" fill="#f7f7fa"><title>ot → ot: 1</title></rect>
-<rect x="492" y="694" width="42" height="24" fill="#e6e6f0"><title>ot → ol: 18</title></rect>
-<rect x="536" y="694" width="42" height="24" fill="#e6e6f0"><title>ot → eo: 15</title></rect>
-<rect x="580" y="694" width="42" height="24" fill="#f7f7fa"><title>ot → ok: 4</title></rect>
-<rect x="624" y="694" width="42" height="24" fill="#cfcfe3"><title>ot → al: 32</title></rect>
-<rect x="668" y="694" width="42" height="24" fill="#e6e6f0"><title>ot → sh: 20</title></rect>
-<rect x="712" y="694" width="42" height="24" fill="#e6e6f0"><title>ot → ar: 19</title></rect>
-<rect x="756" y="694" width="42" height="24" fill="#e6e6f0"><title>ot → ed: 20</title></rect>
-<rect x="800" y="694" width="42" height="24" fill="#f7f7fa"><title>ot → or: 5</title></rect>
-<rect x="888" y="694" width="42" height="24" fill="#f7f7fa"><title>ot → ea: 2</title></rect>
-<rect x="932" y="694" width="42" height="24" fill="#f7f7fa"><title>ot → od: 1</title></rect>
-<rect x="96" y="720" width="42" height="24" fill="#2a2a7d"><title>lk → ee: 237</title></rect>
-<rect x="184" y="720" width="42" height="24" fill="#e6e6f0"><title>lk → ai: 6</title></rect>
-<rect x="228" y="720" width="42" height="24" fill="#b3b3d4"><title>lk → ch: 47</title></rect>
-<rect x="536" y="720" width="42" height="24" fill="#f7f7fa"><title>lk → eo: 1</title></rect>
-<rect x="624" y="720" width="42" height="24" fill="#f7f7fa"><title>lk → al: 2</title></rect>
-<rect x="668" y="720" width="42" height="24" fill="#f7f7fa"><title>lk → sh: 2</title></rect>
-<rect x="756" y="720" width="42" height="24" fill="#f7f7fa"><title>lk → ed: 1</title></rect>
-<rect x="800" y="720" width="42" height="24" fill="#f7f7fa"><title>lk → or: 1</title></rect>
-<rect x="888" y="720" width="42" height="24" fill="#f7f7fa"><title>lk → ea: 1</title></rect>
-<rect x="932" y="720" width="42" height="24" fill="#f7f7fa"><title>lk → od: 1</title></rect>
-<rect x="96" y="746" width="42" height="24" fill="#9292c2"><title>sh → ee: 68</title></rect>
-<rect x="140" y="746" width="42" height="24" fill="#e6e6f0"><title>sh → ka: 12</title></rect>
-<rect x="184" y="746" width="42" height="24" fill="#f7f7fa"><title>sh → ai: 2</title></rect>
-<rect x="228" y="746" width="42" height="24" fill="#f7f7fa"><title>sh → ch: 2</title></rect>
-<rect x="272" y="746" width="42" height="24" fill="#e6e6f0"><title>sh → ke: 5</title></rect>
-<rect x="316" y="746" width="42" height="24" fill="#f7f7fa"><title>sh → ta: 4</title></rect>
-<rect x="360" y="746" width="42" height="24" fill="#cfcfe3"><title>sh → da: 22</title></rect>
-<rect x="404" y="746" width="42" height="24" fill="#f7f7fa"><title>sh → te: 1</title></rect>
-<rect x="448" y="746" width="42" height="24" fill="#cfcfe3"><title>sh → ot: 15</title></rect>
-<rect x="492" y="746" width="42" height="24" fill="#cfcfe3"><title>sh → ol: 18</title></rect>
-<rect x="536" y="746" width="42" height="24" fill="#9292c2"><title>sh → eo: 49</title></rect>
-<rect x="580" y="746" width="42" height="24" fill="#f7f7fa"><title>sh → ok: 4</title></rect>
-<rect x="624" y="746" width="42" height="24" fill="#e6e6f0"><title>sh → al: 6</title></rect>
-<rect x="668" y="746" width="42" height="24" fill="#f7f7fa"><title>sh → sh: 1</title></rect>
-<rect x="712" y="746" width="42" height="24" fill="#f7f7fa"><title>sh → ar: 2</title></rect>
-<rect x="756" y="746" width="42" height="24" fill="#e6e6f0"><title>sh → ed: 8</title></rect>
-<rect x="800" y="746" width="42" height="24" fill="#e6e6f0"><title>sh → or: 10</title></rect>
-<rect x="888" y="746" width="42" height="24" fill="#e6e6f0"><title>sh → ea: 13</title></rect>
-<rect x="932" y="746" width="42" height="24" fill="#e6e6f0"><title>sh → od: 6</title></rect>
-<rect x="96" y="772" width="42" height="24" fill="#2a2a7d"><title>yk → ee: 128</title></rect>
-<rect x="184" y="772" width="42" height="24" fill="#f7f7fa"><title>yk → ai: 2</title></rect>
-<rect x="228" y="772" width="42" height="24" fill="#9292c2"><title>yk → ch: 60</title></rect>
-<rect x="492" y="772" width="42" height="24" fill="#e6e6f0"><title>yk → ol: 6</title></rect>
-<rect x="536" y="772" width="42" height="24" fill="#f7f7fa"><title>yk → eo: 3</title></rect>
-<rect x="624" y="772" width="42" height="24" fill="#f7f7fa"><title>yk → al: 1</title></rect>
-<rect x="668" y="772" width="42" height="24" fill="#f7f7fa"><title>yk → sh: 2</title></rect>
-<rect x="712" y="772" width="42" height="24" fill="#f7f7fa"><title>yk → ar: 2</title></rect>
-<rect x="756" y="772" width="42" height="24" fill="#f7f7fa"><title>yk → ed: 1</title></rect>
-<rect x="800" y="772" width="42" height="24" fill="#f7f7fa"><title>yk → or: 1</title></rect>
-<rect x="96" y="798" width="42" height="24" fill="#4b4b97"><title>ek → ee: 28</title></rect>
-<rect x="184" y="798" width="42" height="24" fill="#e6e6f0"><title>ek → ai: 3</title></rect>
-<rect x="228" y="798" width="42" height="24" fill="#6f6fae"><title>ek → ch: 17</title></rect>
-<rect x="536" y="798" width="42" height="24" fill="#e6e6f0"><title>ek → eo: 3</title></rect>
-<rect x="668" y="798" width="42" height="24" fill="#e6e6f0"><title>ek → sh: 2</title></rect>
-<rect x="96" y="824" width="42" height="24" fill="#4b4b97"><title>hk → ee: 22</title></rect>
-<rect x="228" y="824" width="42" height="24" fill="#6f6fae"><title>hk → ch: 15</title></rect>
-<rect x="492" y="824" width="42" height="24" fill="#e6e6f0"><title>hk → ol: 2</title></rect>
-<rect x="624" y="824" width="42" height="24" fill="#e6e6f0"><title>hk → al: 1</title></rect>
-<rect x="668" y="824" width="42" height="24" fill="#e6e6f0"><title>hk → sh: 2</title></rect>
-<rect x="800" y="824" width="42" height="24" fill="#e6e6f0"><title>hk → or: 1</title></rect>
-<rect x="888" y="824" width="42" height="24" fill="#e6e6f0"><title>hk → ea: 1</title></rect>
-<rect x="96" y="850" width="42" height="24" fill="#6f6fae"><title>oe → ee: 15</title></rect>
-<rect x="140" y="850" width="42" height="24" fill="#b3b3d4"><title>oe → ka: 7</title></rect>
-<rect x="184" y="850" width="42" height="24" fill="#e6e6f0"><title>oe → ai: 1</title></rect>
-<rect x="272" y="850" width="42" height="24" fill="#b3b3d4"><title>oe → ke: 7</title></rect>
-<rect x="316" y="850" width="42" height="24" fill="#cfcfe3"><title>oe → ta: 3</title></rect>
-<rect x="360" y="850" width="42" height="24" fill="#cfcfe3"><title>oe → da: 3</title></rect>
-<rect x="404" y="850" width="42" height="24" fill="#cfcfe3"><title>oe → te: 4</title></rect>
-<rect x="536" y="850" width="42" height="24" fill="#e6e6f0"><title>oe → eo: 2</title></rect>
-<rect x="888" y="850" width="42" height="24" fill="#e6e6f0"><title>oe → ea: 1</title></rect>
-<rect x="140" y="876" width="42" height="24" fill="#9292c2"><title>a → ka: 6</title></rect>
-<rect x="272" y="876" width="42" height="24" fill="#e6e6f0"><title>a → ke: 1</title></rect>
-<rect x="316" y="876" width="42" height="24" fill="#cfcfe3"><title>a → ta: 3</title></rect>
-<rect x="360" y="876" width="42" height="24" fill="#e6e6f0"><title>a → da: 1</title></rect>
-<rect x="844" y="876" width="42" height="24" fill="#2a2a7d"><title>a → ra: 20</title></rect>
-<rect x="360" y="902" width="42" height="24" fill="#cfcfe3"><title>da → da: 1</title></rect>
-<rect x="404" y="902" width="42" height="24" fill="#cfcfe3"><title>da → te: 1</title></rect>
-<rect x="844" y="902" width="42" height="24" fill="#2a2a7d"><title>da → ra: 11</title></rect>
-<rect x="272" y="928" width="42" height="24" fill="#cfcfe3"><title>ai → ke: 1</title></rect>
-<rect x="316" y="928" width="42" height="24" fill="#cfcfe3"><title>ai → ta: 1</title></rect>
-<rect x="668" y="928" width="42" height="24" fill="#cfcfe3"><title>ai → sh: 1</title></rect>
-<rect x="844" y="928" width="42" height="24" fill="#2a2a7d"><title>ai → ra: 9</title></rect>
-<rect x="96" y="954" width="42" height="24" fill="#f7f7fa"><title>q → ee: 1</title></rect>
-<rect x="140" y="954" width="42" height="24" fill="#f7f7fa"><title>q → ka: 5</title></rect>
-<rect x="228" y="954" width="42" height="24" fill="#f7f7fa"><title>q → ch: 1</title></rect>
-<rect x="272" y="954" width="42" height="24" fill="#f7f7fa"><title>q → ke: 1</title></rect>
-<rect x="316" y="954" width="42" height="24" fill="#f7f7fa"><title>q → ta: 1</title></rect>
-<rect x="448" y="954" width="42" height="24" fill="#4b4b97"><title>q → ot: 247</title></rect>
-<rect x="492" y="954" width="42" height="24" fill="#e6e6f0"><title>q → ol: 17</title></rect>
-<rect x="580" y="954" width="42" height="24" fill="#6f6fae"><title>q → ok: 161</title></rect>
-<rect x="800" y="954" width="42" height="24" fill="#f7f7fa"><title>q → or: 5</title></rect>
-<rect x="888" y="954" width="42" height="24" fill="#f7f7fa"><title>q → ea: 1</title></rect>
-<rect x="932" y="954" width="42" height="24" fill="#f7f7fa"><title>q → od: 7</title></rect>
-<rect x="96" y="980" width="42" height="24" fill="#f7f7fa"><title>s → ee: 1</title></rect>
-<rect x="140" y="980" width="42" height="24" fill="#cfcfe3"><title>s → ka: 6</title></rect>
-<rect x="184" y="980" width="42" height="24" fill="#cfcfe3"><title>s → ai: 8</title></rect>
-<rect x="228" y="980" width="42" height="24" fill="#e6e6f0"><title>s → ch: 4</title></rect>
-<rect x="272" y="980" width="42" height="24" fill="#f7f7fa"><title>s → ke: 1</title></rect>
-<rect x="360" y="980" width="42" height="24" fill="#f7f7fa"><title>s → da: 1</title></rect>
-<rect x="448" y="980" width="42" height="24" fill="#e6e6f0"><title>s → ot: 3</title></rect>
-<rect x="492" y="980" width="42" height="24" fill="#b3b3d4"><title>s → ol: 12</title></rect>
-<rect x="580" y="980" width="42" height="24" fill="#cfcfe3"><title>s → ok: 7</title></rect>
-<rect x="624" y="980" width="42" height="24" fill="#b3b3d4"><title>s → al: 11</title></rect>
-<rect x="668" y="980" width="42" height="24" fill="#f7f7fa"><title>s → sh: 1</title></rect>
-<rect x="712" y="980" width="42" height="24" fill="#9292c2"><title>s → ar: 18</title></rect>
-<rect x="800" y="980" width="42" height="24" fill="#cfcfe3"><title>s → or: 5</title></rect>
-<rect x="96" y="1006" width="42" height="24" fill="#cfcfe3"><title>or → ee: 3</title></rect>
-<rect x="184" y="1006" width="42" height="24" fill="#cfcfe3"><title>or → ai: 4</title></rect>
-<rect x="228" y="1006" width="42" height="24" fill="#cfcfe3"><title>or → ch: 4</title></rect>
-<rect x="360" y="1006" width="42" height="24" fill="#e6e6f0"><title>or → da: 1</title></rect>
-<rect x="492" y="1006" width="42" height="24" fill="#b3b3d4"><title>or → ol: 5</title></rect>
-<rect x="624" y="1006" width="42" height="24" fill="#b3b3d4"><title>or → al: 6</title></rect>
-<rect x="668" y="1006" width="42" height="24" fill="#b3b3d4"><title>or → sh: 5</title></rect>
-<rect x="712" y="1006" width="42" height="24" fill="#b3b3d4"><title>or → ar: 6</title></rect>
-<rect x="932" y="1006" width="42" height="24" fill="#e6e6f0"><title>or → od: 1</title></rect>
-<rect x="96" y="1032" width="42" height="24" fill="#6f6fae"><title>ls → ee: 1</title></rect>
-<rect x="624" y="1032" width="42" height="24" fill="#2a2a7d"><title>ls → al: 2</title></rect>
+<rect x="96" y="60" width="14" height="12" fill="#eeeeee"/><text x="116" y="70" font-size="10" fill="#555">0</text><rect x="166" y="60" width="14" height="12" fill="#c9c9e0"/><text x="186" y="70" font-size="10" fill="#555">1 — встретился один раз</text>
+<text x="109.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 109.0 92)">ee</text>
+<text x="135.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 135.0 92)">ka</text>
+<text x="161.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 161.0 92)">ai</text>
+<text x="187.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 187.0 92)">ch</text>
+<text x="213.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 213.0 92)">ke</text>
+<text x="239.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 239.0 92)">ta</text>
+<text x="265.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 265.0 92)">da</text>
+<text x="291.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 291.0 92)">te</text>
+<text x="317.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 317.0 92)">ot</text>
+<text x="343.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 343.0 92)">ol</text>
+<text x="369.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 369.0 92)">eo</text>
+<text x="395.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 395.0 92)">ok</text>
+<text x="421.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 421.0 92)">al</text>
+<text x="447.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 447.0 92)">sh</text>
+<text x="473.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 473.0 92)">ar</text>
+<text x="499.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 499.0 92)">ed</text>
+<text x="525.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 525.0 92)">or</text>
+<text x="551.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 551.0 92)">ra</text>
+<text x="577.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 577.0 92)">ea</text>
+<text x="603.0" y="92" font-size="10" text-anchor="end" transform="rotate(-60 603.0 92)">od</text>
+<text x="88" y="122.72" font-size="11" text-anchor="end">qo</text>
+<rect x="632" y="108" width="100.0" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="122.72" font-size="9" fill="#666">2148</text>
+<text x="88" y="148.72" font-size="11" text-anchor="end">o</text>
+<rect x="632" y="134" width="95.1" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="148.72" font-size="9" fill="#666">829</text>
+<text x="88" y="174.72" font-size="11" text-anchor="end">y</text>
+<rect x="632" y="160" width="85.7" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="174.72" font-size="9" fill="#666">428</text>
+<text x="88" y="200.72" font-size="11" text-anchor="end">ol</text>
+<rect x="632" y="186" width="84.0" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="200.72" font-size="9" fill="#666">378</text>
+<text x="88" y="226.72" font-size="11" text-anchor="end">l</text>
+<rect x="632" y="212" width="79.8" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="226.72" font-size="9" fill="#666">281</text>
+<text x="88" y="252.72" font-size="11" text-anchor="end">ho</text>
+<rect x="632" y="238" width="75.3" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="252.72" font-size="9" fill="#666">204</text>
+<text x="88" y="278.72" font-size="11" text-anchor="end">al</text>
+<rect x="632" y="264" width="68.3" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="278.72" font-size="9" fill="#666">124</text>
+<text x="88" y="304.72" font-size="11" text-anchor="end">he</text>
+<rect x="632" y="290" width="85.4" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="304.72" font-size="9" fill="#666">418</text>
+<text x="88" y="330.72" font-size="11" text-anchor="end">ke</text>
+<rect x="632" y="316" width="70.1" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="330.72" font-size="9" fill="#666">141</text>
+<text x="88" y="356.72" font-size="11" text-anchor="end">ee</text>
+<rect x="632" y="342" width="68.5" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="356.72" font-size="9" fill="#666">126</text>
+<text x="88" y="382.72" font-size="11" text-anchor="end">eo</text>
+<rect x="632" y="368" width="63.6" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="382.72" font-size="9" fill="#666">89</text>
+<text x="88" y="408.72" font-size="11" text-anchor="end">te</text>
+<rect x="632" y="394" width="63.5" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="408.72" font-size="9" fill="#666">88</text>
+<text x="88" y="434.72" font-size="11" text-anchor="end">d</text>
+<rect x="632" y="420" width="100.0" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="434.72" font-size="9" fill="#666">1346</text>
+<text x="88" y="460.72" font-size="11" text-anchor="end">od</text>
+<rect x="632" y="446" width="82.7" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="460.72" font-size="9" fill="#666">346</text>
+<text x="88" y="486.72" font-size="11" text-anchor="end">ed</text>
+<rect x="632" y="472" width="68.8" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="486.72" font-size="9" fill="#666">129</text>
+<text x="88" y="512.72" font-size="11" text-anchor="end">hd</text>
+<rect x="632" y="498" width="57.4" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="512.72" font-size="9" fill="#666">57</text>
+<text x="88" y="538.72" font-size="11" text-anchor="end">op</text>
+<rect x="632" y="524" width="78.3" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="538.72" font-size="9" fill="#666">252</text>
+<text x="88" y="564.72" font-size="11" text-anchor="end">p</text>
+<rect x="632" y="550" width="68.5" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="564.72" font-size="9" fill="#666">126</text>
+<text x="88" y="590.72" font-size="11" text-anchor="end">t</text>
+<rect x="632" y="576" width="63.6" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="590.72" font-size="9" fill="#666">89</text>
+<text x="88" y="616.72" font-size="11" text-anchor="end">yt</text>
+<rect x="632" y="602" width="55.0" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="616.72" font-size="9" fill="#666">48</text>
+<text x="88" y="642.72" font-size="11" text-anchor="end">ok</text>
+<rect x="632" y="628" width="100.0" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="642.72" font-size="9" fill="#666">1480</text>
+<text x="88" y="668.72" font-size="11" text-anchor="end">ch</text>
+<rect x="632" y="654" width="94.0" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="668.72" font-size="9" fill="#666">770</text>
+<text x="88" y="694.72" font-size="11" text-anchor="end">k</text>
+<rect x="632" y="680" width="85.4" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="694.72" font-size="9" fill="#666">417</text>
+<text x="88" y="720.72" font-size="11" text-anchor="end">ot</text>
+<rect x="632" y="706" width="84.0" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="720.72" font-size="9" fill="#666">378</text>
+<text x="88" y="746.72" font-size="11" text-anchor="end">lk</text>
+<rect x="632" y="732" width="80.7" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="746.72" font-size="9" fill="#666">299</text>
+<text x="88" y="772.72" font-size="11" text-anchor="end">sh</text>
+<rect x="632" y="758" width="78.0" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="772.72" font-size="9" fill="#666">248</text>
+<text x="88" y="798.72" font-size="11" text-anchor="end">yk</text>
+<rect x="632" y="784" width="75.4" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="798.72" font-size="9" fill="#666">206</text>
+<text x="88" y="824.72" font-size="11" text-anchor="end">ek</text>
+<rect x="632" y="810" width="56.4" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="824.72" font-size="9" fill="#666">53</text>
+<text x="88" y="850.72" font-size="11" text-anchor="end">hk</text>
+<rect x="632" y="836" width="53.8" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="850.72" font-size="9" fill="#666">44</text>
+<text x="88" y="876.72" font-size="11" text-anchor="end">oe</text>
+<rect x="632" y="862" width="53.5" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="876.72" font-size="9" fill="#666">43</text>
+<text x="88" y="902.72" font-size="11" text-anchor="end">a</text>
+<rect x="632" y="888" width="49.0" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="902.72" font-size="9" fill="#666">31</text>
+<text x="88" y="928.72" font-size="11" text-anchor="end">da</text>
+<rect x="632" y="914" width="37.3" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="928.72" font-size="9" fill="#666">13</text>
+<text x="88" y="954.72" font-size="11" text-anchor="end">ai</text>
+<rect x="632" y="940" width="36.3" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="954.72" font-size="9" fill="#666">12</text>
+<text x="88" y="980.72" font-size="11" text-anchor="end">q</text>
+<rect x="632" y="966" width="86.3" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="980.72" font-size="9" fill="#666">447</text>
+<text x="88" y="1006.72" font-size="11" text-anchor="end">s</text>
+<rect x="632" y="992" width="61.8" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="1006.72" font-size="9" fill="#666">78</text>
+<text x="88" y="1032.72" font-size="11" text-anchor="end">or</text>
+<rect x="632" y="1018" width="50.7" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="1032.72" font-size="9" fill="#666">35</text>
+<text x="88" y="1058.72" font-size="11" text-anchor="end">ls</text>
+<rect x="632" y="1044" width="19.6" height="18" fill="#6f6fae" opacity="0.65"/>
+<text x="738" y="1058.72" font-size="9" fill="#666">3</text>
+<rect x="96" y="104" width="24" height="24" fill="#e6e6f0"><title>qo → ee: 47</title></rect>
+<rect x="122" y="104" width="24" height="24" fill="#4b4b97"><title>qo → ka: 973</title></rect>
+<rect x="148" y="104" width="24" height="24" fill="#c9c9e0"><title>qo → ai: 1</title></rect>
+<rect x="174" y="104" width="24" height="24" fill="#c9c9e0"><title>qo → ch: 1</title></rect>
+<rect x="200" y="104" width="24" height="24" fill="#9292c2"><title>qo → ke: 533</title></rect>
+<rect x="226" y="104" width="24" height="24" fill="#b3b3d4"><title>qo → ta: 288</title></rect>
+<rect x="252" y="104" width="24" height="24" fill="#f7f7fa"><title>qo → da: 22</title></rect>
+<rect x="278" y="104" width="24" height="24" fill="#b3b3d4"><title>qo → te: 276</title></rect>
+<rect x="304" y="104" width="24" height="24" fill="#c9c9e0"><title>qo → ot: 1</title></rect>
+<rect x="330" y="104" width="24" height="24" fill="#c9c9e0"><title>qo → ol: 1</title></rect>
+<rect x="356" y="104" width="24" height="24" fill="#eeeeee"><title>qo → eo: 0</title></rect>
+<rect x="382" y="104" width="24" height="24" fill="#c9c9e0"><title>qo → ok: 1</title></rect>
+<rect x="408" y="104" width="24" height="24" fill="#eeeeee"><title>qo → al: 0</title></rect>
+<rect x="434" y="104" width="24" height="24" fill="#eeeeee"><title>qo → sh: 0</title></rect>
+<rect x="460" y="104" width="24" height="24" fill="#eeeeee"><title>qo → ar: 0</title></rect>
+<rect x="486" y="104" width="24" height="24" fill="#c9c9e0"><title>qo → ed: 1</title></rect>
+<rect x="512" y="104" width="24" height="24" fill="#c9c9e0"><title>qo → or: 1</title></rect>
+<rect x="538" y="104" width="24" height="24" fill="#c9c9e0"><title>qo → ra: 1</title></rect>
+<rect x="564" y="104" width="24" height="24" fill="#c9c9e0"><title>qo → ea: 1</title></rect>
+<rect x="590" y="104" width="24" height="24" fill="#eeeeee"><title>qo → od: 0</title></rect>
+<rect x="96" y="130" width="24" height="24" fill="#e6e6f0"><title>o → ee: 34</title></rect>
+<rect x="122" y="130" width="24" height="24" fill="#6f6fae"><title>o → ka: 264</title></rect>
+<rect x="148" y="130" width="24" height="24" fill="#f7f7fa"><title>o → ai: 4</title></rect>
+<rect x="174" y="130" width="24" height="24" fill="#c9c9e0"><title>o → ch: 1</title></rect>
+<rect x="200" y="130" width="24" height="24" fill="#b3b3d4"><title>o → ke: 129</title></rect>
+<rect x="226" y="130" width="24" height="24" fill="#9292c2"><title>o → ta: 216</title></rect>
+<rect x="252" y="130" width="24" height="24" fill="#e6e6f0"><title>o → da: 47</title></rect>
+<rect x="278" y="130" width="24" height="24" fill="#cfcfe3"><title>o → te: 82</title></rect>
+<rect x="304" y="130" width="24" height="24" fill="#eeeeee"><title>o → ot: 0</title></rect>
+<rect x="330" y="130" width="24" height="24" fill="#eeeeee"><title>o → ol: 0</title></rect>
+<rect x="356" y="130" width="24" height="24" fill="#f7f7fa"><title>o → eo: 2</title></rect>
+<rect x="382" y="130" width="24" height="24" fill="#c9c9e0"><title>o → ok: 1</title></rect>
+<rect x="408" y="130" width="24" height="24" fill="#eeeeee"><title>o → al: 0</title></rect>
+<rect x="434" y="130" width="24" height="24" fill="#f7f7fa"><title>o → sh: 2</title></rect>
+<rect x="460" y="130" width="24" height="24" fill="#f7f7fa"><title>o → ar: 2</title></rect>
+<rect x="486" y="130" width="24" height="24" fill="#f7f7fa"><title>o → ed: 2</title></rect>
+<rect x="512" y="130" width="24" height="24" fill="#eeeeee"><title>o → or: 0</title></rect>
+<rect x="538" y="130" width="24" height="24" fill="#e6e6f0"><title>o → ra: 43</title></rect>
+<rect x="564" y="130" width="24" height="24" fill="#eeeeee"><title>o → ea: 0</title></rect>
+<rect x="590" y="130" width="24" height="24" fill="#eeeeee"><title>o → od: 0</title></rect>
+<rect x="96" y="156" width="24" height="24" fill="#c9c9e0"><title>y → ee: 1</title></rect>
+<rect x="122" y="156" width="24" height="24" fill="#9292c2"><title>y → ka: 120</title></rect>
+<rect x="148" y="156" width="24" height="24" fill="#f7f7fa"><title>y → ai: 2</title></rect>
+<rect x="174" y="156" width="24" height="24" fill="#f7f7fa"><title>y → ch: 6</title></rect>
+<rect x="200" y="156" width="24" height="24" fill="#b3b3d4"><title>y → ke: 60</title></rect>
+<rect x="226" y="156" width="24" height="24" fill="#9292c2"><title>y → ta: 108</title></rect>
+<rect x="252" y="156" width="24" height="24" fill="#e6e6f0"><title>y → da: 11</title></rect>
+<rect x="278" y="156" width="24" height="24" fill="#9292c2"><title>y → te: 112</title></rect>
+<rect x="304" y="156" width="24" height="24" fill="#c9c9e0"><title>y → ot: 1</title></rect>
+<rect x="330" y="156" width="24" height="24" fill="#c9c9e0"><title>y → ol: 1</title></rect>
+<rect x="356" y="156" width="24" height="24" fill="#eeeeee"><title>y → eo: 0</title></rect>
+<rect x="382" y="156" width="24" height="24" fill="#f7f7fa"><title>y → ok: 4</title></rect>
+<rect x="408" y="156" width="24" height="24" fill="#eeeeee"><title>y → al: 0</title></rect>
+<rect x="434" y="156" width="24" height="24" fill="#f7f7fa"><title>y → sh: 2</title></rect>
+<rect x="460" y="156" width="24" height="24" fill="#eeeeee"><title>y → ar: 0</title></rect>
+<rect x="486" y="156" width="24" height="24" fill="#eeeeee"><title>y → ed: 0</title></rect>
+<rect x="512" y="156" width="24" height="24" fill="#eeeeee"><title>y → or: 0</title></rect>
+<rect x="538" y="156" width="24" height="24" fill="#eeeeee"><title>y → ra: 0</title></rect>
+<rect x="564" y="156" width="24" height="24" fill="#eeeeee"><title>y → ea: 0</title></rect>
+<rect x="590" y="156" width="24" height="24" fill="#eeeeee"><title>y → od: 0</title></rect>
+<rect x="96" y="182" width="24" height="24" fill="#e6e6f0"><title>ol → ee: 14</title></rect>
+<rect x="122" y="182" width="24" height="24" fill="#6f6fae"><title>ol → ka: 155</title></rect>
+<rect x="148" y="182" width="24" height="24" fill="#f7f7fa"><title>ol → ai: 4</title></rect>
+<rect x="174" y="182" width="24" height="24" fill="#cfcfe3"><title>ol → ch: 26</title></rect>
+<rect x="200" y="182" width="24" height="24" fill="#b3b3d4"><title>ol → ke: 67</title></rect>
+<rect x="226" y="182" width="24" height="24" fill="#e6e6f0"><title>ol → ta: 13</title></rect>
+<rect x="252" y="182" width="24" height="24" fill="#cfcfe3"><title>ol → da: 28</title></rect>
+<rect x="278" y="182" width="24" height="24" fill="#e6e6f0"><title>ol → te: 19</title></rect>
+<rect x="304" y="182" width="24" height="24" fill="#f7f7fa"><title>ol → ot: 2</title></rect>
+<rect x="330" y="182" width="24" height="24" fill="#e6e6f0"><title>ol → ol: 9</title></rect>
+<rect x="356" y="182" width="24" height="24" fill="#eeeeee"><title>ol → eo: 0</title></rect>
+<rect x="382" y="182" width="24" height="24" fill="#f7f7fa"><title>ol → ok: 3</title></rect>
+<rect x="408" y="182" width="24" height="24" fill="#e6e6f0"><title>ol → al: 8</title></rect>
+<rect x="434" y="182" width="24" height="24" fill="#e6e6f0"><title>ol → sh: 22</title></rect>
+<rect x="460" y="182" width="24" height="24" fill="#f7f7fa"><title>ol → ar: 4</title></rect>
+<rect x="486" y="182" width="24" height="24" fill="#eeeeee"><title>ol → ed: 0</title></rect>
+<rect x="512" y="182" width="24" height="24" fill="#f7f7fa"><title>ol → or: 3</title></rect>
+<rect x="538" y="182" width="24" height="24" fill="#c9c9e0"><title>ol → ra: 1</title></rect>
+<rect x="564" y="182" width="24" height="24" fill="#eeeeee"><title>ol → ea: 0</title></rect>
+<rect x="590" y="182" width="24" height="24" fill="#eeeeee"><title>ol → od: 0</title></rect>
+<rect x="96" y="208" width="24" height="24" fill="#eeeeee"><title>l → ee: 0</title></rect>
+<rect x="122" y="208" width="24" height="24" fill="#4b4b97"><title>l → ka: 128</title></rect>
+<rect x="148" y="208" width="24" height="24" fill="#f7f7fa"><title>l → ai: 2</title></rect>
+<rect x="174" y="208" width="24" height="24" fill="#b3b3d4"><title>l → ch: 35</title></rect>
+<rect x="200" y="208" width="24" height="24" fill="#b3b3d4"><title>l → ke: 51</title></rect>
+<rect x="226" y="208" width="24" height="24" fill="#e6e6f0"><title>l → ta: 8</title></rect>
+<rect x="252" y="208" width="24" height="24" fill="#e6e6f0"><title>l → da: 7</title></rect>
+<rect x="278" y="208" width="24" height="24" fill="#e6e6f0"><title>l → te: 13</title></rect>
+<rect x="304" y="208" width="24" height="24" fill="#e6e6f0"><title>l → ot: 7</title></rect>
+<rect x="330" y="208" width="24" height="24" fill="#e6e6f0"><title>l → ol: 11</title></rect>
+<rect x="356" y="208" width="24" height="24" fill="#eeeeee"><title>l → eo: 0</title></rect>
+<rect x="382" y="208" width="24" height="24" fill="#e6e6f0"><title>l → ok: 5</title></rect>
+<rect x="408" y="208" width="24" height="24" fill="#eeeeee"><title>l → al: 0</title></rect>
+<rect x="434" y="208" width="24" height="24" fill="#e6e6f0"><title>l → sh: 9</title></rect>
+<rect x="460" y="208" width="24" height="24" fill="#eeeeee"><title>l → ar: 0</title></rect>
+<rect x="486" y="208" width="24" height="24" fill="#eeeeee"><title>l → ed: 0</title></rect>
+<rect x="512" y="208" width="24" height="24" fill="#f7f7fa"><title>l → or: 4</title></rect>
+<rect x="538" y="208" width="24" height="24" fill="#c9c9e0"><title>l → ra: 1</title></rect>
+<rect x="564" y="208" width="24" height="24" fill="#eeeeee"><title>l → ea: 0</title></rect>
+<rect x="590" y="208" width="24" height="24" fill="#eeeeee"><title>l → od: 0</title></rect>
+<rect x="96" y="234" width="24" height="24" fill="#e6e6f0"><title>ho → ee: 4</title></rect>
+<rect x="122" y="234" width="24" height="24" fill="#9292c2"><title>ho → ka: 56</title></rect>
+<rect x="148" y="234" width="24" height="24" fill="#eeeeee"><title>ho → ai: 0</title></rect>
+<rect x="174" y="234" width="24" height="24" fill="#f7f7fa"><title>ho → ch: 2</title></rect>
+<rect x="200" y="234" width="24" height="24" fill="#b3b3d4"><title>ho → ke: 30</title></rect>
+<rect x="226" y="234" width="24" height="24" fill="#b3b3d4"><title>ho → ta: 34</title></rect>
+<rect x="252" y="234" width="24" height="24" fill="#9292c2"><title>ho → da: 49</title></rect>
+<rect x="278" y="234" width="24" height="24" fill="#cfcfe3"><title>ho → te: 17</title></rect>
+<rect x="304" y="234" width="24" height="24" fill="#eeeeee"><title>ho → ot: 0</title></rect>
+<rect x="330" y="234" width="24" height="24" fill="#eeeeee"><title>ho → ol: 0</title></rect>
+<rect x="356" y="234" width="24" height="24" fill="#eeeeee"><title>ho → eo: 0</title></rect>
+<rect x="382" y="234" width="24" height="24" fill="#eeeeee"><title>ho → ok: 0</title></rect>
+<rect x="408" y="234" width="24" height="24" fill="#eeeeee"><title>ho → al: 0</title></rect>
+<rect x="434" y="234" width="24" height="24" fill="#e6e6f0"><title>ho → sh: 5</title></rect>
+<rect x="460" y="234" width="24" height="24" fill="#c9c9e0"><title>ho → ar: 1</title></rect>
+<rect x="486" y="234" width="24" height="24" fill="#eeeeee"><title>ho → ed: 0</title></rect>
+<rect x="512" y="234" width="24" height="24" fill="#eeeeee"><title>ho → or: 0</title></rect>
+<rect x="538" y="234" width="24" height="24" fill="#e6e6f0"><title>ho → ra: 6</title></rect>
+<rect x="564" y="234" width="24" height="24" fill="#eeeeee"><title>ho → ea: 0</title></rect>
+<rect x="590" y="234" width="24" height="24" fill="#eeeeee"><title>ho → od: 0</title></rect>
+<rect x="96" y="260" width="24" height="24" fill="#c9c9e0"><title>al → ee: 1</title></rect>
+<rect x="122" y="260" width="24" height="24" fill="#6f6fae"><title>al → ka: 40</title></rect>
+<rect x="148" y="260" width="24" height="24" fill="#eeeeee"><title>al → ai: 0</title></rect>
+<rect x="174" y="260" width="24" height="24" fill="#9292c2"><title>al → ch: 26</title></rect>
+<rect x="200" y="260" width="24" height="24" fill="#cfcfe3"><title>al → ke: 8</title></rect>
+<rect x="226" y="260" width="24" height="24" fill="#f7f7fa"><title>al → ta: 2</title></rect>
+<rect x="252" y="260" width="24" height="24" fill="#b3b3d4"><title>al → da: 15</title></rect>
+<rect x="278" y="260" width="24" height="24" fill="#f7f7fa"><title>al → te: 2</title></rect>
+<rect x="304" y="260" width="24" height="24" fill="#eeeeee"><title>al → ot: 0</title></rect>
+<rect x="330" y="260" width="24" height="24" fill="#e6e6f0"><title>al → ol: 7</title></rect>
+<rect x="356" y="260" width="24" height="24" fill="#eeeeee"><title>al → eo: 0</title></rect>
+<rect x="382" y="260" width="24" height="24" fill="#f7f7fa"><title>al → ok: 2</title></rect>
+<rect x="408" y="260" width="24" height="24" fill="#e6e6f0"><title>al → al: 3</title></rect>
+<rect x="434" y="260" width="24" height="24" fill="#cfcfe3"><title>al → sh: 12</title></rect>
+<rect x="460" y="260" width="24" height="24" fill="#f7f7fa"><title>al → ar: 2</title></rect>
+<rect x="486" y="260" width="24" height="24" fill="#eeeeee"><title>al → ed: 0</title></rect>
+<rect x="512" y="260" width="24" height="24" fill="#e6e6f0"><title>al → or: 4</title></rect>
+<rect x="538" y="260" width="24" height="24" fill="#eeeeee"><title>al → ra: 0</title></rect>
+<rect x="564" y="260" width="24" height="24" fill="#eeeeee"><title>al → ea: 0</title></rect>
+<rect x="590" y="260" width="24" height="24" fill="#eeeeee"><title>al → od: 0</title></rect>
+<rect x="96" y="286" width="24" height="24" fill="#e6e6f0"><title>he → ee: 10</title></rect>
+<rect x="122" y="286" width="24" height="24" fill="#b3b3d4"><title>he → ka: 55</title></rect>
+<rect x="148" y="286" width="24" height="24" fill="#eeeeee"><title>he → ai: 0</title></rect>
+<rect x="174" y="286" width="24" height="24" fill="#c9c9e0"><title>he → ch: 1</title></rect>
+<rect x="200" y="286" width="24" height="24" fill="#e6e6f0"><title>he → ke: 19</title></rect>
+<rect x="226" y="286" width="24" height="24" fill="#e6e6f0"><title>he → ta: 19</title></rect>
+<rect x="252" y="286" width="24" height="24" fill="#6f6fae"><title>he → da: 127</title></rect>
+<rect x="278" y="286" width="24" height="24" fill="#e6e6f0"><title>he → te: 11</title></rect>
+<rect x="304" y="286" width="24" height="24" fill="#e6e6f0"><title>he → ot: 21</title></rect>
+<rect x="330" y="286" width="24" height="24" fill="#cfcfe3"><title>he → ol: 31</title></rect>
+<rect x="356" y="286" width="24" height="24" fill="#e6e6f0"><title>he → eo: 21</title></rect>
+<rect x="382" y="286" width="24" height="24" fill="#cfcfe3"><title>he → ok: 47</title></rect>
+<rect x="408" y="286" width="24" height="24" fill="#e6e6f0"><title>he → al: 14</title></rect>
+<rect x="434" y="286" width="24" height="24" fill="#f7f7fa"><title>he → sh: 4</title></rect>
+<rect x="460" y="286" width="24" height="24" fill="#f7f7fa"><title>he → ar: 2</title></rect>
+<rect x="486" y="286" width="24" height="24" fill="#e6e6f0"><title>he → ed: 17</title></rect>
+<rect x="512" y="286" width="24" height="24" fill="#f7f7fa"><title>he → or: 6</title></rect>
+<rect x="538" y="286" width="24" height="24" fill="#eeeeee"><title>he → ra: 0</title></rect>
+<rect x="564" y="286" width="24" height="24" fill="#f7f7fa"><title>he → ea: 3</title></rect>
+<rect x="590" y="286" width="24" height="24" fill="#e6e6f0"><title>he → od: 10</title></rect>
+<rect x="96" y="312" width="24" height="24" fill="#b3b3d4"><title>ke → ee: 19</title></rect>
+<rect x="122" y="312" width="24" height="24" fill="#eeeeee"><title>ke → ka: 0</title></rect>
+<rect x="148" y="312" width="24" height="24" fill="#eeeeee"><title>ke → ai: 0</title></rect>
+<rect x="174" y="312" width="24" height="24" fill="#cfcfe3"><title>ke → ch: 11</title></rect>
+<rect x="200" y="312" width="24" height="24" fill="#eeeeee"><title>ke → ke: 0</title></rect>
+<rect x="226" y="312" width="24" height="24" fill="#eeeeee"><title>ke → ta: 0</title></rect>
+<rect x="252" y="312" width="24" height="24" fill="#9292c2"><title>ke → da: 29</title></rect>
+<rect x="278" y="312" width="24" height="24" fill="#eeeeee"><title>ke → te: 0</title></rect>
+<rect x="304" y="312" width="24" height="24" fill="#c9c9e0"><title>ke → ot: 1</title></rect>
+<rect x="330" y="312" width="24" height="24" fill="#cfcfe3"><title>ke → ol: 13</title></rect>
+<rect x="356" y="312" width="24" height="24" fill="#b3b3d4"><title>ke → eo: 26</title></rect>
+<rect x="382" y="312" width="24" height="24" fill="#e6e6f0"><title>ke → ok: 3</title></rect>
+<rect x="408" y="312" width="24" height="24" fill="#e6e6f0"><title>ke → al: 3</title></rect>
+<rect x="434" y="312" width="24" height="24" fill="#cfcfe3"><title>ke → sh: 13</title></rect>
+<rect x="460" y="312" width="24" height="24" fill="#eeeeee"><title>ke → ar: 0</title></rect>
+<rect x="486" y="312" width="24" height="24" fill="#e6e6f0"><title>ke → ed: 5</title></rect>
+<rect x="512" y="312" width="24" height="24" fill="#e6e6f0"><title>ke → or: 3</title></rect>
+<rect x="538" y="312" width="24" height="24" fill="#eeeeee"><title>ke → ra: 0</title></rect>
+<rect x="564" y="312" width="24" height="24" fill="#cfcfe3"><title>ke → ea: 10</title></rect>
+<rect x="590" y="312" width="24" height="24" fill="#e6e6f0"><title>ke → od: 5</title></rect>
+<rect x="96" y="338" width="24" height="24" fill="#f7f7fa"><title>ee → ee: 2</title></rect>
+<rect x="122" y="338" width="24" height="24" fill="#cfcfe3"><title>ee → ka: 13</title></rect>
+<rect x="148" y="338" width="24" height="24" fill="#c9c9e0"><title>ee → ai: 1</title></rect>
+<rect x="174" y="338" width="24" height="24" fill="#f7f7fa"><title>ee → ch: 2</title></rect>
+<rect x="200" y="338" width="24" height="24" fill="#cfcfe3"><title>ee → ke: 9</title></rect>
+<rect x="226" y="338" width="24" height="24" fill="#e6e6f0"><title>ee → ta: 3</title></rect>
+<rect x="252" y="338" width="24" height="24" fill="#6f6fae"><title>ee → da: 44</title></rect>
+<rect x="278" y="338" width="24" height="24" fill="#e6e6f0"><title>ee → te: 7</title></rect>
+<rect x="304" y="338" width="24" height="24" fill="#f7f7fa"><title>ee → ot: 2</title></rect>
+<rect x="330" y="338" width="24" height="24" fill="#cfcfe3"><title>ee → ol: 11</title></rect>
+<rect x="356" y="338" width="24" height="24" fill="#e6e6f0"><title>ee → eo: 7</title></rect>
+<rect x="382" y="338" width="24" height="24" fill="#e6e6f0"><title>ee → ok: 5</title></rect>
+<rect x="408" y="338" width="24" height="24" fill="#c9c9e0"><title>ee → al: 1</title></rect>
+<rect x="434" y="338" width="24" height="24" fill="#e6e6f0"><title>ee → sh: 7</title></rect>
+<rect x="460" y="338" width="24" height="24" fill="#c9c9e0"><title>ee → ar: 1</title></rect>
+<rect x="486" y="338" width="24" height="24" fill="#e6e6f0"><title>ee → ed: 4</title></rect>
+<rect x="512" y="338" width="24" height="24" fill="#eeeeee"><title>ee → or: 0</title></rect>
+<rect x="538" y="338" width="24" height="24" fill="#eeeeee"><title>ee → ra: 0</title></rect>
+<rect x="564" y="338" width="24" height="24" fill="#eeeeee"><title>ee → ea: 0</title></rect>
+<rect x="590" y="338" width="24" height="24" fill="#e6e6f0"><title>ee → od: 7</title></rect>
+<rect x="96" y="364" width="24" height="24" fill="#e6e6f0"><title>eo → ee: 2</title></rect>
+<rect x="122" y="364" width="24" height="24" fill="#cfcfe3"><title>eo → ka: 8</title></rect>
+<rect x="148" y="364" width="24" height="24" fill="#eeeeee"><title>eo → ai: 0</title></rect>
+<rect x="174" y="364" width="24" height="24" fill="#eeeeee"><title>eo → ch: 0</title></rect>
+<rect x="200" y="364" width="24" height="24" fill="#cfcfe3"><title>eo → ke: 7</title></rect>
+<rect x="226" y="364" width="24" height="24" fill="#e6e6f0"><title>eo → ta: 2</title></rect>
+<rect x="252" y="364" width="24" height="24" fill="#2a2a7d"><title>eo → da: 63</title></rect>
+<rect x="278" y="364" width="24" height="24" fill="#eeeeee"><title>eo → te: 0</title></rect>
+<rect x="304" y="364" width="24" height="24" fill="#eeeeee"><title>eo → ot: 0</title></rect>
+<rect x="330" y="364" width="24" height="24" fill="#eeeeee"><title>eo → ol: 0</title></rect>
+<rect x="356" y="364" width="24" height="24" fill="#eeeeee"><title>eo → eo: 0</title></rect>
+<rect x="382" y="364" width="24" height="24" fill="#c9c9e0"><title>eo → ok: 1</title></rect>
+<rect x="408" y="364" width="24" height="24" fill="#c9c9e0"><title>eo → al: 1</title></rect>
+<rect x="434" y="364" width="24" height="24" fill="#c9c9e0"><title>eo → sh: 1</title></rect>
+<rect x="460" y="364" width="24" height="24" fill="#eeeeee"><title>eo → ar: 0</title></rect>
+<rect x="486" y="364" width="24" height="24" fill="#eeeeee"><title>eo → ed: 0</title></rect>
+<rect x="512" y="364" width="24" height="24" fill="#eeeeee"><title>eo → or: 0</title></rect>
+<rect x="538" y="364" width="24" height="24" fill="#e6e6f0"><title>eo → ra: 4</title></rect>
+<rect x="564" y="364" width="24" height="24" fill="#eeeeee"><title>eo → ea: 0</title></rect>
+<rect x="590" y="364" width="24" height="24" fill="#eeeeee"><title>eo → od: 0</title></rect>
+<rect x="96" y="390" width="24" height="24" fill="#9292c2"><title>te → ee: 18</title></rect>
+<rect x="122" y="390" width="24" height="24" fill="#eeeeee"><title>te → ka: 0</title></rect>
+<rect x="148" y="390" width="24" height="24" fill="#eeeeee"><title>te → ai: 0</title></rect>
+<rect x="174" y="390" width="24" height="24" fill="#e6e6f0"><title>te → ch: 5</title></rect>
+<rect x="200" y="390" width="24" height="24" fill="#eeeeee"><title>te → ke: 0</title></rect>
+<rect x="226" y="390" width="24" height="24" fill="#eeeeee"><title>te → ta: 0</title></rect>
+<rect x="252" y="390" width="24" height="24" fill="#9292c2"><title>te → da: 20</title></rect>
+<rect x="278" y="390" width="24" height="24" fill="#eeeeee"><title>te → te: 0</title></rect>
+<rect x="304" y="390" width="24" height="24" fill="#c9c9e0"><title>te → ot: 1</title></rect>
+<rect x="330" y="390" width="24" height="24" fill="#cfcfe3"><title>te → ol: 6</title></rect>
+<rect x="356" y="390" width="24" height="24" fill="#b3b3d4"><title>te → eo: 13</title></rect>
+<rect x="382" y="390" width="24" height="24" fill="#e6e6f0"><title>te → ok: 2</title></rect>
+<rect x="408" y="390" width="24" height="24" fill="#eeeeee"><title>te → al: 0</title></rect>
+<rect x="434" y="390" width="24" height="24" fill="#c9c9e0"><title>te → sh: 1</title></rect>
+<rect x="460" y="390" width="24" height="24" fill="#eeeeee"><title>te → ar: 0</title></rect>
+<rect x="486" y="390" width="24" height="24" fill="#b3b3d4"><title>te → ed: 12</title></rect>
+<rect x="512" y="390" width="24" height="24" fill="#eeeeee"><title>te → or: 0</title></rect>
+<rect x="538" y="390" width="24" height="24" fill="#c9c9e0"><title>te → ra: 1</title></rect>
+<rect x="564" y="390" width="24" height="24" fill="#e6e6f0"><title>te → ea: 4</title></rect>
+<rect x="590" y="390" width="24" height="24" fill="#e6e6f0"><title>te → od: 5</title></rect>
+<rect x="96" y="416" width="24" height="24" fill="#f7f7fa"><title>d → ee: 10</title></rect>
+<rect x="122" y="416" width="24" height="24" fill="#f7f7fa"><title>d → ka: 4</title></rect>
+<rect x="148" y="416" width="24" height="24" fill="#0b0b5e"><title>d → ai: 1175</title></rect>
+<rect x="174" y="416" width="24" height="24" fill="#f7f7fa"><title>d → ch: 17</title></rect>
+<rect x="200" y="416" width="24" height="24" fill="#f7f7fa"><title>d → ke: 2</title></rect>
+<rect x="226" y="416" width="24" height="24" fill="#c9c9e0"><title>d → ta: 1</title></rect>
+<rect x="252" y="416" width="24" height="24" fill="#eeeeee"><title>d → da: 0</title></rect>
+<rect x="278" y="416" width="24" height="24" fill="#eeeeee"><title>d → te: 0</title></rect>
+<rect x="304" y="416" width="24" height="24" fill="#f7f7fa"><title>d → ot: 2</title></rect>
+<rect x="330" y="416" width="24" height="24" fill="#f7f7fa"><title>d → ol: 14</title></rect>
+<rect x="356" y="416" width="24" height="24" fill="#eeeeee"><title>d → eo: 0</title></rect>
+<rect x="382" y="416" width="24" height="24" fill="#f7f7fa"><title>d → ok: 3</title></rect>
+<rect x="408" y="416" width="24" height="24" fill="#e6e6f0"><title>d → al: 61</title></rect>
+<rect x="434" y="416" width="24" height="24" fill="#f7f7fa"><title>d → sh: 12</title></rect>
+<rect x="460" y="416" width="24" height="24" fill="#e6e6f0"><title>d → ar: 34</title></rect>
+<rect x="486" y="416" width="24" height="24" fill="#eeeeee"><title>d → ed: 0</title></rect>
+<rect x="512" y="416" width="24" height="24" fill="#f7f7fa"><title>d → or: 9</title></rect>
+<rect x="538" y="416" width="24" height="24" fill="#eeeeee"><title>d → ra: 0</title></rect>
+<rect x="564" y="416" width="24" height="24" fill="#c9c9e0"><title>d → ea: 1</title></rect>
+<rect x="590" y="416" width="24" height="24" fill="#c9c9e0"><title>d → od: 1</title></rect>
+<rect x="96" y="442" width="24" height="24" fill="#e6e6f0"><title>od → ee: 11</title></rect>
+<rect x="122" y="442" width="24" height="24" fill="#c9c9e0"><title>od → ka: 1</title></rect>
+<rect x="148" y="442" width="24" height="24" fill="#0b0b5e"><title>od → ai: 320</title></rect>
+<rect x="174" y="442" width="24" height="24" fill="#eeeeee"><title>od → ch: 0</title></rect>
+<rect x="200" y="442" width="24" height="24" fill="#c9c9e0"><title>od → ke: 1</title></rect>
+<rect x="226" y="442" width="24" height="24" fill="#eeeeee"><title>od → ta: 0</title></rect>
+<rect x="252" y="442" width="24" height="24" fill="#c9c9e0"><title>od → da: 1</title></rect>
+<rect x="278" y="442" width="24" height="24" fill="#eeeeee"><title>od → te: 0</title></rect>
+<rect x="304" y="442" width="24" height="24" fill="#eeeeee"><title>od → ot: 0</title></rect>
+<rect x="330" y="442" width="24" height="24" fill="#c9c9e0"><title>od → ol: 1</title></rect>
+<rect x="356" y="442" width="24" height="24" fill="#eeeeee"><title>od → eo: 0</title></rect>
+<rect x="382" y="442" width="24" height="24" fill="#eeeeee"><title>od → ok: 0</title></rect>
+<rect x="408" y="442" width="24" height="24" fill="#e6e6f0"><title>od → al: 6</title></rect>
+<rect x="434" y="442" width="24" height="24" fill="#eeeeee"><title>od → sh: 0</title></rect>
+<rect x="460" y="442" width="24" height="24" fill="#f7f7fa"><title>od → ar: 5</title></rect>
+<rect x="486" y="442" width="24" height="24" fill="#eeeeee"><title>od → ed: 0</title></rect>
+<rect x="512" y="442" width="24" height="24" fill="#eeeeee"><title>od → or: 0</title></rect>
+<rect x="538" y="442" width="24" height="24" fill="#eeeeee"><title>od → ra: 0</title></rect>
+<rect x="564" y="442" width="24" height="24" fill="#eeeeee"><title>od → ea: 0</title></rect>
+<rect x="590" y="442" width="24" height="24" fill="#eeeeee"><title>od → od: 0</title></rect>
+<rect x="96" y="468" width="24" height="24" fill="#e6e6f0"><title>ed → ee: 3</title></rect>
+<rect x="122" y="468" width="24" height="24" fill="#f7f7fa"><title>ed → ka: 2</title></rect>
+<rect x="148" y="468" width="24" height="24" fill="#0b0b5e"><title>ed → ai: 116</title></rect>
+<rect x="174" y="468" width="24" height="24" fill="#c9c9e0"><title>ed → ch: 1</title></rect>
+<rect x="200" y="468" width="24" height="24" fill="#c9c9e0"><title>ed → ke: 1</title></rect>
+<rect x="226" y="468" width="24" height="24" fill="#eeeeee"><title>ed → ta: 0</title></rect>
+<rect x="252" y="468" width="24" height="24" fill="#eeeeee"><title>ed → da: 0</title></rect>
+<rect x="278" y="468" width="24" height="24" fill="#eeeeee"><title>ed → te: 0</title></rect>
+<rect x="304" y="468" width="24" height="24" fill="#eeeeee"><title>ed → ot: 0</title></rect>
+<rect x="330" y="468" width="24" height="24" fill="#eeeeee"><title>ed → ol: 0</title></rect>
+<rect x="356" y="468" width="24" height="24" fill="#eeeeee"><title>ed → eo: 0</title></rect>
+<rect x="382" y="468" width="24" height="24" fill="#eeeeee"><title>ed → ok: 0</title></rect>
+<rect x="408" y="468" width="24" height="24" fill="#e6e6f0"><title>ed → al: 4</title></rect>
+<rect x="434" y="468" width="24" height="24" fill="#eeeeee"><title>ed → sh: 0</title></rect>
+<rect x="460" y="468" width="24" height="24" fill="#f7f7fa"><title>ed → ar: 2</title></rect>
+<rect x="486" y="468" width="24" height="24" fill="#eeeeee"><title>ed → ed: 0</title></rect>
+<rect x="512" y="468" width="24" height="24" fill="#eeeeee"><title>ed → or: 0</title></rect>
+<rect x="538" y="468" width="24" height="24" fill="#eeeeee"><title>ed → ra: 0</title></rect>
+<rect x="564" y="468" width="24" height="24" fill="#eeeeee"><title>ed → ea: 0</title></rect>
+<rect x="590" y="468" width="24" height="24" fill="#eeeeee"><title>ed → od: 0</title></rect>
+<rect x="96" y="494" width="24" height="24" fill="#eeeeee"><title>hd → ee: 0</title></rect>
+<rect x="122" y="494" width="24" height="24" fill="#eeeeee"><title>hd → ka: 0</title></rect>
+<rect x="148" y="494" width="24" height="24" fill="#2a2a7d"><title>hd → ai: 46</title></rect>
+<rect x="174" y="494" width="24" height="24" fill="#c9c9e0"><title>hd → ch: 1</title></rect>
+<rect x="200" y="494" width="24" height="24" fill="#eeeeee"><title>hd → ke: 0</title></rect>
+<rect x="226" y="494" width="24" height="24" fill="#eeeeee"><title>hd → ta: 0</title></rect>
+<rect x="252" y="494" width="24" height="24" fill="#eeeeee"><title>hd → da: 0</title></rect>
+<rect x="278" y="494" width="24" height="24" fill="#eeeeee"><title>hd → te: 0</title></rect>
+<rect x="304" y="494" width="24" height="24" fill="#eeeeee"><title>hd → ot: 0</title></rect>
+<rect x="330" y="494" width="24" height="24" fill="#c9c9e0"><title>hd → ol: 1</title></rect>
+<rect x="356" y="494" width="24" height="24" fill="#eeeeee"><title>hd → eo: 0</title></rect>
+<rect x="382" y="494" width="24" height="24" fill="#eeeeee"><title>hd → ok: 0</title></rect>
+<rect x="408" y="494" width="24" height="24" fill="#b3b3d4"><title>hd → al: 7</title></rect>
+<rect x="434" y="494" width="24" height="24" fill="#eeeeee"><title>hd → sh: 0</title></rect>
+<rect x="460" y="494" width="24" height="24" fill="#e6e6f0"><title>hd → ar: 2</title></rect>
+<rect x="486" y="494" width="24" height="24" fill="#eeeeee"><title>hd → ed: 0</title></rect>
+<rect x="512" y="494" width="24" height="24" fill="#eeeeee"><title>hd → or: 0</title></rect>
+<rect x="538" y="494" width="24" height="24" fill="#eeeeee"><title>hd → ra: 0</title></rect>
+<rect x="564" y="494" width="24" height="24" fill="#eeeeee"><title>hd → ea: 0</title></rect>
+<rect x="590" y="494" width="24" height="24" fill="#eeeeee"><title>hd → od: 0</title></rect>
+<rect x="96" y="520" width="24" height="24" fill="#eeeeee"><title>op → ee: 0</title></rect>
+<rect x="122" y="520" width="24" height="24" fill="#eeeeee"><title>op → ka: 0</title></rect>
+<rect x="148" y="520" width="24" height="24" fill="#e6e6f0"><title>op → ai: 5</title></rect>
+<rect x="174" y="520" width="24" height="24" fill="#0b0b5e"><title>op → ch: 229</title></rect>
+<rect x="200" y="520" width="24" height="24" fill="#eeeeee"><title>op → ke: 0</title></rect>
+<rect x="226" y="520" width="24" height="24" fill="#eeeeee"><title>op → ta: 0</title></rect>
+<rect x="252" y="520" width="24" height="24" fill="#c9c9e0"><title>op → da: 1</title></rect>
+<rect x="278" y="520" width="24" height="24" fill="#eeeeee"><title>op → te: 0</title></rect>
+<rect x="304" y="520" width="24" height="24" fill="#eeeeee"><title>op → ot: 0</title></rect>
+<rect x="330" y="520" width="24" height="24" fill="#f7f7fa"><title>op → ol: 2</title></rect>
+<rect x="356" y="520" width="24" height="24" fill="#eeeeee"><title>op → eo: 0</title></rect>
+<rect x="382" y="520" width="24" height="24" fill="#eeeeee"><title>op → ok: 0</title></rect>
+<rect x="408" y="520" width="24" height="24" fill="#e6e6f0"><title>op → al: 6</title></rect>
+<rect x="434" y="520" width="24" height="24" fill="#f7f7fa"><title>op → sh: 2</title></rect>
+<rect x="460" y="520" width="24" height="24" fill="#e6e6f0"><title>op → ar: 5</title></rect>
+<rect x="486" y="520" width="24" height="24" fill="#eeeeee"><title>op → ed: 0</title></rect>
+<rect x="512" y="520" width="24" height="24" fill="#f7f7fa"><title>op → or: 2</title></rect>
+<rect x="538" y="520" width="24" height="24" fill="#eeeeee"><title>op → ra: 0</title></rect>
+<rect x="564" y="520" width="24" height="24" fill="#eeeeee"><title>op → ea: 0</title></rect>
+<rect x="590" y="520" width="24" height="24" fill="#eeeeee"><title>op → od: 0</title></rect>
+<rect x="96" y="546" width="24" height="24" fill="#eeeeee"><title>p → ee: 0</title></rect>
+<rect x="122" y="546" width="24" height="24" fill="#eeeeee"><title>p → ka: 0</title></rect>
+<rect x="148" y="546" width="24" height="24" fill="#e6e6f0"><title>p → ai: 3</title></rect>
+<rect x="174" y="546" width="24" height="24" fill="#2a2a7d"><title>p → ch: 94</title></rect>
+<rect x="200" y="546" width="24" height="24" fill="#eeeeee"><title>p → ke: 0</title></rect>
+<rect x="226" y="546" width="24" height="24" fill="#eeeeee"><title>p → ta: 0</title></rect>
+<rect x="252" y="546" width="24" height="24" fill="#e6e6f0"><title>p → da: 3</title></rect>
+<rect x="278" y="546" width="24" height="24" fill="#eeeeee"><title>p → te: 0</title></rect>
+<rect x="304" y="546" width="24" height="24" fill="#eeeeee"><title>p → ot: 0</title></rect>
+<rect x="330" y="546" width="24" height="24" fill="#cfcfe3"><title>p → ol: 11</title></rect>
+<rect x="356" y="546" width="24" height="24" fill="#eeeeee"><title>p → eo: 0</title></rect>
+<rect x="382" y="546" width="24" height="24" fill="#e6e6f0"><title>p → ok: 3</title></rect>
+<rect x="408" y="546" width="24" height="24" fill="#c9c9e0"><title>p → al: 1</title></rect>
+<rect x="434" y="546" width="24" height="24" fill="#e6e6f0"><title>p → sh: 3</title></rect>
+<rect x="460" y="546" width="24" height="24" fill="#f7f7fa"><title>p → ar: 2</title></rect>
+<rect x="486" y="546" width="24" height="24" fill="#eeeeee"><title>p → ed: 0</title></rect>
+<rect x="512" y="546" width="24" height="24" fill="#e6e6f0"><title>p → or: 5</title></rect>
+<rect x="538" y="546" width="24" height="24" fill="#eeeeee"><title>p → ra: 0</title></rect>
+<rect x="564" y="546" width="24" height="24" fill="#eeeeee"><title>p → ea: 0</title></rect>
+<rect x="590" y="546" width="24" height="24" fill="#c9c9e0"><title>p → od: 1</title></rect>
+<rect x="96" y="572" width="24" height="24" fill="#b3b3d4"><title>t → ee: 13</title></rect>
+<rect x="122" y="572" width="24" height="24" fill="#eeeeee"><title>t → ka: 0</title></rect>
+<rect x="148" y="572" width="24" height="24" fill="#cfcfe3"><title>t → ai: 6</title></rect>
+<rect x="174" y="572" width="24" height="24" fill="#9292c2"><title>t → ch: 21</title></rect>
+<rect x="200" y="572" width="24" height="24" fill="#eeeeee"><title>t → ke: 0</title></rect>
+<rect x="226" y="572" width="24" height="24" fill="#eeeeee"><title>t → ta: 0</title></rect>
+<rect x="252" y="572" width="24" height="24" fill="#c9c9e0"><title>t → da: 1</title></rect>
+<rect x="278" y="572" width="24" height="24" fill="#eeeeee"><title>t → te: 0</title></rect>
+<rect x="304" y="572" width="24" height="24" fill="#e6e6f0"><title>t → ot: 2</title></rect>
+<rect x="330" y="572" width="24" height="24" fill="#cfcfe3"><title>t → ol: 8</title></rect>
+<rect x="356" y="572" width="24" height="24" fill="#e6e6f0"><title>t → eo: 3</title></rect>
+<rect x="382" y="572" width="24" height="24" fill="#cfcfe3"><title>t → ok: 7</title></rect>
+<rect x="408" y="572" width="24" height="24" fill="#e6e6f0"><title>t → al: 3</title></rect>
+<rect x="434" y="572" width="24" height="24" fill="#cfcfe3"><title>t → sh: 9</title></rect>
+<rect x="460" y="572" width="24" height="24" fill="#cfcfe3"><title>t → ar: 7</title></rect>
+<rect x="486" y="572" width="24" height="24" fill="#e6e6f0"><title>t → ed: 2</title></rect>
+<rect x="512" y="572" width="24" height="24" fill="#e6e6f0"><title>t → or: 5</title></rect>
+<rect x="538" y="572" width="24" height="24" fill="#eeeeee"><title>t → ra: 0</title></rect>
+<rect x="564" y="572" width="24" height="24" fill="#c9c9e0"><title>t → ea: 1</title></rect>
+<rect x="590" y="572" width="24" height="24" fill="#c9c9e0"><title>t → od: 1</title></rect>
+<rect x="96" y="598" width="24" height="24" fill="#9292c2"><title>yt → ee: 12</title></rect>
+<rect x="122" y="598" width="24" height="24" fill="#eeeeee"><title>yt → ka: 0</title></rect>
+<rect x="148" y="598" width="24" height="24" fill="#e6e6f0"><title>yt → ai: 2</title></rect>
+<rect x="174" y="598" width="24" height="24" fill="#9292c2"><title>yt → ch: 13</title></rect>
+<rect x="200" y="598" width="24" height="24" fill="#eeeeee"><title>yt → ke: 0</title></rect>
+<rect x="226" y="598" width="24" height="24" fill="#eeeeee"><title>yt → ta: 0</title></rect>
+<rect x="252" y="598" width="24" height="24" fill="#c9c9e0"><title>yt → da: 1</title></rect>
+<rect x="278" y="598" width="24" height="24" fill="#eeeeee"><title>yt → te: 0</title></rect>
+<rect x="304" y="598" width="24" height="24" fill="#eeeeee"><title>yt → ot: 0</title></rect>
+<rect x="330" y="598" width="24" height="24" fill="#cfcfe3"><title>yt → ol: 4</title></rect>
+<rect x="356" y="598" width="24" height="24" fill="#cfcfe3"><title>yt → eo: 4</title></rect>
+<rect x="382" y="598" width="24" height="24" fill="#eeeeee"><title>yt → ok: 0</title></rect>
+<rect x="408" y="598" width="24" height="24" fill="#cfcfe3"><title>yt → al: 3</title></rect>
+<rect x="434" y="598" width="24" height="24" fill="#cfcfe3"><title>yt → sh: 5</title></rect>
+<rect x="460" y="598" width="24" height="24" fill="#e6e6f0"><title>yt → ar: 2</title></rect>
+<rect x="486" y="598" width="24" height="24" fill="#c9c9e0"><title>yt → ed: 1</title></rect>
+<rect x="512" y="598" width="24" height="24" fill="#c9c9e0"><title>yt → or: 1</title></rect>
+<rect x="538" y="598" width="24" height="24" fill="#eeeeee"><title>yt → ra: 0</title></rect>
+<rect x="564" y="598" width="24" height="24" fill="#eeeeee"><title>yt → ea: 0</title></rect>
+<rect x="590" y="598" width="24" height="24" fill="#eeeeee"><title>yt → od: 0</title></rect>
+<rect x="96" y="624" width="24" height="24" fill="#2a2a7d"><title>ok → ee: 964</title></rect>
+<rect x="122" y="624" width="24" height="24" fill="#eeeeee"><title>ok → ka: 0</title></rect>
+<rect x="148" y="624" width="24" height="24" fill="#e6e6f0"><title>ok → ai: 26</title></rect>
+<rect x="174" y="624" width="24" height="24" fill="#9292c2"><title>ok → ch: 306</title></rect>
+<rect x="200" y="624" width="24" height="24" fill="#eeeeee"><title>ok → ke: 0</title></rect>
+<rect x="226" y="624" width="24" height="24" fill="#eeeeee"><title>ok → ta: 0</title></rect>
+<rect x="252" y="624" width="24" height="24" fill="#eeeeee"><title>ok → da: 0</title></rect>
+<rect x="278" y="624" width="24" height="24" fill="#eeeeee"><title>ok → te: 0</title></rect>
+<rect x="304" y="624" width="24" height="24" fill="#eeeeee"><title>ok → ot: 0</title></rect>
+<rect x="330" y="624" width="24" height="24" fill="#f7f7fa"><title>ok → ol: 21</title></rect>
+<rect x="356" y="624" width="24" height="24" fill="#e6e6f0"><title>ok → eo: 33</title></rect>
+<rect x="382" y="624" width="24" height="24" fill="#f7f7fa"><title>ok → ok: 2</title></rect>
+<rect x="408" y="624" width="24" height="24" fill="#e6e6f0"><title>ok → al: 54</title></rect>
+<rect x="434" y="624" width="24" height="24" fill="#e6e6f0"><title>ok → sh: 32</title></rect>
+<rect x="460" y="624" width="24" height="24" fill="#f7f7fa"><title>ok → ar: 14</title></rect>
+<rect x="486" y="624" width="24" height="24" fill="#f7f7fa"><title>ok → ed: 19</title></rect>
+<rect x="512" y="624" width="24" height="24" fill="#f7f7fa"><title>ok → or: 2</title></rect>
+<rect x="538" y="624" width="24" height="24" fill="#eeeeee"><title>ok → ra: 0</title></rect>
+<rect x="564" y="624" width="24" height="24" fill="#f7f7fa"><title>ok → ea: 7</title></rect>
+<rect x="590" y="624" width="24" height="24" fill="#eeeeee"><title>ok → od: 0</title></rect>
+<rect x="96" y="650" width="24" height="24" fill="#9292c2"><title>ch → ee: 158</title></rect>
+<rect x="122" y="650" width="24" height="24" fill="#cfcfe3"><title>ch → ka: 58</title></rect>
+<rect x="148" y="650" width="24" height="24" fill="#f7f7fa"><title>ch → ai: 2</title></rect>
+<rect x="174" y="650" width="24" height="24" fill="#f7f7fa"><title>ch → ch: 3</title></rect>
+<rect x="200" y="650" width="24" height="24" fill="#e6e6f0"><title>ch → ke: 14</title></rect>
+<rect x="226" y="650" width="24" height="24" fill="#e6e6f0"><title>ch → ta: 19</title></rect>
+<rect x="252" y="650" width="24" height="24" fill="#cfcfe3"><title>ch → da: 86</title></rect>
+<rect x="278" y="650" width="24" height="24" fill="#f7f7fa"><title>ch → te: 7</title></rect>
+<rect x="304" y="650" width="24" height="24" fill="#cfcfe3"><title>ch → ot: 70</title></rect>
+<rect x="330" y="650" width="24" height="24" fill="#cfcfe3"><title>ch → ol: 57</title></rect>
+<rect x="356" y="650" width="24" height="24" fill="#b3b3d4"><title>ch → eo: 99</title></rect>
+<rect x="382" y="650" width="24" height="24" fill="#e6e6f0"><title>ch → ok: 16</title></rect>
+<rect x="408" y="650" width="24" height="24" fill="#e6e6f0"><title>ch → al: 22</title></rect>
+<rect x="434" y="650" width="24" height="24" fill="#f7f7fa"><title>ch → sh: 6</title></rect>
+<rect x="460" y="650" width="24" height="24" fill="#e6e6f0"><title>ch → ar: 14</title></rect>
+<rect x="486" y="650" width="24" height="24" fill="#cfcfe3"><title>ch → ed: 52</title></rect>
+<rect x="512" y="650" width="24" height="24" fill="#e6e6f0"><title>ch → or: 41</title></rect>
+<rect x="538" y="650" width="24" height="24" fill="#eeeeee"><title>ch → ra: 0</title></rect>
+<rect x="564" y="650" width="24" height="24" fill="#e6e6f0"><title>ch → ea: 27</title></rect>
+<rect x="590" y="650" width="24" height="24" fill="#e6e6f0"><title>ch → od: 19</title></rect>
+<rect x="96" y="676" width="24" height="24" fill="#4b4b97"><title>k → ee: 186</title></rect>
+<rect x="122" y="676" width="24" height="24" fill="#eeeeee"><title>k → ka: 0</title></rect>
+<rect x="148" y="676" width="24" height="24" fill="#f7f7fa"><title>k → ai: 7</title></rect>
+<rect x="174" y="676" width="24" height="24" fill="#6f6fae"><title>k → ch: 165</title></rect>
+<rect x="200" y="676" width="24" height="24" fill="#eeeeee"><title>k → ke: 0</title></rect>
+<rect x="226" y="676" width="24" height="24" fill="#eeeeee"><title>k → ta: 0</title></rect>
+<rect x="252" y="676" width="24" height="24" fill="#eeeeee"><title>k → da: 0</title></rect>
+<rect x="278" y="676" width="24" height="24" fill="#eeeeee"><title>k → te: 0</title></rect>
+<rect x="304" y="676" width="24" height="24" fill="#f7f7fa"><title>k → ot: 2</title></rect>
+<rect x="330" y="676" width="24" height="24" fill="#e6e6f0"><title>k → ol: 10</title></rect>
+<rect x="356" y="676" width="24" height="24" fill="#f7f7fa"><title>k → eo: 4</title></rect>
+<rect x="382" y="676" width="24" height="24" fill="#eeeeee"><title>k → ok: 0</title></rect>
+<rect x="408" y="676" width="24" height="24" fill="#f7f7fa"><title>k → al: 6</title></rect>
+<rect x="434" y="676" width="24" height="24" fill="#e6e6f0"><title>k → sh: 15</title></rect>
+<rect x="460" y="676" width="24" height="24" fill="#e6e6f0"><title>k → ar: 10</title></rect>
+<rect x="486" y="676" width="24" height="24" fill="#eeeeee"><title>k → ed: 0</title></rect>
+<rect x="512" y="676" width="24" height="24" fill="#f7f7fa"><title>k → or: 6</title></rect>
+<rect x="538" y="676" width="24" height="24" fill="#eeeeee"><title>k → ra: 0</title></rect>
+<rect x="564" y="676" width="24" height="24" fill="#f7f7fa"><title>k → ea: 3</title></rect>
+<rect x="590" y="676" width="24" height="24" fill="#f7f7fa"><title>k → od: 3</title></rect>
+<rect x="96" y="702" width="24" height="24" fill="#6f6fae"><title>ot → ee: 154</title></rect>
+<rect x="122" y="702" width="24" height="24" fill="#eeeeee"><title>ot → ka: 0</title></rect>
+<rect x="148" y="702" width="24" height="24" fill="#e6e6f0"><title>ot → ai: 14</title></rect>
+<rect x="174" y="702" width="24" height="24" fill="#b3b3d4"><title>ot → ch: 71</title></rect>
+<rect x="200" y="702" width="24" height="24" fill="#eeeeee"><title>ot → ke: 0</title></rect>
+<rect x="226" y="702" width="24" height="24" fill="#eeeeee"><title>ot → ta: 0</title></rect>
+<rect x="252" y="702" width="24" height="24" fill="#f7f7fa"><title>ot → da: 2</title></rect>
+<rect x="278" y="702" width="24" height="24" fill="#eeeeee"><title>ot → te: 0</title></rect>
+<rect x="304" y="702" width="24" height="24" fill="#c9c9e0"><title>ot → ot: 1</title></rect>
+<rect x="330" y="702" width="24" height="24" fill="#e6e6f0"><title>ot → ol: 18</title></rect>
+<rect x="356" y="702" width="24" height="24" fill="#e6e6f0"><title>ot → eo: 15</title></rect>
+<rect x="382" y="702" width="24" height="24" fill="#f7f7fa"><title>ot → ok: 4</title></rect>
+<rect x="408" y="702" width="24" height="24" fill="#cfcfe3"><title>ot → al: 32</title></rect>
+<rect x="434" y="702" width="24" height="24" fill="#e6e6f0"><title>ot → sh: 20</title></rect>
+<rect x="460" y="702" width="24" height="24" fill="#e6e6f0"><title>ot → ar: 19</title></rect>
+<rect x="486" y="702" width="24" height="24" fill="#e6e6f0"><title>ot → ed: 20</title></rect>
+<rect x="512" y="702" width="24" height="24" fill="#f7f7fa"><title>ot → or: 5</title></rect>
+<rect x="538" y="702" width="24" height="24" fill="#eeeeee"><title>ot → ra: 0</title></rect>
+<rect x="564" y="702" width="24" height="24" fill="#f7f7fa"><title>ot → ea: 2</title></rect>
+<rect x="590" y="702" width="24" height="24" fill="#c9c9e0"><title>ot → od: 1</title></rect>
+<rect x="96" y="728" width="24" height="24" fill="#2a2a7d"><title>lk → ee: 237</title></rect>
+<rect x="122" y="728" width="24" height="24" fill="#eeeeee"><title>lk → ka: 0</title></rect>
+<rect x="148" y="728" width="24" height="24" fill="#e6e6f0"><title>lk → ai: 6</title></rect>
+<rect x="174" y="728" width="24" height="24" fill="#b3b3d4"><title>lk → ch: 47</title></rect>
+<rect x="200" y="728" width="24" height="24" fill="#eeeeee"><title>lk → ke: 0</title></rect>
+<rect x="226" y="728" width="24" height="24" fill="#eeeeee"><title>lk → ta: 0</title></rect>
+<rect x="252" y="728" width="24" height="24" fill="#eeeeee"><title>lk → da: 0</title></rect>
+<rect x="278" y="728" width="24" height="24" fill="#eeeeee"><title>lk → te: 0</title></rect>
+<rect x="304" y="728" width="24" height="24" fill="#eeeeee"><title>lk → ot: 0</title></rect>
+<rect x="330" y="728" width="24" height="24" fill="#eeeeee"><title>lk → ol: 0</title></rect>
+<rect x="356" y="728" width="24" height="24" fill="#c9c9e0"><title>lk → eo: 1</title></rect>
+<rect x="382" y="728" width="24" height="24" fill="#eeeeee"><title>lk → ok: 0</title></rect>
+<rect x="408" y="728" width="24" height="24" fill="#f7f7fa"><title>lk → al: 2</title></rect>
+<rect x="434" y="728" width="24" height="24" fill="#f7f7fa"><title>lk → sh: 2</title></rect>
+<rect x="460" y="728" width="24" height="24" fill="#eeeeee"><title>lk → ar: 0</title></rect>
+<rect x="486" y="728" width="24" height="24" fill="#c9c9e0"><title>lk → ed: 1</title></rect>
+<rect x="512" y="728" width="24" height="24" fill="#c9c9e0"><title>lk → or: 1</title></rect>
+<rect x="538" y="728" width="24" height="24" fill="#eeeeee"><title>lk → ra: 0</title></rect>
+<rect x="564" y="728" width="24" height="24" fill="#c9c9e0"><title>lk → ea: 1</title></rect>
+<rect x="590" y="728" width="24" height="24" fill="#c9c9e0"><title>lk → od: 1</title></rect>
+<rect x="96" y="754" width="24" height="24" fill="#9292c2"><title>sh → ee: 68</title></rect>
+<rect x="122" y="754" width="24" height="24" fill="#e6e6f0"><title>sh → ka: 12</title></rect>
+<rect x="148" y="754" width="24" height="24" fill="#f7f7fa"><title>sh → ai: 2</title></rect>
+<rect x="174" y="754" width="24" height="24" fill="#f7f7fa"><title>sh → ch: 2</title></rect>
+<rect x="200" y="754" width="24" height="24" fill="#e6e6f0"><title>sh → ke: 5</title></rect>
+<rect x="226" y="754" width="24" height="24" fill="#f7f7fa"><title>sh → ta: 4</title></rect>
+<rect x="252" y="754" width="24" height="24" fill="#cfcfe3"><title>sh → da: 22</title></rect>
+<rect x="278" y="754" width="24" height="24" fill="#c9c9e0"><title>sh → te: 1</title></rect>
+<rect x="304" y="754" width="24" height="24" fill="#cfcfe3"><title>sh → ot: 15</title></rect>
+<rect x="330" y="754" width="24" height="24" fill="#cfcfe3"><title>sh → ol: 18</title></rect>
+<rect x="356" y="754" width="24" height="24" fill="#9292c2"><title>sh → eo: 49</title></rect>
+<rect x="382" y="754" width="24" height="24" fill="#f7f7fa"><title>sh → ok: 4</title></rect>
+<rect x="408" y="754" width="24" height="24" fill="#e6e6f0"><title>sh → al: 6</title></rect>
+<rect x="434" y="754" width="24" height="24" fill="#c9c9e0"><title>sh → sh: 1</title></rect>
+<rect x="460" y="754" width="24" height="24" fill="#f7f7fa"><title>sh → ar: 2</title></rect>
+<rect x="486" y="754" width="24" height="24" fill="#e6e6f0"><title>sh → ed: 8</title></rect>
+<rect x="512" y="754" width="24" height="24" fill="#e6e6f0"><title>sh → or: 10</title></rect>
+<rect x="538" y="754" width="24" height="24" fill="#eeeeee"><title>sh → ra: 0</title></rect>
+<rect x="564" y="754" width="24" height="24" fill="#e6e6f0"><title>sh → ea: 13</title></rect>
+<rect x="590" y="754" width="24" height="24" fill="#e6e6f0"><title>sh → od: 6</title></rect>
+<rect x="96" y="780" width="24" height="24" fill="#2a2a7d"><title>yk → ee: 128</title></rect>
+<rect x="122" y="780" width="24" height="24" fill="#eeeeee"><title>yk → ka: 0</title></rect>
+<rect x="148" y="780" width="24" height="24" fill="#f7f7fa"><title>yk → ai: 2</title></rect>
+<rect x="174" y="780" width="24" height="24" fill="#9292c2"><title>yk → ch: 60</title></rect>
+<rect x="200" y="780" width="24" height="24" fill="#eeeeee"><title>yk → ke: 0</title></rect>
+<rect x="226" y="780" width="24" height="24" fill="#eeeeee"><title>yk → ta: 0</title></rect>
+<rect x="252" y="780" width="24" height="24" fill="#eeeeee"><title>yk → da: 0</title></rect>
+<rect x="278" y="780" width="24" height="24" fill="#eeeeee"><title>yk → te: 0</title></rect>
+<rect x="304" y="780" width="24" height="24" fill="#eeeeee"><title>yk → ot: 0</title></rect>
+<rect x="330" y="780" width="24" height="24" fill="#e6e6f0"><title>yk → ol: 6</title></rect>
+<rect x="356" y="780" width="24" height="24" fill="#f7f7fa"><title>yk → eo: 3</title></rect>
+<rect x="382" y="780" width="24" height="24" fill="#eeeeee"><title>yk → ok: 0</title></rect>
+<rect x="408" y="780" width="24" height="24" fill="#c9c9e0"><title>yk → al: 1</title></rect>
+<rect x="434" y="780" width="24" height="24" fill="#f7f7fa"><title>yk → sh: 2</title></rect>
+<rect x="460" y="780" width="24" height="24" fill="#f7f7fa"><title>yk → ar: 2</title></rect>
+<rect x="486" y="780" width="24" height="24" fill="#c9c9e0"><title>yk → ed: 1</title></rect>
+<rect x="512" y="780" width="24" height="24" fill="#c9c9e0"><title>yk → or: 1</title></rect>
+<rect x="538" y="780" width="24" height="24" fill="#eeeeee"><title>yk → ra: 0</title></rect>
+<rect x="564" y="780" width="24" height="24" fill="#eeeeee"><title>yk → ea: 0</title></rect>
+<rect x="590" y="780" width="24" height="24" fill="#eeeeee"><title>yk → od: 0</title></rect>
+<rect x="96" y="806" width="24" height="24" fill="#4b4b97"><title>ek → ee: 28</title></rect>
+<rect x="122" y="806" width="24" height="24" fill="#eeeeee"><title>ek → ka: 0</title></rect>
+<rect x="148" y="806" width="24" height="24" fill="#e6e6f0"><title>ek → ai: 3</title></rect>
+<rect x="174" y="806" width="24" height="24" fill="#6f6fae"><title>ek → ch: 17</title></rect>
+<rect x="200" y="806" width="24" height="24" fill="#eeeeee"><title>ek → ke: 0</title></rect>
+<rect x="226" y="806" width="24" height="24" fill="#eeeeee"><title>ek → ta: 0</title></rect>
+<rect x="252" y="806" width="24" height="24" fill="#eeeeee"><title>ek → da: 0</title></rect>
+<rect x="278" y="806" width="24" height="24" fill="#eeeeee"><title>ek → te: 0</title></rect>
+<rect x="304" y="806" width="24" height="24" fill="#eeeeee"><title>ek → ot: 0</title></rect>
+<rect x="330" y="806" width="24" height="24" fill="#eeeeee"><title>ek → ol: 0</title></rect>
+<rect x="356" y="806" width="24" height="24" fill="#e6e6f0"><title>ek → eo: 3</title></rect>
+<rect x="382" y="806" width="24" height="24" fill="#eeeeee"><title>ek → ok: 0</title></rect>
+<rect x="408" y="806" width="24" height="24" fill="#eeeeee"><title>ek → al: 0</title></rect>
+<rect x="434" y="806" width="24" height="24" fill="#e6e6f0"><title>ek → sh: 2</title></rect>
+<rect x="460" y="806" width="24" height="24" fill="#eeeeee"><title>ek → ar: 0</title></rect>
+<rect x="486" y="806" width="24" height="24" fill="#eeeeee"><title>ek → ed: 0</title></rect>
+<rect x="512" y="806" width="24" height="24" fill="#eeeeee"><title>ek → or: 0</title></rect>
+<rect x="538" y="806" width="24" height="24" fill="#eeeeee"><title>ek → ra: 0</title></rect>
+<rect x="564" y="806" width="24" height="24" fill="#eeeeee"><title>ek → ea: 0</title></rect>
+<rect x="590" y="806" width="24" height="24" fill="#eeeeee"><title>ek → od: 0</title></rect>
+<rect x="96" y="832" width="24" height="24" fill="#4b4b97"><title>hk → ee: 22</title></rect>
+<rect x="122" y="832" width="24" height="24" fill="#eeeeee"><title>hk → ka: 0</title></rect>
+<rect x="148" y="832" width="24" height="24" fill="#eeeeee"><title>hk → ai: 0</title></rect>
+<rect x="174" y="832" width="24" height="24" fill="#6f6fae"><title>hk → ch: 15</title></rect>
+<rect x="200" y="832" width="24" height="24" fill="#eeeeee"><title>hk → ke: 0</title></rect>
+<rect x="226" y="832" width="24" height="24" fill="#eeeeee"><title>hk → ta: 0</title></rect>
+<rect x="252" y="832" width="24" height="24" fill="#eeeeee"><title>hk → da: 0</title></rect>
+<rect x="278" y="832" width="24" height="24" fill="#eeeeee"><title>hk → te: 0</title></rect>
+<rect x="304" y="832" width="24" height="24" fill="#eeeeee"><title>hk → ot: 0</title></rect>
+<rect x="330" y="832" width="24" height="24" fill="#e6e6f0"><title>hk → ol: 2</title></rect>
+<rect x="356" y="832" width="24" height="24" fill="#eeeeee"><title>hk → eo: 0</title></rect>
+<rect x="382" y="832" width="24" height="24" fill="#eeeeee"><title>hk → ok: 0</title></rect>
+<rect x="408" y="832" width="24" height="24" fill="#c9c9e0"><title>hk → al: 1</title></rect>
+<rect x="434" y="832" width="24" height="24" fill="#e6e6f0"><title>hk → sh: 2</title></rect>
+<rect x="460" y="832" width="24" height="24" fill="#eeeeee"><title>hk → ar: 0</title></rect>
+<rect x="486" y="832" width="24" height="24" fill="#eeeeee"><title>hk → ed: 0</title></rect>
+<rect x="512" y="832" width="24" height="24" fill="#c9c9e0"><title>hk → or: 1</title></rect>
+<rect x="538" y="832" width="24" height="24" fill="#eeeeee"><title>hk → ra: 0</title></rect>
+<rect x="564" y="832" width="24" height="24" fill="#c9c9e0"><title>hk → ea: 1</title></rect>
+<rect x="590" y="832" width="24" height="24" fill="#eeeeee"><title>hk → od: 0</title></rect>
+<rect x="96" y="858" width="24" height="24" fill="#6f6fae"><title>oe → ee: 15</title></rect>
+<rect x="122" y="858" width="24" height="24" fill="#b3b3d4"><title>oe → ka: 7</title></rect>
+<rect x="148" y="858" width="24" height="24" fill="#c9c9e0"><title>oe → ai: 1</title></rect>
+<rect x="174" y="858" width="24" height="24" fill="#eeeeee"><title>oe → ch: 0</title></rect>
+<rect x="200" y="858" width="24" height="24" fill="#b3b3d4"><title>oe → ke: 7</title></rect>
+<rect x="226" y="858" width="24" height="24" fill="#cfcfe3"><title>oe → ta: 3</title></rect>
+<rect x="252" y="858" width="24" height="24" fill="#cfcfe3"><title>oe → da: 3</title></rect>
+<rect x="278" y="858" width="24" height="24" fill="#cfcfe3"><title>oe → te: 4</title></rect>
+<rect x="304" y="858" width="24" height="24" fill="#eeeeee"><title>oe → ot: 0</title></rect>
+<rect x="330" y="858" width="24" height="24" fill="#eeeeee"><title>oe → ol: 0</title></rect>
+<rect x="356" y="858" width="24" height="24" fill="#e6e6f0"><title>oe → eo: 2</title></rect>
+<rect x="382" y="858" width="24" height="24" fill="#eeeeee"><title>oe → ok: 0</title></rect>
+<rect x="408" y="858" width="24" height="24" fill="#eeeeee"><title>oe → al: 0</title></rect>
+<rect x="434" y="858" width="24" height="24" fill="#eeeeee"><title>oe → sh: 0</title></rect>
+<rect x="460" y="858" width="24" height="24" fill="#eeeeee"><title>oe → ar: 0</title></rect>
+<rect x="486" y="858" width="24" height="24" fill="#eeeeee"><title>oe → ed: 0</title></rect>
+<rect x="512" y="858" width="24" height="24" fill="#eeeeee"><title>oe → or: 0</title></rect>
+<rect x="538" y="858" width="24" height="24" fill="#eeeeee"><title>oe → ra: 0</title></rect>
+<rect x="564" y="858" width="24" height="24" fill="#c9c9e0"><title>oe → ea: 1</title></rect>
+<rect x="590" y="858" width="24" height="24" fill="#eeeeee"><title>oe → od: 0</title></rect>
+<rect x="96" y="884" width="24" height="24" fill="#eeeeee"><title>a → ee: 0</title></rect>
+<rect x="122" y="884" width="24" height="24" fill="#9292c2"><title>a → ka: 6</title></rect>
+<rect x="148" y="884" width="24" height="24" fill="#eeeeee"><title>a → ai: 0</title></rect>
+<rect x="174" y="884" width="24" height="24" fill="#eeeeee"><title>a → ch: 0</title></rect>
+<rect x="200" y="884" width="24" height="24" fill="#c9c9e0"><title>a → ke: 1</title></rect>
+<rect x="226" y="884" width="24" height="24" fill="#cfcfe3"><title>a → ta: 3</title></rect>
+<rect x="252" y="884" width="24" height="24" fill="#c9c9e0"><title>a → da: 1</title></rect>
+<rect x="278" y="884" width="24" height="24" fill="#eeeeee"><title>a → te: 0</title></rect>
+<rect x="304" y="884" width="24" height="24" fill="#eeeeee"><title>a → ot: 0</title></rect>
+<rect x="330" y="884" width="24" height="24" fill="#eeeeee"><title>a → ol: 0</title></rect>
+<rect x="356" y="884" width="24" height="24" fill="#eeeeee"><title>a → eo: 0</title></rect>
+<rect x="382" y="884" width="24" height="24" fill="#eeeeee"><title>a → ok: 0</title></rect>
+<rect x="408" y="884" width="24" height="24" fill="#eeeeee"><title>a → al: 0</title></rect>
+<rect x="434" y="884" width="24" height="24" fill="#eeeeee"><title>a → sh: 0</title></rect>
+<rect x="460" y="884" width="24" height="24" fill="#eeeeee"><title>a → ar: 0</title></rect>
+<rect x="486" y="884" width="24" height="24" fill="#eeeeee"><title>a → ed: 0</title></rect>
+<rect x="512" y="884" width="24" height="24" fill="#eeeeee"><title>a → or: 0</title></rect>
+<rect x="538" y="884" width="24" height="24" fill="#2a2a7d"><title>a → ra: 20</title></rect>
+<rect x="564" y="884" width="24" height="24" fill="#eeeeee"><title>a → ea: 0</title></rect>
+<rect x="590" y="884" width="24" height="24" fill="#eeeeee"><title>a → od: 0</title></rect>
+<rect x="96" y="910" width="24" height="24" fill="#eeeeee"><title>da → ee: 0</title></rect>
+<rect x="122" y="910" width="24" height="24" fill="#eeeeee"><title>da → ka: 0</title></rect>
+<rect x="148" y="910" width="24" height="24" fill="#eeeeee"><title>da → ai: 0</title></rect>
+<rect x="174" y="910" width="24" height="24" fill="#eeeeee"><title>da → ch: 0</title></rect>
+<rect x="200" y="910" width="24" height="24" fill="#eeeeee"><title>da → ke: 0</title></rect>
+<rect x="226" y="910" width="24" height="24" fill="#eeeeee"><title>da → ta: 0</title></rect>
+<rect x="252" y="910" width="24" height="24" fill="#c9c9e0"><title>da → da: 1</title></rect>
+<rect x="278" y="910" width="24" height="24" fill="#c9c9e0"><title>da → te: 1</title></rect>
+<rect x="304" y="910" width="24" height="24" fill="#eeeeee"><title>da → ot: 0</title></rect>
+<rect x="330" y="910" width="24" height="24" fill="#eeeeee"><title>da → ol: 0</title></rect>
+<rect x="356" y="910" width="24" height="24" fill="#eeeeee"><title>da → eo: 0</title></rect>
+<rect x="382" y="910" width="24" height="24" fill="#eeeeee"><title>da → ok: 0</title></rect>
+<rect x="408" y="910" width="24" height="24" fill="#eeeeee"><title>da → al: 0</title></rect>
+<rect x="434" y="910" width="24" height="24" fill="#eeeeee"><title>da → sh: 0</title></rect>
+<rect x="460" y="910" width="24" height="24" fill="#eeeeee"><title>da → ar: 0</title></rect>
+<rect x="486" y="910" width="24" height="24" fill="#eeeeee"><title>da → ed: 0</title></rect>
+<rect x="512" y="910" width="24" height="24" fill="#eeeeee"><title>da → or: 0</title></rect>
+<rect x="538" y="910" width="24" height="24" fill="#2a2a7d"><title>da → ra: 11</title></rect>
+<rect x="564" y="910" width="24" height="24" fill="#eeeeee"><title>da → ea: 0</title></rect>
+<rect x="590" y="910" width="24" height="24" fill="#eeeeee"><title>da → od: 0</title></rect>
+<rect x="96" y="936" width="24" height="24" fill="#eeeeee"><title>ai → ee: 0</title></rect>
+<rect x="122" y="936" width="24" height="24" fill="#eeeeee"><title>ai → ka: 0</title></rect>
+<rect x="148" y="936" width="24" height="24" fill="#eeeeee"><title>ai → ai: 0</title></rect>
+<rect x="174" y="936" width="24" height="24" fill="#eeeeee"><title>ai → ch: 0</title></rect>
+<rect x="200" y="936" width="24" height="24" fill="#c9c9e0"><title>ai → ke: 1</title></rect>
+<rect x="226" y="936" width="24" height="24" fill="#c9c9e0"><title>ai → ta: 1</title></rect>
+<rect x="252" y="936" width="24" height="24" fill="#eeeeee"><title>ai → da: 0</title></rect>
+<rect x="278" y="936" width="24" height="24" fill="#eeeeee"><title>ai → te: 0</title></rect>
+<rect x="304" y="936" width="24" height="24" fill="#eeeeee"><title>ai → ot: 0</title></rect>
+<rect x="330" y="936" width="24" height="24" fill="#eeeeee"><title>ai → ol: 0</title></rect>
+<rect x="356" y="936" width="24" height="24" fill="#eeeeee"><title>ai → eo: 0</title></rect>
+<rect x="382" y="936" width="24" height="24" fill="#eeeeee"><title>ai → ok: 0</title></rect>
+<rect x="408" y="936" width="24" height="24" fill="#eeeeee"><title>ai → al: 0</title></rect>
+<rect x="434" y="936" width="24" height="24" fill="#c9c9e0"><title>ai → sh: 1</title></rect>
+<rect x="460" y="936" width="24" height="24" fill="#eeeeee"><title>ai → ar: 0</title></rect>
+<rect x="486" y="936" width="24" height="24" fill="#eeeeee"><title>ai → ed: 0</title></rect>
+<rect x="512" y="936" width="24" height="24" fill="#eeeeee"><title>ai → or: 0</title></rect>
+<rect x="538" y="936" width="24" height="24" fill="#2a2a7d"><title>ai → ra: 9</title></rect>
+<rect x="564" y="936" width="24" height="24" fill="#eeeeee"><title>ai → ea: 0</title></rect>
+<rect x="590" y="936" width="24" height="24" fill="#eeeeee"><title>ai → od: 0</title></rect>
+<rect x="96" y="962" width="24" height="24" fill="#c9c9e0"><title>q → ee: 1</title></rect>
+<rect x="122" y="962" width="24" height="24" fill="#f7f7fa"><title>q → ka: 5</title></rect>
+<rect x="148" y="962" width="24" height="24" fill="#eeeeee"><title>q → ai: 0</title></rect>
+<rect x="174" y="962" width="24" height="24" fill="#c9c9e0"><title>q → ch: 1</title></rect>
+<rect x="200" y="962" width="24" height="24" fill="#c9c9e0"><title>q → ke: 1</title></rect>
+<rect x="226" y="962" width="24" height="24" fill="#c9c9e0"><title>q → ta: 1</title></rect>
+<rect x="252" y="962" width="24" height="24" fill="#eeeeee"><title>q → da: 0</title></rect>
+<rect x="278" y="962" width="24" height="24" fill="#eeeeee"><title>q → te: 0</title></rect>
+<rect x="304" y="962" width="24" height="24" fill="#4b4b97"><title>q → ot: 247</title></rect>
+<rect x="330" y="962" width="24" height="24" fill="#e6e6f0"><title>q → ol: 17</title></rect>
+<rect x="356" y="962" width="24" height="24" fill="#eeeeee"><title>q → eo: 0</title></rect>
+<rect x="382" y="962" width="24" height="24" fill="#6f6fae"><title>q → ok: 161</title></rect>
+<rect x="408" y="962" width="24" height="24" fill="#eeeeee"><title>q → al: 0</title></rect>
+<rect x="434" y="962" width="24" height="24" fill="#eeeeee"><title>q → sh: 0</title></rect>
+<rect x="460" y="962" width="24" height="24" fill="#eeeeee"><title>q → ar: 0</title></rect>
+<rect x="486" y="962" width="24" height="24" fill="#eeeeee"><title>q → ed: 0</title></rect>
+<rect x="512" y="962" width="24" height="24" fill="#f7f7fa"><title>q → or: 5</title></rect>
+<rect x="538" y="962" width="24" height="24" fill="#eeeeee"><title>q → ra: 0</title></rect>
+<rect x="564" y="962" width="24" height="24" fill="#c9c9e0"><title>q → ea: 1</title></rect>
+<rect x="590" y="962" width="24" height="24" fill="#f7f7fa"><title>q → od: 7</title></rect>
+<rect x="96" y="988" width="24" height="24" fill="#c9c9e0"><title>s → ee: 1</title></rect>
+<rect x="122" y="988" width="24" height="24" fill="#cfcfe3"><title>s → ka: 6</title></rect>
+<rect x="148" y="988" width="24" height="24" fill="#cfcfe3"><title>s → ai: 8</title></rect>
+<rect x="174" y="988" width="24" height="24" fill="#e6e6f0"><title>s → ch: 4</title></rect>
+<rect x="200" y="988" width="24" height="24" fill="#c9c9e0"><title>s → ke: 1</title></rect>
+<rect x="226" y="988" width="24" height="24" fill="#eeeeee"><title>s → ta: 0</title></rect>
+<rect x="252" y="988" width="24" height="24" fill="#c9c9e0"><title>s → da: 1</title></rect>
+<rect x="278" y="988" width="24" height="24" fill="#eeeeee"><title>s → te: 0</title></rect>
+<rect x="304" y="988" width="24" height="24" fill="#e6e6f0"><title>s → ot: 3</title></rect>
+<rect x="330" y="988" width="24" height="24" fill="#b3b3d4"><title>s → ol: 12</title></rect>
+<rect x="356" y="988" width="24" height="24" fill="#eeeeee"><title>s → eo: 0</title></rect>
+<rect x="382" y="988" width="24" height="24" fill="#cfcfe3"><title>s → ok: 7</title></rect>
+<rect x="408" y="988" width="24" height="24" fill="#b3b3d4"><title>s → al: 11</title></rect>
+<rect x="434" y="988" width="24" height="24" fill="#c9c9e0"><title>s → sh: 1</title></rect>
+<rect x="460" y="988" width="24" height="24" fill="#9292c2"><title>s → ar: 18</title></rect>
+<rect x="486" y="988" width="24" height="24" fill="#eeeeee"><title>s → ed: 0</title></rect>
+<rect x="512" y="988" width="24" height="24" fill="#cfcfe3"><title>s → or: 5</title></rect>
+<rect x="538" y="988" width="24" height="24" fill="#eeeeee"><title>s → ra: 0</title></rect>
+<rect x="564" y="988" width="24" height="24" fill="#eeeeee"><title>s → ea: 0</title></rect>
+<rect x="590" y="988" width="24" height="24" fill="#eeeeee"><title>s → od: 0</title></rect>
+<rect x="96" y="1014" width="24" height="24" fill="#cfcfe3"><title>or → ee: 3</title></rect>
+<rect x="122" y="1014" width="24" height="24" fill="#eeeeee"><title>or → ka: 0</title></rect>
+<rect x="148" y="1014" width="24" height="24" fill="#cfcfe3"><title>or → ai: 4</title></rect>
+<rect x="174" y="1014" width="24" height="24" fill="#cfcfe3"><title>or → ch: 4</title></rect>
+<rect x="200" y="1014" width="24" height="24" fill="#eeeeee"><title>or → ke: 0</title></rect>
+<rect x="226" y="1014" width="24" height="24" fill="#eeeeee"><title>or → ta: 0</title></rect>
+<rect x="252" y="1014" width="24" height="24" fill="#c9c9e0"><title>or → da: 1</title></rect>
+<rect x="278" y="1014" width="24" height="24" fill="#eeeeee"><title>or → te: 0</title></rect>
+<rect x="304" y="1014" width="24" height="24" fill="#eeeeee"><title>or → ot: 0</title></rect>
+<rect x="330" y="1014" width="24" height="24" fill="#b3b3d4"><title>or → ol: 5</title></rect>
+<rect x="356" y="1014" width="24" height="24" fill="#eeeeee"><title>or → eo: 0</title></rect>
+<rect x="382" y="1014" width="24" height="24" fill="#eeeeee"><title>or → ok: 0</title></rect>
+<rect x="408" y="1014" width="24" height="24" fill="#b3b3d4"><title>or → al: 6</title></rect>
+<rect x="434" y="1014" width="24" height="24" fill="#b3b3d4"><title>or → sh: 5</title></rect>
+<rect x="460" y="1014" width="24" height="24" fill="#b3b3d4"><title>or → ar: 6</title></rect>
+<rect x="486" y="1014" width="24" height="24" fill="#eeeeee"><title>or → ed: 0</title></rect>
+<rect x="512" y="1014" width="24" height="24" fill="#eeeeee"><title>or → or: 0</title></rect>
+<rect x="538" y="1014" width="24" height="24" fill="#eeeeee"><title>or → ra: 0</title></rect>
+<rect x="564" y="1014" width="24" height="24" fill="#eeeeee"><title>or → ea: 0</title></rect>
+<rect x="590" y="1014" width="24" height="24" fill="#c9c9e0"><title>or → od: 1</title></rect>
+<rect x="96" y="1040" width="24" height="24" fill="#c9c9e0"><title>ls → ee: 1</title></rect>
+<rect x="122" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ka: 0</title></rect>
+<rect x="148" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ai: 0</title></rect>
+<rect x="174" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ch: 0</title></rect>
+<rect x="200" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ke: 0</title></rect>
+<rect x="226" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ta: 0</title></rect>
+<rect x="252" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → da: 0</title></rect>
+<rect x="278" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → te: 0</title></rect>
+<rect x="304" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ot: 0</title></rect>
+<rect x="330" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ol: 0</title></rect>
+<rect x="356" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → eo: 0</title></rect>
+<rect x="382" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ok: 0</title></rect>
+<rect x="408" y="1040" width="24" height="24" fill="#2a2a7d"><title>ls → al: 2</title></rect>
+<rect x="434" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → sh: 0</title></rect>
+<rect x="460" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ar: 0</title></rect>
+<rect x="486" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ed: 0</title></rect>
+<rect x="512" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → or: 0</title></rect>
+<rect x="538" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ra: 0</title></rect>
+<rect x="564" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → ea: 0</title></rect>
+<rect x="590" y="1040" width="24" height="24" fill="#eeeeee"><title>ls → od: 0</title></rect>
 </svg>
