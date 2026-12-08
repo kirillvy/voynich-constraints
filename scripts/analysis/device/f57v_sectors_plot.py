@@ -1,0 +1,153 @@
+"""Схема секторов `f57v`: кольца развёрнуты в полосы по углу (SVG).
+
+Слева-направо — угол 0…360°. Четыре полосы — R1 (внутреннее), R2, R3 (68 слотов
+reader'а), R4 (внешнее). Слово — штрих с подписью шрифтом Войнича; пунктир —
+границы секторов R3. Видно, попадают ли слова колец на одни углы и как секторы
+разных колец соотносятся.
+
+Выход — `results/figures/f57v_sectors_plot.svg`.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import csv
+import math
+from pathlib import Path
+
+from scripts import REPO
+
+POINTS = Path(REPO) / "data" / "annotations" / "f57v_points3.tsv"
+SLOTS = Path(REPO) / "data" / "external" / "f57v_addressed_tokens.tsv"
+OUT = Path(REPO) / "results" / "figures" / "f57v_sectors_plot.svg"
+POLAR = Path(REPO) / "results" / "figures" / "f57v_sectors_polar.svg"
+BOUNDS = (213.5, 314.2, 44.7, 128.1)
+W, X0, X1, BAND, TOP = 1500, 60, 1440, 170, 40
+FONT = "'Voynich EVA','VoynichEVA','Voynich Unicode',serif"
+
+
+def words() -> dict[str, list[tuple[float, str]]]:
+    """Углы и слова ручной разметки R1/R2/R4."""
+    by: dict[str, list[tuple[float, str]]] = collections.defaultdict(list)
+    with open(POINTS, encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            by[row["ring"]].append((float(row["angle"]), row["glyph"]))
+    return {k: sorted(v) for k, v in by.items()}
+
+def slots() -> list[float]:
+    """Углы 68 слотов R3 от центра reader'а."""
+    cx0, cy0, out = 1146.0, 954.0, set()
+    with open(SLOTS, encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            if not row.get("cycle", "").strip():
+                continue
+            dx = float(row["cx"]) - cx0
+            dy = cy0 - float(row["cy"])
+            out.add(round((math.degrees(math.atan2(dy, dx)) + 360) % 360, 1))
+    return sorted(out)
+
+def draw(by: dict[str, list[tuple[float, str]]], slot_angles: list[float]) -> str:
+    """SVG: четыре полосы с штрихами, подписями и границами секторов."""
+    h = 4 * BAND + 90
+    el = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" '
+          'font-family="Georgia,serif">',
+          f'<rect width="{W}" height="{h}" fill="#fff"/>']
+
+    def x_of(a: float) -> float:
+        return X0 + a / 360 * (X1 - X0)
+
+    sb = sorted(BOUNDS)
+    for i, (a, b) in enumerate(zip(sb, sb[1:] + [sb[0] + 360])):
+        if i % 2:
+            el.append(f'<rect x="{x_of(a):.0f}" y="26" width="{x_of(b) - x_of(a):.0f}" '
+                      f'height="{4 * BAND + 24}" fill="#f6f6f6"/>')
+    for b in sb:
+        x = x_of(b)
+        el.append(f'<line x1="{x:.0f}" y1="26" x2="{x:.0f}" y2="{4 * BAND + 50}" '
+                  'stroke="#c0392b" stroke-dasharray="6 5" stroke-width="1.5"/>')
+        el.append(f'<text x="{x + 3:.0f}" y="20" font-size="12" fill="#c0392b">{b:.0f}°</text>')
+
+    order = (("R1", "R1 — внутреннее"), ("R2", "R2"),
+             ("R3", "R3 — 68 слотов (reader)"), ("R4", "R4 — внешнее"))
+    for i, (ring, title) in enumerate(order):
+        y = TOP + i * BAND + 70
+        el.append(f'<line x1="{X0}" y1="{y}" x2="{X1}" y2="{y}" stroke="#ccc"/>')
+        el.append(f'<text x="{X0}" y="{y - 40}" font-size="15" fill="#222">{title}</text>')
+        for a in range(0, 360, 30):
+            el.append(f'<text x="{x_of(a):.0f}" y="{y - 52}" font-size="9" fill="#aaa">{a}</text>')
+        if ring == "R3":
+            for a in slot_angles:
+                x = x_of(a)
+                el.append(f'<line x1="{x:.0f}" y1="{y - 7}" x2="{x:.0f}" y2="{y + 7}" '
+                          'stroke="#8a4b00" stroke-width="1"/>')
+            continue
+        for a, g in by[ring]:
+            x = x_of(a)
+            el.append(f'<line x1="{x:.1f}" y1="{y - 11}" x2="{x:.1f}" y2="{y + 11}" '
+                      'stroke="#1f77b4" stroke-width="1.3"/>')
+            el.append(f'<text x="{x:.1f}" y="{y + 20}" font-size="11" fill="#1f3b6b" '
+                      f'font-family="{FONT}" transform="rotate(-62 {x:.1f} {y + 20})">{g}</text>')
+    el.append("</svg>")
+    return "\n".join(el)
+
+def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[float]) -> str:
+    """Полярная схема: концентрические кольца, секторы, штрихи слов."""
+    cx, cy, k = 620, 460, 0.55
+    rad = {"R1": 367, "R2": 474, "R3": 616, "R4": 735}
+    el = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" '
+          'font-family="Georgia,serif">',
+          '<rect width="1240" height="920" fill="#fff"/>']
+
+    def pt(r: float, a: float) -> tuple[float, float]:
+        t = math.radians(a)
+        return cx + r * k * math.cos(t), cy - r * k * math.sin(t)
+
+    sb = sorted(BOUNDS)
+    for i, (a, b) in enumerate(zip(sb, sb[1:] + [sb[0] + 360])):
+        if i % 2:
+            p1, p2 = pt(420, a), pt(420, b)
+            large = 1 if b - a > 180 else 0
+            el.append(f'<path d="M {cx} {cy} L {p1[0]:.0f} {p1[1]:.0f} '
+                      f'A {420 * k:.0f} {420 * k:.0f} 0 {large} 1 {p2[0]:.0f} {p2[1]:.0f} Z" '
+                      'fill="#f4f4f4" stroke="none"/>')
+    for b in sb:
+        p = pt(420, b)
+        el.append(f'<line x1="{cx}" y1="{cy}" x2="{p[0]:.0f}" y2="{p[1]:.0f}" '
+                  'stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>')
+    for ring, r in rad.items():
+        el.append(f'<circle cx="{cx}" cy="{cy}" r="{r * k:.0f}" fill="none" stroke="#bbb"/>')
+        el.append(f'<text x="{cx}" y="{cy - r * k - 4:.0f}" font-size="11" fill="#666" '
+                  f'text-anchor="middle">{ring}</text>')
+    for a in slot_angles:
+        p1, p2 = pt(rad["R3"] - 8, a), pt(rad["R3"] + 8, a)
+        el.append(f'<line x1="{p1[0]:.0f}" y1="{p1[1]:.0f}" x2="{p2[0]:.0f}" y2="{p2[1]:.0f}" '
+                  'stroke="#8a4b00"/>')
+    for ring in ("R1", "R2", "R4"):
+        for a, g in by[ring]:
+            p1, p2 = pt(rad[ring] - 10, a), pt(rad[ring] + 10, a)
+            el.append(f'<line x1="{p1[0]:.0f}" y1="{p1[1]:.0f}" x2="{p2[0]:.0f}" y2="{p2[1]:.0f}" '
+                      'stroke="#1f77b4" stroke-width="1.2"/>')
+            q = pt(rad[ring] + 26, a)
+            el.append(f'<text x="{q[0]:.0f}" y="{q[1]:.0f}" font-size="10" fill="#1f3b6b" '
+                      f'font-family="{FONT}" text-anchor="middle" '
+                      f'transform="rotate({-(a - 90):.0f} {q[0]:.0f} {q[1]:.0f})">{g}</text>')
+    for b in sb:
+        el.append(f'<text x="{pt(432, b)[0]:.0f}" y="{pt(432, b)[1]:.0f}" font-size="12" '
+                  f'fill="#c0392b">{b:.0f}°</text>')
+    el.append("</svg>")
+    return "\n".join(el)
+
+def main(argv: list[str] | None = None) -> None:
+    """Собрать обе схемы."""
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.parse_args(argv)
+    by, sl = words(), slots()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(draw(by, sl), encoding="utf-8")
+    POLAR.write_text(polar(by, sl), encoding="utf-8")
+    print(f"схемы: {OUT.name}, {POLAR.name}")
+
+
+if __name__ == "__main__":
+    main()
