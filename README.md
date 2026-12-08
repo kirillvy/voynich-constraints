@@ -2,11 +2,11 @@
 
 *Russian version: [README.ru.md](README.ru.md).*
 
-Interactive vocabulary map: **https://kirillvy.github.io/voynich-constraints/** —
-9,236 unique words, private words, bridges and clouds.
-
 Interactive syllable generator: **https://kirillvy.github.io/voynich-constraints/demos/generator/** —
 sample, seven numbers against the canon, mode switches.
+
+Interactive vocabulary map: **https://kirillvy.github.io/voynich-constraints/** —
+9,236 unique words, private words, bridges and clouds.
 
 A repository with a statistical analysis of the Voynich Manuscript text (Beinecke MS 408)
 and an attempt to find out what its eight numbers can and cannot say.
