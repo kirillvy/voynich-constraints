@@ -169,10 +169,28 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--subset", default="", help="merged — схлопнутый набор 64×64")
     ap.add_argument("--no-eow", action="store_true", help="не добавлять столбец конца слова")
     ap.add_argument("--min-count", type=int, default=1, help="отбросить переходы реже N раз")
+    ap.add_argument("--foreign", default="", help="чужой корпус: medlat, dante, pliny…")
+    ap.add_argument("--keep-empty", action="store_true", help="не убирать строки без переходов")
     args = ap.parse_args(argv)
-    units, m, _starts, eow = load(args.subset)
+    if args.foreign:
+        from scripts.lib.out import corpora
+        from scripts.lib.text import syllables as syll
+        from scripts.mechanisms.generators import syllable_table as table
+
+        words = corpora.load(args.foreign, 30000)
+        tb = table.Tables(words)
+        units = list(syll.learned_units())
+        m = np.array([[tb.inner.get((a, b), 0) for b in units] for a in units], dtype=float)
+        eow = np.array([tb.last.get(u, 0) for u in units], dtype=float)
+    else:
+        units, m, _starts, eow = load(args.subset)
     if args.min_count > 1:
         m = np.where(m >= args.min_count, m, 0)
+    if not args.keep_empty:
+        go = (m.sum(axis=1) > 0) & (m.sum(axis=0) > 0)
+        units = [u for u, keep in zip(units, go) if keep]
+        m = m[go][:, go]
+        eow = np.asarray(eow)[go]
     if not args.no_eow:
         units = units + ["·"]             # · = конец слова
         m = np.hstack([m, eow[:, None]])
@@ -186,7 +204,8 @@ def main(argv: list[str] | None = None) -> None:
     hot = sorted(((m[i, j], units[i], units[j]) for i in range(m.shape[0]) for j in range(m.shape[1]) if m[i, j]), reverse=True)[:12]
     print("горячие:", ", ".join(f"{a}→{b} {v:.0f}" for v, a, b in hot))
     if args.write:
-        name = ("syllable_matrix" + (f"_{args.subset}" if args.subset else "")
+        name = ("syllable_matrix" + (f"_{args.foreign}" if args.foreign else "")
+                + (f"_{args.subset}" if args.subset else "")
                 + (f"_min{args.min_count}" if args.min_count > 1 else "") + ".svg")
         fig = pathlib.Path(REPO) / "results" / "figures" / name
         fig.parent.mkdir(parents=True, exist_ok=True)

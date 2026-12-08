@@ -26,8 +26,11 @@ def main(argv=None) -> int:
         words = corpora.load(key, N)
         parts = [L.syllabify(w) for w in words]
         m, cov, units = L.matrix(parts, 70)
+        go = (m.sum(axis=1) > 0) & (m.sum(axis=0) > 0)
+        units = [u for u, keep in zip(units, go) if keep]
+        m = m[go][:, go]
         rows, cols, labels, _k = corner_order(m)
-        print(f"{key}: слогов в матрице {len(units)}, покрытие {cov:.0%}, заполнено {(m > 0).mean():.1%}")
+        print(f"{key}: слогов в матрице {len(units)}, покрытие {cov:.0%}, слогов после чистки {len(units)}, заполнено {(m > 0).mean():.1%}")
         if args.write:
             fig = pathlib.Path(REPO) / "results" / "figures" / f"syllable_matrix_{key}.svg"
             svg(units, m, rows, cols, labels, fig)
