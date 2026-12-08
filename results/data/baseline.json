@@ -51,7 +51,9 @@
    "title": "стык"
   }
  ],
+ "command": "./run -m scripts.analysis.numbers.baseline",
  "generated_by": "scripts/analysis/numbers/baseline.py",
+ "head": "8308f318061e0e1fb4d3a6149c8620a041f875a8",
  "name": "baseline",
  "notes": [
   "числа считает metrics.metrics(); эталон — canon.EVA"
@@ -62,16 +64,16 @@
  },
  "rows": [
   {
-   "boundary": 0.1641,
-   "h2": 2.323077,
-   "hapax": 68.019872,
-   "length": 4.982294,
-   "succ": 8.227959,
-   "top10": 35.625215,
-   "types": 7045,
-   "within": 1.669776,
+   "boundary": 0.174686,
+   "h2": 2.325687,
+   "hapax": 67.947635,
+   "length": 4.947239,
+   "succ": 8.213151,
+   "top10": 35.607082,
+   "types": 7104,
+   "within": 1.668118,
    "корпус": "Войнич",
-   "токенов": 34960
+   "токенов": 35367
   },
   {
    "boundary": 0.105934,
