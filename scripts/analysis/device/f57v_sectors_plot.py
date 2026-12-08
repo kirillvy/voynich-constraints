@@ -24,6 +24,7 @@ OUT = Path(REPO) / "results" / "figures" / "f57v_sectors_plot.svg"
 POLAR = Path(REPO) / "results" / "figures" / "f57v_sectors_polar.svg"
 SECT = Path(REPO) / "data" / "annotations" / "f57v_sectors.tsv"  # старты колец
 SPOKES = Path(REPO) / "data" / "annotations" / "f57v_radii.tsv"  # спицы (радиусы)
+R3_SHIFT = 14.0  # слоты reader'а сидят выше строки на столько px
 CENTER = Path(REPO) / "data" / "annotations" / "f57v_center.tsv"  # центр колеса
 BANDS = Path(REPO) / "data" / "annotations" / "f57v_bands.tsv"    # низ/верх полос
 BOUNDS = (213.5, 314.2, 44.7, 128.1)  # запасные: из слотов R3
@@ -291,7 +292,10 @@ def text_overlay() -> str:
     if slots.exists():
         with open(slots, encoding="utf-8") as fh:
             for row in csv.DictReader(fh, delimiter="\t"):
-                x, y = float(row["cx"]), float(row["cy"])
+                x0, y0 = float(row["cx"]), float(row["cy"])
+                d = math.dist((cx, cy), (x0, y0)) or 1.0
+                k = (d - R3_SHIFT) / d              # слоты reader'а на 7 px выше строки
+                x, y = cx + (x0 - cx) * k, cy + (y0 - cy) * k
                 a = math.degrees(math.atan2(cy - y, x - cx))
                 g = row["raw"].split(".")[0][:6]
                 parts.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="30" fill="#b45309" '
