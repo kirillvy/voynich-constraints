@@ -30,11 +30,16 @@ W, X0, X1, BAND, TOP = 1500, 60, 1440, 170, 40
 FONT = "'Voynich EVA','VoynichEVA','Voynich Unicode',serif"
 
 
+def _screen(a: float) -> float:
+    """Угол разметки (север 90°, против часовой) → экранный (ось Y вниз)."""
+    return (360.0 - a) % 360.0
+
+
 def _angles(path: Path) -> list[float]:
     """Углы из TSV в порядке файла."""
     if not path.exists():
         return []
-    return [float(r["angle"]) for r in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t")
+    return [_screen(float(r["angle"])) for r in csv.DictReader(open(path, encoding="utf-8"), delimiter="\t")
             if r.get("angle")]
 
 

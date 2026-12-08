@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="920" font-family="Georgia,serif">
 <rect width="1240" height="920" fill="#fff"/>
-<path d="M 620 460 L 476 280 A 231 231 0 0 1 431 593 Z" fill="#f4f4f4" stroke="none"/>
-<path d="M 620 460 L 751 650 A 231 231 0 0 1 800 316 Z" fill="#f4f4f4" stroke="none"/>
-<line x1="620" y1="460" x2="800" y2="316" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="620" y1="460" x2="476" y2="280" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="620" y1="460" x2="431" y2="593" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="620" y1="460" x2="751" y2="650" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
-<line x1="437" y1="388" x2="427" y2="384" stroke="#1b7f3b" stroke-width="2.4"/>
-<line x1="397" y1="336" x2="387" y2="331" stroke="#1b7f3b" stroke-width="2.4"/>
-<line x1="338" y1="282" x2="329" y2="277" stroke="#1b7f3b" stroke-width="2.4"/>
-<line x1="295" y1="228" x2="286" y2="222" stroke="#1b7f3b" stroke-width="2.4"/>
+<path d="M 620 460 L 431 327 A 231 231 0 0 1 476 640 Z" fill="#f4f4f4" stroke="none"/>
+<path d="M 620 460 L 800 604 A 231 231 0 0 1 751 270 Z" fill="#f4f4f4" stroke="none"/>
+<line x1="620" y1="460" x2="751" y2="270" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="620" y1="460" x2="431" y2="327" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="620" y1="460" x2="476" y2="640" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="620" y1="460" x2="800" y2="604" stroke="#c0392b" stroke-dasharray="5 4" stroke-width="1.4"/>
+<line x1="437" y1="532" x2="427" y2="536" stroke="#1b7f3b" stroke-width="2.4"/>
+<line x1="397" y1="584" x2="387" y2="589" stroke="#1b7f3b" stroke-width="2.4"/>
+<line x1="338" y1="638" x2="329" y2="643" stroke="#1b7f3b" stroke-width="2.4"/>
+<line x1="295" y1="692" x2="286" y2="698" stroke="#1b7f3b" stroke-width="2.4"/>
 <circle cx="620" cy="460" r="202" fill="none" stroke="#bbb"/>
 <text x="412" y="464" font-size="11" fill="#666" text-anchor="end">R1</text>
 <circle cx="620" cy="460" r="261" fill="none" stroke="#bbb"/>
@@ -394,8 +394,8 @@
 <text x="1034" y="523" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-261 1034 523)">s</text>
 <line x1="1018" y1="479" x2="1029" y2="479" stroke="#1f77b4" stroke-width="1.2"/>
 <text x="1038" y="480" font-size="10" fill="#1f3b6b" font-family="'Voynich EVA','VoynichEVA','Voynich Unicode',serif" text-anchor="middle" transform="rotate(-267 1038 480)">yty</text>
-<text x="805" y="311" font-size="12" fill="#c0392b">39°</text>
-<text x="471" y="275" font-size="12" fill="#c0392b">129°</text>
-<text x="426" y="597" font-size="12" fill="#c0392b">215°</text>
-<text x="755" y="656" font-size="12" fill="#c0392b">304°</text>
+<text x="755" y="264" font-size="12" fill="#c0392b">56°</text>
+<text x="426" y="323" font-size="12" fill="#c0392b">145°</text>
+<text x="471" y="645" font-size="12" fill="#c0392b">231°</text>
+<text x="805" y="609" font-size="12" fill="#c0392b">321°</text>
 </svg>

@@ -141,14 +141,15 @@ def report(by: dict[str, list[dict]]) -> str:
                      "расхождение с диагоналями до 6°, на вывод о четверти не влияет.")
     if starts and len(starts) >= 4:
         names = ("R1", "R2", "R3", "R4")
-        first = {r: float(min(pts, key=lambda p: int(p["tok"]))["angle"]) for r, pts in by.items()}
+        first = {r: (360.0 - float(min(pts, key=lambda q: int(q["tok"]))["angle"])) % 360.0
+                 for r, pts in by.items()}
         for name, a in zip(names, starts, strict=False):
             if name in first:
                 lines.append(f"- {name}: линия старта {a:.1f}°, первое слово {first[name]:.1f}° "
-                             f"(разница {abs((a - first[name] + 180) % 360 - 180):.1f}°).")
+                             f"(разница {abs((a - first[name] + 180) % 360 - 180):.1f}°; углы в математическом счёте).")
             elif name == "R3" and len(starts) == 4:
                 lines.append(f"- R3: линия старта {a:.1f}°, первый из 68 слотов (reader) 142.5° "
-                             f"(разница {abs((a - 142.5 + 180) % 360 - 180):.1f}°).")
+                             f"(разница {abs((a - 217.5 + 180) % 360 - 180):.1f}°; слот reader'а).")
         lines.append("")
         sb = sorted(spokes)
         zone = None
@@ -161,7 +162,9 @@ def report(by: dict[str, list[dict]]) -> str:
                 break
         if zone:
             lines.append(f"Все четыре старта лежат в одной четверти — между спицами "
-                         f"{zone[0]:.1f}° и {zone[1]:.1f}°.")
+                         f"{zone[0]:.1f}° и {zone[1]:.1f}°; до первого знака 50–74°, "
+                         "то есть линия отмечает не первую букву, а место, где кольцо "
+                         "начинается после разрыва.")
     lines += ["", "## R3: четыре варианта одной строки", ""]
     slots_path = Path(REPO) / "data" / "external" / "f57v_addressed_tokens.tsv"
     if slots_path.exists():
