@@ -182,6 +182,57 @@ def polar(by: dict[str, list[tuple[float, str]]], slot_angles: list[tuple[float,
     el.append("</svg>")
     return "\n".join(el)
 
+def overlay() -> str:
+    """Наложение колец, спиц и стартов на скан."""
+    import csv
+
+    by: dict[str, list[tuple[float, float]]] = {}
+    with open(POINTS, encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            by.setdefault(row["ring"], []).append((float(row["x"]), float(row["y"])))
+    rad: dict[str, float] = {}
+    centers: list[tuple[float, float]] = []
+    for ring, pts in by.items():
+        n = len(pts)
+        mx = sum(q[0] for q in pts) / n
+        my = sum(q[1] for q in pts) / n
+        a11 = sum((q[0] - mx) ** 2 for q in pts)
+        a12 = sum((q[0] - mx) * (q[1] - my) for q in pts)
+        a22 = sum((q[1] - my) ** 2 for q in pts)
+        r1 = sum((q[0] - mx) * ((q[0] - mx) ** 2 + (q[1] - my) ** 2) for q in pts)
+        r2 = sum((q[1] - my) * ((q[0] - mx) ** 2 + (q[1] - my) ** 2) for q in pts)
+        det = a11 * a22 - a12 * a12
+        aa = (r1 * a22 - r2 * a12) / det
+        bb = (a11 * r2 - a12 * r1) / det
+        cx0, cy0 = mx + aa, my + bb
+        centers.append((cx0, cy0))
+        rad[ring] = sum(math.dist((cx0, cy0), q) for q in pts) / n
+    cx = sum(c[0] for c in centers) / len(centers)
+    cy = sum(c[1] for c in centers) / len(centers)
+    rad["R3"] = 616.0
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="2489">',
+             '<image href="../../data/external/f57v/source.jpg" width="2000" height="2489"/>']
+    for ring in ("R4", "R3", "R2", "R1"):
+        r = rad[ring]
+        parts.append(f'<circle cx="{cx:.0f}" cy="{cy:.0f}" r="{r:.0f}" fill="none" '
+                     'stroke="#1d4ed8" stroke-width="2" opacity=".55"/>')
+        parts.append(f'<text x="{cx:.0f}" y="{cy - r - 6:.0f}" font-size="18" fill="#1d4ed8" '
+                     f'text-anchor="middle">{ring}</text>')
+    for b in sorted(bounds()):
+        x = cx + 1200 * math.cos(math.radians(b))
+        y = cy + 1200 * math.sin(math.radians(b))
+        parts.append(f'<line x1="{cx:.0f}" y1="{cy:.0f}" x2="{x:.0f}" y2="{y:.0f}" '
+                     'stroke="#dc2626" stroke-width="2.5" stroke-dasharray="10 7" opacity=".75"/>')
+    for ring, ang in zip(("R1", "R2", "R3", "R4"), starts(), strict=False):
+        r = rad[ring]
+        px1, py1 = cx + (r - 14) * math.cos(math.radians(ang)), cy + (r - 14) * math.sin(math.radians(ang))
+        px2, py2 = cx + (r + 14) * math.cos(math.radians(ang)), cy + (r + 14) * math.sin(math.radians(ang))
+        parts.append(f'<line x1="{px1:.0f}" y1="{py1:.0f}" x2="{px2:.0f}" y2="{py2:.0f}" '
+                     'stroke="#16a34a" stroke-width="4"/>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
 def main(argv: list[str] | None = None) -> None:
     """Собрать обе схемы."""
     ap = argparse.ArgumentParser(description=__doc__)
@@ -191,6 +242,7 @@ def main(argv: list[str] | None = None) -> None:
     OUT.write_text(draw(by, sl), encoding="utf-8")
     POLAR.write_text(polar(by, sl), encoding="utf-8")
     print(f"схемы: {OUT.name}, {POLAR.name}")
+    (OUT.parent / "f57v_sectors_overlay.svg").write_text(overlay(), encoding="utf-8")
 
 
 if __name__ == "__main__":
