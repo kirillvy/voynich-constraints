@@ -33,7 +33,7 @@ TEXTS = {
                   "astronomical": "астрономия", "zodiac": "зодиак",
                   "cosmological": "космология", "biological": "биология",
                   "stars": "звёзды", "text_only": "текст"},
-        "lang": "en", "lang_label": "English",
+        "lang": "en", "lang_label": "English", "generator": "word generator →",
     },
     "en": {
         "title": "Voynich vocabulary map",
@@ -50,7 +50,7 @@ TEXTS = {
                   "astronomical": "astronomy", "zodiac": "zodiac",
                   "cosmological": "cosmology", "biological": "biological",
                   "stars": "stars", "text_only": "text"},
-        "lang": "ru", "lang_label": "Русский",
+        "lang": "ru", "lang_label": "Русский", "generator": "генератор слов →",
     },
 }
 
@@ -58,7 +58,6 @@ TEXTS = {
 def main():
     lang = sys.argv[1] if len(sys.argv) > 1 else "en"
     lang = "en" if lang == "en" else "ru"
-    T = TEXTS[lang]
     freq = collections.Counter()
     for r in map(json.loads, open(C.path(C.EVA_LINES))):
         sec = r.get("section") or "?"
@@ -102,7 +101,8 @@ a.lang{float:right;font-size:11px;color:#8a6a3a}
 <div id="wrap">
  <div id="c"><canvas id="cv"></canvas></div>
  <div id="side">
-  <a class="lang" href="#" id="lng"></a>
+  <a class="lang" href="#" id="lng"></a><br>
+  <a class="lang" id="togen" href="demos/generator/"></a>
   <h1 id="h1"></h1>
   <small id="hint"></small>
   <input id="q" placeholder="__PLACEHOLDER__">
@@ -327,6 +327,7 @@ function applyLang(){
   document.getElementById('hint').textContent = L.hint;
   document.getElementById('q').placeholder = L.placeholder;
   document.getElementById('lng').textContent = L.lang_label;
+  const tg = document.getElementById('togen'); tg.textContent = L.generator; tg.href = 'demos/generator/' + (LANG === 'ru' ? '?lang=ru' : '?lang=en');
   document.getElementById('lng').onclick = (e)=>{
     e.preventDefault();
     LANG = LANG === 'ru' ? 'en' : 'ru';
