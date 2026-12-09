@@ -31,3 +31,7 @@ web/voynich-playground/bundle/
 
 # страница разметки f57v — генерируется ноутбуком 06
 data/annotations/f57v_annotate.html
+
+# растровые рендеры схем f57v (собираются вручную из svg)
+results/figures/f57v_sectors_overlay.png
+results/figures/f57v_overlay_text.png
