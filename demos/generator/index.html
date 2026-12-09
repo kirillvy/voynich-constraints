@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voynich syllable generator</title>
+<style>
+html[lang="ru"] .only-en{display:none} html[lang="en"] .only-ru{display:none}
+ body{font:14px/1.55 -apple-system,Segoe UI,Roboto,sans-serif;margin:24px;color:#1a1a1a;max-width:1100px}
+ h1{font-size:20px;margin:0 0 4px} .sub{color:#666;margin-bottom:16px}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+ .card{border:1px solid #ddd;border-radius:8px;padding:14px}
+ label{display:block;margin:6px 0;color:#444}
+ input[type=number],select{padding:4px 6px;border:1px solid #bbb;border-radius:6px}
+ input[type=number]{width:110px}
+ button{padding:8px 16px;border:0;border-radius:6px;background:#1a1a1a;color:#fff;font-size:14px;cursor:pointer}
+ #lang{float:right;background:#fff;color:#1a1a1a;border:1px solid #bbb;padding:4px 10px}
+ textarea{width:100%;height:180px;font:12px/1.5 ui-monospace,Menlo,monospace;border:1px solid #ddd;border-radius:6px;padding:8px;box-sizing:border-box}
+ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+ th,td{padding:5px 8px;border-bottom:1px solid #eee;text-align:right;font-size:13px}
+ th:first-child,td:first-child{text-align:left}
+ .ok{background:#e8f5e9} .bad{background:#fdecea}
+ #note{color:#777;font-size:12px;margin-top:10px}
+ a{color:#0645ad}
+</style></head><body>
+<button id="lang">EN</button>
+<h1 data-i18n="title">Генератор на слогах: слово из таблиц</h1>
+<div style="text-align:right;margin:0 0 4px"><a class="lang" data-i18n="tomap" id="tomap" href="../../" style="color:#8a6a3a">Карта словаря</a></div>
+<div class="sub" data-i18n="sub">тот же механизм, что в репозитории; числа и канон считаются в браузере</div>
+<details class="card" style="margin-top:14px">
+ <summary style="cursor:pointer;font-weight:600" data-i18n="howh">Как работает генератор</summary>
+ <div data-i18n-html="how" style="max-width:820px;line-height:1.5;margin-top:8px"></div>
+</details>
+<div class="grid">
+ <div class="card">
+  <h3 data-i18n="mechh">Механизм</h3>
+  <label><span data-i18n="mech">механизм</span> <select id="mode"><option value="chain" data-i18n="mchain">слоговые цепочки (5/7)</option><option value="morph" data-i18n="mmorph">морфология: стем+окончание (4/7)</option></select></label>
+  <label><span data-i18n="words">слов</span> <input id="count" type="number" value="30000" min="100" max="100000" step="1000"></label>
+  <label><span data-i18n="leak">доля «с нуля» (start вместо стыка)</span> <input id="leak" type="number" value="0.4" min="0" max="1" step="0.05"></label>
+  <label><span data-i18n="chains">доля цепочек (остальное — настоящие слова)</span> <input id="chains" type="number" value="0.7" min="0" max="1" step="0.05"></label>
+  <label><span data-i18n="seed">seed</span> <input id="seed" type="number" value="1" min="0" max="9999"></label>
+  <label><span data-i18n="q">правило хвостов q</span> <input id="q" type="number" value="0.07" min="0" max="0.3" step="0.01"></label>
+  <button id="run" data-i18n="run">Сгенерировать</button>
+  <button id="again" style="background:#555;margin-left:8px" data-i18n="again">Другой seed</button>
+  <button id="dl" style="background:#0b6;margin-left:8px" data-i18n="dl">Скачать текст</button>
+  <div id="status" style="color:#777;margin-top:8px"></div>
+  <div style="margin-top:8px;color:#555"><span data-i18n="presets">пресеты:</span>
+    <a href="#" id="p5">null model (0.4)</a> · <a href="#" id="p6">edge (0.9)</a> ·
+    <a href="#" id="p7">7/7: 5k, q 0.09</a> · <a href="#" id="p8">same at 30k (6/7)</a> ·
+    <a href="#" id="p9">7/7 chains: 5k, 0.5</a></div>
+  <div id="note" data-i18n="foot">первый слог — из start или стыка, дальше по матрице, последний — из end-строки</div>
+ </div>
+ <div class="card">
+  <h3 data-i18n="sample">Сэмпл</h3>
+  <textarea id="sample" readonly></textarea>
+ </div>
+</div>
+<div class="card" style="margin-top:18px">
+ <h3 data-i18n="nums">Числа</h3>
+ <table id="tbl"><thead><tr><th data-i18n="measure">мера</th><th data-i18n="got">получено</th><th data-i18n="canon">канон</th><th data-i18n="delta">Δ</th><th data-i18n="corridor">коридор</th></tr></thead><tbody></tbody></table>
+ <div id="verdict" style="margin-top:8px;color:#444"></div>
+</div>
+<script src="app.js"></script>
+</body></html>
