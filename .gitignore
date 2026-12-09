@@ -35,3 +35,10 @@ data/annotations/f57v_annotate.html
 # растровые рендеры схем f57v (собираются вручную из svg)
 results/figures/f57v_sectors_overlay.png
 results/figures/f57v_overlay_text.png
+
+# f57v: растровые рендеры схем — генерируются по требованию, SVG в git
+results/figures/f57v_sectors_overlay.png
+results/figures/f57v_overlay_text.png
+results/figures/f57v_sectors_plot.png
+results/figures/f57v_sectors_polar.png
+results/figures/f57v_sectors.png

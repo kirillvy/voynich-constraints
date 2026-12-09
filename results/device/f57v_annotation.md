@@ -65,4 +65,4 @@
 - Спицы делят круг на четверти, но текст каждого кольца начинается не на спице, а через 14–32° после неё; почему — не проверено.
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.device.f57v_annotation --write` · *HEAD:* `b906e781cd2733c3d2f546bc2debe8be540b14c3` · *Дата:* `2026-12-08T22:14:51+03:00`
+*Команда:* `./run -m scripts.analysis.device.f57v_annotation --write` · *HEAD:* `61d4ef1c9b085832d0b4f6e0a0e7bde7c0182112` · *Дата:* `2026-12-08T22:20:34+03:00`
