@@ -28,3 +28,6 @@ Untitled*.ipynb
 
 # сгенерированный бандл площадки (собирается playground_bundle)
 web/voynich-playground/bundle/
+
+# страница разметки f57v — генерируется ноутбуком 06
+data/annotations/f57v_annotate.html
