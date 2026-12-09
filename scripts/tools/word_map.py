@@ -33,7 +33,7 @@ TEXTS = {
                   "astronomical": "астрономия", "zodiac": "зодиак",
                   "cosmological": "космология", "biological": "биология",
                   "stars": "звёзды", "text_only": "текст"},
-        "lang": "en", "lang_label": "English", "generator": "word generator →",
+        "lang": "en", "lang_label": "English", "generator": "генератор слов →",
     },
     "en": {
         "title": "Voynich vocabulary map",
@@ -50,7 +50,7 @@ TEXTS = {
                   "astronomical": "astronomy", "zodiac": "zodiac",
                   "cosmological": "cosmology", "biological": "biological",
                   "stars": "stars", "text_only": "text"},
-        "lang": "ru", "lang_label": "Русский", "generator": "генератор слов →",
+        "lang": "ru", "lang_label": "Русский", "generator": "word generator →",
     },
 }
 
@@ -95,14 +95,18 @@ canvas{width:100%;height:auto;aspect-ratio:14/9;display:block}
 h1{font-size:15px;margin:6px 0}
 small{color:#6b5433}
 input{width:100%;padding:4px;margin:4px 0;font:12px monospace}
-a.lang{float:right;font-size:11px;color:#8a6a3a}
+a.togen{display:inline-block;margin:6px 0 2px;padding:4px 9px;border:1px solid #8a6a3a;border-radius:12px;font-size:12px;color:#5a4426;text-decoration:none}
+a.togen:hover{background:#f0e6d0}
+.sw{float:right;display:flex;gap:4px;margin:2px 0 6px}
+.sw button{font:12px/1 Georgia,serif;padding:5px 10px;border:1px solid #8a6a3a;border-radius:12px;background:#fff;color:#5a4426;cursor:pointer}
+.sw button.on{background:#8a6a3a;color:#fff;border-color:#8a6a3a}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 </style>
 <div id="wrap">
  <div id="c"><canvas id="cv"></canvas></div>
  <div id="side">
-  <a class="lang" href="#" id="lng"></a><br>
-  <a class="lang" id="togen" href="demos/generator/"></a>
+  <div class="sw"><button type="button" id="bru">RU</button><button type="button" id="ben">EN</button></div>
+  <a class="togen" id="togen" href="demos/generator/"></a>
   <h1 id="h1"></h1>
   <small id="hint"></small>
   <input id="q" placeholder="__PLACEHOLDER__">
@@ -326,14 +330,16 @@ function applyLang(){
   document.getElementById('h1').textContent = L.h1;
   document.getElementById('hint').textContent = L.hint;
   document.getElementById('q').placeholder = L.placeholder;
-  document.getElementById('lng').textContent = L.lang_label;
+  document.getElementById('bru').classList.toggle('on', LANG === 'ru');
+  document.getElementById('ben').classList.toggle('on', LANG === 'en');
   const tg = document.getElementById('togen'); tg.textContent = L.generator; tg.href = 'demos/generator/' + (LANG === 'ru' ? '?lang=ru' : '?lang=en');
-  document.getElementById('lng').onclick = (e)=>{
-    e.preventDefault();
-    LANG = LANG === 'ru' ? 'en' : 'ru';
+  const setLang = (v)=>{
+    LANG = v;
     const u = new URL(location); u.searchParams.set('lang', LANG); history.replaceState(null,'',u);
-    L = TEXTS[LANG]; applyLang(); finish(); draw();
+    L = TEXTS[LANG]; applyLang(); if (DATA.length) { finish(); draw(); }
   };
+  document.getElementById('bru').onclick = ()=>setLang('ru');
+  document.getElementById('ben').onclick = ()=>setLang('en');
   if (DATA.length) { finish(); draw(); }
 }
 
