@@ -9,6 +9,8 @@ on:
     branches: [main]
     paths:
       - "web/demos/**"
+      - "results/structure/figures/word_map.html"
+      - "results/structure/figures/word_map.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
