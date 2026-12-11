@@ -52,4 +52,4 @@ R2 не пройден: либо Δ к neural bigram нет, либо он об�
 Пре-регистрация: [`r2_prereg.md`](r2_prereg.md).
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.lm.r2_mlp_window` · *HEAD:* `3040c07861a7427b2c652f1cbcba8dc6e4ac37d8` · *Дата:* `2026-12-11T18:11:25+03:00`
+*Команда:* `./run -m scripts.analysis.lm.r2_mlp_window --epochs 8` · *HEAD:* `3040c07861a7427b2c652f1cbcba8dc6e4ac37d8` · *Дата:* `2026-12-11T18:11:25+03:00`
