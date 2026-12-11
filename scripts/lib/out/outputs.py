@@ -20,6 +20,7 @@ DIRS = {
     os.path.join("results", R.NUMBERS): ("числа и методика", "results.write(NUMBERS, …)", False),
     os.path.join("results", R.DEVICE): ("устройство", "results.write(DEVICE, …)", False),
     os.path.join("results", R.STRUCTURE): ("структура текста", "results.write(STRUCTURE, …)", False),
+    os.path.join("results", R.LM): ("языковые модели", "results.write(LM, …)", False),
     os.path.join("results", R.MECHANISMS): ("механизмы записи", "results.write(MECHANISMS, …)", False),
     os.path.join("results", R.ARCHIVE): ("архив", "руками, только чтение", False),
     os.path.join("results", R.RAW): ("сырые выгрузки", "results.raw()", False),

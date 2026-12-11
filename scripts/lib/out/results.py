@@ -8,7 +8,7 @@
     results.write(results.NUMBERS, results.SUBSETS, md)   # results/numbers/baseline/subsets.md
     results.raw("tune.json", payload)                     # results/raw/tune.json
 
-Разделы: numbers, device, structure, mechanisms, archive, raw.
+Разделы: numbers, device, structure, lm, mechanisms, archive, raw.
 """
 import json
 import os
@@ -21,12 +21,13 @@ DIR = os.path.join(ROOT, "results")
 NUMBERS = "numbers"        # числа: baseline, compare, glyph_rebase, subsets, claims
 DEVICE = "device"          # устройство: tune, tune_foreign, reset, decay, blind
 STRUCTURE = "structure"    # структура текста: margins, within_profile, sections
+LM = "lm"                  # языковые модели: R0–R4, учебные и научные прогоны
 MECHANISMS = "mechanisms"  # механизмы записи: shorthand, wheels, ciphers
 ARCHIVE = "archive"        # старое, не ссылаться без пометки
 RAW = "raw"                # сырые выгрузки json/txt/tsv
 DATA = "data"              # типизированные записи результатов (json), из них строятся таблицы
 
-SECTIONS = (NUMBERS, DEVICE, STRUCTURE, MECHANISMS, ARCHIVE, RAW, DATA)
+SECTIONS = (NUMBERS, DEVICE, STRUCTURE, LM, MECHANISMS, ARCHIVE, RAW, DATA)
 
 # --- темы: имя записи -> подкаталог (третий уровень) ----------------
 THEMES = {
@@ -72,6 +73,8 @@ THEMES = {
     "soft_space": "layout", "geometry_key": "layout",
     "word_map.html": "figures",
     "word_map.json": "figures",
+    # lm
+    "r1_markov_bigram": "edu",
     # numbers
     "unified_baseline": "baseline", "compare": "baseline",
     "benchmark": "baseline", "subsets": "baseline",

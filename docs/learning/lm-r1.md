@@ -133,6 +133,11 @@ flowchart LR
 обучения (learning rate, инициализация, нормировка, потеря), а не открытие о
 языке. Поэтому R1 — smoke test, а не научный результат.
 
+Запуск: `./run -m scripts.learning.r1_markov_bigram`. Запись:
+[`results/lm/edu/r1_markov_bigram.md`](../../results/lm/edu/r1_markov_bigram.md).
+В игрушке `8 000` переходов train, `2 000` test, `d = 3`, seed `20261211`;
+на выходе — CE истинной, count- и neural-модели и матрица расхождений.
+
 ## 6. Проверь себя
 
 1. Почему neural bigram без скрытого слоя — это таблица?

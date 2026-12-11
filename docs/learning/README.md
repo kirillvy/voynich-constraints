@@ -46,4 +46,4 @@ flowchart LR
 
 - [`RFC-0001`](../rfc/0001-lm-ladder.md) — порядок R0–R4 и стоп-правила.
 - [`ADR-0043`](../adr/0043-voynich-lm-gates.md) — гейты G0–G8.
-- `results/lm/edu/` — игрушечные прогоны, когда они появятся.
+- [`results/lm/edu/r1_markov_bigram.md`](../../results/lm/edu/r1_markov_bigram.md) — первый игрушечный прогон R1.
