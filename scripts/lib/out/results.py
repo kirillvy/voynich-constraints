@@ -75,6 +75,7 @@ THEMES = {
     "word_map.json": "figures",
     # lm
     "r1_markov_bigram": "edu",
+    "r2_mlp_window": "edu",
     # numbers
     "unified_baseline": "baseline", "compare": "baseline",
     "benchmark": "baseline", "subsets": "baseline",

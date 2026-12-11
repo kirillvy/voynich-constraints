@@ -24,14 +24,14 @@ R0 и R1 — вход. Дальше по одной ступени, без пе�
 |---|---|---|
 | R0 | [`lm-r0.md`](lm-r0.md) | next-token, CE, split по фолио, OOV |
 | R1 | [`lm-r1.md`](lm-r1.md) | марковская цепь, таблица частот → softmax, neural bigram |
-| R2 | пока нет | MLP с окном: скрытый слой и нелинейность |
+| R2 | [`lm-r2.md`](lm-r2.md) | MLP с окном: скрытый слой и нелинейность |
 | R3 | пока нет | GRU: состояние и page-level режим |
 | R4 | пока нет | mini-GPT: внимание и дальний контекст |
 
 ```mermaid
 flowchart LR
   R0["R0: данные, CE, split"] --> R1["R1: neural bigram"]
-  R1 --> R2["R2: MLP, окно 5–10"]
+  R1 --> R2["R2: MLP, окно 2 (игрушка)"]
   R2 --> R3["R3: GRU, состояние"]
   R3 --> R4["R4: mini-GPT, внимание"]
 ```
@@ -54,3 +54,4 @@ flowchart LR
 - [`RFC-0001`](../rfc/0001-lm-ladder.md) — порядок R0–R4 и стоп-правила.
 - [`ADR-0043`](../adr/0043-voynich-lm-gates.md) — гейты G0–G8.
 - [`results/lm/edu/r1_markov_bigram.md`](../../results/lm/edu/r1_markov_bigram.md) — первый игрушечный прогон R1.
+- [`results/lm/edu/r2_mlp_window.md`](../../results/lm/edu/r2_mlp_window.md) — игрушечный R2: MLP против bigram и trigram.

@@ -358,7 +358,7 @@ G5–G8 не переписываются. Если RFC не утверждён,
 
 - `r0_contract.md` — tokenization, split, baseline'ы, проверка утечек;
 - `r1_neural_bigram.md` — сходимость к count bigram;
-- `r2_mlp.md` — локальный контекст;
+- `r2_mlp_window.md` — локальный контекст (игрушка: окно 2);
 - `r3_gru.md` — рекуррентность и probe;
 - `r4_mini_gpt.md` — остаточный дальний контекст.
 
@@ -374,10 +374,13 @@ G5–G8 не переписываются. Если RFC не утверждён,
   по фолио, OOV.
 - [`docs/learning/lm-r1.md`](../learning/lm-r1.md) — марковская цепь,
   count bigram и neural bigram; формы тензоров и обучение.
+- [`docs/learning/lm-r2.md`](../learning/lm-r2.md) — MLP с окном,
+  скрытый слой и нелинейность; игрушка на синтетике.
 - `docs/learning/lm-rN.md` — следующие ступени по мере прохождения: что
   делает модель, что оптимизируется, что получилось, что удивило.
 - `results/lm/edu/` — игрушечные прогоны на синтетике; они проверяют
-  механику, а не рукопись. Первый: [`r1_markov_bigram.md`](../../results/lm/edu/r1_markov_bigram.md).
+  механику, а не рукопись. Первые: [`r1_markov_bigram.md`](../../results/lm/edu/r1_markov_bigram.md),
+  [`r2_mlp_window.md`](../../results/lm/edu/r2_mlp_window.md).
 
 ## 10. После утверждения
 
