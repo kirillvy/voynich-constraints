@@ -27,6 +27,7 @@
 | файл | что делает |
 |---|---|
 | `lm/r0_contract.py` | R0: корпус, слоги/слова, folio-split, OOV, count baseline |
+| `lm/r1_neural_bigram.py` | R1: full-rank neural bigram vs count на тех же фолдах |
 
 ## `analysis/device/` — устройство: подгонка, перенос, проверки
 
