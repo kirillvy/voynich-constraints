@@ -73,4 +73,4 @@ R1 отвечает только на вопрос «работает ли гр�
 Пре-регистрация: [`r1_prereg.md`](r1_prereg.md).
 
 <!-- provenance -->
-*Команда:* `./run -m scripts.analysis.lm.r1_neural_bigram` · *HEAD:* `cbbb6937a7bc44ead76bc378e683d26dfd2eb603` · *Дата:* `2026-12-11T17:49:27+03:00`
+*Команда:* `./run -m scripts.analysis.lm.r1_neural_bigram` · *HEAD:* `d5b2db0728bd7295ee0cee1207694eeda6f11e81` · *Дата:* `2026-12-11T18:00:29+03:00`
