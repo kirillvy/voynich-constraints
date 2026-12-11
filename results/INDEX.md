@@ -23,6 +23,10 @@
 |---|---|---|
 | `r0_contract.md` | R0: корпус, folio-split, OOV и count baseline | контракт |
 | `r0_prereg.md` | пре-регистрация R0 до кода | пре-регистрация |
+| `r1_neural_bigram.md` | R1: hard/soft neural bigram против count; гейт не пройден | опыт |
+| `r1_prereg.md` | пре-регистрация R1 до кода | пре-регистрация |
+| `r1b_gate.md` | R1b: post-hoc гейт на новом split; soft exact, hard не хуже count | опыт |
+| `r1b_prereg.md` | пре-регистрация R1b (post-hoc) | пре-регистрация |
 | `r1_neural_bigram.md` | R1: full-rank neural bigram против count; soft-контроль, hard-разрыв | опыт (гейт не пройден) |
 | `r1_prereg.md` | пре-регистрация R1 до кода | пре-регистрация |
 

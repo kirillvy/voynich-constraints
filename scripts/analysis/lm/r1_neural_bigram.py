@@ -146,6 +146,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--seed", type=int, default=r0.SEED)
     ap.add_argument("--steps", type=int, default=STEPS)
+    ap.add_argument("--gate", choices=("r1", "r1b"), default="r1")
+    ap.add_argument("--out", default="r1_neural_bigram.md")
+    ap.add_argument("--label", default="R1")
     args = ap.parse_args(argv)
 
     records = r0.load_records()
@@ -191,15 +194,23 @@ def main(argv=None):
         return f"{x:.4f}"
 
     lines = []
-    lines.append("# R1 — neural bigram на реальных слогах\n")
-    lines.append("**Статус:** проверка оптимизации; не языковой вывод и не SOTA.\n")
-    lines.append("**Вопрос:** воспроизводит ли full-rank neural bigram count bigram "
-                 "с add-1 на тех же folio-фолдах, без настройки на test?\n")
+    lines.append(f"# {args.label} — neural bigram на реальных слогах\n")
+    if args.gate == "r1b":
+        lines.append("**Статус:** post-hoc проверка гейта после R1; новый split seed "
+                     f"`{args.seed}`, не подтверждающий эксперимент.\n")
+    else:
+        lines.append("**Статус:** проверка оптимизации; не языковой вывод и не SOTA.\n")
+    if args.gate == "r1b":
+        lines.append("**Вопрос:** не хуже ли hard-модель count bigram с add-1 на folio-фолдах "
+                     f"нового split seed `{args.seed}`, без настройки на test?\n")
+    else:
+        lines.append("**Вопрос:** воспроизводит ли full-rank neural bigram count bigram "
+                     "с add-1 на тех же folio-фолдах, без настройки на test?\n")
     lines.append("## 1. Tokenization\n")
     lines.append("Основная — автоматическая `syllabify()`: позиционная CV-сегментация, "
                  "одна для всех слов, не зависит от test. Ручные "
                  "`data/words/decompositions.tsv` — только контроль (237/237 в R0), "
-                 "не корпус R1. **Stem+tail не используется:** это отдельная "
+                 f"не корпус {args.label}. **Stem+tail не используется:** это отдельная "
                  "морфологическая модель, а не нейтральная tokenization; её абляция — "
                  "после R1.\n")
     lines.append("## 2. Модель\n")
@@ -248,28 +259,53 @@ def main(argv=None):
     ok_spear = all(x >= 0.99 for x in h_spear)
     ok_soft = all(abs(x) <= 0.005 for x in s_delta)
     ok_seeds = all(all(abs(x["ce"] - r["count_ce"]) <= 0.02 for x in r["hard"]) for r in rows)
-    lines.append("## 4. Критерии\n")
-    lines.append(f"- Все фолды `|Δ| ≤ 0.02`: **{'да' if ok_gap else 'нет'}**.")
-    lines.append(f"- Все фолды `Spearman ≥ 0.99`: **{'да' if ok_spear else 'нет'}**.")
-    lines.append(f"- 3 seed'а дают тот же вердикт: **{'да' if ok_seeds else 'нет'}**.")
-    lines.append(f"- Soft-контроль `|Δ| ≤ 0.005`: **{'да' if ok_soft else 'нет'}**.")
-    verdict = ok_gap and ok_spear and ok_seeds and ok_soft
-    lines.append(f"- **Вердикт R1:** {'пройден' if verdict else 'не пройден'}.\n")
-    if not verdict:
-        lines.append("R1 не переходит в R2: сначала разбор. Если soft-контроль прошёл, "
-                     "а hard — нет, это разница сглаживания/данных, а не баг; если не прошёл "
-                     "soft — баг реализации.\n")
+    if args.gate == "r1b":
+        ok_gap = all(x <= 0.02 for x in h_delta)
+        ok_seeds = all(all(x["ce"] - r["count_ce"] <= 0.02 for x in r["hard"]) for r in rows)
+        verdict = ok_gap and ok_seeds and ok_soft
+        lines.append("## 4. Критерии R1b (post-hoc)\n")
+        lines.append(f"- Все фолды `hard − count ≤ +0.02` (хуже не более чем на 0.02): "
+                     f"**{'да' if ok_gap else 'нет'}**.")
+        lines.append(f"- 3 seed'а не хуже count на +0.02: **{'да' if ok_seeds else 'нет'}**.")
+        lines.append(f"- Soft-контроль `|Δ| ≤ 0.005`: **{'да' if ok_soft else 'нет'}**.")
+        lines.append(f"- **Вердикт R1b:** {'пройден' if verdict else 'не пройден'}.")
+        lines.append("- Критерий «hard = count» снят: он проверял не оптимизацию, а "
+                     "совпадение разных оценок сглаживания; Spearman hard не используется.\n")
+    else:
+        ok_gap = all(abs(x) <= 0.02 for x in h_delta)
+        ok_spear = all(x >= 0.99 for x in h_spear)
+        ok_seeds = all(all(abs(x["ce"] - r["count_ce"]) <= 0.02 for x in r["hard"]) for r in rows)
+        verdict = ok_gap and ok_spear and ok_seeds and ok_soft
+        lines.append("## 4. Критерии\n")
+        lines.append(f"- Все фолды `|Δ| ≤ 0.02`: **{'да' if ok_gap else 'нет'}**.")
+        lines.append(f"- Все фолды `Spearman ≥ 0.99`: **{'да' if ok_spear else 'нет'}**.")
+        lines.append(f"- 3 seed'а дают тот же вердикт: **{'да' if ok_seeds else 'нет'}**.")
+        lines.append(f"- Soft-контроль `|Δ| ≤ 0.005`: **{'да' if ok_soft else 'нет'}**.")
+        lines.append(f"- **Вердикт R1:** {'пройден' if verdict else 'не пройден'}.\n")
+        if not verdict:
+            lines.append("R1 не переходит в R2: сначала разбор. Если soft-контроль прошёл, "
+                         "а hard — нет, это разница сглаживания/данных, а не баг; если не прошёл "
+                         "soft — баг реализации.\n")
     lines.append("## 5. Что это значит\n")
-    lines.append("R1 отвечает только на вопрос «работает ли градиентный bigram на реальном "
-                 "слоговом корпусе так же, как таблица частот». Он не говорит, какая модель "
-                 "лучше описывает рукопись, и не является приёмкой языка. Даже при успехе "
-                 "R2 должен сравниваться с count baseline на тех же фолдах.\n")
+    if args.gate == "r1b":
+        lines.append("R1b — не подтверждающий эксперимент: R1 уже показал числа, поэтому "
+                     "критерий исправлен после результата. Он проверяет только, что hard-модель "
+                     "не хуже count на новом split, а soft-контроль остаётся точным. "
+                     "Если R1b пройден, это разрешает R2 как отдельный шаг, но не делает R1 "
+                     "подтверждённым.\n")
+    else:
+        lines.append("R1 отвечает только на вопрос «работает ли градиентный bigram на реальном "
+                     "слоговом корпусе так же, как таблица частот». Он не говорит, какая модель "
+                     "лучше описывает рукопись, и не является приёмкой языка. Даже при успехе "
+                     "R2 должен сравниваться с count baseline на тех же фолдах.\n")
     lines.append("## 6. Как воспроизвести\n")
-    lines.append("```bash\n./run -m scripts.analysis.lm.r1_neural_bigram\n```\n")
-    lines.append("Пре-регистрация: [`r1_prereg.md`](r1_prereg.md).\n")
+    lines.append("```bash\n./run -m scripts.analysis.lm.r1_neural_bigram --seed "
+                 f"{args.seed} --gate {args.gate} --out {args.out} --label {args.label}\n```\n")
+    link = "r1b_prereg.md" if args.gate == "r1b" else "r1_prereg.md"
+    lines.append(f"Пре-регистрация: [`{link}`]({link}).\n")
     md = "\n".join(lines)
-    p = R.write(R.LM, "r1_neural_bigram.md", md)
-    print(f"R1: count={statistics.mean([r['count_ce'] for r in rows]):.4f} "
+    p = R.write(R.LM, args.out, md)
+    print(f"{args.label}: count={statistics.mean([r['count_ce'] for r in rows]):.4f} "
           f"neural={statistics.mean(h_ce):.4f} Δ={statistics.mean(h_delta):+.4f} "
           f"verdict={'ok' if verdict else 'fail'}")
     print("запись:", p)

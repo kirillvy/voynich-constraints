@@ -67,7 +67,7 @@ R1 отвечает только на вопрос «работает ли гр�
 ## 6. Как воспроизвести
 
 ```bash
-./run -m scripts.analysis.lm.r1_neural_bigram
+./run -m scripts.analysis.lm.r1_neural_bigram --seed 20261211 --gate r1 --out r1_neural_bigram.md --label R1
 ```
 
 Пре-регистрация: [`r1_prereg.md`](r1_prereg.md).
